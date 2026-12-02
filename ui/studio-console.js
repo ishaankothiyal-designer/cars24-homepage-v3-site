@@ -1,3 +1,5 @@
+import {mountConsoleSelects} from './studio-console-select.js';
+
 const KEY='cars24-console-login-v1';
 const VERSION_KEY='cars24-console-version-v1';
 const DEVICE_KEY='cars24-console-device-v1';
@@ -37,6 +39,8 @@ export function mountStudioConsole(root,{read,changeLogin,changePermission,enhan
  if(!assistive||!drawer)return;
  const phone=root.querySelector('.device-wrap');
  const drawerContent=drawer.querySelector('[data-console-drawer-content]');
+ const drawerPersonas=drawer.querySelector('[data-console-drawer-personas]');
+ const drawerFooter=drawer.querySelector('[data-console-drawer-footer]');
  const v1=root.ownerDocument.getElementById('console-v1-shell')?.content.cloneNode(true);
  const v2={panels:sidePanels(root),...sharedSlots(root,true)};
  const layouts={v2};
@@ -50,7 +54,8 @@ export function mountStudioConsole(root,{read,changeLogin,changePermission,enhan
  const helpMenu=help?.querySelector('[data-console-version-menu]');
  const mobile=()=>matchMedia('(max-width: 56.25rem)').matches;
  let version='v2',open=false,underlay,drag,position,skipClick=false,dockFrame=0;
- const panelLocations=new Map();
+ const drawerLocations=new Map();
+ const selects=mountConsoleSelects(root,()=>version==='v2'||mobile(),()=>version==='v2');
 
  function refresh(){
   const state=read();
@@ -66,13 +71,21 @@ export function mountStudioConsole(root,{read,changeLogin,changePermission,enhan
    permissionStatus.dataset.permission=state.permission;
    permissionStatus.textContent=state.permissionOnce?label+' · This session':label;
   }
+  selects.refresh();
  }
  function focusable(panel){
   return [...panel.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),summary,[tabindex="0"]')]
    .filter(node=>node.tabIndex>=0&&node.getClientRects().length);
  }
+ function moveToDrawer(node,slot){
+  const location=document.createComment('console drawer slot');
+  node.before(location);
+  drawerLocations.set(node,location);
+  slot.append(node);
+ }
  function show(visible=false,{restoreFocus=true}={}){
   if(visible===open||visible&&!mobile())return;
+  selects.close();
   open=visible;
   assistive.setAttribute('aria-expanded',String(visible));
   if(visible){
@@ -80,11 +93,11 @@ export function mountStudioConsole(root,{read,changeLogin,changePermission,enhan
    phone.inert=true;
    phone.setAttribute('aria-hidden','true');
    const panels=layouts[version].panels;
-   for(const panel of [panels.controls,panels.journeys]){
-    const location=document.createComment('console panel');
-    panel.before(location);panelLocations.set(panel,location);
-    drawerContent.append(panel);
-   }
+   const reset=root.querySelector('#console-journeys [data-action="reset"], #console-controls [data-action="reset"]');
+   for(const panel of [panels.controls,panels.journeys])moveToDrawer(panel,drawerContent);
+   moveToDrawer(v2.nodes.get('persona'),drawerPersonas);
+   moveToDrawer(v2.nodes.get('persona-status'),drawerPersonas);
+   if(reset)moveToDrawer(reset,drawerFooter);
    root.dataset.consoleMenu='drawer';
    drawer.hidden=false;
    drawer.querySelector('.console-drawer-scroll').scrollTop=0;
@@ -92,8 +105,8 @@ export function mountStudioConsole(root,{read,changeLogin,changePermission,enhan
   }else{
    delete root.dataset.consoleMenu;
    drawer.hidden=true;
-   for(const [panel,location] of panelLocations)location.replaceWith(panel);
-   panelLocations.clear();
+   for(const [node,location] of drawerLocations)location.replaceWith(node);
+   drawerLocations.clear();
    phone.inert=underlay.inert;
    if(underlay.hidden===null)phone.removeAttribute('aria-hidden');
    else phone.setAttribute('aria-hidden',underlay.hidden);
@@ -134,6 +147,7 @@ export function mountStudioConsole(root,{read,changeLogin,changePermission,enhan
  function applyVersion(next){
   const current=layouts[version],target=layouts[next];
   if(!target?.panels.journeys||!target.panels.controls||next===version)return;
+  selects.close();
   if(open)show();
   reflowPhone(()=>{
    for(const kind of ['journeys','controls'])current.panels[kind].replaceWith(target.panels[kind]);
@@ -158,19 +172,24 @@ export function mountStudioConsole(root,{read,changeLogin,changePermission,enhan
   };
  }
  function mountAssistive(target){
-  if(assistive.parentElement===target)return;
-  target.append(assistive);
   const docked=target!==root;
+  if(assistive.parentElement===target&&(!docked||target.firstElementChild===assistive))return;
+  if(docked)target.prepend(assistive);
+  else target.append(assistive);
   assistive.toggleAttribute('data-console-docked',docked);
   assistive.classList.toggle('home-header-icon',docked);
  }
  function dock(){
   if(open||drag)return;
-  const header=mobile()&&!position?phone.querySelector('.home-header-actions'):null;
+  let header=mobile()?phone.querySelector('.home-header-actions'):null;
+  if(header?.closest('[inert]')&&phone.querySelector('.location-picker-host'))header=null;
+  mountAssistive(header&&!position?header:root);
   const rect=header?.getBoundingClientRect();
-  const shown=rect&&rect.width>0&&rect.height>0&&rect.top>=0&&rect.bottom<=innerHeight
-   &&!header.closest('[inert],[aria-hidden="true"]')&&header.checkVisibility?.({opacityProperty:true,visibilityProperty:true})!==false;
-  mountAssistive(shown?header:root);
+  const screen=phone.querySelector('.screen').getBoundingClientRect();
+  const concealed=Boolean(header&&(!rect.width||!rect.height||rect.bottom<=Math.max(0,screen.top)||rect.top>=Math.min(innerHeight,screen.bottom)
+   ||header.closest('[inert],[aria-hidden="true"]')||header.checkVisibility?.({opacityProperty:true,visibilityProperty:true})===false));
+  assistive.toggleAttribute('data-console-masthead-hidden',concealed);
+  assistive.tabIndex=concealed?-1:0;
  }
  function scheduleDock(){
   if(dockFrame)return;
@@ -187,6 +206,8 @@ export function mountStudioConsole(root,{read,changeLogin,changePermission,enhan
   root.style.setProperty('--console-assistive-y',nextY/16+'rem');
  }
  function resize(){
+  selects.close();
+  selects.refresh();
   if(!mobile()){if(open)show(false,{restoreFocus:false});dock();return;}
   if(helpMenu&&!helpMenu.hidden)showHelp(false,{restoreFocus:false});
   if(position){
@@ -212,6 +233,7 @@ export function mountStudioConsole(root,{read,changeLogin,changePermission,enhan
   if(drag?.id!==event.pointerId)return;
   skipClick=drag.moved;
   drag=undefined;
+  dock();
   if(skipClick)setTimeout(()=>{skipClick=false;},0);
  }
  document.addEventListener('pointerup',endDrag);
@@ -246,6 +268,7 @@ export function mountStudioConsole(root,{read,changeLogin,changePermission,enhan
   if(helpMenu&&!helpMenu.hidden&&!help.contains(event.target))showHelp(false,{restoreFocus:false});
  });
  document.addEventListener('keydown',event=>{
+  if(selects.handleKey(event))return;
   if(event.target===assistive&&['ArrowLeft','ArrowUp','ArrowRight','ArrowDown'].includes(event.key)){
    const {left,top}=assistive.getBoundingClientRect(),step=16;
    place(left+(event.key==='ArrowLeft'?-step:event.key==='ArrowRight'?step:0),top+(event.key==='ArrowUp'?-step:event.key==='ArrowDown'?step:0));

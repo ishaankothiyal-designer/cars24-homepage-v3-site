@@ -80,3 +80,8 @@
 /* Booked-appointment continuity reuses the existing L1 contextual shell. */
 .appointment-context-card .appointment-context-label{display:flex;align-items:center;gap:var(--spacing-8);font-size:var(--font-size-xs);color:var(--secondary)}.appointment-context-label>.ui-icon{color:var(--brand);font-size:var(--spacing-20)}
 .l1-home .appointment-context-card h2{font-size:var(--thank-section-size);line-height:var(--spacing-24);margin:0}.appointment-context-vehicle{font-size:var(--thank-body-size);font-weight:var(--font-weight-medium);line-height:var(--spacing-20)}.appointment-context-meta{font-size:var(--thank-label-size);line-height:var(--spacing-20);color:var(--ink)}.appointment-context-place{font-size:var(--thank-label-size);line-height:var(--spacing-20);color:var(--secondary);overflow-wrap:anywhere}.appointment-context-card>small{font-size:var(--thank-caption-size);color:var(--secondary);line-height:var(--spacing-16)}
+
+/* Confirmation actions stay outside the scrollable appointment details. */
+.thank-you-page>.ty-footer{flex:none;display:grid;grid-template-columns:1fr;gap:var(--spacing-4);position:relative;z-index:2;padding:var(--spacing-8) var(--spacing-12) calc(var(--spacing-8) + var(--bottom-chrome-clearance, 0px));background:var(--color-slate-50)}
+.thank-you-page>.ty-footer>button{width:100%;min-height:var(--size-44);margin:0}
+.thank-you-page[data-booking-kind="inspection"]>.ty-footer{padding-bottom:var(--spacing-12)}

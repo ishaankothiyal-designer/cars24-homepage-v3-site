@@ -1,3 +1,4 @@
+import {createEntryOrbSpeed} from './cargpt-entry-speed.js';
 import {mountGlassLens} from './glass-lens.js';
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const carGPTOrbMarkup=({playbackRate=1}={})=>`<canvas class="cargpt-entry-live" data-cargpt-orb${playbackRate!==1?` data-playback-rate="${playbackRate}"`:''} aria-hidden="true"></canvas>`;
@@ -17,12 +18,13 @@ export function mountCarGPTDiscovery(root){
  for(const entry of root.querySelectorAll('[data-cargpt-discovery]:not([data-surface=detail])'))if(entry.parentElement!==root){placements.push({entry,parent:entry.parentNode,next:entry.nextSibling});root.append(entry);}
  for(const surface of root.querySelectorAll('.bottom-nav-pill,.bottom-nav-search,.cargpt-discovery-material'))cleanups.push(mountGlassLens(surface));
  for(const canvas of root.querySelectorAll('[data-cargpt-orb]')){
-  let orb,visible=true;
-  const update=()=>orb?.update({phase:'idle',active:visible&&!document.hidden});
+  let orb,speed,visible=false;
+  const media=matchMedia('(prefers-reduced-motion: reduce)');
+  const update=()=>speed?.update({active:visible&&!document.hidden,reducedMotion:media.matches});
   const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update();});observer.observe(canvas);
-  document.addEventListener('visibilitychange',update);
-  import('./cargpt-rive.js').then(({mountRiveOrb})=>{if(dead)return;orb=mountRiveOrb(canvas,{playbackRate:Number(canvas.dataset.playbackRate)||1});update();}).catch(()=>{if(!dead)canvas.dataset.renderer='unavailable';});
-  cleanups.push(()=>{observer.disconnect();document.removeEventListener('visibilitychange',update);orb?.destroy();});
+  document.addEventListener('visibilitychange',update);media.addEventListener('change',update);
+  import('./cargpt-rive.js').then(({mountRiveOrb})=>{if(dead)return;orb=mountRiveOrb(canvas,{playbackRate:2.8,variablePlayback:true});speed=createEntryOrbSpeed(state=>orb.update(state));update();}).catch(()=>{if(!dead)canvas.dataset.renderer='unavailable';});
+  cleanups.push(()=>{observer.disconnect();document.removeEventListener('visibilitychange',update);media.removeEventListener('change',update);speed?.destroy();orb?.destroy();});
  }
  for(const entry of root.querySelectorAll('[data-cargpt-discovery]')){
   let keyboardScroll=false;

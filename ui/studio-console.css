@@ -63,19 +63,62 @@
   display: none;
 }
 
-/* Experiments 68:37258 places iPhone status chrome on the 402 × 874 display. */
+/* Experiments 97:37810 wraps a 402 × 874 display in a 15px bezel. */
 @media (width > 56.25rem) {
   .studio.console-shell[data-console-version="v2"][data-console-device="ios"] {
-    --console-apple-rem: calc(var(--phone-width) / 27.25);
+    --phone-width: min(27rem, calc((100dvh - var(--console-stage-top) - 6.8125rem) * 432 / 904), calc(100vw - 2 * var(--console-right-width) - var(--spacing-56)));
+    --console-apple-rem: calc(var(--phone-width) / 27);
+  }
+
+  .console-shell[data-console-version="v2"][data-console-device="ios"] .device-wrap {
+    --iphone-point: calc(var(--phone-width) * 402 / 432 / 393);
   }
 
   .console-shell[data-console-version="v2"][data-console-device="ios"] .device {
-    border-radius: calc(var(--phone-width) * .252293578);
+    height: calc(var(--console-apple-rem) * 56.5);
+    padding: calc(var(--console-apple-rem) * .9375);
+    border-radius: calc(var(--console-apple-rem) * 6.875);
     background: #000;
   }
 
   .console-shell[data-console-version="v2"][data-console-device="ios"] .screen {
-    border-radius: calc(var(--phone-width) * .1972477064);
+    border-radius: calc(var(--console-apple-rem) * 5.375);
+  }
+
+  .console-shell[data-console-version="v2"][data-console-device="ios"] .device .side-key,
+  .console-shell[data-console-version="v2"][data-console-device="ios"] .device::after {
+    display: block;
+    width: calc(var(--console-apple-rem) * 1.125);
+    border: 0;
+    background: #000;
+    box-shadow: none;
+  }
+
+  .console-shell[data-console-version="v2"][data-console-device="ios"] .device .side-key {
+    left: calc(var(--console-apple-rem) * -.1875);
+    top: calc(var(--console-apple-rem) * var(--console-apple-key-top));
+    height: calc(var(--console-apple-rem) * var(--console-apple-key-height, 4.1875));
+    border-radius: calc(var(--console-apple-rem) * .125) 0 0 calc(var(--console-apple-rem) * .125);
+  }
+
+  .console-shell[data-console-version="v2"][data-console-device="ios"] .key-one {
+    --console-apple-key-top: 11.59375;
+    --console-apple-key-height: 2.5625;
+  }
+
+  .console-shell[data-console-version="v2"][data-console-device="ios"] .key-two {
+    --console-apple-key-top: 16.09375;
+  }
+
+  .console-shell[data-console-version="v2"][data-console-device="ios"] .key-three {
+    --console-apple-key-top: 21.46875;
+  }
+
+  .console-shell[data-console-version="v2"][data-console-device="ios"] .device::after {
+    right: calc(var(--console-apple-rem) * -.1875);
+    top: calc(var(--console-apple-rem) * 17.59375);
+    height: calc(var(--console-apple-rem) * 6.625);
+    border-radius: 0 calc(var(--console-apple-rem) * .125) calc(var(--console-apple-rem) * .125) 0;
   }
 
   .console-shell[data-console-version="v2"][data-console-device="ios"] .screen > .status-bar[aria-label] {
@@ -268,7 +311,8 @@
   background: var(--bg-secondary);
 }
 
-.console-shell .console-reset {
+.console-shell .console-reset,
+.console-drawer-footer [data-action="reset"] {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -277,7 +321,7 @@
   margin: 0;
   padding: var(--spacing-8) var(--spacing-12);
   border-radius: 1.125rem;
-  background: var(--console-surface-muted);
+  background: var(--console-surface-muted, var(--color-neutral-100));
   color: #000;
   font-weight: var(--font-weight-medium);
   font-size: var(--font-size-sm);
@@ -289,7 +333,8 @@
   height: var(--size-16);
 }
 
-.console-shell .console-reset:hover {
+.console-shell .console-reset:hover,
+.console-drawer-footer [data-action="reset"]:hover {
   background: var(--bg-brand-subtler);
 }
 
@@ -337,7 +382,8 @@
   display: contents;
 }
 
-.console-shell .console-select-field::after {
+.console-shell .console-select-field:not(:has(.console-select-trigger:not([hidden])))::after,
+.console-select-trigger::after {
   content: "";
   position: absolute;
   inset-inline-end: .5625rem;
@@ -349,6 +395,10 @@
   pointer-events: none;
 }
 
+.console-select-trigger[aria-expanded="true"]::after {
+  transform: translateY(-50%) rotate(180deg);
+}
+
 .console-shell .console-select-field select,
 .console-shell #clp-display-settings .console-select-field select {
   appearance: none;
@@ -357,12 +407,99 @@
   width: 100%;
   padding: var(--spacing-4) 2.125rem var(--spacing-4) var(--spacing-8);
   border: var(--border-width-thin) solid var(--console-field-border);
-  border-radius: var(--spacing-8);
+  border-radius: var(--spacing-10);
   color: var(--console-text);
   background: transparent;
   font: var(--font-weight-regular) var(--font-size-sm) / var(--spacing-20) var(--font-family-primary);
   letter-spacing: 0;
   text-overflow: ellipsis;
+}
+
+.studio #console-controls select.console-select-native {
+  position: absolute;
+  width: var(--prototype-measure-1px);
+  height: var(--prototype-measure-1px);
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+
+.console-select-trigger,
+.console-select-menu {
+  box-sizing: border-box;
+  border-radius: var(--spacing-10);
+  background: var(--bg-primary);
+  color: var(--console-text, #0a1317);
+  font: var(--font-weight-regular) var(--font-size-sm) / var(--spacing-20) var(--font-family-primary);
+  letter-spacing: 0;
+}
+
+.console-select-trigger {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(100%, 12.4375rem);
+  height: 1.875rem;
+  padding-inline: var(--spacing-8) 2.1875rem;
+  border: var(--border-width-thin) solid var(--console-field-border, rgb(0 0 0 / 12%));
+  cursor: pointer;
+}
+
+.console-select-trigger[hidden] {
+  display: none;
+}
+
+.console-select-trigger > span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.console-select-trigger:focus-visible {
+  outline: var(--border-width-medium) solid var(--border-brand-base);
+  outline-offset: var(--spacing-2);
+}
+
+.console-select-menu {
+  position: fixed;
+  inset: auto;
+  display: grid;
+  gap: var(--spacing-6);
+  margin: 0;
+  padding: var(--spacing-4);
+  border: var(--border-width-thin) solid #f5f5f5;
+  box-shadow: 0 0 0.75rem rgb(0 0 0 / 4%);
+  overflow: auto;
+  overscroll-behavior: contain;
+  z-index: 64;
+}
+
+.console-select-option {
+  display: flex;
+  align-items: center;
+  min-height: 1.875rem;
+  min-width: 0;
+  padding: .3125rem var(--spacing-8);
+  border-radius: var(--spacing-6);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.console-select-option[aria-selected="true"],
+.console-select-option:hover {
+  background: #f7f7f8;
+}
+
+.console-select-trigger:focus-visible + .console-select-menu .console-select-option[data-active]:not([aria-selected="true"]) {
+  box-shadow: inset 0 0 0 var(--border-width-thin) var(--border-brand-base);
+}
+
+.console-select-option[aria-disabled="true"] {
+  opacity: .5;
+  cursor: default;
 }
 
 .console-shell .profile-item {
@@ -432,7 +569,9 @@
 .console-switch::before {
   inset-inline: 0;
   height: var(--spacing-20);
-  background: #d7d7d7;
+  box-sizing: border-box;
+  border: var(--border-width-thin) solid #e0e0e0;
+  background: #f1f1f1;
 }
 
 .console-switch::after {
@@ -440,10 +579,12 @@
   width: var(--console-switch-thumb);
   height: var(--size-16);
   background: var(--bg-primary);
+  box-shadow: 0 0 0.25rem rgb(0 0 0 / 10%);
   transition: inset-inline-start 150ms ease;
 }
 
 .console-switch[aria-checked="true"]::before {
+  border-color: transparent;
   background: #34c759;
 }
 
@@ -460,7 +601,8 @@
 }
 
 .console-shell #clp-display-settings > :is(.small-label, .hint),
-.console-shell #persona-status {
+.console-shell #persona-status,
+.console-drawer-personas #persona-status {
   position: absolute;
   width: 0.0625rem;
   height: 0.0625rem;
@@ -486,7 +628,7 @@
   color: inherit;
 }
 
-.console-shell .console-personas {
+:is(.console-shell, .console-drawer-personas) .console-personas {
   position: fixed;
   left: 50%;
   bottom: var(--console-personas-bottom);
@@ -502,7 +644,7 @@
   z-index: 2;
 }
 
-.console-shell .console-personas .persona-card {
+:is(.console-shell, .console-drawer-personas) .console-personas .persona-card {
   justify-content: center;
   min-height: var(--spacing-48);
   padding: var(--spacing-8) var(--spacing-12);
@@ -515,20 +657,19 @@
   text-align: center;
 }
 
-.console-shell .console-personas .persona-card small,
-.console-shell .console-personas .persona-card > .ui-icon {
+:is(.console-shell, .console-drawer-personas) .console-personas .persona-card :is(small, .ui-icon) {
   display: none;
 }
 
-.console-shell .console-personas .persona-card strong {
+:is(.console-shell, .console-drawer-personas) .console-personas .persona-card strong {
   font: inherit;
 }
 
-.console-shell .console-personas .persona-card:hover {
+:is(.console-shell, .console-drawer-personas) .console-personas .persona-card:hover {
   background: var(--bg-secondary);
 }
 
-.console-shell .console-personas .persona-card[aria-pressed="true"] {
+:is(.console-shell, .console-drawer-personas) .console-personas .persona-card[aria-pressed="true"] {
   color: var(--bg-primary);
   background: var(--color-neutral-900);
 }
@@ -539,6 +680,11 @@
   outline-offset: var(--spacing-2);
 }
 
+.quiet-control .console-v1-reset-copy {
+  color: inherit;
+}
+
+.console-drawer-reset-copy,
 .console-menu-close,
 .console-backdrop,
 .console-assistive,
@@ -580,7 +726,7 @@
   border: 0;
   border-radius: var(--pill);
   color: var(--bg-primary);
-  background: var(--color-base-black-500);
+  background: #000;
 }
 
 .console-version-trigger .ui-icon {
@@ -589,14 +735,26 @@
 }
 
 .console-icon-help {
-  --autonaut-icon: url('../assets/console-help.svg');
+  --autonaut-icon: url('../assets/console/help-circle.svg');
+}
+
+.console-icon-close {
+  --autonaut-icon: url('../assets/console/help-close.svg');
+}
+
+.console-icon-arrow {
+  --autonaut-icon: url('../assets/console/help-arrow.svg');
+}
+
+.console-icon-document {
+  --autonaut-icon: url('../assets/console/help-document.svg');
 }
 
 .console-icon-photo {
-  --autonaut-icon: url('../assets/console-photo.svg');
+  --autonaut-icon: url('../assets/console/help-photo.svg');
 }
 
-.console-version-trigger[aria-expanded="false"] .ui-icon-close,
+.console-version-trigger[aria-expanded="false"] .console-icon-close,
 .console-version-trigger[aria-expanded="true"] .console-icon-help {
   display: none;
 }
@@ -608,8 +766,9 @@
   width: 17.5rem;
   display: grid;
   gap: var(--spacing-6);
-  padding: var(--spacing-12);
-  border-radius: var(--spacing-24);
+  padding: var(--spacing-12) var(--spacing-8);
+  border: var(--border-width-thin) solid #f5f5f5;
+  border-radius: var(--spacing-20);
   background: var(--bg-primary);
   box-shadow: 0 0 0.75rem rgb(0 0 0 / 4%);
 }
@@ -642,10 +801,10 @@
   height: var(--size-16);
 }
 
-.console-version-row > .ui-icon-forward {
+.console-version-row > :is(.ui-icon-forward, .console-icon-arrow) {
   width: var(--size-12);
   height: var(--size-12);
-  color: var(--text-secondary);
+  color: #919191;
 }
 
 .console-version-trigger:focus-visible,
@@ -746,6 +905,32 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
+    padding-block-end: var(--spacing-8);
+  }
+
+  .console-drawer-personas,
+  .console-drawer-footer {
+    flex: none;
+    padding-block-start: var(--spacing-12);
+  }
+
+  .console-drawer-footer [data-action="reset"] {
+    width: 100%;
+    border: 0;
+  }
+
+  .console-drawer-footer .console-v1-reset-copy {
+    display: none;
+  }
+
+  .console-drawer-footer .console-drawer-reset-copy,
+  .console-drawer-footer .quiet-control > span:last-child {
+    display: inline-flex;
+    color: inherit;
+  }
+
+  .console-drawer-footer .quiet-control > span:last-child {
+    order: -1;
   }
 
   .studio[data-console-version] .console-mobile-drawer :is(#console-journeys, #console-controls) {
@@ -789,7 +974,7 @@
     min-height: var(--size-44);
   }
 
-  .console-shell .console-journeys > .console-personas {
+  .console-drawer-personas .console-personas {
     position: static;
     transform: none;
     width: 100%;
@@ -799,7 +984,7 @@
     box-shadow: none;
   }
 
-  .console-shell .console-personas .persona-card:not([aria-pressed="true"]) {
+  .console-drawer-personas .console-personas .persona-card:not([aria-pressed="true"]) {
     background: transparent;
   }
 
@@ -849,6 +1034,7 @@
   }
 
   .studio[data-console-version][data-console-menu="drawer"] .console-assistive,
+  .studio[data-console-version] .console-assistive[data-console-masthead-hidden],
   .studio[data-console-version]:has(.location-picker-permission) .console-assistive {
     visibility: hidden;
     pointer-events: none;
