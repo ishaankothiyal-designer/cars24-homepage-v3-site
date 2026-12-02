@@ -1,3 +1,5 @@
+import {readVoiceSettings,saveVoiceSettings} from '../ui/cargpt-voice-options.js';
+import {demoChallans,normalizeChatSlot,resolveChatDate} from '../ui/cargpt-services.js';
 import {CARS,matchingCars,nearbyCars} from './catalogue.js';
 import {interpretQuery,openFilters,serviceMatches} from '../search-model.js';
 import {createSpeechAdapter} from './speech.js';
@@ -48,7 +50,7 @@ export function bookingDates(now=new Date()) {
  });
 }
 
-function copyBooking(value){return value?{...value,car:value.car?{...value.car}:value.car}:null;}
+function copyBooking(value){return value?{...value,vehicle:value.vehicle?{...value.vehicle}:value.vehicle,car:value.car?{...value.car}:value.car}:null;}
 function copyTurn(value){return {...value,...(value.comparison?{comparison:cloneComparison(value.comparison)}:{}),...(value.comparisonAnchor?{comparisonAnchor:{...value.comparisonAnchor}}:{}),...(value.attachments?{attachments:value.attachments.map(file=>({...file}))}:{}),...(value.car?{car:{...value.car}}:{}),...(value.carIds?{carIds:[...value.carIds]}:{}),...(value.filters?{filters:{...value.filters}}:{}),...(value.booking?{booking:copyBooking(value.booking)}:{})};}
 
 // Summaries use only facts already present in the visible answer.
@@ -60,19 +62,25 @@ export function spokenSummary(text){
  return summary.trim()||text;
 }
 
-export function createCarGPTSession({city='Gurugram',speech=createSpeechAdapter(),schedule=setTimeout,cancel=clearTimeout,now=()=>new Date(),delay=450}={}) {
- let state={phase:'idle',stage:'intro',outputMode:'voice',permission:'unknown',transcript:'',query:'',messages:[],results:[],filters:openFilters(city),selectedCar:null,booking:null,error:'',supported:speech.supported,ttsSupported:speech.ttsSupported,level:0,introComplete:false,notice:CARGPT_NOTICE,dates:bookingDates(now()),services:[],entryContext:null,journeyQuestion:null,searchContext:null,comparison:null,pendingComparison:null,narration:{text:'',revealed:0,active:false,started:false,kind:'intro',cue:false}};
+export function createCarGPTSession({city='Gurugram',speech=createSpeechAdapter(),schedule=setTimeout,cancel=clearTimeout,now=()=>new Date(),delay=450,live=null}={}) {
+ let state={voiceSettings:readVoiceSettings(),liveConfigured:false,liveConnection:'not-configured',phase:'idle',stage:'intro',outputMode:'voice',permission:'unknown',transcript:'',query:'',messages:[],results:[],filters:openFilters(city),selectedCar:null,booking:null,appointmentKind:'test-drive',challans:null,error:'',supported:speech.supported,ttsSupported:speech.ttsSupported,level:0,introComplete:false,notice:CARGPT_NOTICE,dates:bookingDates(now()),services:[],entryContext:null,journeyQuestion:null,searchContext:null,comparison:null,pendingComparison:null,narration:{text:'',revealed:0,active:false,started:false,kind:'intro',cue:false}};
  let revision=0,audioRevision=0,timer=null,closed=false,introStarted=false,messageId=0,lastSearchHandoff=0,continuousVoice=false;
  const listeners=new Set(),contextCars=new Map(),galleryStates=new Map();
+ let liveStatus=live?'checking':'disabled',liveToolDepth=0,liveAssistantId=null,liveUserId=null;
+ const liveReady=live?live.configure().then(enabled=>{liveStatus=enabled&&state.voiceSettings.provider==='gemini'?'enabled':'disabled';if(!closed)patch({liveConfigured:enabled,liveConnection:enabled?'disconnected':'not-configured',provider:liveStatus==='enabled'?'gemini-live':'browser',supported:enabled||speech.supported,ttsSupported:enabled||speech.ttsSupported});return enabled;}):Promise.resolve(false);
  const comparisonCars=()=>[...contextCars.values(),...CARS,...ALL_DEMO_CARS].filter((car,index,all)=>all.findIndex(other=>(other.listingUrl||other.id)===(car.listingUrl||car.id))===index);
  const findCar=id=>contextCars.get(id)||CARS.find(car=>car.id===id)||ALL_DEMO_CARS.find(car=>car.id===id);
  const snapshot=()=>({...state,entryContext:state.entryContext?structuredClone(state.entryContext):null,journeyQuestion:state.journeyQuestion?structuredClone(state.journeyQuestion):null,comparison:cloneComparison(state.comparison),pendingComparison:state.pendingComparison?{...state.pendingComparison,cars:state.pendingComparison.cars.map(car=>({...car}))}:null,filters:{...state.filters},messages:state.messages.map(copyTurn),results:[...state.results],booking:copyBooking(state.booking),dates:[...state.dates],services:[...state.services],narration:{...state.narration},galleryStates:Object.fromEntries([...galleryStates].map(([key,value])=>[key,{...value}]))});
  const emit=()=>{if(!closed)for(const fn of listeners)fn(snapshot());};
  const patch=next=>{state={...state,...next,...(Object.hasOwn(next,'error')&&!Object.hasOwn(next,'errorCode')?{errorCode:''}:{})};emit();};
  function clearTimers(){if(timer!==null){cancel(timer);timer=null;}}
- function interrupt(){revision++;clearTimers();speech.stop();speech.cancelSpeech();speech.cancelCue?.();state={...state,narration:{...state.narration,active:false,cue:false,revealed:state.narration.text.length}};if(state.booking?.status==='pending')state={...state,stage:'slots',booking:{...state.booking,status:'draft'},error:'The demo booking was stopped before confirmation.'};}
+ function interrupt(){if(liveStatus==='enabled'&&!liveToolDepth)live.stop();revision++;clearTimers();speech.stop();speech.cancelSpeech();speech.cancelCue?.();state={...state,narration:{...state.narration,active:false,cue:false,revealed:state.narration.text.length}};if(state.booking?.status==='pending')state={...state,stage:'slots',booking:{...state.booking,status:'draft'},error:'The demo booking was stopped before confirmation.'};}
  function message(role,text,metadata={}){state={...state,messages:[...state.messages,copyTurn({...metadata,id:++messageId,role,text})]};}
  function say(text,{introduction=false}={}){
+  if(liveToolDepth)return;
+  if(liveStatus==='checking'){const token=revision;void liveReady.then(()=>{if(!closed&&token===revision)say(text,{introduction});});return;}
+  if(liveStatus==='enabled'){liveAssistantId=state.messages.filter(m=>m.role==='assistant').at(-1)?.id||null;liveUserId=null;if(state.outputMode==='voice'){const token=revision;live.setVoice(true);void live.start({microphone:continuousVoice,outputVoice:true}).then(()=>{if(!closed&&token===revision&&state.outputMode==='voice')return live.text('Read this existing assistant reply naturally, in the user’s language. Do not call tools or add facts: '+text);});}else patch({phase:'idle'});return;}
+
   const token=revision;let completed=false;
   const spokenText=introduction?text:spokenSummary(text);
   patch({phase:introduction?'connecting':'streaming',narration:{text,spokenText,revealed:0,active:true,started:false,kind:introduction?'intro':'response',cue:false}});
@@ -169,6 +177,13 @@ export function createCarGPTSession({city='Gurugram',speech=createSpeechAdapter(
  }
  function submit(query,{attachments=[],fresh=false}={}){
   const text=String(query||'').trim().slice(0,600);if(!text||closed)return;
+  if(liveStatus==='checking'){const token=revision;void liveReady.then(()=>{if(!closed&&token===revision)submit(text,{attachments,fresh});});return;}
+  if(liveStatus==='enabled'){
+   if(attachments.length){patch({error:'Live CarGPT currently accepts voice and text. Attached files have not been sent.'});return;}
+   clearTimers();speech.stop();speech.cancelSpeech();liveAssistantId=null;liveUserId=null;message('user',text);
+   patch({query:text,transcript:text,phase:'thinking',error:'',introComplete:true,narration:{...state.narration,active:false},...(state.stage==='entry'||state.stage==='intro'?{stage:'conversation'}:{})});
+   live.setVoice(state.outputMode==='voice');void live.text(text);return;
+  }
   const comparison=resolveComparison(text,{cars:comparisonCars(),currentCar:state.selectedCar,results:state.results,previous:state.comparison&&(!state.selectedCar||state.comparison.cars.some(car=>car.id===state.selectedCar.id))?state.comparison:null,pending:state.pendingComparison,city:state.filters.city});
   if(comparison){if(comparison.status==='ready')recordComparison(comparison.comparison,text);else askComparison(comparison,text);return;}
   if(handleJourneyQuery(text))return;
@@ -203,6 +218,7 @@ export function createCarGPTSession({city='Gurugram',speech=createSpeechAdapter(
  function entryOpening({narrate=false}={}){
   const context=state.entryContext;if(!context)return;
   const city=state.filters.city,vehicle=context.vehicle||{},registration=vehicle.registration;
+  if(context.journey==='challan'&&validRegistration(registration||'')){const data=showChallans(registration);if(narrate)say(state.messages.at(-1).text);return data;}
   let reply='',question=null,cars=state.results,kind='journey';
   if(context.journey==='all'){
    reply='Your AI co-driver for everything cars. Ask anything about selling, buying or owning a car.';kind='service-picker';cars=[];
@@ -294,11 +310,15 @@ export function createCarGPTSession({city='Gurugram',speech=createSpeechAdapter(
   }
   return false;
  }
- function continueSearch({query,filters,unsupported=[]}){
+ function continueSearch({query,filters,unsupported=[],complex=false}){
   if(closed)return;interrupt();introStarted=true;
   // Search has already resolved typed/voice intent and any selected shortcut.
   // Re-parsing its display label would overwrite that explicit model metadata.
   const applied={...(filters||interpretFollowUp(query,openFilters(city)).filters)};
+  if(complex){
+   patch({stage:'conversation',phase:'idle',query,transcript:query,filters:applied,results:[],selectedCar:null,services:[],introComplete:true,error:'',searchContext:{query,filters:{...applied},unsupported:[...unsupported],complex:true}});
+   submit(query);return;
+  }
   const parts=[applied.make!=='Any'?applied.make:null,applied.model!=='Any'?applied.model:null,applied.max<50?`under ₹${applied.max} lakh`:null,applied.city].filter(Boolean);
   const reply=unsupported.length?`Let’s work through “${query}”. I can’t verify ${unsupported.join(' or ')} in this listing snapshot. Which matters most: your budget, preferred model or transmission?`:`Let’s keep looking for “${query}”. I don’t have an exact match in this listing snapshot${parts.length?` for ${parts.join(', ')}`:''}. Would you like to change the budget, explore other brands, or search in another city?`;
   message('user',query);message('assistant',reply);
@@ -316,6 +336,12 @@ export function createCarGPTSession({city='Gurugram',speech=createSpeechAdapter(
  }
  function startVoice({requestPermission=false}={}){
   if(closed)return;
+  if(liveStatus==='checking'){const token=revision,audioToken=audioRevision;void liveReady.then(()=>{if(!closed&&token===revision&&audioToken===audioRevision)startVoice({requestPermission});});return;}
+  if(liveStatus==='enabled'){
+   interrupt();liveAssistantId=state.messages.filter(m=>m.role==='assistant').at(-1)?.id||null;liveUserId=null;
+   patch({outputMode:'voice',phase:'connecting',error:'',errorCode:'',transcript:'',introComplete:true});
+   void live.start({microphone:true,welcome:state.messages.filter(m=>m.role==='user').length?'':'Use the current journey, not a generic Buy greeting.'});return;
+  }
   interrupt();const token=revision;
   patch({outputMode:'voice',phase:speech.supported?(!requestPermission&&state.permission==='granted'?'connecting':'permission-required'):'idle',stage:state.stage,error:'',errorCode:'',transcript:'',introComplete:true});
   const current=()=>!closed&&token===revision&&state.outputMode==='voice';
@@ -338,49 +364,168 @@ export function createCarGPTSession({city='Gurugram',speech=createSpeechAdapter(
   if(closed||!['text','voice'].includes(mode)||state.outputMode===mode)return;
   if(mode==='voice'){patch({outputMode:mode});return;}
   // Silence playback/capture without cancelling a pending answer or its text stream.
-  continuousVoice=false;audioRevision++;state={...state,outputMode:mode};speech.stop();speech.cancelSpeech();speech.cancelCue?.();
+  live?.setVoice(false);continuousVoice=false;audioRevision++;state={...state,outputMode:mode};speech.stop();speech.cancelSpeech();speech.cancelCue?.();
   const streaming=state.phase==='streaming',finishingNarration=state.narration.active&&!streaming;
   patch({outputMode:mode,level:0,...(!['thinking','streaming'].includes(state.phase)?{phase:'idle'}:{}),...(finishingNarration?{narration:{...state.narration,active:false,cue:false,revealed:state.narration.text.length},introComplete:true}:{})});
  }
  function pauseVoice(){if(closed)return;continuousVoice=false;interrupt();patch({phase:'voice-paused',introComplete:true});}
  function stopSpeaking(){if(closed)return;interrupt();patch({phase:'idle',introComplete:true});}
- function selectCar(id,{entry=false,record=true}={}){if(closed)return;const car=typeof id==='object'?id:findCar(id);if(car)contextCars.set(car.id,car);if(!car)return;interrupt();const reply=`Here are the details for the ${car.year} ${car.model}.`;if(record){message('user',`View details for the ${car.year} ${car.model}`);message('assistant',reply,{kind:'detail',car:{...car}});}patch({stage:'detail',selectedCar:car,phase:'idle',error:'',...(entry?{searchContext:null}:{})});if(record)say(reply);}
+ function selectCar(id,{entry=false,record=true}={}){if(closed)return;const car=typeof id==='object'?id:findCar(id);if(car)contextCars.set(car.id,car);if(!car)return;if(state.appointmentKind==='inspection')state={...state,appointmentKind:'test-drive',booking:null};interrupt();const reply=`Here are the details for the ${car.year} ${car.model}.`;if(record){message('user',`View details for the ${car.year} ${car.model}`);message('assistant',reply,{kind:'detail',car:{...car}});}patch({stage:'detail',selectedCar:car,phase:'idle',error:'',...(entry?{searchContext:null}:{})});if(record)say(reply);}
+ function appointmentVehicle(){return state.appointmentKind==='inspection'?state.booking?.vehicle||state.entryContext?.vehicle||{}:state.selectedCar||state.booking?.car;}
+ function appointmentTitle(){const car=appointmentVehicle();return car?[car.year,car.make&&!String(car.model||'').startsWith(car.make)?car.make:'',car.model].filter(Boolean).join(' ')||car.registration||'Your car':'Your car';}
+ function syncAppointmentContext(){if(liveStatus==='enabled'&&!liveToolDepth)live.updateContext?.({appointmentKind:state.appointmentKind,booking:state.booking,appointmentDates:state.dates,availableSlots:BOOKING_SLOTS.filter(t=>!BOOKING_UNAVAILABLE.includes(t))});}
+ function selectDate(date){
+  date=resolveChatDate(date,state.dates);if(!date){patch({error:'Choose one of the available demo dates.'});return false;}
+  patch({booking:{...(state.booking||{}),kind:state.appointmentKind,date,slot:'',status:'draft'},error:''});syncAppointmentContext();return true;
+ }
  function selectSlot(date,slot){
-  if(closed)return false;
+  if(closed)return false;date=resolveChatDate(date||state.booking?.date,state.dates);slot=normalizeChatSlot(slot);
   if(!state.dates.includes(date)||!BOOKING_SLOTS.includes(slot)){patch({error:'Choose one of the available demo dates and times.'});return false;}
   if(BOOKING_UNAVAILABLE.includes(slot)){patch({error:'That demo time is unavailable. Choose another time.'});return false;}
-  patch({booking:{...(state.booking||{}),carId:state.selectedCar?.id||state.booking?.carId,car:state.selectedCar||state.booking?.car,date,slot,status:'draft'},error:''});return true;
+  const inspection=state.appointmentKind==='inspection';
+  patch({booking:{...(state.booking||{}),kind:state.appointmentKind,...(inspection?{vehicle:{...appointmentVehicle()},car:null,carId:null}:{carId:state.selectedCar?.id||state.booking?.carId,car:state.selectedCar||state.booking?.car}),date,slot,status:'draft'},error:''});syncAppointmentContext();return true;
  }
- function book(carOrId,date,slot,{record=true}={}){
-  if(closed)return false;
-  const car=typeof carOrId==='object'?carOrId:findCar(carOrId);if(!car){patch({error:'Choose a car before selecting a demo test drive.'});return false;}
-  interrupt();state={...state,selectedCar:car};
+ function book(carOrId,date,slot,{record=true,immediate=false}={}){
+  if(closed)return false;const inspection=state.appointmentKind==='inspection';
+  const car=inspection?null:typeof carOrId==='object'?carOrId:findCar(carOrId);
+  if(!inspection&&!car){patch({error:'Choose a car before selecting a demo test drive.'});return false;}
+  const vehicle=inspection?appointmentVehicle():null;if(inspection&&!vehicle?.registration&&!vehicle?.model){patch({error:'Add your vehicle details before booking an inspection.'});return false;}
+  interrupt();if(car)state={...state,selectedCar:car};
   if(!selectSlot(date,slot))return false;
-  if(record)message('user',`Book a test drive for the ${car.year} ${car.model} on ${date} at ${slot}`);
-  const token=revision,reference=`DEMO-${car.id.slice(-4)}-${date.replaceAll('-','')}-${slot.replace(/\W/g,'')}`;
-  patch({phase:'thinking',stage:'booking-pending',booking:{...state.booking,id:reference,reference,status:'pending'},error:''});
-  timer=schedule(()=>{
+  date=state.booking.date;slot=state.booking.slot;const title=appointmentTitle(),label=inspection?'inspection':'test drive';
+  if(record)message('user',`Book ${inspection?'an inspection':'a test drive'} for the ${title} on ${date} at ${slot}`);
+  const token=revision,reference=`DEMO-${inspection?'INS':car.id.slice(-4)}-${date.replaceAll('-','')}-${slot.replace(/\W/g,'')}`;
+  const location=state.booking.location||(inspection?`Inspection centre, ${state.filters.city} (demo)`:car.location||car.city);
+  patch({phase:'thinking',stage:'booking-pending',journeyQuestion:null,booking:{...state.booking,location,id:reference,reference,status:'pending'},error:''});
+  const finish=()=>{
    timer=null;if(closed||token!==revision)return;
-   const dateText=new Date(`${date}T12:00:00`).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
-   const booking={...state.booking,status:'confirmed'},reply=`Your test drive for the ${car.year} ${car.model} is scheduled for ${dateText} at ${slot}.`;
+   const dateText=new Date(`${date}T12:00:00+05:30`).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'});
+   const booking={...state.booking,status:'confirmed'},reply=`Your ${label} for the ${title} is scheduled for ${dateText} at ${slot}.`;
    message('assistant',reply,{kind:'booking',booking});patch({phase:'idle',stage:'confirmation',booking});say(reply);
-  },delay);return true;
+  };
+  if(immediate)finish();else timer=schedule(finish,delay);return true;
  }
  function cancelBooking({record=true}={}){
-  if(closed||!state.booking)return;interrupt();if(record)message('user','Cancel my test drive');const booking={...state.booking,status:'cancelled'},reply='Your test drive has been cancelled.';message('assistant',reply,{kind:'booking-update',booking});patch({phase:'idle',stage:'confirmation',booking,error:''});say(reply);
+  if(closed||!state.booking)return;interrupt();const label=state.booking.kind==='inspection'?'inspection':'test drive';if(record)message('user',`Cancel my ${label}`);const booking={...state.booking,status:'cancelled'},reply=`Your ${label} has been cancelled.`;message('assistant',reply,{kind:'booking-update',booking});patch({phase:'idle',stage:'confirmation',booking,error:''});say(reply);
+ }
+ function beginInspection({record=true,location=''}={}){
+  const vehicle=state.entryContext?.vehicle||{};
+  if(!vehicle.registration&&!vehicle.model){patch({error:'Tell me your vehicle registration or make and model first.'});return false;}
+  interrupt();state={...state,appointmentKind:'inspection',selectedCar:null,booking:{kind:'inspection',vehicle:{...vehicle},location:location||`Inspection centre, ${state.filters.city} (demo)`,date:state.dates[0],slot:'',status:'draft'}};
+  reschedule({record});return true;
  }
  function reschedule({record=true}={}){
-  if(closed||!state.selectedCar)return;interrupt();const booking=state.booking?{...state.booking,status:'draft'}:null;
-  if(record)message('user',booking?.reference?'Reschedule my test drive':`Book a test drive for the ${state.selectedCar.year} ${state.selectedCar.model}`);
-  const reply=booking?.reference?'Choose a new date and time for your test drive.':'Choose a date and time for your test drive, or tell me when you’d like to visit.';
-  message('assistant',reply,{kind:'booking-prompt',car:{...state.selectedCar}});patch({phase:'idle',stage:'slots',booking,error:''});say(reply);
+  if(closed||state.appointmentKind!=='inspection'&&!state.selectedCar)return;interrupt();
+  const kind=state.appointmentKind,booking={...(state.booking||{}),kind,date:state.booking?.date||state.dates[0],slot:state.booking?.slot||'',status:'draft'},label=kind==='inspection'?'inspection':'test drive';
+  if(record)message('user',booking.reference?`Reschedule my ${label}`:`Book ${kind==='inspection'?'an inspection':'a test drive'} for the ${appointmentTitle()}`);
+  const reply=booking.reference?`Choose a new date and time for your ${label}.`:`Choose a date and time for your ${label}, or tell me when you’d like to visit.`;
+  message('assistant',reply,{kind:'booking-prompt',...(kind==='inspection'?{vehicle:{...appointmentVehicle()}}:{car:{...state.selectedCar}})});patch({phase:'idle',stage:'slots',booking,journeyQuestion:null,error:''});say(reply);
+ }
+ function showChallans(registration=state.entryContext?.vehicle?.registration,{record=false}={}){
+  const clean=normalizeRegistration(registration||'');if(!validRegistration(clean))return {error:'Provide a valid registration first'};
+  if(state.entryContext){const previous=state.entryContext.vehicle||{};state={...state,entryContext:{...state.entryContext,vehicle:previous.registration&&normalizeRegistration(previous.registration)!==clean?{registration:clean}:{...previous,registration:clean}}};}
+  const data=demoChallans(clean);if(record)message('user','Show my demo challans');
+  const reply=`Here are ${data.items.length} demo challans for ${clean}, totalling ₹${data.total.toLocaleString('en-IN')}. These are illustrative examples, not live vehicle records.`;
+  message('assistant',reply,{kind:'challans',challans:data});patch({challans:data,stage:'conversation',journeyQuestion:null,error:''});return data;
  }
  function suspend(){
   if(closed)return;continuousVoice=false;const wasPending=state.booking?.status==='pending';interrupt();
   patch({phase:'idle',introComplete:true,...(wasPending?{stage:'slots',booking:{...state.booking,status:'draft'},error:'The demo booking was stopped before confirmation.'}:{})});
  }
- function close(){if(closed)return;for(const url of new Set(state.messages.flatMap(message=>(message.attachments||[]).map(file=>file.previewUrl).filter(Boolean))))URL.revokeObjectURL(url);suspend();closed=true;listeners.clear();speech.destroy();}
+ function close(){if(closed)return;for(const url of new Set(state.messages.flatMap(message=>(message.attachments||[]).map(file=>file.previewUrl).filter(Boolean))))URL.revokeObjectURL(url);suspend();closed=true;listeners.clear();speech.destroy();live?.destroy();}
+
+ function liveContext(){
+  const carData=car=>car?Object.fromEntries(['id','year','make','model','variant','price','city','km','fuel','transmission','body','seats'].filter(k=>car[k]!=null).map(k=>[k,car[k]])):null;
+  return {journey:state.entryContext?.journey||'all',surface:state.entryContext?.surface||'chat',vehicle:state.entryContext?.vehicle||{},answered:state.entryContext?.answered||[],nextQuestion:state.journeyQuestion,loanType:state.entryContext?.loanType,loanApproval:state.entryContext?.loanApproval,filters:state.filters,selectedCar:carData(state.selectedCar),visibleListingIds:state.entryContext?.carIds||[],recommendationIds:state.results.map(c=>c.id),catalogue:comparisonCars().map(carData),appointmentKind:state.appointmentKind,appointmentDates:state.dates,availableSlots:BOOKING_SLOTS.filter(t=>!BOOKING_UNAVAILABLE.includes(t)),challans:state.challans,booking:state.booking?{kind:state.booking.kind,vehicle:state.booking.vehicle,location:state.booking.location,reference:state.booking.reference,status:state.booking.status,carId:state.booking.car?.id||state.booking.carId,date:state.booking.date,slot:state.booking.slot}:null,recentConversation:state.messages.slice(-24).map(m=>({role:m.role,text:m.text.slice(0,2500)})),inventoryStatus:'Dated local prototype snapshot, not live inventory',prices:'Lakh INR; general model knowledge does not establish Cars24 availability'};
+ }
+ function liveTurn(role,text){
+  let id=role==='assistant'?liveAssistantId:liveUserId;
+  if(id&&state.messages.some(m=>m.id===id))state={...state,messages:state.messages.map(m=>m.id===id?{...m,text,...(role==='assistant'?{liveResponse:true}:{})}:m)};
+  else{message(role,text,role==='assistant'?{liveResponse:true}:{});id=messageId;if(role==='assistant')liveAssistantId=id;else liveUserId=id;}
+ }
+ function runLiveTool(name,args={}){
+  const beforeMessage=messageId;liveToolDepth++;
+  try{
+   if(name==='get_context')return liveContext();
+   if(name==='set_journey'){
+    if(!['buy','sell','loans','challan','checks','insurance','ownership'].includes(args.journey))return {error:'Unknown journey'};
+    if(JOURNEY_SERVICES.some(s=>s.id===args.journey))chooseJourney(args.journey);
+    else{state={...state,entryContext:{...(state.entryContext||{}),journey:args.journey,answered:[],vehicle:state.entryContext?.vehicle||{},key:JSON.stringify([args.journey])}};entryOpening();}
+   }else if(name==='search_cars'){
+    if(typeof args.query!=='string')return {error:'Query required'};
+    const parsed=interpretFollowUp(args.query,state.filters);if(parsed.unsupported?.length)return {error:'Unsupported inventory criteria',unsupported:parsed.unsupported};
+    const cars=entryMatches(parsed.filters);cars.forEach(car=>contextCars.set(car.id,car));const text=cars.length?`Found ${cars.length} matching cars in ${parsed.filters.city}.`:'No exact matches in this catalogue. Your filters are retained.';
+    message('assistant',text,{kind:cars.length?'results':'conversation',carIds:cars.map(c=>c.id),filters:parsed.filters});
+    patch({filters:parsed.filters,results:cars,selectedCar:cars[0]||null,stage:cars.length?'results':'conversation',journeyQuestion:null});
+    return {cars:cars.map(c=>({id:c.id,year:c.year,model:c.model,priceLakh:c.price,km:c.km,fuel:c.fuel,transmission:c.transmission,city:c.city})),filters:state.filters,displayed:true};
+   }else if(name==='compare_cars'){
+    if(typeof args.query!=='string')return {error:'Comparison query required'};
+    const result=resolveComparison(args.query,{cars:comparisonCars(),currentCar:state.selectedCar,results:state.results,city:state.filters.city});
+    if(!result||result.status!=='ready')return {error:'Two identifiable catalogue cars required'};
+    recordComparison(result.comparison,args.query);return {displayed:true,comparison:state.comparison};
+   }else if(name==='show_inspection_slots'){
+    if(!beginInspection({record:false,location:typeof args.location==='string'?args.location.slice(0,200):''}))return {error:state.error};
+    return {displayed:true,kind:'inspection',dates:state.dates,availableSlots:BOOKING_SLOTS.filter(t=>!BOOKING_UNAVAILABLE.includes(t)),selectedDate:state.booking.date};
+   }else if(name==='select_appointment_slot'){
+    if(state.stage!=='slots'||!state.booking)return {error:'Open appointment slots first'};
+    const date=resolveChatDate(args.date||state.booking.date,state.dates),slot=normalizeChatSlot(args.slot);
+    if(!selectSlot(date,slot)){patch({booking:{...state.booking,slot:'',status:'draft'}});return {error:state.error};}
+    return {selected:true,kind:state.appointmentKind,date:state.booking.date,slot:state.booking.slot,confirmed:false};
+   }else if(name==='confirm_appointment'){
+    if(args.confirmed!==true)return {error:'Explicit user confirmation is required'};
+    const date=resolveChatDate(args.date||state.booking?.date,state.dates),slot=normalizeChatSlot(args.slot||state.booking?.slot);
+    if(state.booking?.status==='confirmed'&&state.booking.date===date&&state.booking.slot===slot)return {confirmed:true,booking:copyBooking(state.booking),alreadyConfirmed:true};
+    if(state.stage!=='slots'||!state.booking)return {error:'Open the date/time picker and select a slot first'};
+    const confirmed=book(state.selectedCar?.id,date,slot,{record:false,immediate:true});
+    if(!confirmed)patch({booking:{...state.booking,slot:'',status:'draft'}});
+    return confirmed?{confirmed:true,booking:copyBooking(state.booking),localDemo:true}:{error:state.error};
+   }else if(name==='get_demo_challans'){
+    return showChallans(args.registration||state.entryContext?.vehicle?.registration);
+   }else if(['show_car','show_photos','show_emi','show_slots'].includes(name)){
+    const car=findCar(args.id||state.selectedCar?.id);if(!car)return {error:'Unknown catalogue car; no action taken'};
+    if(name==='show_car')selectCar(car);
+    else if(name==='show_slots'){state={...state,appointmentKind:'test-drive',booking:null};selectCar(car,{record:false});reschedule({record:false});}
+    else{selectCar(car,{record:false});command(name==='show_photos'?'Show photos':'Show EMI options');}
+    return {displayed:true,carId:car.id,stage:state.stage,details:state.messages.at(-1)?.text,bookingConfirmed:false,...(name==='show_slots'?{dates:state.dates,availableSlots:BOOKING_SLOTS.filter(t=>!BOOKING_UNAVAILABLE.includes(t)),selectedDate:state.booking?.date}:{})};
+   }else if(name==='update_vehicle'){
+    if(!state.entryContext||!['sell','challan','checks','insurance','ownership'].includes(state.entryContext.journey))return {error:'Select a vehicle service first'};
+    const vehicle={...state.entryContext.vehicle};
+    for(const field of ['registration','make','model','year','km','variant']){
+     if(args[field]==null)continue;let value=String(args[field]).trim();if(value.length>100)return {error:'Vehicle detail too long'};
+     if(field==='registration'){value=normalizeRegistration(value);if(!validRegistration(value))return {error:'Invalid registration'};}
+     if(field==='year'&&(!/^\d{4}$/.test(value)||+value<1900||+value>now().getFullYear()))return {error:'Invalid registration year'};
+     if(field==='km'&&(!/^\d+$/.test(value)||+value>500000))return {error:'Invalid kilometres'};
+     vehicle[field]=value;
+    }
+    state={...state,entryContext:{...state.entryContext,vehicle}};entryOpening();
+   }else if(name==='set_buy_preference'){
+    if(state.entryContext?.journey!=='buy'||!BUY_FIELDS.includes(args.field)||typeof args.value!=='string')return {error:'Invalid Buy preference'};
+    answerPreference(args.field,args.value);
+   }else if(name==='set_loan_type'){
+    if(state.entryContext?.journey!=='loans'||!['Car loan','Personal loan'].includes(args.value))return {error:'Select a valid loan type'};selectLoanType(args.value);
+   }else return {error:'Unsupported action; nothing changed'};
+   return {updated:true,journey:state.entryContext?.journey,vehicle:state.entryContext?.vehicle,filters:state.filters,nextQuestion:state.journeyQuestion};
+  }finally{if(messageId!==beforeMessage&&state.messages.at(-1)?.role==='assistant')liveAssistantId=messageId;liveToolDepth--;}
+ }
+ live?.bind({context:liveContext,
+  onConnection:liveConnection=>{if(!closed)patch({liveConnection});},
+  onPermission:()=>{if(!closed)patch({permission:'granted'});},
+  onPhase:phase=>{if(!closed)patch({phase:state.outputMode==='text'&&['listening','speaking'].includes(phase)?'idle':phase});},
+  onLevel:level=>{if(!closed)patch({level});},
+  onInput:text=>{if(closed)return;if(!liveUserId)liveAssistantId=null;liveTurn('user',text);patch({transcript:text,query:text,phase:'thinking',narration:{...state.narration,active:false},...(state.stage==='entry'||state.stage==='intro'?{stage:'conversation'}:{})});},
+  onOutput:text=>{if(closed)return;liveTurn('assistant',text);patch({introComplete:true,error:'',narration:{text,revealed:text.length,active:false,started:true,kind:'response',cue:false}});},
+  onComplete:()=>{liveUserId=null;liveAssistantId=null;},
+  onInterrupted:()=>{liveUserId=null;liveAssistantId=null;if(!closed)patch({narration:{...state.narration,active:false},level:0});},
+  onTool:runLiveTool,
+  onError:error=>{if(!closed)patch({phase:error.code==='not-allowed'?'permission-denied':'idle',...(error.code==='not-allowed'?{permission:'denied'}:{}),error:error.message,errorCode:error.code,level:0,narration:{...state.narration,active:false}});}
+ });
+ function setVoiceSettings(value){
+  if(closed)return;interrupt();const settings=saveVoiceSettings(value);liveStatus=state.liveConfigured&&settings.provider==='gemini'?'enabled':'disabled';
+  patch({voiceSettings:settings,provider:liveStatus==='enabled'?'gemini-live':'browser',phase:'idle',error:'',level:0});
+ }
  const api={
+  reconnectLive(){if(liveStatus!=='enabled')return;live.stop();return live.start({microphone:state.outputMode==='voice',outputVoice:state.outputMode==='voice'});},
+  setVoiceSettings,refreshVoiceSettings(){const settings=readVoiceSettings();if(JSON.stringify(settings)!==JSON.stringify(state.voiceSettings))setVoiceSettings(settings);},
   getGalleryState(key){const value=galleryStates.get(key);return value?{...value}:undefined;},setGalleryState(key,value){if(!closed)galleryStates.set(key,{...value});},
   setOutputMode,
   setContinuousVoice(enabled){continuousVoice=Boolean(enabled);},
@@ -389,9 +534,10 @@ export function createCarGPTSession({city='Gurugram',speech=createSpeechAdapter(
   snapshot,subscribe(fn){if(closed)return()=>{};listeners.add(fn);fn(snapshot());return()=>listeners.delete(fn);},
   setListingContext(filters){if(closed)return;interrupt();patch({filters:{...openFilters(city),...filters},results:[],selectedCar:null,stage:state.messages.length?'conversation':'intro',searchContext:null,error:'',phase:'idle'});},
   recordComparison,chooseComparisonCar,comparisonCars,
-  intro,continueSearch,takeSearchResults(){const turn=state.messages.filter(m=>m.kind==='results').at(-1);if(!state.searchContext||state.stage!=='results'||!state.results.length||!turn||turn.id===lastSearchHandoff)return null;lastSearchHandoff=turn.id;return {query:state.query,originQuery:state.searchContext.query,filters:{...state.filters},ai:true,need:null};},openConversation(){if(!closed){interrupt();patch({stage:'conversation',phase:'idle',introComplete:true,error:''});}},requestPermission(){if(!closed){interrupt();patch({phase:'permission-required',introComplete:true,error:''});}},startVoice,startListening:startVoice,pauseVoice,pause:pauseVoice,resume:startVoice,stopListening:pauseVoice,stopSpeaking,submit,submitExample(query){submit(query,{fresh:true});},
+  intro,continueSearch,takeSearchResults(){const turn=state.messages.filter(m=>m.kind==='results').at(-1);if(!state.searchContext||state.searchContext.complex||state.stage!=='results'||!state.results.length||!turn||turn.id===lastSearchHandoff)return null;lastSearchHandoff=turn.id;return {query:state.query,originQuery:state.searchContext.query,filters:{...state.filters},ai:true,need:null};},openConversation(){if(!closed){interrupt();patch({stage:'conversation',phase:'idle',introComplete:true,error:''});}},requestPermission(){if(!closed){interrupt();patch({phase:'permission-required',introComplete:true,error:''});}},startVoice,startListening:startVoice,pauseVoice,pause:pauseVoice,resume:startVoice,stopListening:pauseVoice,stopSpeaking,submit,submitExample(query){submit(query,{fresh:true});},
   selectCar,showResults({record=true}={}){if(!closed){interrupt();if(record)message('user','Show my search results');const reply=state.results.length?'Here are your search results.':'There are no search results yet. Tell me which car you would like.';message('assistant',reply,{kind:state.results.length?'results':'conversation',carIds:state.results.map(car=>car.id)});patch({phase:'idle',stage:state.results.length?'results':'conversation',selectedCar:null,error:''});say(reply);}},
-  beginBooking(id){selectCar(id,{record:false});if(state.selectedCar)reschedule();},selectSlot,book,confirmBooking(){return book(state.selectedCar,state.booking?.date,state.booking?.slot);},cancelBooking,reschedule,rescheduleBooking:reschedule,
+  beginInspection,selectDate,showChallans,
+  beginBooking(id){state={...state,appointmentKind:'test-drive',booking:null};selectCar(id,{record:false});if(state.selectedCar)reschedule();},selectSlot,book,confirmBooking(){return book(state.selectedCar,state.booking?.date,state.booking?.slot);},cancelBooking,reschedule,rescheduleBooking:reschedule,
   showSlots(){reschedule();},suspend,close,destroy:close
  };
  return api;

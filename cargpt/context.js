@@ -48,7 +48,7 @@ export function resolveEntryContext({route,homeTab='all',profile={},vehicle={},o
  else if(journey==='buy'&&!buyQuestion(answered)){const original=matches({...profile,budget:`search:${filters.min}:${filters.max}`},CARS);cars=original.length?original:matches({...profile,budget:`search:${filters.min}:${filters.max}`},ALL_DEMO_CARS);}
  const registration=validRegistration(vehicle.registration||'')?normalizeRegistration(vehicle.registration):'';
  const context={journey:journey||'all',surface,filters:journey==='buy'?filters:openFilters(profile.city||'Gurugram'),answered,cars,buyFilters:profileFilters(profile),vehicle:{...vehicle,registration},loanApproval:loanApproval?{...loanApproval}:null,selectedId:selectedCar?.id||null};
- context.key=JSON.stringify([context.journey,surface,context.filters,answered,registration,vehicle.model,vehicle.variant,loanApproval?.cap,context.selectedId,cars.map(car=>car.id)]);
+ context.key=JSON.stringify([context.journey,surface,context.filters,answered,registration,vehicle.make,vehicle.model,vehicle.year,vehicle.km,vehicle.variant,loanApproval?.cap,context.selectedId,cars.map(car=>car.id)]);
  return context;
 }
 export function preferenceSummary(filters){

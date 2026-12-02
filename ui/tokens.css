@@ -32,3 +32,6 @@
 
 /* Activity Figma typography roles: 8279:33523, same source values in Home. */
 :root{--activity-body-size:var(--prototype-measure-13px);--activity-meta-size:var(--prototype-measure-11px);--activity-body-leading:var(--line-height-heading-h5);--activity-meta-leading:var(--prototype-measure-17px)}
+
+/* Voice feedback follows the shared motion scale; no independent looping track. */
+:root{--search-wave-attack:var(--duration-100);--search-wave-release:var(--duration-150);--search-wave-ease:var(--ease-out-expo)}

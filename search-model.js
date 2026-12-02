@@ -1,8 +1,9 @@
+import {SERVICE_CATALOGS} from './service-catalog.js';
 import {CARS,CITIES,ALL_DEMO_CARS,searchMatches} from './model.js';
 import {correctSearchText,phraseScore,tokenScore} from './fuzzy-search.js';
 import {resolveVehicleModel,resolveVehicleMake,sameVehicleModel,vehicleWords,SEARCH_MAKES} from './vehicle-models.js';
 // Query interpretation is deterministic prototype behaviour; no AI/API request.
-export const SEARCH_SERVICES=[
+const CORE_SEARCH_SERVICES=[
  {label:'Sell my car',family:'sell',icon:'car-outline',aliases:'sell selling valuation exchange',route:'sell'},
  {label:'Car loan',family:'loans',icon:'credit-card-2-card-payment-outline',aliases:'car loan borrow finance funds eligibility',route:'Used-car loan'},
  {label:'Pay your EMI',family:'loans',icon:'credit-card-2-card-payment-outline',aliases:'loan emi repayment pay instalment',route:'Pay your EMI'},
@@ -18,7 +19,18 @@ export const SEARCH_SERVICES=[
  {label:'Buy or recharge FASTag',family:'ownership',icon:'receipt-bill-purchase-invoice-outline',aliases:'fastag recharge toll tag',route:'Buy or recharge FASTag'},
  {label:'Roadside assistance',family:'ownership',icon:'car-outline',aliases:'roadside assistance breakdown help',route:'Roadside assistance'},
 ];
-export const FAMILY_LABELS={sell:'Sell car',loans:'Loans24',ownership:'Vehicle ownership',insurance:'Insurance',checks:'Car checks'};
+// Preserve established Search labels/aliases while exposing every homepage task.
+export const SEARCH_SERVICES=[...CORE_SEARCH_SERVICES,...Object.entries(SERVICE_CATALOGS).flatMap(([group,catalog])=>catalog.items.filter(([label])=>!CORE_SEARCH_SERVICES.some(service=>service.route===label||({sell:'Sell my car',challan:'Check challans'})[service.route]===label)).map(([label,description])=>({label:label==='Used cars'?'Buy used car':label,family:group==='care'?'ownership':group,route:label,aliases:description,icon:'car-outline'})))];
+export function registrationQuery(value){
+ const normalized=String(value||'').toUpperCase().replace(/[ -]/g,'');
+ // Require a regional prefix plus a digit; ordinary model/brand prefixes stay buy queries.
+ return /^(?:[A-Z]{2}\d{1,2}[A-Z]{0,3}\d{0,4}|\d{2}BH\d{0,4}[A-Z]{0,2})$/.test(normalized)?normalized:null;
+}
+export const registrationServices=()=>SEARCH_SERVICES.filter(service=>service.family!=='buy');
+export function isComplexSearch(value){
+ return /\b(?:compare|versus|vs|recommend|should i|which|why|how (?:do|does|can|much|to)|help me (?:choose|decide)|better (?:for|than)|pros and cons|difference between|worth (?:it|buying)|best (?:car|suv|option))\b/i.test(value);
+}
+export const FAMILY_LABELS={buy:'Buy car',sell:'Sell car',loans:'Loans24',ownership:'Vehicle ownership',insurance:'Insurance',checks:'Car checks'};
 export const PROMPTS=['SUV cars under ₹12 lakh','Car for my parents','Automatic cars in Gurugram','Car for daily office commute'];
 const clean=s=>s.toLowerCase().replace(/₹/g,' ').replace(/[^a-z0-9\s.-]/g,' ').replace(/\s+/g,' ').trim();
 const searchVocabulary=new Set(clean([
@@ -59,6 +71,7 @@ export function interpretQuery(query,city='Gurugram'){
  return {query:query.trim(),filters,explicit:[...new Set(explicit)],correction,mode,ai:parents||commute||(!car&&explicit.length>1),need:parents?'parents':commute?'commute':null,unsupported};
 }
 export function serviceMatches(query){
+ if(registrationQuery(query))return registrationServices();
  const q=clean(correctedQuery(query).text),tokens=q.split(' ').filter(t=>t.length>2&&!['the','for','car','cars','my','with','want','check','please'].includes(t));
  return SEARCH_SERVICES.map(s=>({s,score:tokens.reduce((n,t)=>n+Math.max(0,...clean(s.label+' '+s.aliases).split(' ').map(word=>tokenScore(t,word))),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).map(x=>x.s);
 }

@@ -35,7 +35,7 @@
     "waveformRadius": 1.25
   },
   "date": "2026-11-18",
-  "notes": "Code Connect canonical import path is absent in this checkout, as recorded in vendor/turbo-ui/README.md. Reuse the available matching theme glyphs; stop-filled is the unchanged original Global Icon System export. Waveform is a decorative listening-state indicator, not measured amplitude.",
+  "notes": "Code Connect canonical import path is absent in this checkout, as recorded in vendor/turbo-ui/README.md. Reuse the available matching theme glyphs; stop-filled is the unchanged original Global Icon System export. The original waveform was decorative; Iteration C now measures microphone PCM under the 2 December reactive-waveform override.",
   "overrides": {
     "date": "2026-11-18",
     "authority": "USER-NAMAN-SEARCH-MICROPHONE-2026-11-18",
@@ -48,5 +48,36 @@
     "verified": "2026-11-18",
     "appearance": "plain Autonaut microphone on white, 328x56 composer, source border, Geist 15/20",
     "authority": "Current user Figma clarification for switchable App Store/Blinkit variants"
+  },
+  "iterationC": {
+    "verified": "2026-12-02",
+    "authority": "USER-SEARCH-ITERATION-C-2026-12-02",
+    "entryFrame": "9821:26100",
+    "voiceFrame": "9832:26131",
+    "voiceComposer": "9835:28910",
+    "geometry": {
+      "width": 328,
+      "height": 58,
+      "radius": 28,
+      "padding": 12,
+      "control": 32,
+      "waveformBarWidth": 2.5,
+      "waveformGap": 3
+    },
+    "icons": "Existing packaged Autonaut back, close, forward (filled) mappings; canonical Code Connect import is absent in this checkout.",
+    "behavior": "Waveform replaces input; Cross restores text; Search or 1.2-second pause submits Gemini transcription. A/B retained.",
+    "reactiveWaveform": {
+      "date": "2026-12-02",
+      "authority": "USER-SEARCH-REACTIVE-WAVEFORM-2026-12-02",
+      "source": "Same 16 kHz microphone PCM used by Search transcription; 33 consecutive RMS windows per captured packet.",
+      "range": "2\u201329px inside the original 32px waveform slot; level mapping uses normalized scaleY, not animated height.",
+      "motionTokens": {
+        "attack": "--duration-100",
+        "release": "--duration-150",
+        "curve": "--ease-out-expo"
+      },
+      "silence": "No idle loop; quiet/noise-gated input settles, as do processing/cancel/stalled capture. Gemini output is never an input source.",
+      "reducedMotion": "Fixed 4px bars with microphone-driven opacity only."
+    }
   }
 }
