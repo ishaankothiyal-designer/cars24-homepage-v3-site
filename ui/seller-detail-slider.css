@@ -1,4 +1,4 @@
-.seller-detail-slider{--seller-native-top:var(--home-native-top-space,44px);--seller-outer-padding:24px;position:absolute;inset:calc(-1 * var(--seller-native-top)) 0 calc(-1 * var(--home-native-bottom-inset,34px));isolation:isolate;overflow:hidden;background:#0006;color:#0f172b;z-index:30}
+.seller-detail-slider{--seller-native-top:var(--home-native-top-space,44px);--seller-outer-padding:24px;position:absolute;inset:calc(-1 * var(--seller-native-top)) 0 0;isolation:isolate;overflow:hidden;background:#0006;color:#0f172b;z-index:30}
 .seller-slider-scrim{position:absolute;inset:0;width:100%;height:100%;background:none;border:0;padding:0}
 .seller-slider-frame,.seller-slider-neighbor{position:absolute;top:calc(var(--seller-native-top) + var(--seller-outer-padding));bottom:var(--seller-outer-padding);width:304px;border-radius:24px;background:#fff;overflow:hidden;transition:top .24s cubic-bezier(.2,.7,.2,1),bottom .24s cubic-bezier(.2,.7,.2,1),left .24s cubic-bezier(.2,.7,.2,1),right .24s cubic-bezier(.2,.7,.2,1),width .24s cubic-bezier(.2,.7,.2,1),border-radius .24s}
 .seller-slider-frame{left:28px;right:28px;width:auto;display:flex;flex-direction:column;outline:none}
@@ -17,12 +17,12 @@
 .seller-slider-keyboard button:focus-visible{transform:translateY(-100%);outline:2px solid #4736fe}
 .seller-detail-slider.is-expanded .seller-slider-frame{left:0;right:0;top:0;bottom:0;border-radius:0}
 .seller-detail-slider.is-expanded .seller-slider-header{height:calc(var(--seller-native-top) + 56px);background:#fff;border-bottom:.5px solid #e2e8f0}
-.seller-detail-slider.is-expanded :is(.seller-slider-frame,.seller-slider-preview)>.seller-slider-content{top:calc(var(--seller-native-top) + 56px);bottom:var(--home-native-bottom-inset,34px)}
+.seller-detail-slider.is-expanded :is(.seller-slider-frame,.seller-slider-preview)>.seller-slider-content{top:calc(var(--seller-native-top) + 56px);bottom:0}
 .seller-detail-slider.is-expanded .seller-slider-header>button{top:calc(var(--seller-native-top) + 16px)}
 .seller-detail-slider.is-expanded .seller-slider-down{left:16px}.seller-detail-slider.is-expanded .seller-slider-save{right:60px}.seller-detail-slider.is-expanded .seller-slider-share{right:16px}
 .device .screen.is-seller-slider{--page-canvas-surface:#fff;--native-status-ink:#fff;--native-status-art-filter:brightness(0) invert(1)}
 .device .screen.is-seller-slider-expanded{--page-canvas-surface:#fff;--native-status-ink:#020617;--native-status-art-filter:brightness(0)}
-.device .screen.is-seller-slider>.status-bar{z-index:40;pointer-events:none;background:transparent}
+.device .screen.is-seller-slider>.status-bar{pointer-events:none;background:transparent}
 @media(max-height:520px){.seller-detail-slider{--seller-outer-padding:12px}}
 @media(prefers-reduced-motion:reduce){.seller-slider-frame,.seller-slider-neighbor,.seller-slider-header,.seller-slider-header>button,.seller-slider-content,.seller-slider-content>.cdp-view{transition:none}}
 
@@ -30,11 +30,11 @@
 .seller-slider-background{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-2}
 .seller-slider-scrim{background:#0006;z-index:-1}
 .seller-detail-slider{background:#fff}
-.device .screen.is-seller-slider>.home-indicator{background:transparent;pointer-events:none;z-index:40}
+.device .screen.is-seller-slider>.home-indicator{background:transparent;pointer-events:none}
 .device .screen.is-seller-slider:not(.is-seller-slider-expanded)>.home-indicator>span{background:#fff}
 
-.seller-slider-background-viewport{position:absolute;left:0;right:0;top:var(--seller-native-top);bottom:var(--home-native-bottom-inset,34px);overflow:hidden}
-.seller-slider-background:after{content:'';position:absolute;left:0;right:0;bottom:0;height:var(--home-native-bottom-inset,34px);background:#fff}
+.seller-slider-background-viewport{position:absolute;left:0;right:0;top:var(--seller-native-top);bottom:0;overflow:hidden}
+.seller-slider-background:after{content:'';position:absolute;left:0;right:0;bottom:0;height:var(--home-native-bottom-inset,34px);background:var(--bottom-chrome-fade)}
 .device .screen.is-seller-slider:not(.is-seller-slider-expanded)>.status-bar[aria-label]{--native-status-ink:#fff;--native-status-art-filter:brightness(0) invert(1);background:transparent}
 .device .screen.is-seller-slider.is-seller-slider-expanded>.status-bar[aria-label]{--native-status-ink:#020617;--native-status-art-filter:brightness(0);background:transparent}
 .seller-slider-neighbor{display:flex;flex-direction:column;will-change:transform}

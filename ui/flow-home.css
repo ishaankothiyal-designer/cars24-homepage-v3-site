@@ -1,3 +1,4 @@
+@import './service-module-card.css';
 /* Home 8667:75249; exact source geometry supplements shared V3 tokens. */
 :root{
  --home-font-condensed:Phudu,sans-serif;--home-font-serif:'IBM Plex Serif',serif;--home-font-sauce:'Open Sauce Sans',sans-serif;

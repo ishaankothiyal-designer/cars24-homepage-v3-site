@@ -472,7 +472,7 @@ body:has(.screen.is-clp) .clp-source-note{display:block;}
 
 /* Listing scenery fills the handle slot without moving its floating assistant or sticky chrome. */
 .device .screen.is-clp>#app:has(>.clp-source){overflow:visible}
-.device .screen.is-clp>#app>.clp-source>.clp-scroll{height:calc(100% + var(--home-native-bottom-inset))}
+.device .screen.is-clp>#app>.clp-source>.clp-scroll{height:100%}
 
 /* Applied inline preferences share the toolbar selection tokens. */
 .clp-inline-choice[aria-pressed="true"]{outline:var(--border-width-thin) solid var(--brand);outline-offset:calc(-1 * var(--border-width-thin));background:var(--color-cobalt-blue-100);color:var(--brand)}

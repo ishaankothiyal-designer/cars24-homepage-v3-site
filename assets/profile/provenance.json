@@ -1,0 +1,29 @@
+{
+  "retrieved": "2026-11-24",
+  "fileKey": "6UjQ0K2iQxFOSH7JM8tN5y",
+  "profileFrame": "8260:48293",
+  "signedInReference": "8260:47893",
+  "assets": {
+    "logo.svg": "8260:48295 / Logo",
+    "menu-sell.svg": "8260:48312",
+    "menu-loans.svg": "8260:48321",
+    "menu-new.svg": "8260:48330",
+    "menu-care.svg": "8260:48339",
+    "menu-about.png": "8260:48351",
+    "menu-safety.svg": "8260:48360",
+    "menu-news.svg": "8260:48369",
+    "menu-blogs.svg": "8260:48378",
+    "menu-future.svg": "8260:48387",
+    "menu-partner.svg": "8245:27695 / HandshakeOutline",
+    "menu-store.svg": "8260:48408",
+    "whatsapp.svg": "WhatsApp / 8245:21123",
+    "linkedin.svg": "LinkedIn / 8245:21126",
+    "youtube.svg": "YouTube / 8245:21129",
+    "facebook.svg": "Facebook / 8245:21134",
+    "instagram.png": "Instagram / 8245:21137 background image fill",
+    "instagram-camera.svg": "Instagram / 8245:21138",
+    "instagram-lens.svg": "Instagram / 8245:21139",
+    "instagram-flash.svg": "Instagram / 8245:21140"
+  },
+  "note": "Original SVG/image bytes. Source SVG ink bounds centered at intrinsic dimensions in 24px slots. Instagram retains the four-layer source composition. No temporary download URLs retained."
+}

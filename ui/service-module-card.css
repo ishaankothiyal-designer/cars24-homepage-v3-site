@@ -1,0 +1,13 @@
+/* Exact source-module measurements stay local; Home retains its existing selectors. */
+.service-module-card{--service-module-radius:20px;--service-module-title-size:20px;--service-module-title-line:20px;--service-module-title-tracking:-.4px;--service-module-action-size:13px;--service-module-action-line:18px;--service-module-border:1px;--service-module-disabled-opacity:.45;min-width:0}
+.service-module-card:not(.home-section){position:relative;overflow:hidden;border-radius:var(--service-module-radius);background:var(--surface);box-shadow:inset 0 0 0 var(--service-module-border) var(--line);color:var(--ink);font-family:var(--font-family-primary,var(--prototype-font-family))}
+.service-module-card:not(.home-section) .service-module-card-heading{position:relative;padding:var(--spacing-20) var(--spacing-16) var(--spacing-4)}
+.service-module-card:not(.home-section) .service-module-card-heading h2{margin:0;font-family:var(--home-font-condensed,var(--font-family-primary));font-size:var(--service-module-title-size);line-height:var(--service-module-title-line);font-weight:var(--font-weight-bold);letter-spacing:var(--service-module-title-tracking);text-transform:uppercase}
+.service-module-card:not(.home-section) .service-module-card-heading p{margin:0;font-size:var(--font-size-sm);line-height:var(--spacing-20);color:var(--secondary)}
+.service-module-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--spacing-12);padding:var(--spacing-12)}
+.service-module-card-grid>*{min-width:0}
+.service-module-card:not(.home-section) .service-module-card-footer{padding:var(--spacing-4) var(--spacing-12) var(--spacing-12)}
+.service-module-card:not(.home-section) .service-module-card-action{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:var(--spacing-32);padding:0 var(--spacing-8);border:0;border-radius:var(--radius-sm);background:var(--subtle);color:inherit;font-family:inherit;font-size:var(--service-module-action-size);line-height:var(--service-module-action-line);font-weight:var(--font-weight-semibold);cursor:pointer}
+.service-module-card:not(.home-section) .service-module-card-action::after{content:'';position:absolute;inset:calc(-1 * var(--spacing-6)) 0}
+.service-module-card .service-module-card-action:disabled{opacity:var(--service-module-disabled-opacity);cursor:not-allowed}
+.service-module-card:not(.home-section) .service-module-card-action:focus-visible{outline:var(--spacing-2) solid var(--brand);outline-offset:var(--spacing-2)}

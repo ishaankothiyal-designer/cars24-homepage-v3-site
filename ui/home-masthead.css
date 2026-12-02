@@ -6,7 +6,7 @@
  --masthead-location:#64748b;
  --masthead-pin:#94a3b8;
  --masthead-action-surface:var(--bg-primary);
- height:72px;min-height:72px;margin-bottom:8px;flex:none;color:var(--masthead-ink);background:var(--masthead-surface);font-family:var(--font-family-primary);
+ height:var(--shared-header-masthead-height);min-height:var(--shared-header-masthead-height);margin-bottom:8px;flex:none;color:var(--masthead-ink);background:var(--masthead-surface);font-family:var(--font-family-primary);
 }
 .home-masthead--light .home-brand-row{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
 .home-masthead--light .home-brand-mark{width:87.7145px;height:26.58015px;display:grid;place-items:center}
@@ -24,28 +24,32 @@
 .has-service-chrome .service-masthead:has(>.home-masthead--light){padding-top:0}
 .has-service-chrome .home-masthead--light{margin-bottom:0}
 
-/* Light L1 source 8893:54686: Search starts 80px below native chrome, followed by the 88px strip. */
+/* Light L1 uses Home’s masthead, Search and service-strip spacing. */
 .l1-home:has(.home-masthead--light),.l1-view:has(.home-masthead--light){--l1-header-source-surface:#f6f6ff;--l1-header-source-secondary:#62748e;--l1-header-source-primary:#0f172b;--l1-header-source-search-ink:#64748b;--l1-header-source-search-outline:#cbd5e1;--l1-header-source-search-shadow:0 6px 16px #1f29370a,0 2px 8px #1f293705}
 .has-service-chrome .service-masthead:has(>.home-masthead--light),.has-service-chrome:has(.home-masthead--light) .service-search-inner{background:var(--l1-header-source-surface)}
-.service-header.has-home-masthead .header-search{height:40px;min-height:40px;margin:0 16px;padding:10px 12px;gap:8px;border:1px solid var(--l1-header-source-search-outline);border-radius:999px;background:var(--bg-primary);color:var(--l1-header-source-search-ink);font-size:14px;line-height:18px;font-weight:400;box-shadow:var(--l1-header-source-search-shadow)}
-.has-service-chrome:has(.home-masthead--light) .header-search{width:calc(100% - 32px);margin:0 16px}
+.service-header.has-home-masthead .header-search{margin:0 var(--shared-header-inline);border:1px solid var(--l1-header-source-search-outline);background:var(--bg-primary);color:var(--l1-header-source-search-ink);box-shadow:var(--l1-header-source-search-shadow)}
+.has-service-chrome:has(.home-masthead--light) .header-search{width:calc(100% - 2 * var(--shared-header-inline));margin:0 var(--shared-header-inline)}
 .has-service-chrome:has(.home-masthead--light) .service-tabs{--service-tabs-surface:var(--l1-header-source-surface);--service-tabs-ink:var(--l1-header-source-secondary)}
 .has-service-chrome:has(.home-masthead--light) .service-tabs .nav-tab.active{color:var(--l1-header-source-primary)}
 .has-service-chrome:has(.home-masthead--light) .service-tabs [data-value=all] img{filter:none;opacity:1}
 .has-service-chrome:has(.home-masthead--light) .service-tabs [data-value=buy].active img{width:48px;height:48px}
-.has-service-chrome:has(.home-masthead--light).is-service-collapsed .service-search-inner{height:56px;padding:16px 0 0;background:var(--l1-header-source-surface)}
+.has-service-chrome:has(.home-masthead--light).is-service-collapsed .service-search-inner{height:var(--shared-header-search-compact-flow);padding:var(--shared-header-search-compact-top) 0 0;background:var(--l1-header-source-surface)}
 .has-service-chrome:has(.home-masthead--light).is-service-collapsed .service-tabs{--service-tabs-surface:var(--l1-header-source-surface)}
 
 .home-masthead .home-location-glyph{display:grid;place-items:center;width:16px;height:16px;flex:none}
-.has-service-chrome:has(.home-masthead--light).is-service-collapsed .header-search{width:calc(100% - 32px);margin:0 16px}
+.has-service-chrome:has(.home-masthead--light).is-service-collapsed .header-search{width:calc(100% - 2 * var(--shared-header-inline));margin:0 var(--shared-header-inline)}
 
 .has-service-chrome:has(.home-masthead--light) .header-search:is(:hover,:focus,:active){background:var(--bg-primary);color:var(--l1-header-source-search-ink)}
 .service-header.has-home-masthead .header-search i{width:20px;height:20px;font-size:20px;line-height:20px;flex:none}
 
-.has-service-chrome:has(.home-masthead--light).is-service-collapsed .service-tabs-rail{top:56px}
+.has-service-chrome:has(.home-masthead--light).is-service-collapsed .service-tabs-rail{top:var(--shared-header-search-compact-flow)}
 .has-service-chrome:has(.home-masthead--light) .service-tabs [data-value=buy]:not(.active) img{width:50px;height:50px}
 .has-service-chrome:has(.home-masthead--light) .service-tabs [data-value=sell].active img{transform:translateY(2px)}
 .has-service-chrome:has(.home-masthead--light) .service-tabs [data-value=checks] img{transform:translateY(3px)}
 .has-service-chrome:has(.home-masthead--light) .service-tabs [data-value=checks].active img{width:44px;height:44px;transform:none}
 
 .home-masthead .home-header-icon .home-masthead-glyph,.home-masthead .home-location .home-masthead-glyph{width:auto;height:auto;display:block}
+
+.device .screen button.account-authenticated[data-account-auth=logged-in]{background:var(--bg-brand-base);color:var(--text-primary-inverse)}
+.device .screen .home-header-icon.account-authenticated::before{content:none}
+.account-authenticated .home-header-initial{font-size:var(--font-size-sm);font-weight:var(--font-weight-semibold);line-height:1}

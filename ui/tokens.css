@@ -35,3 +35,7 @@
 
 /* Voice feedback follows the shared motion scale; no independent looping track. */
 :root{--search-wave-attack:var(--duration-100);--search-wave-release:var(--duration-150);--search-wave-ease:var(--ease-out-expo)}
+
+/* Measured profile source exceptions: Figma 8260:48293 logo 87.715px;
+   mobile Heading5 is 15px and already exists in the compatibility scale. */
+:root{--profile-logo-width:87.715px;--profile-label-size:var(--prototype-measure-15px)}

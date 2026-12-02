@@ -1,0 +1,72 @@
+html[data-search-page-transition]{
+ --search-motion-duration:300ms;--search-motion-easing:cubic-bezier(.42,0,.58,1);
+ --search-source-out:cubic-bezier(.18,.8,.32,1);--search-source-in:cubic-bezier(.68,0,.82,.2);
+ --search-status-swap:calc(var(--search-motion-duration) * .1);
+}
+html[data-search-page-transition=leave]{--search-status-swap:calc(var(--search-motion-duration) * .9)}
+html[data-search-page-transition] .device .screen,
+html[data-search-page-transition] .device .status-bar,
+html[data-search-page-transition] .device .status-icons{transition:none}
+html[data-search-page-transition]::view-transition{clip-path:var(--search-motion-clip);pointer-events:none}
+html[data-search-page-transition]::view-transition-group(c24-search-canvas){animation:none}
+html[data-search-page-transition]::view-transition-old(c24-search-canvas){z-index:1;animation:search-fade-out var(--search-motion-duration) var(--search-source-out) both;mix-blend-mode:normal}
+html[data-search-page-transition=leave]::view-transition-old(c24-search-canvas){animation-timing-function:var(--search-source-in)}
+html[data-search-page-transition]::view-transition-new(c24-search-canvas){animation:none;mix-blend-mode:normal}
+html[data-search-page-transition]::view-transition-group(c24-search-page),
+html[data-search-page-transition]::view-transition-group(c24-search-bar){animation-duration:var(--search-motion-duration);animation-timing-function:var(--search-motion-easing)}
+html[data-search-page-transition]::view-transition-group(c24-search-page){z-index:1}
+html[data-search-page-transition]::view-transition-group(c24-search-bar){z-index:2}
+html[data-search-page-transition]::view-transition-group(c24-search-status),
+html[data-search-page-transition]::view-transition-group(c24-search-island){z-index:3;animation:none}
+html[data-search-page-transition]::view-transition-old(c24-search-island){display:none}
+html[data-search-page-transition]::view-transition-new(c24-search-island){animation:none}
+html[data-search-page-transition]::view-transition-old(c24-search-status){animation:search-fade-out var(--search-status-swap) steps(1,end) both;mix-blend-mode:normal}
+html[data-search-page-transition]::view-transition-new(c24-search-status){animation:search-fade-in var(--search-status-swap) steps(1,end) both;mix-blend-mode:normal}
+@keyframes search-fade-out{from{opacity:1}to{opacity:0}}
+@keyframes search-fade-in{from{opacity:0}to{opacity:1}}
+html[data-search-page-transition]::view-transition-old(c24-search-page){animation:search-page-out var(--search-motion-duration) var(--search-motion-easing) both;mix-blend-mode:normal}
+html[data-search-page-transition]::view-transition-new(c24-search-page){animation:search-page-in var(--search-motion-duration) var(--search-motion-easing) both;mix-blend-mode:normal}
+html[data-search-page-transition=enter]::view-transition-old(c24-search-page){animation-timing-function:var(--search-source-out)}
+html[data-search-page-transition=leave]::view-transition-new(c24-search-page){animation-timing-function:var(--search-source-in)}
+html[data-search-page-transition]::view-transition-old(c24-search-bar),
+html[data-search-page-transition]::view-transition-new(c24-search-bar){animation-duration:var(--search-motion-duration);animation-timing-function:var(--search-motion-easing);mix-blend-mode:plus-lighter;height:100%;width:100%}
+@keyframes search-page-out{to{opacity:0;transform:translateY(24px);filter:blur(4px)}}
+@keyframes search-page-in{from{opacity:0;transform:translateY(24px);filter:blur(4px)}}
+@media(prefers-reduced-motion:reduce){html[data-search-page-transition]::view-transition-group(*){animation-duration:0s}}
+
+/* The same phone-contained motion remains available without View Transitions. */
+.device .screen>.search-motion-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}
+.device .screen>.search-motion-layer *{pointer-events:none!important}
+.device .screen>.search-motion-canvas{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.device .screen:has(>.search-motion-layer)>#app{z-index:2}
+.search-motion-bar-pair{position:absolute;inset:0;z-index:900;isolation:isolate}
+
+/* The outgoing Search is still painted inside the fallback layer during Back. */
+html[data-search-page-transition=leave] .device .screen:has(>.search-motion-layer):not(:has(>#app .search-source)){background:var(--page-canvas-surface)}
+html[data-search-page-transition=leave] .device .screen:has(>.search-motion-layer):not(:has(>#app .search-source))::before,
+html[data-search-page-transition=leave] .device .screen:has(>.search-motion-layer):not(:has(>#app .search-source))::after{content:none}
+html[data-search-page-transition=leave] .device .screen:has(>.search-motion-layer):not(:has(>#app .search-source))>#app{background:var(--surface)}
+html[data-search-page-transition=leave] .device .screen:has(>.search-motion-layer):not(:has(>#app .search-source))>.status-bar[aria-label]{--native-status-ink:inherit;--native-status-art-filter:inherit}
+
+html[data-search-page-transition]::view-transition-group(c24-search-header-0),
+html[data-search-page-transition]::view-transition-group(c24-search-header-1),
+html[data-search-page-transition]::view-transition-group(c24-search-header-2),
+html[data-search-page-transition]::view-transition-group(c24-search-header-3){z-index:2;animation-duration:var(--search-motion-duration);animation-timing-function:var(--search-motion-easing)}
+html[data-search-page-transition]::view-transition-group(c24-search-bar){z-index:3}
+html[data-search-page-transition]::view-transition-group(c24-search-status),
+html[data-search-page-transition]::view-transition-group(c24-search-island){z-index:4}
+html[data-search-page-transition=enter]::view-transition-old(c24-search-header-0),
+html[data-search-page-transition=enter]::view-transition-old(c24-search-header-1),
+html[data-search-page-transition=enter]::view-transition-old(c24-search-header-2),
+html[data-search-page-transition=enter]::view-transition-old(c24-search-header-3){animation:search-header-up var(--search-motion-duration) var(--search-source-out) both;mix-blend-mode:normal}
+html[data-search-page-transition=leave]::view-transition-new(c24-search-header-0),
+html[data-search-page-transition=leave]::view-transition-new(c24-search-header-1),
+html[data-search-page-transition=leave]::view-transition-new(c24-search-header-2),
+html[data-search-page-transition=leave]::view-transition-new(c24-search-header-3){animation:search-header-down var(--search-motion-duration) var(--search-source-in) both;mix-blend-mode:normal}
+@keyframes search-header-up{to{opacity:0;transform:translateY(-24px);filter:blur(4px)}}
+@keyframes search-header-down{from{opacity:0;transform:translateY(-24px);filter:blur(4px)}}
+
+html[data-search-page-transition]::view-transition-old(c24-search-bar){animation-name:search-bar-blur-out}
+html[data-search-page-transition]::view-transition-new(c24-search-bar){animation-name:search-bar-blur-in}
+@keyframes search-bar-blur-out{from{opacity:1;filter:blur(0px)}to{opacity:0;filter:blur(4px)}}
+@keyframes search-bar-blur-in{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:blur(0px)}}

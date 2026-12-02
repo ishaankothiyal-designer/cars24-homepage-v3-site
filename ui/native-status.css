@@ -4,6 +4,9 @@
  --native-status-ink:#020617;
  --native-status-art-filter:brightness(0);
  background:var(--page-canvas-surface);
+ transform:translateZ(0);
+ --bottom-chrome-clearance:var(--home-native-bottom-inset,34px);
+ --bottom-chrome-fade:linear-gradient(to top,#fff,rgba(255,255,255,0));
 }
 .device .screen:is(.is-flow-home,.is-flow-listing,.is-clp,.is-splash){
  --page-canvas-surface:var(--home-header-purple,#5b4dfa);
@@ -17,6 +20,10 @@
 }
 .device .screen.is-splash{--page-canvas-surface:var(--splash-background,#5b4dfa)}
 .device .screen[class] > .status-bar[aria-label]{
+ position:fixed;
+ inset:0 0 auto;
+ z-index:1000;
+ pointer-events:none;
  display:flex;
  box-sizing:border-box;
  height:calc(var(--iphone-point) * 59);
@@ -83,9 +90,28 @@
 /* Home and L1 share the compact lavender canvas from Header9156:62369. CLP retains its white endpoint. */
 .device .screen.is-flow-home.is-home-scrolled{--page-canvas-surface:#f6f6ff}
 
-/* Native safe-area spacing stays; the route canvas supplies its surface. */
-.device .screen[class]>.home-indicator{background:transparent}
+/* Native controls overlay the screen; the page owns the surface beneath them. */
+.device .screen[class]>.home-indicator{
+ position:fixed;inset:auto 0 0;z-index:999;
+ background:transparent;pointer-events:none;
+}
 
-/* Bottom navigation ends on an opaque native safe area, independent of the
-   scrolling route canvas. Keep the floating controls and their fade unchanged. */
-.device .screen[class]:has(>#app.has-bottom-nav)>.home-indicator{background:var(--bg-primary);z-index:20}
+/* Bottom wrappers reach the screen edge; handle clearance belongs inside them. */
+.device .screen #app :is(.view>.actions,.appointment-view>.actions,.onboard-footer,.onboarding-cta){
+ padding-bottom:calc(var(--spacing-12) + var(--bottom-chrome-clearance));
+ background:var(--bottom-chrome-fade);
+}
+.device .screen #app .onboarding-cta>.actions{padding-bottom:0}
+.device .screen #app .onboard-login-actions{
+ padding-bottom:calc(var(--spacing-16) + var(--bottom-chrome-clearance));
+ background:var(--bottom-chrome-fade);
+}
+.device .screen #app .cdp-view>.cdp-footer{
+ padding-bottom:var(--bottom-chrome-clearance);
+ background:var(--bottom-chrome-fade);
+}
+.device .screen #app .cargpt-discovery-entry{height:calc(68px + var(--bottom-chrome-clearance))}
+
+/* Keep native spacing and fixed chrome geometry while omitting the visual handle. */
+.device .screen[class]>.home-indicator::after,
+.device .screen[class]>.home-indicator>span{visibility:hidden}

@@ -1,0 +1,10 @@
+/* One field surface, shared by the navigation button and editable Turbo adapters. */
+.search-bar--compact{--search-bar-height:var(--shared-header-search-height,40px);--search-bar-padding-block:var(--shared-header-search-block,10px);--search-bar-padding-inline:var(--shared-header-search-inline,12px);--search-bar-gap:var(--shared-header-search-gap,8px);--search-bar-radius:999px;--search-bar-font-size:14px;--search-bar-line-height:18px}
+.search-bar--expanded{--search-bar-height:56px;--search-bar-padding-block:11px;--search-bar-padding-inline:11px;--search-bar-gap:var(--spacing-12);--search-bar-radius:var(--spacing-32);--search-bar-font-size:15px;--search-bar-line-height:20px}
+:where(button.search-bar){width:100%}
+.search-bar:not(button){width:100%;min-width:0}
+.search-bar.search-bar--compact:is(button),.search-bar.search-bar--compact [data-testid=search-input-v2],.search-bar.search-bar--expanded [data-testid=search-input-v2]{box-sizing:border-box;display:flex;align-items:center;text-align:left;min-width:0;height:var(--search-bar-height);min-height:var(--search-bar-height);padding:var(--search-bar-padding-block) var(--search-bar-right-padding,var(--search-bar-padding-inline)) var(--search-bar-padding-block) var(--search-bar-padding-inline);gap:var(--search-bar-gap);border-radius:var(--search-bar-radius);font-family:var(--font-family-primary);font-size:var(--search-bar-font-size);line-height:var(--search-bar-line-height);font-weight:400}
+.search-bar.search-bar--compact:is(button){border:1px solid var(--border-secondary);background:var(--bg-primary);color:var(--text-secondary);cursor:pointer}
+.search-bar.search-bar--expanded [data-testid=search-input-v2]{width:100%;border:1px solid var(--color-slate-200);background:var(--bg-primary);box-shadow:none}
+.search-bar-placeholder{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.search-bar--compact>i{width:var(--spacing-20);height:var(--spacing-20);font-size:var(--spacing-20);line-height:var(--spacing-20);flex:none}
