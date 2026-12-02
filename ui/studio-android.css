@@ -1,0 +1,95 @@
+/* Experiments 68:37069 uses a 412 × 917 display inside its 8px outside stroke. */
+@media (width > 56.25rem) {
+  .studio[data-console-device="android"] {
+    --android-frame-width: 26.75rem;
+    --android-chrome-ink: #1d1b20;
+    --phone-width: min(
+      var(--android-frame-width),
+      calc((100dvh - var(--console-stage-top, 3rem) - 6.8125rem) * 428 / 933),
+      calc(100vw - 2 * var(--console-right-width, 17.5rem) - 3.5rem)
+    );
+    --android-rem: calc(var(--phone-width) / 26.75);
+  }
+
+  .studio[data-console-device="android"] .device {
+    height: calc(var(--android-rem) * 58.3125);
+    padding: calc(var(--android-rem) * .5);
+    border: 0;
+    border-radius: calc(var(--android-rem) * 2.25);
+    background: #000;
+    box-shadow: none;
+  }
+
+  .studio[data-console-device="android"] .device .screen {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 100%;
+    border-radius: calc(var(--android-rem) * 1.5);
+  }
+
+  :where(.studio[data-console-device="android"]) .device .screen {
+    --native-status-ink: var(--android-chrome-ink);
+  }
+
+  .studio[data-console-device="android"] .device::before,
+  .studio[data-console-device="android"] .device::after,
+  .studio[data-console-device="android"] .device .side-key,
+  .studio[data-console-device="android"] .dynamic-island::before,
+  .studio[data-console-device="android"] .dynamic-island::after {
+    display: none;
+  }
+
+  .studio[data-console-device="android"] .screen > .status-bar[aria-label] {
+    height: calc(var(--android-rem) * 3.25);
+    padding: 0;
+  }
+
+  .studio[data-console-device="android"] .screen .status-bar > span:first-child {
+    position: absolute;
+    top: calc(var(--android-rem) * 1.625);
+    left: calc(var(--android-rem) * 1.5);
+    width: calc(var(--android-rem) * 1.75);
+    height: calc(var(--android-rem) * .75);
+    background: currentColor;
+    mask: url("../assets/console/android-time.svg") center / contain no-repeat;
+    font-size: 0;
+  }
+
+  .studio[data-console-device="android"] .screen .status-bar .status-icons {
+    position: absolute;
+    top: calc(var(--android-rem) * 1.625);
+    right: calc(var(--android-rem) * 1.5);
+    width: calc(var(--android-rem) * 2.875);
+    height: calc(var(--android-rem) * .9375);
+    background: currentColor;
+    mask: url("../assets/console/android-status-icons.svg") center / contain no-repeat;
+    filter: none;
+  }
+
+  .studio[data-console-device="android"] .screen > .dynamic-island {
+    top: calc(var(--android-rem) * 1.125);
+    width: calc(var(--android-rem) * 1.5);
+    height: calc(var(--android-rem) * 1.5);
+    background: var(--android-chrome-ink);
+    border-radius: 50%;
+    z-index: 1000;
+  }
+
+  .studio[data-console-device="android"] .screen > .home-indicator {
+    height: calc(var(--android-rem) * 1.5);
+  }
+
+  .studio[data-console-device="android"] .screen > .home-indicator::after {
+    content: "";
+    visibility: visible;
+    position: absolute;
+    bottom: calc(var(--android-rem) * .625);
+    left: 50%;
+    width: calc(var(--android-rem) * 6.75);
+    height: calc(var(--android-rem) * .25);
+    transform: translateX(-50%);
+    border-radius: var(--pill);
+    background: var(--android-chrome-ink);
+  }
+}

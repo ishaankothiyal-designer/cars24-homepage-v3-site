@@ -2,6 +2,9 @@
  * Preserve source UI geometry/artwork/colours; do not call these V3 tokens.
  * Review or remove only in a separately authorised visual-normalisation pass. */
 :root{
+  /* CarGPT full-screen launcher travel: scoped motion values, below 300 ms. */
+  --prototype-cargpt-open-duration: 280ms;
+  --prototype-cargpt-close-duration: 280ms;
   --prototype-splash-logo-width: 160px;
   --prototype-logical-width: 360px;
   --prototype-service-art-height: 250px;

@@ -1,0 +1,34 @@
+{
+  "retrieved": "2026-12-02",
+  "notes": "All four photos visually checked for the current open-circle Cars24 mark. Last two are generic branded hub examples; no street address/location is invented. Photos are source material for the prototype, not live location or opening-hour data.",
+  "assets": [
+    {
+      "file": "gurugram-hub.jpg",
+      "source": "https://www.cars24.com/sell-used-car-gurgaon/",
+      "imageUrl": "https://static-cdn.cars24.com/prod/cms/2026/02/23/a56ac780-8398-467e-931e-95969f6d32433360x1440_1.jpg",
+      "brand": "current open-circle Cars24",
+      "sha256": "cb863bf25c644bf765d9a5081800ddf227b50962c54df2d8f5f7dfba83891bcd"
+    },
+    {
+      "file": "mumbai-hub.jpg",
+      "source": "https://www.cars24.com/sell-used-car-mumbai/",
+      "imageUrl": "https://static-cdn.cars24.com/qa/cms/2026/04/12/c472081a-65ce-4fd4-85a1-fb89f31f61403360x1440.jpg",
+      "brand": "current open-circle Cars24",
+      "sha256": "b005311b711ffd623492daeb1766bf88fb5aa7e332c5bbf3445de8c376685b6a"
+    },
+    {
+      "file": "experience-hub.jpg",
+      "source": "https://www.business-standard.com/companies/start-ups/cars24-posts-first-quarterly-profit-in-march-quarter-126050700885_1.html",
+      "imageUrl": "https://bsmedia.business-standard.com/_media/bs/img/article/2026-05/07/thumb/fitandfill/1200X628/1778156836-6724.jpg",
+      "brand": "current open-circle Cars24",
+      "sha256": "bcc94357db08d9ceb732b45c020ef7a4aa5aca0ad2118721032215100731875a"
+    },
+    {
+      "file": "delivery-hub.jpg",
+      "source": "https://www.lokmattimes.com/business/ahead-of-ipo-cars24-unveils-new-brand-identity-as-it-grows-into-a-more-mature-human-company/",
+      "imageUrl": "https://d3pc1xvrcw35tl.cloudfront.net/ln/feedImages/1200x900/ANI-20260211081755_202602.jpg",
+      "brand": "current open-circle Cars24",
+      "sha256": "4f669b1b445ee94439e0eecbc10ac0ecd959a5435ba631d87750dfd9b31c74fc"
+    }
+  ]
+}

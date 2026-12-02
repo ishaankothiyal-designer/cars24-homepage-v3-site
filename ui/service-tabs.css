@@ -121,3 +121,6 @@
 .service-tabs.has-moving-indicator{position:relative;overflow-anchor:none}
 .service-tabs.has-moving-indicator .nav-tab.active::after{display:none}
 .service-tabs>.service-tab-indicator{position:absolute;left:0;bottom:0;height:2px;background:var(--service-tabs-indicator);pointer-events:none;flex:none}
+.service-tabs{user-select:none}
+.service-tab-motion-outgoing{position:absolute;inset:0;overflow:hidden;isolation:isolate;z-index:18;pointer-events:none}
+.screen.service-tab-motion-source{position:absolute;display:block;border-radius:0;pointer-events:none}

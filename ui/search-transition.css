@@ -1,5 +1,5 @@
 html[data-search-page-transition]{
- --search-motion-duration:300ms;--search-motion-easing:cubic-bezier(.42,0,.58,1);
+ --search-motion-duration:150ms;--search-motion-easing:cubic-bezier(.42,0,.58,1);
  --search-source-out:cubic-bezier(.18,.8,.32,1);--search-source-in:cubic-bezier(.68,0,.82,.2);
  --search-status-swap:calc(var(--search-motion-duration) * .1);
 }

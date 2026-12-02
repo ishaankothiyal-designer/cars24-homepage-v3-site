@@ -24,10 +24,6 @@
 
 .screen.is-flow-home.is-home-scrolled .status-icons img{filter:brightness(0)}
 .screen.is-flow-home.is-home-scrolled .signal i{background:var(--text-primary)}
-.screen.is-flow-home{--home-nav-easing:cubic-bezier(.4,0,.2,1)}
-.screen.is-flow-home .bottom-nav{transition:transform var(--duration-300) var(--home-nav-easing),opacity var(--duration-300) var(--home-nav-easing)}
-.screen.is-flow-home.is-home-scrolled .bottom-nav{transform:translateY(var(--spacing-16));opacity:0;pointer-events:none}
-@media(prefers-reduced-motion:reduce){.screen.is-flow-home .bottom-nav,.screen.is-flow-home #app::after{transition:none}}
 
 /* Home artwork continues behind native chrome; safe insets protect controls without painted bands. */
 .device .screen.is-flow-home .status-bar{position:absolute;inset:0 0 auto;background:transparent;z-index:30;pointer-events:none}
@@ -46,8 +42,6 @@
 .screen.is-flow-home.is-home-scrolled .home-header-icon img{filter:brightness(0)}
 
 .device .screen .home-indicator::after{content:'';display:block;position:absolute;left:50%;bottom:calc(var(--iphone-point) * 8);width:calc(var(--iphone-point) * 134);height:calc(var(--iphone-point) * 5);border-radius:var(--pill);background:var(--text-primary);transform:translateX(-50%);pointer-events:none}
-.screen.is-flow-home #app::after{content:'';position:absolute;inset:auto 0 0;height:calc(var(--home-native-bottom-inset) + 72px + var(--spacing-32));background:linear-gradient(to top,var(--bg-primary),color-mix(in srgb,var(--bg-primary) 90%,transparent) 48%,transparent);backdrop-filter:blur(var(--spacing-12));-webkit-backdrop-filter:blur(var(--spacing-12));mask-image:linear-gradient(to top,var(--bg-primary) 60%,transparent);z-index:19;pointer-events:none;opacity:1;transition:opacity var(--duration-300) var(--home-nav-easing)}
-.screen.is-flow-home.is-home-scrolled #app::after{opacity:0}
 
 .device .screen.is-flow-listing .status-bar{position:absolute;inset:0 0 auto;background:transparent;z-index:30;pointer-events:none}
 .device .screen.is-flow-listing .home-indicator{position:absolute;inset:auto 0 0;background:transparent;pointer-events:none}
@@ -57,8 +51,6 @@
 /* USER-HOMEPAGE-SLIDE-SELECTIONS: shared service tabs and retained navigation behavior. */
 .screen.is-flow-home .home-service-tabs{position:sticky;top:calc(var(--home-native-top-inset) + var(--spacing-56));z-index:22;background:var(--bg-primary)}
 .screen.is-flow-home .home-service-tabs .nav-tabs{height:var(--spacing-88);min-height:var(--spacing-88);padding-top:var(--spacing-4);border-bottom:var(--border-width-thin) solid var(--border-secondary)}
-.screen.is-flow-home .bottom-nav,.screen.is-flow-home.is-home-scrolled .bottom-nav{opacity:1;transform:none;pointer-events:auto;background:transparent}
-.screen.is-flow-home #app::after,.screen.is-flow-home.is-home-scrolled #app::after{opacity:1}
 .screen.is-flow-home .bottom-nav-content{height:100%}
 .screen.is-flow-home .flow-home-view{padding-bottom:calc(var(--bottom-nav-height) + var(--home-native-bottom-inset))}
 .screen.is-flow-home .home-service-tabs .nav-tab{font-family:var(--font-family-primary)}
@@ -78,7 +70,7 @@
  backdrop-filter:blur(var(--spacing-16));-webkit-backdrop-filter:blur(var(--spacing-16));
  mask-image:linear-gradient(to top,var(--bg-primary) 20%,color-mix(in srgb,var(--bg-primary) 85%,transparent) 48%,color-mix(in srgb,var(--bg-primary) 35%,transparent) 76%,transparent);
  -webkit-mask-image:linear-gradient(to top,var(--bg-primary) 20%,color-mix(in srgb,var(--bg-primary) 85%,transparent) 48%,color-mix(in srgb,var(--bg-primary) 35%,transparent) 76%,transparent);
- z-index:19;pointer-events:none;
+ z-index:19;pointer-events:none;opacity:var(--bottom-nav-footer-opacity,1);
 }
 
 /* Keep the last footer anchored when users continue scrolling at the boundary. */
@@ -87,6 +79,7 @@
 /* Screen-bottom layout includes the handle; content and its fade share one extent. */
 .device .screen:not(.is-flow-home)>#app.has-bottom-nav>.bottom-nav-content:has(>:is(.l1-view,.l1-home)){height:100%}
 .device .screen #app.has-bottom-nav::after{
- bottom:0;height:calc(var(--bottom-nav-height) + var(--spacing-48));
+ bottom:0;height:var(--bottom-nav-height);
  background:var(--bottom-chrome-fade);
+ backdrop-filter:none;-webkit-backdrop-filter:none;mask-image:none;-webkit-mask-image:none;
 }

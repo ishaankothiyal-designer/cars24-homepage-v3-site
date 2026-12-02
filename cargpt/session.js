@@ -1,13 +1,16 @@
+import {fetchCarDetail} from '../demo-inventory.bundle.js';
+import {buildCarDetailContext,isCarFactQuestion,resolveCarReference,answerCarFact} from '../ui/car-detail-context.js';
 import {readVoiceSettings,saveVoiceSettings} from '../ui/cargpt-voice-options.js';
 import {demoChallans,normalizeChatSlot,resolveChatDate} from '../ui/cargpt-services.js';
 import {CARS,matchingCars,nearbyCars} from './catalogue.js';
 import {interpretQuery,openFilters,serviceMatches} from '../search-model.js';
 import {createSpeechAdapter} from './speech.js';
 import {ALL_DEMO_CARS,matches,normalizeRegistration,validRegistration} from '../model.js';
-import {JOURNEY_SERVICES,BUY_FIELDS,buyQuestion,preferenceSummary,serviceFromQuery} from './context.js';
+import {JOURNEY_SERVICES,BUY_FIELDS,buyQuestion,preferenceSummary,serviceFromQuery,vehicleForEntry} from './context.js';
 import {resolveComparison,buildCarComparison,cloneComparison} from '../ui/car-comparison.js';
+import {buildSellPreview} from './sell-valuation.js';
 
-const ENTRY_CARS=[...new Map([...ALL_DEMO_CARS,...CARS].map(car=>[car.id,car])).values()];
+const ENTRY_CARS=ALL_DEMO_CARS;
 
 export const CARGPT_NOTICE='Prototype interpretation over a dated CARS24 listing snapshot. Test drives are saved only in this demo.';
 export const INTRODUCTION='Hey I’m CarGPT, your voice assistant. Tell the brand and budget of car you want to buy and I’ll help you short list it.';
@@ -22,11 +25,7 @@ export function interpretFollowUp(query,previous=openFilters()) {
  if(seats){parsed.filters.seats=Number(seats[1])||({two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9})[seats[1].toLowerCase()];parsed.explicit.push('seats');}
  const distance=query.replaceAll(',','').match(/(?:under|below|less than|up to)\s*(\d+(?:\.\d+)?)\s*(k)?\s*(?:km|kilomet(?:er|re)s?)/i);
  if(distance){parsed.filters.maxKm=Number(distance[1])*(distance[2]?1000:1);parsed.explicit.push('maxKm');if(parsed.explicit.includes('max')&&!/\b(?:lakh|lac|budget)\b/i.test(query))parsed.explicit=parsed.explicit.filter(k=>k!=='max');}
- if(/\bertiga\b/i.test(query)){parsed.filters.model='Maruti Ertiga';parsed.explicit.push('model');}
  if(/\bcheapest\b/i.test(query)){parsed.filters.cheapest=true;parsed.explicit.push('cheapest');}
- const unlistedMake=['Kia','Toyota','MG','Renault','Skoda','Volkswagen','Nissan','Ford','Jeep','Mercedes','BMW','Audi'].find(make=>new RegExp(`\\b${make}\\b`,'i').test(query));
- if(unlistedMake){parsed.filters.make=unlistedMake;parsed.explicit.push('make');}
- if(/\bseltos\b/i.test(query)){parsed.filters.make='Kia';parsed.filters.model='Kia Seltos';parsed.explicit.push('model');}
  const fresh=/\b(start over|new search|reset|all cars|clear filters)\b/i.test(query);
  if(fresh){for(const key of Object.keys(next))delete next[key];Object.assign(next,openFilters(previous.city));}
  if(parsed.explicit.includes('make'))next.model='Any';
@@ -51,7 +50,7 @@ export function bookingDates(now=new Date()) {
 }
 
 function copyBooking(value){return value?{...value,vehicle:value.vehicle?{...value.vehicle}:value.vehicle,car:value.car?{...value.car}:value.car}:null;}
-function copyTurn(value){return {...value,...(value.comparison?{comparison:cloneComparison(value.comparison)}:{}),...(value.comparisonAnchor?{comparisonAnchor:{...value.comparisonAnchor}}:{}),...(value.attachments?{attachments:value.attachments.map(file=>({...file}))}:{}),...(value.car?{car:{...value.car}}:{}),...(value.carIds?{carIds:[...value.carIds]}:{}),...(value.filters?{filters:{...value.filters}}:{}),...(value.booking?{booking:copyBooking(value.booking)}:{})};}
+function copyTurn(value){return {...value,...(value.sellPreview?{sellPreview:structuredClone(value.sellPreview)}:{}),...(value.comparison?{comparison:cloneComparison(value.comparison)}:{}),...(value.comparisonAnchor?{comparisonAnchor:{...value.comparisonAnchor}}:{}),...(value.attachments?{attachments:value.attachments.map(file=>({...file}))}:{}),...(value.car?{car:{...value.car}}:{}),...(value.carIds?{carIds:[...value.carIds]}:{}),...(value.filters?{filters:{...value.filters}}:{}),...(value.booking?{booking:copyBooking(value.booking)}:{})};}
 
 // Summaries use only facts already present in the visible answer.
 export function spokenSummary(text){
@@ -62,19 +61,19 @@ export function spokenSummary(text){
  return summary.trim()||text;
 }
 
-export function createCarGPTSession({city='Gurugram',speech=createSpeechAdapter(),schedule=setTimeout,cancel=clearTimeout,now=()=>new Date(),delay=450,live=null}={}) {
- let state={voiceSettings:readVoiceSettings(),liveConfigured:false,liveConnection:'not-configured',phase:'idle',stage:'intro',outputMode:'voice',permission:'unknown',transcript:'',query:'',messages:[],results:[],filters:openFilters(city),selectedCar:null,booking:null,appointmentKind:'test-drive',challans:null,error:'',supported:speech.supported,ttsSupported:speech.ttsSupported,level:0,introComplete:false,notice:CARGPT_NOTICE,dates:bookingDates(now()),services:[],entryContext:null,journeyQuestion:null,searchContext:null,comparison:null,pendingComparison:null,narration:{text:'',revealed:0,active:false,started:false,kind:'intro',cue:false}};
+export function createCarGPTSession({city='Gurugram',speech=createSpeechAdapter(),schedule=setTimeout,cancel=clearTimeout,now=()=>new Date(),delay=450,live=null,valuationCars=ENTRY_CARS}={}) {
+ let state={voiceSettings:readVoiceSettings(),liveConfigured:false,liveConnection:'not-configured',phase:'idle',stage:'intro',outputMode:'voice',permission:'unknown',transcript:'',query:'',messages:[],results:[],filters:openFilters(city),selectedCar:null,booking:null,appointmentKind:'test-drive',sellPreview:null,challans:null,error:'',supported:speech.supported,ttsSupported:speech.ttsSupported,level:0,introComplete:false,notice:CARGPT_NOTICE,dates:bookingDates(now()),services:[],entryContext:null,journeyQuestion:null,searchContext:null,comparison:null,pendingComparison:null,narration:{text:'',revealed:0,active:false,started:false,kind:'intro',cue:false}};
  let revision=0,audioRevision=0,timer=null,closed=false,introStarted=false,messageId=0,lastSearchHandoff=0,continuousVoice=false;
  const listeners=new Set(),contextCars=new Map(),galleryStates=new Map();
- let liveStatus=live?'checking':'disabled',liveToolDepth=0,liveAssistantId=null,liveUserId=null;
+ let liveStatus=live?'checking':'disabled',liveToolDepth=0,liveAssistantId=null,liveUserId=null,liveSellPreviewId=null;
  const liveReady=live?live.configure().then(enabled=>{liveStatus=enabled&&state.voiceSettings.provider==='gemini'?'enabled':'disabled';if(!closed)patch({liveConfigured:enabled,liveConnection:enabled?'disconnected':'not-configured',provider:liveStatus==='enabled'?'gemini-live':'browser',supported:enabled||speech.supported,ttsSupported:enabled||speech.ttsSupported});return enabled;}):Promise.resolve(false);
  const comparisonCars=()=>[...contextCars.values(),...CARS,...ALL_DEMO_CARS].filter((car,index,all)=>all.findIndex(other=>(other.listingUrl||other.id)===(car.listingUrl||car.id))===index);
  const findCar=id=>contextCars.get(id)||CARS.find(car=>car.id===id)||ALL_DEMO_CARS.find(car=>car.id===id);
- const snapshot=()=>({...state,entryContext:state.entryContext?structuredClone(state.entryContext):null,journeyQuestion:state.journeyQuestion?structuredClone(state.journeyQuestion):null,comparison:cloneComparison(state.comparison),pendingComparison:state.pendingComparison?{...state.pendingComparison,cars:state.pendingComparison.cars.map(car=>({...car}))}:null,filters:{...state.filters},messages:state.messages.map(copyTurn),results:[...state.results],booking:copyBooking(state.booking),dates:[...state.dates],services:[...state.services],narration:{...state.narration},galleryStates:Object.fromEntries([...galleryStates].map(([key,value])=>[key,{...value}]))});
+ const snapshot=()=>({...state,sellPreview:state.sellPreview?structuredClone(state.sellPreview):null,entryContext:state.entryContext?structuredClone(state.entryContext):null,journeyQuestion:state.journeyQuestion?structuredClone(state.journeyQuestion):null,comparison:cloneComparison(state.comparison),pendingComparison:state.pendingComparison?{...state.pendingComparison,cars:state.pendingComparison.cars.map(car=>({...car}))}:null,filters:{...state.filters},messages:state.messages.map(copyTurn),results:[...state.results],booking:copyBooking(state.booking),dates:[...state.dates],services:[...state.services],narration:{...state.narration},galleryStates:Object.fromEntries([...galleryStates].map(([key,value])=>[key,{...value}]))});
  const emit=()=>{if(!closed)for(const fn of listeners)fn(snapshot());};
  const patch=next=>{state={...state,...next,...(Object.hasOwn(next,'error')&&!Object.hasOwn(next,'errorCode')?{errorCode:''}:{})};emit();};
  function clearTimers(){if(timer!==null){cancel(timer);timer=null;}}
- function interrupt(){if(liveStatus==='enabled'&&!liveToolDepth)live.stop();revision++;clearTimers();speech.stop();speech.cancelSpeech();speech.cancelCue?.();state={...state,narration:{...state.narration,active:false,cue:false,revealed:state.narration.text.length}};if(state.booking?.status==='pending')state={...state,stage:'slots',booking:{...state.booking,status:'draft'},error:'The demo booking was stopped before confirmation.'};}
+ function interrupt(){liveSellPreviewId=null;if(liveStatus==='enabled'&&!liveToolDepth)live.stop();revision++;clearTimers();speech.stop();speech.cancelSpeech();speech.cancelCue?.();state={...state,narration:{...state.narration,active:false,cue:false,revealed:state.narration.text.length}};if(state.booking?.status==='pending')state={...state,stage:'slots',booking:{...state.booking,status:'draft'},error:'The demo booking was stopped before confirmation.'};}
  function message(role,text,metadata={}){state={...state,messages:[...state.messages,copyTurn({...metadata,id:++messageId,role,text})]};}
  function say(text,{introduction=false}={}){
   if(liveToolDepth)return;
@@ -175,15 +174,22 @@ export function createCarGPTSession({city='Gurugram',speech=createSpeechAdapter(
   if(anchor){recordComparison(buildCarComparison([anchor,car],{query:`Compare ${anchor.year} ${anchor.model} with ${car.year} ${car.model}`}));return;}
   askComparison({cars:[car],prompt:`Which car would you like to compare with the ${car.year} ${car.model}?`},`Compare the ${car.year} ${car.model}`);
  }
+ async function sourceAnswer(car,text){
+  interrupt();const token=revision;message('user',text);patch({selectedCar:car,query:text,transcript:text,phase:'thinking',error:'',introComplete:true});
+  try{await fetchCarDetail(car);if(closed||revision!==token)return;const answer=answerCarFact(car,text);message('assistant',answer.text,{kind:'conversation',sourceCarId:car.id,sourceUrl:answer.sourceUrl,snapshotVersion:car.snapshotVersion});patch({selectedCar:car,phase:'idle',stage:'conversation'});say(answer.text);}catch{if(!closed&&revision===token){message('assistant','This car’s detail record could not be loaded. Please retry; I cannot confirm missing vehicle facts.');patch({phase:'idle',error:'Car details unavailable'});}}
+ }
  function submit(query,{attachments=[],fresh=false}={}){
   const text=String(query||'').trim().slice(0,600);if(!text||closed)return;
   if(liveStatus==='checking'){const token=revision;void liveReady.then(()=>{if(!closed&&token===revision)submit(text,{attachments,fresh});});return;}
   if(liveStatus==='enabled'){
    if(attachments.length){patch({error:'Live CarGPT currently accepts voice and text. Attached files have not been sent.'});return;}
-   clearTimers();speech.stop();speech.cancelSpeech();liveAssistantId=null;liveUserId=null;message('user',text);
+   clearTimers();speech.stop();speech.cancelSpeech();liveAssistantId=null;liveUserId=null;liveSellPreviewId=null;message('user',text);
    patch({query:text,transcript:text,phase:'thinking',error:'',introComplete:true,narration:{...state.narration,active:false},...(state.stage==='entry'||state.stage==='intro'?{stage:'conversation'}:{})});
-   live.setVoice(state.outputMode==='voice');void live.text(text);return;
+   live.setVoice(state.outputMode==='voice');live.updateContext?.(liveContext());void live.text(text);return;
   }
+  const referenced=resolveCarReference(text,{selectedCar:state.selectedCar,results:state.results,cars:comparisonCars()});
+  if(!referenced&&isCarFactQuestion(text)&&state.results.some(car=>car.snapshotVersion?.startsWith('cars24-demo-1000-'))&&!/\b(?:find|search|under|below|reset|filter)\b/i.test(text)){interrupt();message('user',text);message('assistant','Please select the exact listing or give its car ID. I cannot attach another car’s specifications to an ambiguous model.');patch({phase:'idle',stage:'conversation'});return;}
+  if(referenced?.snapshotVersion?.startsWith('cars24-demo-1000-')&&isCarFactQuestion(text)&&!(/\b(?:any|filter|remove|clear|reset|change|instead)\b/i.test(text))&&!(/^(?:show|open|view) (?:me )?(?:the )?(?:first|second|third|fourth|this|that) car[.!?]?$/i.test(text))&&!(/\b(?:cars|options|alternatives)\b|\b(?:under|below|between|within)\s*(?:₹|\d)/i.test(text)&&!(/this car|that car|first|second|third|\d{10,12}/i.test(text)))&&!/compare|test.drive|\bbook\b|reserve|reschedule|photo|gallery/i.test(text)){void sourceAnswer(referenced,text);return;}
   const comparison=resolveComparison(text,{cars:comparisonCars(),currentCar:state.selectedCar,results:state.results,previous:state.comparison&&(!state.selectedCar||state.comparison.cars.some(car=>car.id===state.selectedCar.id))?state.comparison:null,pending:state.pendingComparison,city:state.filters.city});
   if(comparison){if(comparison.status==='ready')recordComparison(comparison.comparison,text);else askComparison(comparison,text);return;}
   if(handleJourneyQuery(text))return;
@@ -205,7 +211,7 @@ export function createCarGPTSession({city='Gurugram',speech=createSpeechAdapter(
    }
    const cars=state.entryContext?entryMatches(parsed.filters):matchingCars(parsed.filters,!state.searchContext),alternatives=cars.length?[]:nearbyCars(parsed.filters);
    const first=cars[0],fit=first?(parsed.filters.seats?` The ${first.year} ${first.model} has ${first.seats} seats for your ${parsed.filters.seats}-person search.`:parsed.filters.cheapest?` The ${first.year} ${first.model} has the lowest listed price in this shortlist.`:parsed.filters.transmission==='Automatic'?` The ${first.year} ${first.model} is the newest automatic in this shortlist.`:''):'';
-   const reply=cars.length?`I found ${cars.length} ${cars.length===1?'car':'cars'} in ${parsed.filters.city} that ${cars.length===1?'matches':'match'} your preferences.${fit}`:`No cars in this snapshot match those preferences${parsed.filters.city!=='Gurugram'?'. This snapshot covers Gurugram only.':alternatives.length?'. Here are nearby alternatives; they differ from your request. Your filters are unchanged.':'. Try widening your budget or changing a preference.'}`;
+   const reply=cars.length?`I found ${cars.length} ${cars.length===1?'car':'cars'} in ${parsed.filters.city} that ${cars.length===1?'matches':'match'} your preferences.${fit}`:`No cars in this snapshot match those preferences${alternatives.length?'. Here are nearby alternatives; they differ from your request. Your filters are unchanged.':'. Try widening your budget or changing a preference.'}`;
    message('assistant',reply,{kind:cars.length?'results':alternatives.length?'alternatives':'conversation',carIds:(cars.length?cars:alternatives).map(car=>car.id),filters:parsed.filters});patch({phase:'idle',stage:cars.length?'results':'conversation',filters:parsed.filters,results:cars,selectedCar:cars[0]||null,introComplete:true});say(reply);
   },delay);
  }
@@ -217,6 +223,13 @@ export function createCarGPTSession({city='Gurugram',speech=createSpeechAdapter(
  }
  function entryOpening({narrate=false}={}){
   const context=state.entryContext;if(!context)return;
+  if(context.journey==='sell'&&(context.vehicle?.registration||context.vehicle?.model)){
+   const preview=buildSellPreview(context.vehicle,valuationCars);
+   state={...state,sellPreview:preview,entryContext:{...context,vehicle:preview.vehicle},results:[],selectedCar:null};
+   message('assistant',preview.text,{kind:'sell-estimate',sellPreview:preview,entry:true});liveSellPreviewId=messageId;
+   patch({stage:'conversation',phase:'idle',journeyQuestion:{key:'continue',options:[{label:'Book an inspection',value:'sell'},{label:'Edit car details',value:'edit-vehicle'}]},services:[],error:'',introComplete:true});
+   if(narrate)say(preview.text);return;
+  }
   const city=state.filters.city,vehicle=context.vehicle||{},registration=vehicle.registration;
   if(context.journey==='challan'&&validRegistration(registration||'')){const data=showChallans(registration);if(narrate)say(state.messages.at(-1).text);return data;}
   let reply='',question=null,cars=state.results,kind='journey';
@@ -238,10 +251,6 @@ export function createCarGPTSession({city='Gurugram',speech=createSpeechAdapter(
    const labels={sell:'sell your car',challan:'check and resolve your challans',checks:'arrange a car check',insurance:'explore car insurance',ownership:'manage your car'};
    const task=labels[context.journey]||'help with your car';
    if(!registration&&!vehicle.model){reply=`I can help you ${task}. What’s your vehicle registration number?`;question={key:'registration',options:context.journey==='sell'?[{label:'Enter car details instead',value:'manual'}]:[]};}
-   else if(context.journey==='sell'&&!vehicle.model){reply=`I’ve kept ${registration}. What make and model is your car? I’ll use the details you provide for this prototype.`;question={key:'vehicle',options:[]};}
-   else if(context.journey==='sell'&&!vehicle.year){reply=`I’ve kept ${vehicle.model}${registration?` (${registration})`:''}. What year was the car registered?`;question={key:'vehicle-year',options:[]};}
-   else if(context.journey==='sell'&&(vehicle.km==null||vehicle.km==='')){reply=`Your ${vehicle.year} ${vehicle.model} is noted. How many kilometres has it been driven?`;question={key:'vehicle-km',options:[]};}
-   else if(context.journey==='sell'&&!vehicle.variant){reply='Which variant is it? You can say “Not sure” if you don’t know.';question={key:'vehicle-variant',options:[{label:'Not sure',value:'Not sure'}]};}
    else{const name=[vehicle.year,vehicle.make,vehicle.model].filter(Boolean).filter((part,index,parts)=>!index||!String(part).startsWith(parts[index-1]+' ')).join(' ');reply=`Let’s continue${context.journey==='sell'?' selling':''}${name?` your ${name}`:' with your vehicle'}${registration?` (${registration})`:''} in ${city}. ${context.journey==='sell'?'Your car details are already here. Continue to your price estimate and inspection options.':`I can help you ${task} without entering the registration again.`}`;question={key:'continue',options:[{label:context.journey==='sell'?'Continue selling my car':context.journey==='challan'?'Check my challans':'Continue',value:context.journey}]};}
    cars=[];
   }
@@ -253,16 +262,25 @@ export function createCarGPTSession({city='Gurugram',speech=createSpeechAdapter(
   if(closed||!context||(!force&&state.entryContext?.key===context.key))return;
   interrupt();introStarted=true;
   const {cars=[],...metadata}=context;for(const car of cars)contextCars.set(car.id,car);
-  state={...state,entryContext:structuredClone({...metadata,carIds:cars.map(car=>car.id)}),filters:structuredClone(context.filters),results:[...cars],searchContext:null,comparison:null,pendingComparison:null,journeyQuestion:null,selectedCar:null};
+  state={...state,sellPreview:null,entryContext:structuredClone({...metadata,carIds:cars.map(car=>car.id)}),filters:structuredClone(context.filters),results:[...cars],searchContext:null,comparison:null,pendingComparison:null,journeyQuestion:null,selectedCar:null};
   if(context.surface==='detail'||!opening){patch({stage:'conversation',phase:'idle',error:'',introComplete:true});return;}
   entryOpening();
+ }
+ function refreshInventory(){
+  if(closed||state.entryContext?.journey!=='sell'||!state.sellPreview||state.sellPreview.estimate)return false;
+  const preview=buildSellPreview(state.entryContext.vehicle,valuationCars);
+  if(!preview?.estimate)return false;
+  const turn=state.messages.findLast(message=>message.kind==='sell-estimate');
+  if(!turn)return false;
+  patch({sellPreview:preview,messages:state.messages.map(message=>message.id===turn.id?{...message,text:preview.text,sellPreview:preview}:message)});
+  return true;
  }
  function chooseJourney(journey){
   if(closed||!JOURNEY_SERVICES.some(service=>service.id===journey))return;
   interrupt();const label=JOURNEY_SERVICES.find(service=>service.id===journey).label;message('user',label);
   const previous=state.entryContext||{vehicle:{},answered:[],filters:openFilters(city)};
   const buyFilters=state.entryContext?.journey==='buy'?structuredClone(state.filters):previous.buyFilters||openFilters(state.filters.city);
-  state={...state,entryContext:{...previous,buyFilters,journey,surface:'service',answered:journey==='buy'?previous.answered||[]:[],key:previous.key?JSON.stringify([journey,...JSON.parse(previous.key).slice(1)]):JSON.stringify([journey])},filters:journey==='buy'?buyFilters:openFilters(state.filters.city),results:[],selectedCar:null,searchContext:null};
+  state={...state,sellPreview:null,entryContext:{...previous,buyFilters,journey,surface:'service',answered:journey==='buy'?previous.answered||[]:[],key:previous.key?JSON.stringify([journey,...JSON.parse(previous.key).slice(1)]):JSON.stringify([journey])},filters:journey==='buy'?buyFilters:openFilters(state.filters.city),results:[],selectedCar:null,searchContext:null};
   if(journey==='buy'&&!buyQuestion(state.entryContext.answered))state={...state,results:entryMatches(state.filters)};
   for(const car of state.results)contextCars.set(car.id,car);entryOpening({narrate:true});
  }
@@ -289,6 +307,15 @@ export function createCarGPTSession({city='Gurugram',speech=createSpeechAdapter(
   if(!state.entryContext)return false;
   const service=serviceFromQuery(text);if(service&&service!==state.entryContext.journey){chooseJourney(service);return true;}
   const question=state.journeyQuestion;if(!question)return false;
+  if(state.entryContext.journey==='sell'){
+   const registration=normalizeRegistration(text.replace(/^(?:my (?:car |vehicle )?(?:number|registration)(?: is)?|registration(?: number)?(?: is)?)\s*/i,''));
+   if(question.key!=='vehicle'&&validRegistration(registration)){
+    interrupt();message('user',text);state={...state,booking:null,sellPreview:null,entryContext:{...state.entryContext,vehicle:vehicleForEntry(state.entryContext.vehicle,registration)}};entryOpening({narrate:true});return true;
+   }
+   if(question.key==='continue'&&/^(?:(?:yes|yep|sure|okay|ok|continue)(?:[,.! ]|$)|(?:please )?(?:book|schedule|arrange|show)(?:[ ,]|$))/i.test(text)){
+    message('user',text);beginInspection({record:false});return true;
+   }
+  }
   if(question.key.startsWith('vehicle-')){answerVehicle(question.key.slice(8),text);return true;}
   if(question.key==='loan'&&/^(?:continue (?:car loan)?|car loan|personal loan)$/i.test(text)){selectLoanType(/personal/i.test(text)?'Personal loan':'Car loan');return true;}
   if(question.key==='registration'){
@@ -296,11 +323,11 @@ export function createCarGPTSession({city='Gurugram',speech=createSpeechAdapter(
    const registration=normalizeRegistration(text.replace(/^(?:my (?:car |vehicle )?(?:number|registration)(?: is)?|registration(?: number)?(?: is)?)\s*/i,''));
    interrupt();message('user',text);
    if(!validRegistration(registration)){const reply='Please enter a valid vehicle registration, such as DL01AB1234.';message('assistant',reply);patch({phase:'idle',error:''});say(reply);return true;}
-   state={...state,entryContext:{...state.entryContext,vehicle:{...state.entryContext.vehicle,registration}}};entryOpening({narrate:true});return true;
+   state={...state,entryContext:{...state.entryContext,vehicle:vehicleForEntry(state.entryContext.vehicle,registration)}};entryOpening({narrate:true});return true;
   }
   if(question.key==='vehicle'){
    if(/\b(?:show|find|search|buy)\b/i.test(text))return false;
-   interrupt();message('user',text);state={...state,entryContext:{...state.entryContext,vehicle:{...state.entryContext.vehicle,model:text}}};entryOpening({narrate:true});return true;
+   interrupt();message('user',text);const prior=state.entryContext.vehicle||{};const vehicle=prior.demoIdentity?{registration:prior.registration,city:prior.city}:{...prior};state={...state,booking:null,entryContext:{...state.entryContext,vehicle:{...vehicle,model:text,demoIdentity:false}}};entryOpening({narrate:true});return true;
   }
   if(BUY_FIELDS.includes(question.key)){
    const parsed=interpretFollowUp(text,state.filters),keys=parsed.explicit.filter(key=>['min','max','body','transmission','fuel','make','model'].includes(key));
@@ -409,6 +436,7 @@ export function createCarGPTSession({city='Gurugram',speech=createSpeechAdapter(
   if(closed||!state.booking)return;interrupt();const label=state.booking.kind==='inspection'?'inspection':'test drive';if(record)message('user',`Cancel my ${label}`);const booking={...state.booking,status:'cancelled'},reply=`Your ${label} has been cancelled.`;message('assistant',reply,{kind:'booking-update',booking});patch({phase:'idle',stage:'confirmation',booking,error:''});say(reply);
  }
  function beginInspection({record=true,location=''}={}){
+  if(state.entryContext?.journey==='sell'&&!state.sellPreview&&(state.entryContext.vehicle?.registration||state.entryContext.vehicle?.model))entryOpening();
   const vehicle=state.entryContext?.vehicle||{};
   if(!vehicle.registration&&!vehicle.model){patch({error:'Tell me your vehicle registration or make and model first.'});return false;}
   interrupt();state={...state,appointmentKind:'inspection',selectedCar:null,booking:{kind:'inspection',vehicle:{...vehicle},location:location||`Inspection centre, ${state.filters.city} (demo)`,date:state.dates[0],slot:'',status:'draft'}};
@@ -436,17 +464,18 @@ export function createCarGPTSession({city='Gurugram',speech=createSpeechAdapter(
 
  function liveContext(){
   const carData=car=>car?Object.fromEntries(['id','year','make','model','variant','price','city','km','fuel','transmission','body','seats'].filter(k=>car[k]!=null).map(k=>[k,car[k]])):null;
-  return {journey:state.entryContext?.journey||'all',surface:state.entryContext?.surface||'chat',vehicle:state.entryContext?.vehicle||{},answered:state.entryContext?.answered||[],nextQuestion:state.journeyQuestion,loanType:state.entryContext?.loanType,loanApproval:state.entryContext?.loanApproval,filters:state.filters,selectedCar:carData(state.selectedCar),visibleListingIds:state.entryContext?.carIds||[],recommendationIds:state.results.map(c=>c.id),catalogue:comparisonCars().map(carData),appointmentKind:state.appointmentKind,appointmentDates:state.dates,availableSlots:BOOKING_SLOTS.filter(t=>!BOOKING_UNAVAILABLE.includes(t)),challans:state.challans,booking:state.booking?{kind:state.booking.kind,vehicle:state.booking.vehicle,location:state.booking.location,reference:state.booking.reference,status:state.booking.status,carId:state.booking.car?.id||state.booking.carId,date:state.booking.date,slot:state.booking.slot}:null,recentConversation:state.messages.slice(-24).map(m=>({role:m.role,text:m.text.slice(0,2500)})),inventoryStatus:'Dated local prototype snapshot, not live inventory',prices:'Lakh INR; general model knowledge does not establish Cars24 availability'};
+  return {journey:state.entryContext?.journey||'all',surface:state.entryContext?.surface||'chat',sellPreview:state.entryContext?.journey==='sell'?state.sellPreview:null,vehicle:state.entryContext?.vehicle||{},answered:state.entryContext?.answered||[],nextQuestion:state.journeyQuestion,loanType:state.entryContext?.loanType,loanApproval:state.entryContext?.loanApproval,filters:state.filters,selectedCar:buildCarDetailContext(state.selectedCar),visibleListingIds:state.entryContext?.carIds||[],recommendationIds:state.results.map(c=>c.id),catalogueSize:comparisonCars().length,catalogue:[...new Map([...(state.selectedCar?[state.selectedCar]:[]),...state.results,...comparisonCars()].map(c=>[c.id,c])).values()].slice(0,80).map(carData),appointmentKind:state.appointmentKind,appointmentDates:state.dates,availableSlots:BOOKING_SLOTS.filter(t=>!BOOKING_UNAVAILABLE.includes(t)),challans:state.challans,booking:state.booking?{kind:state.booking.kind,vehicle:state.booking.vehicle,location:state.booking.location,reference:state.booking.reference,status:state.booking.status,carId:state.booking.car?.id||state.booking.carId,date:state.booking.date,slot:state.booking.slot}:null,recentConversation:state.messages.slice(-24).map(m=>({role:m.role,text:m.text.slice(0,2500)})),inventoryStatus:'Dated local prototype snapshot, not live inventory',prices:'Lakh INR; general model knowledge does not establish Cars24 availability'};
  }
  function liveTurn(role,text){
-  let id=role==='assistant'?liveAssistantId:liveUserId;
+  let id=role==='assistant'?liveAssistantId||liveSellPreviewId:liveUserId;
   if(id&&state.messages.some(m=>m.id===id))state={...state,messages:state.messages.map(m=>m.id===id?{...m,text,...(role==='assistant'?{liveResponse:true}:{})}:m)};
   else{message(role,text,role==='assistant'?{liveResponse:true}:{});id=messageId;if(role==='assistant')liveAssistantId=id;else liveUserId=id;}
  }
  function runLiveTool(name,args={}){
   const beforeMessage=messageId;liveToolDepth++;
   try{
-   if(name==='get_context')return liveContext();
+   if(name==='get_context'){if(state.selectedCar?.snapshotVersion?.startsWith('cars24-demo-1000-')&&!state.selectedCar.detail)return fetchCarDetail(state.selectedCar).then(()=>liveContext());return liveContext();}
+   if(name==='get_car_details'){const car=findCar(args.id||state.selectedCar?.id);if(!car)return {error:'Unknown car ID. No vehicle facts were substituted.'};const result=()=>{contextCars.set(car.id,car);patch({selectedCar:car});return buildCarDetailContext(car);};return car.snapshotVersion?fetchCarDetail(car).then(result):result();}
    if(name==='set_journey'){
     if(!['buy','sell','loans','challan','checks','insurance','ownership'].includes(args.journey))return {error:'Unknown journey'};
     if(JOURNEY_SERVICES.some(s=>s.id===args.journey))chooseJourney(args.journey);
@@ -465,7 +494,7 @@ export function createCarGPTSession({city='Gurugram',speech=createSpeechAdapter(
     recordComparison(result.comparison,args.query);return {displayed:true,comparison:state.comparison};
    }else if(name==='show_inspection_slots'){
     if(!beginInspection({record:false,location:typeof args.location==='string'?args.location.slice(0,200):''}))return {error:state.error};
-    return {displayed:true,kind:'inspection',dates:state.dates,availableSlots:BOOKING_SLOTS.filter(t=>!BOOKING_UNAVAILABLE.includes(t)),selectedDate:state.booking.date};
+    return {displayed:true,kind:'inspection',sellPreview:state.sellPreview,dates:state.dates,availableSlots:BOOKING_SLOTS.filter(t=>!BOOKING_UNAVAILABLE.includes(t)),selectedDate:state.booking.date};
    }else if(name==='select_appointment_slot'){
     if(state.stage!=='slots'||!state.booking)return {error:'Open appointment slots first'};
     const date=resolveChatDate(args.date||state.booking.date,state.dates),slot=normalizeChatSlot(args.slot);
@@ -481,15 +510,22 @@ export function createCarGPTSession({city='Gurugram',speech=createSpeechAdapter(
     return confirmed?{confirmed:true,booking:copyBooking(state.booking),localDemo:true}:{error:state.error};
    }else if(name==='get_demo_challans'){
     return showChallans(args.registration||state.entryContext?.vehicle?.registration);
+   }else if(name==='show_slots'&&state.entryContext?.journey==='sell'){
+    if(!beginInspection({record:false}))return {error:state.error};
+    return {displayed:true,kind:'inspection',sellPreview:state.sellPreview,dates:state.dates,availableSlots:BOOKING_SLOTS.filter(t=>!BOOKING_UNAVAILABLE.includes(t)),selectedDate:state.booking.date};
    }else if(['show_car','show_photos','show_emi','show_slots'].includes(name)){
     const car=findCar(args.id||state.selectedCar?.id);if(!car)return {error:'Unknown catalogue car; no action taken'};
+    if(car.snapshotVersion?.startsWith('cars24-demo-1000-')&&!car.detail)return fetchCarDetail(car).then(()=>runLiveTool(name,args));
     if(name==='show_car')selectCar(car);
     else if(name==='show_slots'){state={...state,appointmentKind:'test-drive',booking:null};selectCar(car,{record:false});reschedule({record:false});}
     else{selectCar(car,{record:false});command(name==='show_photos'?'Show photos':'Show EMI options');}
-    return {displayed:true,carId:car.id,stage:state.stage,details:state.messages.at(-1)?.text,bookingConfirmed:false,...(name==='show_slots'?{dates:state.dates,availableSlots:BOOKING_SLOTS.filter(t=>!BOOKING_UNAVAILABLE.includes(t)),selectedDate:state.booking?.date}:{})};
+    return {displayed:true,carId:car.id,carDetails:buildCarDetailContext(car),stage:state.stage,details:state.messages.at(-1)?.text,bookingConfirmed:false,...(name==='show_slots'?{dates:state.dates,availableSlots:BOOKING_SLOTS.filter(t=>!BOOKING_UNAVAILABLE.includes(t)),selectedDate:state.booking?.date}:{})};
    }else if(name==='update_vehicle'){
     if(!state.entryContext||!['sell','challan','checks','insurance','ownership'].includes(state.entryContext.journey))return {error:'Select a vehicle service first'};
-    const vehicle={...state.entryContext.vehicle};
+    const previous=state.entryContext.vehicle||{};
+    const differentRegistration=args.registration!=null&&normalizeRegistration(args.registration)!==normalizeRegistration(previous.registration||'');
+    const correctingSample=previous.demoIdentity&&(args.make!=null||args.model!=null);
+    const vehicle=differentRegistration?{city:previous.city}:correctingSample?{registration:previous.registration,city:previous.city}:{...previous};
     for(const field of ['registration','make','model','year','km','variant']){
      if(args[field]==null)continue;let value=String(args[field]).trim();if(value.length>100)return {error:'Vehicle detail too long'};
      if(field==='registration'){value=normalizeRegistration(value);if(!validRegistration(value))return {error:'Invalid registration'};}
@@ -497,14 +533,14 @@ export function createCarGPTSession({city='Gurugram',speech=createSpeechAdapter(
      if(field==='km'&&(!/^\d+$/.test(value)||+value>500000))return {error:'Invalid kilometres'};
      vehicle[field]=value;
     }
-    state={...state,entryContext:{...state.entryContext,vehicle}};entryOpening();
+    state={...state,booking:differentRegistration||correctingSample?null:state.booking,sellPreview:null,entryContext:{...state.entryContext,vehicle}};entryOpening();
    }else if(name==='set_buy_preference'){
     if(state.entryContext?.journey!=='buy'||!BUY_FIELDS.includes(args.field)||typeof args.value!=='string')return {error:'Invalid Buy preference'};
     answerPreference(args.field,args.value);
    }else if(name==='set_loan_type'){
     if(state.entryContext?.journey!=='loans'||!['Car loan','Personal loan'].includes(args.value))return {error:'Select a valid loan type'};selectLoanType(args.value);
    }else return {error:'Unsupported action; nothing changed'};
-   return {updated:true,journey:state.entryContext?.journey,vehicle:state.entryContext?.vehicle,filters:state.filters,nextQuestion:state.journeyQuestion};
+   return {updated:true,journey:state.entryContext?.journey,sellPreview:state.sellPreview,vehicle:state.entryContext?.vehicle,filters:state.filters,nextQuestion:state.journeyQuestion};
   }finally{if(messageId!==beforeMessage&&state.messages.at(-1)?.role==='assistant')liveAssistantId=messageId;liveToolDepth--;}
  }
  live?.bind({context:liveContext,
@@ -512,7 +548,7 @@ export function createCarGPTSession({city='Gurugram',speech=createSpeechAdapter(
   onPermission:()=>{if(!closed)patch({permission:'granted'});},
   onPhase:phase=>{if(!closed)patch({phase:state.outputMode==='text'&&['listening','speaking'].includes(phase)?'idle':phase});},
   onLevel:level=>{if(!closed)patch({level});},
-  onInput:text=>{if(closed)return;if(!liveUserId)liveAssistantId=null;liveTurn('user',text);patch({transcript:text,query:text,phase:'thinking',narration:{...state.narration,active:false},...(state.stage==='entry'||state.stage==='intro'?{stage:'conversation'}:{})});},
+  onInput:text=>{if(closed)return;if(!liveUserId){liveAssistantId=null;liveSellPreviewId=null;}liveTurn('user',text);patch({transcript:text,query:text,phase:'thinking',narration:{...state.narration,active:false},...(state.stage==='entry'||state.stage==='intro'?{stage:'conversation'}:{})});},
   onOutput:text=>{if(closed)return;liveTurn('assistant',text);patch({introComplete:true,error:'',narration:{text,revealed:text.length,active:false,started:true,kind:'response',cue:false}});},
   onComplete:()=>{liveUserId=null;liveAssistantId=null;},
   onInterrupted:()=>{liveUserId=null;liveAssistantId=null;if(!closed)patch({narration:{...state.narration,active:false},level:0});},
@@ -529,7 +565,7 @@ export function createCarGPTSession({city='Gurugram',speech=createSpeechAdapter(
   getGalleryState(key){const value=galleryStates.get(key);return value?{...value}:undefined;},setGalleryState(key,value){if(!closed)galleryStates.set(key,{...value});},
   setOutputMode,
   setContinuousVoice(enabled){continuousVoice=Boolean(enabled);},
-  applyEntryContext,chooseJourney,answerPreference,answerVehicle,selectLoanType,getCar:findCar,
+  applyEntryContext,refreshInventory,chooseJourney,answerPreference,answerVehicle,selectLoanType,getCar:findCar,
   enterVehicleManually(){if(!state.entryContext)return;interrupt();message('user','Enter car details instead');const reply='What make and model is your car?';message('assistant',reply);patch({journeyQuestion:{key:'vehicle',options:[]},stage:'conversation',phase:'idle'});say(reply);},
   snapshot,subscribe(fn){if(closed)return()=>{};listeners.add(fn);fn(snapshot());return()=>listeners.delete(fn);},
   setListingContext(filters){if(closed)return;interrupt();patch({filters:{...openFilters(city),...filters},results:[],selectedCar:null,stage:state.messages.length?'conversation':'intro',searchContext:null,error:'',phase:'idle'});},

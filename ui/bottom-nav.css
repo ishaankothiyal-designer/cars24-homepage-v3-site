@@ -1,17 +1,23 @@
-/* Source-backed navigation: original tab artwork, CarGPT orb and frosted glass. */
+/* Source-backed navigation: original tab artwork, CarGPT orb and frosted refractive glass. */
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 */
+/* Local glass review, 2 Dec 2026. Optical values are scoped material exceptions:
+   neutral tint, a 90% frosted/10% clear backdrop, refractive rim and inset depth.
+   Live refraction uses the Glassy UI slab optics in src/glass-lens.js.
+   Adapted from Glassy UI's CSS material approach; no React/Tailwind migration. */
 :root{
- --bottom-nav-glass:color-mix(in srgb,var(--bg-primary) 62%,transparent);
- --bottom-nav-selected:color-mix(in srgb,var(--bg-primary) 72%,transparent);
- --bottom-nav-glass-edge:color-mix(in srgb,var(--bg-primary) 90%,transparent);
- --bottom-nav-glass-tint:color-mix(in srgb,var(--color-cobalt-blue-100) 40%,transparent);
+ --bottom-nav-glass:color-mix(in srgb,var(--bg-primary) 24%,transparent);
+ --bottom-nav-selected:color-mix(in srgb,var(--bg-primary) 60%,transparent);
+ --bottom-nav-glass-edge:color-mix(in srgb,var(--bg-primary) 86%,transparent);
+ --bottom-nav-glass-frost:.9;
+ --bottom-nav-glass-filter:blur(5.4px);
+ --bottom-nav-glass-shadow:inset 0 1px 1px var(--bottom-nav-glass-edge),inset 0 -1px 1px rgb(20 24 40 / 10%),inset 1px 0 1px rgb(255 255 255 / 56%),inset -1px 0 1px rgb(255 255 255 / 36%),0 4px 16px rgb(20 24 40 / 12%),0 1px 3px rgb(20 24 40 / 6%);
 }
 .bottom-nav-pill,.bottom-nav-search{
- background:linear-gradient(145deg,var(--bottom-nav-glass-edge),var(--bottom-nav-glass) 42%,var(--bottom-nav-glass-tint));
+ background:var(--bottom-nav-glass);
  border-color:var(--bottom-nav-glass-edge);
- box-shadow:inset 0 var(--prototype-measure-1px) 0 var(--bg-primary),inset 0 calc(var(--prototype-measure-1px) * -1) var(--spacing-4) var(--bottom-nav-glass-tint),var(--drop-shadow-sm);
- backdrop-filter:blur(var(--spacing-24)) saturate(1.5);
- -webkit-backdrop-filter:blur(var(--spacing-24)) saturate(1.5);
+ box-shadow:var(--bottom-nav-glass-shadow);
+ backdrop-filter:var(--bottom-nav-glass-filter);
+ -webkit-backdrop-filter:var(--bottom-nav-glass-filter);
 }
 .bottom-nav-tab[aria-current=page]{
  background:var(--bottom-nav-selected);
@@ -23,3 +29,9 @@
 /* Phase V2 source 8266:36509: full service row scrolls within the mobile canvas. */
 .card-home .nav-tabs{flex:none;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain}
 .card-home .nav-tab{flex:0 0 var(--prototype-measure-70px);min-width:var(--prototype-measure-70px);width:var(--prototype-measure-70px)}
+
+/* Keep controls readable when the platform requests a solid surface. */
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+ :root{--bottom-nav-glass:var(--bg-primary);--bottom-nav-selected:var(--bg-secondary,var(--bg-primary));--bottom-nav-glass-filter:none;--bottom-nav-glass-edge:var(--border-secondary)}
+ .bottom-nav-pill,.bottom-nav-search{outline:1px solid var(--text-tertiary);outline-offset:-1px}
+}

@@ -22,3 +22,116 @@
 .journey-context-dot span{width:var(--spacing-6);height:var(--spacing-6);border-radius:var(--radius-full);background:var(--secondary)}
 .journey-context-dot[aria-current=true] span{background:var(--brand);width:var(--spacing-16)}
 .journey-context-dot:focus-visible{outline:var(--spacing-2) solid var(--brand);outline-offset:calc(-1 * var(--spacing-4));border-radius:var(--radius-sm)}
+
+.journey-context-rail{align-items:center;gap:var(--spacing-12)}
+.journey-context-rail.has-multiple .journey-context-card{flex:0 0 min(336px,100%);transform:scale(.96);transform-origin:center;transition:transform .25s ease;align-self:center}
+.journey-context-rail.has-multiple .journey-context-card.is-current{transform:scale(1)}
+.journey-context-rail.has-multiple::after{flex-basis:0}
+@media(prefers-reduced-motion:reduce){.journey-context-rail.has-multiple .journey-context-card{transition:none}}
+
+/* Compact, white carousel with visible next-card peek. */
+.journey-context{background:var(--bg-primary);padding:var(--spacing-8) 0 var(--spacing-4) var(--spacing-12)}
+.journey-context-rail{gap:var(--spacing-8);scroll-snap-type:x mandatory;align-items:center;padding:var(--spacing-4) 0}
+.journey-context-rail.has-multiple .journey-context-card{flex:0 0 min(336px,calc(100% - 32px));scroll-snap-align:start;transform:scale(.96);transform-origin:center;transition:transform .25s ease,box-shadow .25s ease}
+.journey-context-rail.has-multiple .journey-context-card.is-current{transform:scale(1);box-shadow:var(--drop-shadow-sm)}
+.journey-context-rail.has-multiple::after{content:"";flex:0 0 24px}
+.journey-context-pagination{height:20px;padding-right:var(--spacing-12);color:var(--text-secondary);font-size:var(--font-size-2xs)}
+.journey-context-counter{line-height:16px}
+@media(prefers-reduced-motion:reduce){.journey-context-rail.has-multiple .journey-context-card{transition:none}}
+
+/* Seven-dot moving window; edge dots taper like the supplied reference. */
+.journey-context-pagination{height:28px;gap:4px}
+.journey-context-dot{width:16px;height:28px;flex:none}
+.journey-context-dot span{background:var(--color-neutral-300)}
+.journey-context-dot[data-distance="0"] span{width:10px;height:10px;background:var(--color-bright-blue-500);border-radius:50%}
+.journey-context-dot[data-distance="1"] span{width:10px;height:10px}
+.journey-context-dot[data-distance="2"] span{width:7px;height:7px}
+.journey-context-dot[data-distance="3"] span{width:4px;height:4px}
+
+/* Use the browser's own momentum and snap behavior for the horizontal rail. */
+.journey-context{padding-top:var(--spacing-12)}
+.journey-context-rail{touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:0}
+.journey-context-rail.has-multiple .journey-context-card{flex-basis:min(304px,calc(100% - 44px));transform:scale(.985);transition:transform 160ms ease,box-shadow 160ms ease}
+.journey-context-rail.has-multiple .journey-context-card.is-current{transform:scale(1)}
+.journey-context-rail.has-multiple::after{flex-basis:max(36px,calc(100% - 312px))}
+@media(prefers-reduced-motion:reduce){.journey-context-rail.has-multiple .journey-context-card{transition:none}}
+
+/* Centre the active card and leave a consistent glimpse on both sides. */
+.journey-context{padding-left:0}
+.journey-context-rail.has-multiple{gap:var(--spacing-8);scroll-padding:0}
+.journey-context-rail.has-multiple::before,.journey-context-rail.has-multiple::after{content:"";flex:0 0 calc((100% - min(296px, 76%)) / 2 - var(--spacing-8))}
+.journey-context-rail.has-multiple .journey-context-card{flex:0 0 min(296px, 76%);scroll-snap-align:center;transform:scale(.93);transition:transform 200ms ease,box-shadow 200ms ease}
+.journey-context-rail.has-multiple .journey-context-card.is-current{transform:scale(1)}
+.journey-context-pagination{padding-right:0}
+@media(prefers-reduced-motion:reduce){.journey-context-rail.has-multiple .journey-context-card{transition:none}}
+.journey-context-rail:not(.has-multiple){padding-inline:var(--spacing-12)}
+
+/* Align the first card with the page gutter; subsequent cards snap to the centre. */
+.journey-context-rail.has-multiple{padding-left:0}
+.journey-context-rail.has-multiple::before{content:"";flex:0 0 var(--spacing-8)}
+.journey-context-rail.has-multiple::after{flex:0 0 calc((100% - min(308px, 82%)) / 2 - var(--spacing-8))}
+.journey-context-rail.has-multiple .journey-context-card{flex:0 0 min(308px, 82%);transform:scale(var(--context-scale,.90));transition:transform 100ms ease-out,box-shadow 200ms ease}
+.journey-context-rail.has-multiple .journey-context-card:first-child{scroll-snap-align:start;scroll-margin-left:var(--spacing-16)}
+.journey-context-rail.has-multiple .journey-context-card.is-current{transform:scale(var(--context-scale,1))}
+@media(prefers-reduced-motion:reduce){.journey-context-rail.has-multiple .journey-context-card{transition:none}}
+
+/* Give service-page cards room below the sticky navigation. */
+.l1-scroll > .journey-context{padding-top:var(--spacing-24)}
+/* Service pages leave a little more space beneath the tabs. */
+.l1-scroll > .journey-context{padding-top:var(--spacing-32)}
+
+/* Three compact indicators; the active marker grows into a rounded blue pill. */
+.journey-context-pagination{gap:var(--spacing-2);height:28px}
+.journey-context-pagination .journey-context-dot{width:10px;height:28px;transition:width 240ms cubic-bezier(.2,0,0,1)}
+.journey-context-pagination .journey-context-dot:not([hidden]){display:grid}
+.journey-context-pagination .journey-context-dot[hidden]{display:none}
+.journey-context-pagination .journey-context-dot span{width:6px;height:6px;border-radius:var(--radius-full);background:var(--text-secondary);transition:width 240ms cubic-bezier(.2,0,0,1),background-color 240ms ease}
+.journey-context-pagination .journey-context-dot[aria-current=true]{width:16px}
+.journey-context-pagination .journey-context-dot[aria-current=true] span{width:16px;height:6px;border-radius:var(--radius-full);background:var(--color-bright-blue-500)}
+@media(prefers-reduced-motion:reduce){.journey-context-pagination .journey-context-dot,.journey-context-pagination .journey-context-dot span{transition:none}}
+
+/* Service updates and their next section use the same quiet heading style. */
+.journey-context-heading,.l1-content-heading{margin:0;font:var(--font-weight-medium) 16px/24px var(--font-family-primary);color:var(--text-primary)}
+.journey-context-heading{padding:0 var(--spacing-16);margin-bottom:var(--spacing-12)}
+.journey-context:not(:has(.has-multiple))::after{content:"";display:block;border:0;margin:var(--spacing-16) var(--spacing-16) 0}
+.l1-content-heading{padding:var(--spacing-16) var(--spacing-16) var(--spacing-12)}
+
+/* Consistent service section hierarchy and closer carousel neighbours. */
+.l1-scroll > .journey-context{padding-top:var(--spacing-36)}
+.journey-context-heading,.l1-content-heading,.l1-scroll .l1-source [data-name="Heading"] h2,.l1-scroll .bd-discovery-heading h2{font:var(--font-weight-medium) 15px/18px var(--font-family-primary);letter-spacing:normal;color:var(--text-primary)}
+.journey-context-heading{margin-bottom:var(--spacing-8)}
+.l1-content-heading{padding-bottom:var(--spacing-4)}
+.l1-content-heading + .l1-source > .l1-widget:first-child{padding-top:0 !important}
+.journey-context-rail.has-multiple{gap:var(--spacing-4)}
+.journey-context-rail.has-multiple::before{flex-basis:var(--spacing-12)}
+.journey-context-rail.has-multiple::after{flex-basis:calc((100% - min(308px, 82%)) / 2 - var(--spacing-4))}
+/* Give Home updates a little more room below the campaign banner. */
+.journey-context[data-contextual-page="all"]{padding-top:var(--spacing-16)}
+
+/* Keep service content and the Home sections closer to journey updates. */
+.journey-context:not(:has(.has-multiple))::after{margin-top:var(--spacing-12)}
+.l1-content-heading{padding-top:var(--spacing-8)}
+.journey-context + .l1-source > .bd-root{padding-top:var(--spacing-12)}
+.journey-context + .home-reference .home-content{padding-top:var(--spacing-10)}
+/* Keep the first card and headings on the same gutter in every tab. */
+.journey-context-rail:not(.has-multiple){padding-inline:var(--spacing-16)}
+.journey-context-rail.has-multiple .journey-context-card:first-child{--context-scale:1}
+/* Separation comes from space on every page, not a visible rule. */
+.journey-context:not(:has(.has-multiple))::after{border:0!important}
+
+/* Five-dot window: the track and blue indicator follow the card scroll position. */
+.journey-context-pagination{height:28px;gap:0}
+.journey-context-dots-window{position:relative;width:calc(var(--visible-dots) * 16px);height:28px;overflow:hidden}
+.journey-context-dots-track{position:relative;display:flex;width:max-content;height:28px;will-change:transform}
+.journey-context-pagination .journey-context-dot,.journey-context-pagination .journey-context-dot[aria-current=true],.journey-context-pagination .journey-context-dot:not([hidden]){display:grid;place-items:center;flex:0 0 16px;width:16px;height:28px;transition:none}
+.journey-context-pagination .journey-context-dot span,.journey-context-pagination .journey-context-dot[aria-current=true] span{width:8px;height:8px;border-radius:var(--radius-full);background:var(--text-secondary);transform:scale(var(--dot-scale,1));opacity:var(--dot-opacity,1);transition:none}
+.journey-context-indicator{position:absolute;top:11px;left:0;width:16px;height:6px;border-radius:var(--radius-full);background:var(--color-bright-blue-500);pointer-events:none;will-change:transform}
+
+/* Align the first visible service content to the same inset used at its sides. */
+.l1-scroll:not(:has(> .journey-context)) > .service-header + .l1-source > .l1-widget:first-child{padding-top:0 !important}
+.l1-scroll:not(:has(> .journey-context)) > .service-header + .l1-source > .bd-root{padding-top:var(--spacing-16)}
+/* Keep the artwork at the same vertical position when switching from All. */
+.has-service-chrome:not(.is-service-collapsed) .service-tabs[data-service-tabs-variant=standard] .nav-tab{padding-top:0}
+/* The tab strip extends below its sticky rail; reserve that space before content. */
+.l1-scroll:not(:has(> .journey-context)) > .service-header + .l1-source,
+.l1-scroll:not(:has(> .journey-context)) > .service-header + .l1-source:has(> .bd-root){padding-top:calc(var(--spacing-16) + var(--spacing-2))}

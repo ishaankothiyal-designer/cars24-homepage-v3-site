@@ -1,7 +1,7 @@
 const searchBar='[data-testid="search-input-v2"]';
 const headerParts='.clp-header,.clp-search-rail,.clp-banner-space';
 const entryBar='.home-search,.header-search,.clp-search,[data-action="search"]';
-const duration=300,easing='cubic-bezier(.42,0,.58,1)';
+const duration=150,easing='cubic-bezier(.42,0,.58,1)';
 const sourceOut='cubic-bezier(.18,.8,.32,1)',sourceIn='cubic-bezier(.68,0,.82,.2)';
 const statusSwap={enter:.1,leave:.9};
 const cssText=(node,pseudo)=>{const css=getComputedStyle(node,pseudo);return [...css].map(name=>`${name}:${css.getPropertyValue(name)};`).join('');};
@@ -105,7 +105,7 @@ export function createSearchTransition(app){
    animate(capture.bar,frames(capture.barWidth,capture.barHeight,true));animate(targetClone,frames(target.offsetWidth,target.offsetHeight,false));
    record.set(target,'visibility','hidden');
   }
-  record.frame=requestAnimationFrame(()=>{if(record.cancelled||record.cleaned)return;record.frame=requestAnimationFrame(started=>{record.frame=null;if(record.cancelled||record.cleaned)return;for(const animation of record.animations){animation.play();animation.startTime=started;}});});
+  record.frame=requestAnimationFrame(()=>{if(record.cancelled||record.cleaned)return;record.frame=requestAnimationFrame(()=>{record.frame=null;if(record.cancelled||record.cleaned)return;for(const animation of record.animations)animation.play();});});
   Promise.all(record.animations.map(animation=>animation.finished.catch(()=>{}))).then(()=>finish(record));
  }
  function finish(record){

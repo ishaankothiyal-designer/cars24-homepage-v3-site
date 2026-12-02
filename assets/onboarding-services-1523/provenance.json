@@ -1,0 +1,85 @@
+{
+  "fileKey": "ex8Wtgm55hYzIKSa4F4Cw9",
+  "section": "1523:31372",
+  "selection": "Frame 1 first; car-loan slots are empty there, so the supplied frame 3 assets fill those two choices. No generated artwork.",
+  "assets": [
+    {
+      "file": "garage.png",
+      "nodeId": "1523:30559",
+      "frame": "1",
+      "sha256": "558ebf4393c446db5e14ce7b15a5d61c583694f118360b1226fb95282d2c7d4e"
+    },
+    {
+      "file": "car-checks.png",
+      "nodeId": "1523:30611",
+      "frame": "1",
+      "sha256": "46131b839eba888f68f36dbaf62bd34b6fa7cecaab40571102874caae374ec86"
+    },
+    {
+      "file": "challans.png",
+      "nodeId": "1523:30555",
+      "frame": "1",
+      "sha256": "3ce86a31a3ad9490616f09b1352344dc22dfe8ebe553aaab6c9c2d3fba9bb36c"
+    },
+    {
+      "file": "insurance.png",
+      "nodeId": "1523:30603",
+      "frame": "1",
+      "sha256": "62ea1a1e3cc4c25c980199f46fd279942de2b0bc2e862ef70529bbc2a3f5de73"
+    },
+    {
+      "file": "care.png",
+      "nodeId": "1523:30590",
+      "frame": "1",
+      "sha256": "059062a6a4919f9817414023969fc931385c9c96ede2c2fdec2244c5cb5d39fe"
+    },
+    {
+      "file": "personal-loan.png",
+      "nodeId": "1523:30598",
+      "frame": "1",
+      "sha256": "1005bb4c501de6dd670eed022ef2807731348d83bcb79289e9ea921adb8c68bb"
+    },
+    {
+      "file": "gold-loan.png",
+      "nodeId": "1523:30607",
+      "frame": "1",
+      "sha256": "8fe87900381f1353197f3c8d4f64060ff5c76725bc5a69578cc9ef5006e8829f"
+    },
+    {
+      "file": "pay-emi.png",
+      "nodeId": "1523:30594",
+      "frame": "1",
+      "sha256": "1bcfea8b578ad842be92224aefca9dcbb34a959222993aaf635393ba6032d8a0"
+    },
+    {
+      "file": "credit-score.png",
+      "nodeId": "1523:30586",
+      "frame": "1",
+      "sha256": "dd033114df379c831c8995b1e11a67060f4d86da635d101f7e71800660482120"
+    },
+    {
+      "file": "car-loan-document.png",
+      "nodeId": "I1523:30656;22068:150362;22138:129139;22279:145394;3294:35440",
+      "frame": "3",
+      "sha256": "656f765177e63d1dfd508bf74609c67ef85a07f6b744faf84f83b10abedde366"
+    },
+    {
+      "file": "car-loan-car.png",
+      "nodeId": "I1523:30656;22068:150362;22138:129139;22279:145394;3294:35443",
+      "frame": "3",
+      "sha256": "140dcfd675e3e861dd698cf9faab7acb8ae2054b1552cf75bb582208c3f71b1c"
+    },
+    {
+      "file": "loan-against-car.png",
+      "nodeId": "I1523:30656;22068:150362;22138:129130;22279:145394;2549:28237",
+      "frame": "3",
+      "sha256": "c824a8aa24d87eed647a1f2b0b9bf40588e453a5be0d0004f90b5d78367f39cd"
+    },
+    {
+      "file": "car-loan-shadow.svg",
+      "nodeId": "I1523:30656;22068:150362;22138:129139;22279:145394;3294:35442",
+      "frame": "3",
+      "sha256": "2e2a461dae8b472b69ab7de63bd3eacb215d86e74cdaa1e47db0ee4cfdd829d3"
+    }
+  ]
+}

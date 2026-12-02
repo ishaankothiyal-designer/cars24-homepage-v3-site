@@ -110,7 +110,9 @@
  padding-bottom:var(--bottom-chrome-clearance);
  background:var(--bottom-chrome-fade);
 }
-.device .screen #app .cargpt-discovery-entry{height:calc(68px + var(--bottom-chrome-clearance))}
+/* CDP's footer already includes the native clearance; do not reserve it twice. */
+.device .screen #app .cargpt-discovery-entry{height:68px}
+.device .screen #app .cargpt-discovery-entry:not([data-surface=detail]){height:var(--bottom-nav-height)}
 
 /* Keep native spacing and fixed chrome geometry while omitting the visual handle. */
 .device .screen[class]>.home-indicator::after,

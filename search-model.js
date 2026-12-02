@@ -1,4 +1,5 @@
 import {SERVICE_CATALOGS} from './service-catalog.js';
+import {matchesInventoryFacts} from './inventory-query.js';
 import {CARS,CITIES,ALL_DEMO_CARS,searchMatches} from './model.js';
 import {correctSearchText,phraseScore,tokenScore} from './fuzzy-search.js';
 import {resolveVehicleModel,resolveVehicleMake,sameVehicleModel,vehicleWords,SEARCH_MAKES} from './vehicle-models.js';
@@ -33,15 +34,27 @@ export function isComplexSearch(value){
 export const FAMILY_LABELS={buy:'Buy car',sell:'Sell car',loans:'Loans24',ownership:'Vehicle ownership',insurance:'Insurance',checks:'Car checks'};
 export const PROMPTS=['SUV cars under ₹12 lakh','Car for my parents','Automatic cars in Gurugram','Car for daily office commute'];
 const clean=s=>s.toLowerCase().replace(/₹/g,' ').replace(/[^a-z0-9\s.-]/g,' ').replace(/\s+/g,' ').trim();
-const searchVocabulary=new Set(clean([
- ...ALL_DEMO_CARS.map(car=>car.model),...SEARCH_MAKES,
+const searchCities=()=>[...new Set([...CITIES,...ALL_DEMO_CARS.map(car=>car.city).filter(Boolean)])];
+const baseVocabulary=clean([
+ ...SEARCH_MAKES,
  ...SEARCH_SERVICES.map(service=>service.label+' '+service.aliases),
- 'automatic manual petrol diesel electric hatchback sedan suv muv',
-].join(' ')).split(' '));
-const protectedWords=new Set(clean('one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty point show me find want need a an the my please buy used second hand car cars for in under below up to between and lakh lakhs lac lacs auto parents family daily office commute budget rupees with of blue red white black silver grey gray safe safest safety rating ratings maintenance mileage '+CITIES.join(' ')+' gurgaon').split(' '));
-const correctedQuery=query=>correctSearchText(query,searchVocabulary,protectedWords);
-export const openFilters=(city='Gurugram')=>({city,min:0,max:50,body:'Any',make:'Any',model:'Any',fuel:'Any',transmission:'Any'});
+ 'automatic manual petrol diesel electric hybrid cng hatchback sedan suv muv sunroof bluetooth cruise control seats seater people owner parking sensors camera',
+].join(' ')).split(' ');
+let searchVocabulary=new Set(baseVocabulary);
+let indexedCars=0;
+const protectedWords=new Set(clean('one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty point show me find want need a an the my please buy used second hand car cars for in under below up to between and lakh lakhs lac lacs auto parents family daily office commute budget rupees with of sunroof bluetooth cruise control seats seat seater people owner single first parking sensors reverse camera hybrid cng blue red white black silver grey gray safe safest safety rating ratings maintenance mileage '+CITIES.join(' ')+' gurgaon').split(' '));
+function correctedQuery(query){
+ if(indexedCars!==ALL_DEMO_CARS.length){
+  const cityWords=clean(searchCities().join(' ')).split(' ');
+  searchVocabulary=new Set([...baseVocabulary,...cityWords,...clean(ALL_DEMO_CARS.map(car=>car.model).join(' ')).split(' ')]);
+  cityWords.forEach(word=>protectedWords.add(word));
+  indexedCars=ALL_DEMO_CARS.length;
+ }
+ return correctSearchText(query,searchVocabulary,protectedWords);
+}
+export const openFilters=(city='Gurugram')=>({city,min:0,max:Number.MAX_SAFE_INTEGER,body:'Any',make:'Any',model:'Any',fuel:'Any',transmission:'Any'});
 export function interpretQuery(query,city='Gurugram'){
+ const cities=searchCities();
  const numbers={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50};
  const corrected=correctedQuery(query);
  const spoken=corrected.text.replace(/\b(twenty|thirty|forty|fifty)[ -](one|two|three|four|five|six|seven|eight|nine)\b/gi,(_,tens,ones)=>String(numbers[tens.toLowerCase()]+numbers[ones.toLowerCase()]));
@@ -51,15 +64,20 @@ export function interpretQuery(query,city='Gurugram'){
  const range=q.match(/(?:between\s*)?(\d+(?:\.\d+)?)\s*(?:-|and|to)\s*(\d+(?:\.\d+)?)\s*(?:lakh|lac)/);
  if(max){filters.max=+max[1];explicit.push('max');}
  if(range){filters.min=Math.min(+range[1],+range[2]);filters.max=Math.max(+range[1],+range[2]);explicit.push('min','max');}
- for(const [pattern,key,value] of [[/\bsuvs?\b/,'body','SUV'],[/\bhatchbacks?\b/,'body','Hatchback'],[/\bsedans?\b/,'body','Sedan'],[/\bmuvs?\b/,'body','MUV'],[/\bautomatic\b|\bamt\b/,'transmission','Automatic'],[/\bmanual\b/,'transmission','Manual'],[/\bpetrol\b/,'fuel','Petrol'],[/\bdiesel\b/,'fuel','Diesel'],[/\belectric\b|\bev\b/,'fuel','Electric'],[/\bcng\b/,'fuel','CNG']])if(pattern.test(q)){filters[key]=value;explicit.push(key);}
+ for(const [pattern,key,value] of [[/\bsuvs?\b/,'body','SUV'],[/\bhatchbacks?\b/,'body','Hatchback'],[/\bsedans?\b/,'body','Sedan'],[/\bmuvs?\b/,'body','MUV'],[/\bautomatic\b|\bamt\b/,'transmission','Automatic'],[/\bmanual\b/,'transmission','Manual'],[/\bpetrol\b/,'fuel','Petrol'],[/\bdiesel\b/,'fuel','Diesel'],[/\belectric\b|\bev\b/,'fuel','Electric'],[/\bcng\b/,'fuel','CNG'],[/\bhybrid\b/,'fuel','Hybrid']])if(pattern.test(q)){filters[key]=value;explicit.push(key);}
+ const seats=q.match(/\b([2-9])[ -]*(?:seats?|seaters?|people|persons?|passengers?)\b/);if(seats){filters.seats=Number(seats[1]);explicit.push('seats');}
+ const requiredFeatures=[[/\bsunroof\b/,'sunroof'],[/\b(?:reverse|rear view|rear parking) camera\b/,'reverseCamera'],[/\bparking sensors?\b/,'parkingSensors'],[/\bbluetooth\b/,'bluetooth'],[/\bcruise control\b/,'cruiseControl']].filter(([pattern])=>pattern.test(q)).map(([,key])=>key);
+ if(requiredFeatures.length){filters.requiredFeatures=requiredFeatures;explicit.push('requiredFeatures');}
+ if(/\b(?:single|first|1st) owner\b/.test(q)){filters.ownerCount=1;explicit.push('ownerCount');}
+ const distance=q.match(/(?:under|below|less than|up to)\s*(\d+(?:\.\d+)?)\s*(k)?\s*(?:km|kilomet(?:er|re)s?)/);if(distance){filters.maxKm=Number(distance[1])*(distance[2]?1000:1);explicit.push('maxKm');if(!/\b(?:lakh|lac|budget)\b/.test(q)){filters.max=Number.MAX_SAFE_INTEGER;const index=explicit.indexOf('max');if(index>=0)explicit.splice(index,1);}}
  const correction=corrected.corrections.length?corrected.corrections.map(word=>word[0].toUpperCase()+word.slice(1)).join(' '):null;
  const car=resolveVehicleModel(q,ALL_DEMO_CARS),make=resolveVehicleMake(q);
  if(car){filters.model=car.model;explicit.push('model');}
  if(make){filters.make=make;explicit.push('make');}
- if(make&&!car){const ignored=new Set(('show me find want need a an the my please buy used second hand car cars for in under below up to between and lakh lakhs lac lacs automatic manual petrol diesel cng electric suv hatchback sedan muv parents family daily office commute budget rupees with of '+CITIES.join(' ')+' gurgaon').toLowerCase().split(' '));const brand=new Set(vehicleWords(make).split(' ')),unknown=vehicleWords(q).split(' ').filter(word=>!brand.has(word)&&!ignored.has(word)&&!/^\d+(?:\.\d+)?$/.test(word));if(unknown.length){filters.model=make+' '+unknown.join(' ');explicit.push('model');}}
+ if(make&&!car){const ignored=new Set(('show me find want need a an the my please buy used second hand car cars for in under below up to between and lakh lakhs lac lacs automatic manual petrol diesel cng electric suv hatchback sedan muv parents family daily office commute budget rupees with of sunroof bluetooth cruise control seats seat seater people owner single first parking sensors reverse camera hybrid cng '+cities.join(' ')+' gurgaon').toLowerCase().split(' '));const brand=new Set(vehicleWords(make).split(' ')),unknown=vehicleWords(q).split(' ').filter(word=>!brand.has(word)&&!ignored.has(word)&&!/^\d+(?:\.\d+)?$/.test(word));if(unknown.length){filters.model=make+' '+unknown.join(' ');explicit.push('model');}}
  const absentModels=[[/\bseltos\b/,'Kia Seltos'],[/\bsierra\b/,'Tata Sierra.EV'],[/\bverna\b/,'Hyundai Verna'],[/\be[ -]?vitara\b/,'Maruti Suzuki e-Vitara'],[/\bbe[ -]?6\b/,'Mahindra BE 6'],[/\bcurvv\b/,'Tata Curvv']];
  const absentModel=absentModels.find(([pattern])=>pattern.test(q));if(absentModel&&!car){filters.model=absentModel[1];explicit.push('model');}
- const queryCity=CITIES.find(c=>q.includes(c.toLowerCase()))||(q.includes('gurgaon')?'Gurugram':null);
+ const queryCity=cities.find(c=>q.includes(c.toLowerCase()))||(q.includes('gurgaon')?'Gurugram':null);
  if(queryCity){filters.city=queryCity;explicit.push('city');}
  const parents=/\bparents?\b|\bfamily\b/.test(q),commute=/\bcommute\b|\boffice\b|\bdaily\b/.test(q);
  const unsupported=[];
@@ -78,7 +96,7 @@ export function serviceMatches(query){
 export function buySuggestions(query){
  const parsed=interpretQuery(query),q=clean(correctedQuery(query).text);
  if(!q||parsed.mode==='services'||parsed.unsupported.length)return [];
- const constraintWords=new Set(['car','cars','used','in','under','below','upto','up','to','less','than','between','and','lakh','lakhs','lac','lacs','l',...CITIES.flatMap(c=>clean(c).split(' ')),'gurgaon']);
+ const constraintWords=new Set(['car','cars','used','in','under','below','upto','up','to','less','than','between','and','lakh','lakhs','lac','lacs','l',...searchCities().flatMap(c=>clean(c).split(' ')),'gurgaon']);
  const tokens=q.split(' ').filter(t=>!constraintWords.has(t)&&!/^\d+(?:\.\d+)?$/.test(t)&&t!=='-');
  if(!tokens.length)return [];
  const suffix=[parsed.filters.year?String(parsed.filters.year):null,parsed.explicit.includes('body')?parsed.filters.body:null,parsed.explicit.includes('min')?`between ₹${parsed.filters.min} and ₹${parsed.filters.max} lakh`:parsed.explicit.includes('max')?`under ₹${parsed.filters.max} lakh`:null,parsed.explicit.includes('city')?`in ${parsed.filters.city}`:null].filter(Boolean).join(' ');
@@ -89,7 +107,7 @@ export function buySuggestions(query){
   return [...new Set(variants)].map(variant=>[model,variant,suffix].filter(Boolean).join(' '));
  }).map(label=>({label,score:phraseScore(tokens,clean(label).split(' '))})).filter(item=>item.score>0).sort((a,b)=>b.score-a.score).slice(0,8).map(item=>item.label);
 }
-export function matchingCars(f,cars){if(!cars)return searchMatches({...f,budget:`search:${f.min}:${f.max}`,clpFilters:f.year?{year:{min:f.year,max:f.year}}:{}});return cars.filter(c=>c.price>=f.min&&c.price<=f.max&&(!f.city||!c.city||c.city===f.city)&&(!f.year||c.year===Number(f.year))&&['body','make','model','fuel','transmission'].every(k=>!f[k]||f[k]==='Any'||(Array.isArray(f[k])?(!f[k].length||f[k].includes(c[k])):k==='model'?sameVehicleModel(c[k],f[k]):c[k]===f[k])));}
+export function matchingCars(f,cars){if(!cars)return searchMatches({...f,budget:`search:${f.min}:${f.max}`,clpFilters:f.year?{year:{min:f.year,max:f.year}}:{}});return cars.filter(c=>matchesInventoryFacts(c,f)&&c.price>=f.min&&c.price<=f.max&&(!f.city||!c.city||c.city===f.city)&&(!f.year||c.year===Number(f.year))&&['body','make','model','fuel','transmission'].every(k=>!f[k]||f[k]==='Any'||(Array.isArray(f[k])?(!f[k].length||f[k].includes(c[k])):k==='model'?sameVehicleModel(c[k],f[k]):c[k]===f[k])));}
 export function searchModelSuggestions(query){
  const parsed=interpretQuery(query),seen=new Set();
  const tokens=vehicleWords(correctedQuery(query).text).split(' ').filter(Boolean);

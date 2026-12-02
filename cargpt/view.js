@@ -1,4 +1,4 @@
-import {renderChatSlotPicker,renderDemoChallans} from '../ui/cargpt-services.js';
+import {renderChatSlotPicker,renderDemoChallans,renderSellEstimate} from '../ui/cargpt-services.js';
 import {getCardFamily} from '../car-card-settings.js';
 import {CARS} from './catalogue.js';
 import {JOURNEY_SERVICES} from './context.js';
@@ -99,6 +99,7 @@ export function mountCarGPT(root,{session,bridge}) {
    else if(message.kind==='comparison'&&message.comparison){content=`${identity()}<p class="cargpt-response small">Here’s how these two listings compare.</p><div data-c3-comparison="${e(message.id)}"></div>`;}
    else if(message.kind==='comparison-picker'){content=`${identity()}<p class="cargpt-response">${stream(message.text,paintState)}</p><div data-c3-comparison-picker="${e(message.id)}"></div>`;}
    else if(message.kind==='detail'&&message.car){content=`${identity()}<p class="cargpt-response small">${stream(message.text,paintState)}</p>${detail({...s,selectedCar:message.car}).replace(identity(),'')}`;}
+   else if(message.kind==='sell-estimate'&&message.sellPreview){content=identity()+renderSellEstimate(message.sellPreview);}
    else if(message.kind==='challans'&&message.challans){content=`${identity()}<p class="cargpt-response">${stream(message.text,paintState)}</p>${renderDemoChallans(message.challans)}`;}
    else if(message.kind==='booking-prompt'&&(message.car||message.vehicle)){if(s.provider==='gemini-live'&&!message.liveResponse)return ''; content=`${identity()}<p class="cargpt-response small">${stream(message.text,paintState)}</p>`;}
    else if(message.kind==='gallery'&&message.car){const key='gallery-'+message.id;content=`${identity()}<p class="cargpt-response small">${stream(message.text,paintState)}</p>${galleryMarkup(message.car,galleryStates.get(key),key)}`;}
@@ -108,7 +109,7 @@ export function mountCarGPT(root,{session,bridge}) {
   }).join('');
  }
  function journeyOptions(question){
-  return `<div class="cargpt-journey-options" role="group" aria-label="${e(question.text||'Next steps')}">${question.options.map(option=>button(e(option.label),question.key==='continue'?'journey-continue':question.key==='loan'?'loan-type':question.key==='registration'?'manual-vehicle':question.key.startsWith('vehicle-')?'vehicle-answer':'preference',`data-field="${e(question.key)}" data-value="${e(option.value)}"`)).join('')}</div>`;
+  return `<div class="cargpt-journey-options" role="group" aria-label="${e(question.text||'Next steps')}">${question.options.map(option=>button(e(option.label),option.value==='edit-vehicle'?'manual-vehicle':question.key==='continue'?'journey-continue':question.key==='loan'?'loan-type':question.key==='registration'?'manual-vehicle':question.key.startsWith('vehicle-')?'vehicle-answer':'preference',`data-field="${e(question.key)}" data-value="${e(option.value)}"`)).join('')}</div>`;
  }
  function markup(s){
 

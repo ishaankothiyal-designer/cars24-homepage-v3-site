@@ -1,0 +1,24 @@
+{
+  "source": "https://www.figma.com/design/ex8Wtgm55hYzIKSa4F4Cw9/Visual-lab?node-id=1484-13543",
+  "node": "1484:13543",
+  "assets": {
+    "hatchback.png": {
+      "node": "I1484:13549;1466:13294",
+      "imageHash": "db5eb1c93624a58110dc90cdded6e99e90d09ad7",
+      "kind": "original image fill; source PNG in the design context was empty, original fill retrieved instead"
+    },
+    "ribbon.svg": {
+      "node": "1484:13547",
+      "kind": "original SVG",
+      "width": 148,
+      "height": 24
+    }
+  },
+  "layout": {
+    "cardWidth": 166,
+    "cardHeight": 184,
+    "titleSize": 16,
+    "emiSize": 11,
+    "imagePolicy": "Unmodified source images, transparent bounds normalized in CSS to the reference visible width (85px)"
+  }
+}

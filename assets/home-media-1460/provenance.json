@@ -1,0 +1,452 @@
+{
+  "source": "https://www.figma.com/design/ex8Wtgm55hYzIKSa4F4Cw9/Visual-lab?node-id=1460-37763",
+  "retrieved": "2026-12-02",
+  "assets": [
+    {
+      "name": "buy-under-7",
+      "file": "buy-under-7.png",
+      "node": "1460:36952",
+      "kind": "original",
+      "supersededBy": "Visual Lab 1520:28811; ../all-home-buy-1520/provenance.json"
+    },
+    {
+      "name": "buy-7-15",
+      "file": "buy-7-15.png",
+      "node": "1460:36954",
+      "kind": "original",
+      "supersededBy": "Visual Lab 1520:28811; ../all-home-buy-1520/provenance.json"
+    },
+    {
+      "name": "buy-over-15",
+      "file": "buy-over-15.png",
+      "node": "1460:36956",
+      "kind": "original",
+      "supersededBy": "Visual Lab 1520:28811; ../all-home-buy-1520/provenance.json"
+    },
+    {
+      "name": "car-loan",
+      "file": "car-loan.png",
+      "node": "1460:36994",
+      "kind": "original"
+    },
+    {
+      "name": "personal-loan",
+      "file": "personal-loan.png",
+      "node": "1460:36811",
+      "kind": "original"
+    },
+    {
+      "name": "gold-loan",
+      "file": "gold-loan.png",
+      "node": "1460:36816",
+      "kind": "original"
+    },
+    {
+      "name": "used-car-check",
+      "file": "used-car-check.png",
+      "node": "1460:36833",
+      "kind": "original"
+    },
+    {
+      "name": "car-history",
+      "file": "car-history.png",
+      "node": "1460:36845",
+      "kind": "original"
+    },
+    {
+      "name": "fastag",
+      "file": "fastag.png",
+      "node": "1460:37034",
+      "kind": "original"
+    },
+    {
+      "name": "insurance",
+      "file": "insurance.png",
+      "node": "1460:37072",
+      "kind": "original"
+    },
+    {
+      "name": "challan",
+      "file": "challan.png",
+      "node": "1460:37039",
+      "kind": "original"
+    },
+    {
+      "name": "roadside",
+      "file": "roadside.png",
+      "node": "1460:37005",
+      "kind": "original"
+    },
+    {
+      "name": "warranty",
+      "file": "warranty.png",
+      "node": "1460:37010",
+      "kind": "original"
+    },
+    {
+      "name": "campaign",
+      "file": "campaign.png",
+      "node": "1460:37167",
+      "kind": "original"
+    },
+    {
+      "name": "warranty-logo",
+      "file": "warranty-logo.svg",
+      "node": "1460:37134",
+      "kind": "original"
+    },
+    {
+      "name": "showroom-base",
+      "file": "showroom-base.png",
+      "node": "1460:37247",
+      "kind": "original",
+      "supersededBy": "Current circular-logo photography; ../showrooms-current/provenance.json"
+    },
+    {
+      "name": "showroom-piyush",
+      "file": "showroom-piyush.png",
+      "node": "1460:37247",
+      "kind": "original",
+      "supersededBy": "Current circular-logo photography; ../showrooms-current/provenance.json"
+    },
+    {
+      "name": "showroom-south-point",
+      "file": "showroom-south-point.png",
+      "node": "1460:37271",
+      "kind": "original",
+      "supersededBy": "Current circular-logo photography; ../showrooms-current/provenance.json"
+    },
+    {
+      "name": "showroom-dot",
+      "file": "showroom-dot.svg",
+      "node": "1460:37267",
+      "kind": "original"
+    },
+    {
+      "name": "footer-sky",
+      "file": "footer-sky.png",
+      "node": "I1460:37523;7176:7974",
+      "kind": "original"
+    },
+    {
+      "name": "footer-butterfly",
+      "file": "footer-butterfly.png",
+      "node": "I1460:37523;7176:7982",
+      "kind": "original"
+    },
+    {
+      "name": "footer-car",
+      "file": "footer-car.png",
+      "node": "I1460:37523;7176:7983",
+      "kind": "original"
+    },
+    {
+      "name": "trust-top",
+      "file": "trust-top.png",
+      "node": "1460:37485",
+      "kind": "original"
+    },
+    {
+      "name": "trust-bottom",
+      "file": "trust-bottom.png",
+      "node": "1460:37522",
+      "kind": "original"
+    },
+    {
+      "name": "trust-rays",
+      "file": "trust-rays.svg",
+      "node": "1460:37486",
+      "kind": "original"
+    },
+    {
+      "name": "trust-panel",
+      "file": "trust-panel.svg",
+      "node": "1460:37487",
+      "kind": "original"
+    },
+    {
+      "name": "trust-left",
+      "file": "trust-left.svg",
+      "node": "1460:37494",
+      "kind": "original"
+    },
+    {
+      "name": "trust-star",
+      "file": "trust-star.svg",
+      "node": "1460:37498",
+      "kind": "original"
+    },
+    {
+      "name": "trust-half-star",
+      "file": "trust-half-star.svg",
+      "node": "1460:37502",
+      "kind": "original"
+    },
+    {
+      "name": "trust-right",
+      "file": "trust-right.svg",
+      "node": "1460:37507",
+      "kind": "original"
+    },
+    {
+      "name": "trust-line",
+      "file": "trust-line.svg",
+      "node": "1460:37514",
+      "kind": "original"
+    },
+    {
+      "name": "sell-car",
+      "file": "sell-car.png",
+      "node": "1460:36970",
+      "kind": "Figma composite export"
+    },
+    {
+      "name": "car-valuation",
+      "file": "car-valuation.png",
+      "node": "1460:36982",
+      "kind": "Figma composite export"
+    },
+    {
+      "name": "scrap-car",
+      "file": "scrap-car.png",
+      "node": "1460:36989",
+      "kind": "Figma composite export"
+    },
+    {
+      "name": "new-car-check",
+      "file": "new-car-check.png",
+      "node": "1460:36838",
+      "kind": "Figma composite export"
+    },
+    {
+      "file": "offer-layer-ChatGptImageAug122026043509Pm2.png",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-ChatGptImageAug72026074922Pm1.svg",
+      "node": "1460:37295",
+      "kind": "CSS mask"
+    },
+    {
+      "file": "offer-layer-ChatGptImageAug72026074922Pm2.png",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Ellipse10803.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Group.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Group1.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Group2.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Group2147231400.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Group2147231558.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Group2147231563.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Group2147231613.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Group3.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Group4.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Group5.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Group6.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Group7.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Image84140627.png",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Image84140628.png",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Rectangle.png",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Rectangle1.png",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Rectangle2.png",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Rectangle3.png",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Rectangle4.png",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Union.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Union1.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Vector.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Vector1.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Vector10.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Vector11.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Vector12.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Vector13.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Vector14.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Vector15.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Vector16.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Vector17.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Vector18.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Vector19.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Vector2.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Vector21.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Vector3.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Vector4.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Vector5.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Vector6.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Vector7.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Vector8.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    },
+    {
+      "file": "offer-layer-Vector9.svg",
+      "node": "1460:37295",
+      "kind": "original offer layer"
+    }
+  ]
+}

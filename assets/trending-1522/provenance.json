@@ -1,0 +1,31 @@
+{
+  "source": "https://www.figma.com/design/ex8Wtgm55hYzIKSa4F4Cw9/Visual-lab?node-id=1522-28893",
+  "retrieved": "2026-12-02",
+  "assets": [
+    {
+      "file": "sierra-car.png",
+      "node": "1522:28900",
+      "sha256": "27109f503d2bf9ea15a5c2037d86132e64f101e05190ac993f78ca48e8c756f9"
+    },
+    {
+      "file": "sierra-background.png",
+      "node": "1522:28901",
+      "sha256": "ffd12de47c62b494674f0aa12e60ccd459020c0727ff5d2930131a8e93e71933"
+    },
+    {
+      "file": "e-vitara.png",
+      "node": "I1522:28907;156:3539;1522:28915",
+      "sha256": "fe0a134f0443fafa23e0121a8c6ab7312de806e2372aef4cfb0ed62bbf66b4b9"
+    },
+    {
+      "file": "be-6.png",
+      "node": "I1522:28908;156:3539;1522:28919",
+      "sha256": "0148a7d2d98a5c9ce9c59c3e71cafa5d50632136d71350b39d39cc9f871fcc96"
+    },
+    {
+      "file": "curvv.png",
+      "node": "I1522:28909;156:3539;1522:28924",
+      "sha256": "2bc3e1510ebd0dedc115f9fd5aa05eb350937d933d7def7829f2787b33e63eda"
+    }
+  ]
+}

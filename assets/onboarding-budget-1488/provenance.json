@@ -1,0 +1,42 @@
+{
+  "source": "https://www.figma.com/design/ex8Wtgm55hYzIKSa4F4Cw9/Visual-lab?node-id=1488-27895",
+  "node": "1488:27895",
+  "assets": {
+    "hatchback.png": {
+      "node": "I1488:27905;1466:13294",
+      "imageHash": "db5eb1c93624a58110dc90cdded6e99e90d09ad7",
+      "kind": "Unmodified original image fill; exact existing source reused because context download was an empty32px placeholder"
+    },
+    "suv.png": {
+      "nodes": [
+        "I1488:27960;1466:13296",
+        "I1488:27963;1466:13296"
+      ],
+      "kind": "Original supplied context PNG"
+    },
+    "sedan.png": {
+      "node": "1488:27967",
+      "kind": "Original supplied context PNG"
+    },
+    "ribbon.svg": {
+      "nodes": [
+        "1488:27903",
+        "1488:27935",
+        "1488:27945",
+        "1488:27955"
+      ],
+      "width": 148,
+      "height": 24,
+      "kind": "Original supplied SVG"
+    }
+  },
+  "layout": {
+    "panelWidth": 375,
+    "cardWidth": 166,
+    "cardHeight": 161,
+    "columnGap": 12,
+    "rowGap": 12,
+    "flexibleHeight": 46,
+    "imagePolicy": "Exact supplied child bounds; responsive left offsets preserve right gutters on narrower phones. Original PNGs remain unchanged."
+  }
+}

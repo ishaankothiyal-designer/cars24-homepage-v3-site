@@ -43,3 +43,42 @@ export const HOME_PRICE_BANDS=[
  {value:'over-15',id:'home-price:over-15',label:'₹15 lakh+',min:15,max:Infinity,maxExclusive:false},
 ];
 export const homePriceBand=value=>HOME_PRICE_BANDS.find(band=>band.id===value||band.value===value||band.label===value);
+
+// Buyer preferences (USER-BUYER-PREFERENCES-2026-12-02). Budget is required and single-select; the
+// optional sections follow the requested order. Kilometres is an optional single upper limit;
+// the other optional sections are multi-select. Option values match the car
+// dataset (`make: 'Maruti Suzuki'`); labels are what buyers see. Budget ids reuse BUDGETS.
+export const PREFERENCE_BUDGETS=Object.freeze([['under-5','Under ₹5 lakh'],['5-8','₹5–8 lakh'],['8-12','₹8–12 lakh'],['over-12','Over ₹12 lakh']]);
+export const PREFERENCE_SECTIONS=Object.freeze([
+ {key:'body',title:'Body type',label:'Body types',options:[['Hatchback','Hatchback'],['SUV','SUV'],['Sedan','Sedan']]},
+ {key:'fuel',title:'Fuel type',label:'Fuel types',options:[['Petrol','Petrol'],['Diesel','Diesel'],['CNG','CNG'],['Electric','Electric']]},
+ {key:'km',title:'Kilometres driven',label:'Kilometres driven',options:[['10000','Under 10K'],['20000','Under 20K'],['30000','Under 30K'],['50000','Under 50K']]},
+ {key:'transmission',title:'Transmission',label:'Transmission',options:[['Manual','Manual'],['Automatic','Automatic']]},
+ {key:'make',title:'Preferred brands',label:'Car brands',options:[['Maruti Suzuki','Maruti'],['Hyundai','Hyundai'],['Honda','Honda'],['Mahindra','Mahindra'],['Renault','Renault'],['Tata','Tata'],['Kia','Kia'],['Toyota','Toyota'],['Audi','Audi'],['Datsun','Datsun'],['Ford','Ford'],['Jeep','Jeep'],['Lexus','Lexus'],['MG','MG'],['Mercedes Benz','Mercedes'],['Nissan','Nissan'],['Skoda','Skoda'],['Vinfast','Vinfast'],['Volkswagen','Volkswagen']]}
+]);
+/** Optional distance cap, expressed as an inclusive integer-kilometre range for listing editors. */
+export function preferenceKmRange(value){
+ const limit=preferenceValues(value).find(v=>['10000','20000','30000','50000'].includes(v));
+ return limit?{min:0,max:Number(limit)-1}:null;
+}
+export const preferenceKmLabel=value=>{const range=preferenceKmRange(value);return range?`Under ${(range.max+1)/1000}K km`:'';};
+export const isPreferenceBudget=value=>value==='any'||PREFERENCE_BUDGETS.some(([id])=>id===value);
+/** Any single value or array, without the legacy 'Any' sentinel. */
+export const preferenceValues=value=>[...new Set((Array.isArray(value)?value:[value]).filter(v=>v&&v!=='Any'&&v!=='any'))];
+export function togglePreference(value,option){const selected=preferenceValues(value);return selected.includes(option)?selected.filter(v=>v!==option):[...selected,option];}
+/** The picks the preferences screen can show: values outside its options are dropped, so nothing filters invisibly. */
+export function preferencePicks(source={}){
+ const picks={budget:isPreferenceBudget(source?.budget)?source.budget:null};
+ for(const {key,options} of PREFERENCE_SECTIONS){const allowed=options.map(([value])=>value);picks[key]=[...new Set(preferenceValues(source?.[key]).map(v=>key==='make'&&/^maruti$/i.test(v)?'Maruti Suzuki':v))].filter(v=>allowed.includes(v));}
+ if(picks.km.length>1)picks.km=picks.km.slice(0,1);
+ return picks;
+}
+/** Saved form: empty optional sections keep 'Any' (no filter); other hidden listing filters are cleared. */
+export function preferenceProfile(source={}){
+ const picks=preferencePicks(source);
+ return {...source,intent:'buy',model:'Any',seats:'Any',budget:picks.budget,...Object.fromEntries(PREFERENCE_SECTIONS.map(({key})=>[key,picks[key].length?picks[key]:'Any']))};
+}
+// The location picker offers "New Delhi" and older copy uses "Gurgaon"; the dataset says Delhi / Gurugram.
+const CITY_ALIASES={newdelhi:'delhi',gurgaon:'gurugram',bangalore:'bengaluru',bombay:'mumbai'};
+export const cityKey=value=>{const key=String(value??'').toLowerCase().replace(/[^a-z0-9]/g,'');return CITY_ALIASES[key]||key;};
+export const sameCity=(a,b)=>cityKey(a)===cityKey(b);

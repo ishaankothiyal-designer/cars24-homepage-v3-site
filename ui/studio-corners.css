@@ -1,0 +1,17 @@
+.studio[data-console-version],
+[data-console-versions] {
+  --console-corner-smoothing: .6;
+}
+
+@supports (corner-shape: superellipse(1.6)) {
+  .studio[data-console-version] > [data-console-panel],
+  .studio.console-shell :is(.console-nav-row, .console-reset, .console-select-field > select),
+  .studio:is(.console-shell, [data-console-device="android"]) .device,
+  .studio:is(.console-shell, [data-console-device="android"]) .device > .screen,
+  .studio[data-console-version] :is(.console-mobile-drawer, .console-mobile-drawer .console-version-row),
+  .studio[data-console-version]:not([data-console-docked]) .console-assistive:not([data-console-docked]),
+  [data-console-versions] :is(.console-version-menu, .console-version-row) {
+    /* Interpolate between native round (1) and squircle (2) without changing the corner radius. */
+    corner-shape: superellipse(calc(1 + var(--console-corner-smoothing)));
+  }
+}

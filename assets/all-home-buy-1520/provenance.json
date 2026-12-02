@@ -1,0 +1,37 @@
+{
+  "source": "https://www.figma.com/design/ex8Wtgm55hYzIKSa4F4Cw9/Visual-lab?node-id=1520-28811",
+  "retrieved": "2026-12-02",
+  "canvas": {
+    "width": 375,
+    "sectionWidth": 343,
+    "headingHeight": 68,
+    "mediaWidth": 98.3333,
+    "mediaHeight": 73.4465
+  },
+  "assets": [
+    {
+      "file": "budget-under-7.png",
+      "node": "I1520:28854;1051:44769;1520:28861",
+      "kind": "original image",
+      "sha256": "63972e39074b65b15d16f77e5403157a068a7052683e4c3e69e9bd8393b8faa3"
+    },
+    {
+      "file": "budget-7-15.png",
+      "node": "I1520:28855;1051:44769;1520:28864",
+      "kind": "original image",
+      "sha256": "a3155b81bcff5d89ccb8c86c8f02a6ed11e2e3def07c31fab487d65523a5c239"
+    },
+    {
+      "file": "budget-over-15.png",
+      "node": "I1520:28856;1051:44769;1520:28867",
+      "kind": "original image",
+      "sha256": "778f46723c8872d668fd1c71667f2862efc0d1ca7de7e9db9fa0084a116bd15a"
+    },
+    {
+      "file": "vehicle-stage.svg",
+      "node": "I1520:28854;1051:44769;1520:28860",
+      "kind": "original SVG",
+      "sha256": "c7b35865988b88d824e62ff26aa8aa3ecdf2058f161df274f4be919fae37c6cf"
+    }
+  ]
+}

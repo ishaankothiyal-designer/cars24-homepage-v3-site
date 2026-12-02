@@ -1,4 +1,8 @@
 const e=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Keep the source summary visible even when Live streams a shorter spoken reply.
+export function renderSellEstimate(preview){
+ return `<section role="region" aria-label="Car details and indicative value"><p class="cargpt-response">${e(preview.text)}</p></section>`;
+}
 export function normalizeChatSlot(value=''){
  const text=String(value).toLowerCase().replace(/\./g,'').trim(),match=text.match(/^(\d{1,2})(?::([0-5]\d))?\s*(am|pm)?$/);if(!match)return '';
  let hour=+match[1];if(hour>23||hour<0)return '';let period=match[3]?.toUpperCase();if(period&&(!hour||hour>12))return '';if(!period){period=hour>=12?'PM':'AM';hour=hour%12||12;}

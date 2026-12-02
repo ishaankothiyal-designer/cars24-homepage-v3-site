@@ -1,4 +1,33 @@
 const railPositions=new WeakMap();
+const tabEasing='cubic-bezier(.22,1,.36,1)';
+
+function mountRailDrag(rail){
+ let drag=null,suppressClick=false;
+ const start=event=>{
+  if(event.pointerType!=='mouse'||event.button!==0)return;
+  suppressClick=false;
+  drag={id:event.pointerId,x:event.clientX,y:event.clientY,left:rail.scrollLeft};
+ };
+ const move=event=>{
+  if(drag?.id!==event.pointerId)return;
+  const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
+  if(!drag.active){
+   if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>6){drag=null;return;}
+   if(Math.abs(dx)<6)return;
+   drag.active=true;suppressClick=true;
+   rail.setPointerCapture(event.pointerId);
+  }
+  event.preventDefault();
+  rail.scrollTo({left:drag.left-dx*rail.offsetWidth/rail.getBoundingClientRect().width,behavior:'instant'});
+ };
+ const end=()=>{drag=null;};
+ const click=event=>{if(suppressClick&&event.detail){event.preventDefault();event.stopPropagation();suppressClick=false;}};
+ const dragstart=event=>event.preventDefault();
+ const listeners={pointerdown:start,pointermove:move,pointerleave:event=>{if(!drag?.active)end(event);},pointerup:end,pointercancel:end,lostpointercapture:end,click,dragstart};
+ for(const [name,handler] of Object.entries(listeners))rail.addEventListener(name,handler,true);
+ return()=>{for(const [name,handler] of Object.entries(listeners))rail.removeEventListener(name,handler,true);};
+}
+
 function mountTabRail(app){
  const rail=app.querySelector('.service-tabs'),active=rail?.querySelector('.nav-tab.active');
  if(!rail||!active)return()=>{};
@@ -10,13 +39,99 @@ function mountTabRail(app){
  rail.append(indicator);
  let animation;
  const settle=()=>{animation?.cancel();animation=null;};
- if(previous&&previous.indicator!==target&&!media.matches)animation=indicator.animate([{transform:`translateX(${previous.indicator}px)`},{transform:`translateX(${target}px)`}],{duration:240,easing:'cubic-bezier(.22,1,.36,1)'});
+ if(previous&&previous.indicator!==target&&!media.matches)animation=indicator.animate([{transform:`translateX(${previous.indicator}px)`},{transform:`translateX(${target}px)`}],{duration:240,easing:tabEasing});
  const inset=parseFloat(getComputedStyle(rail).paddingLeft)||0,left=rail.scrollLeft,right=left+rail.clientWidth;
- const next=target<left+inset?target-inset:target+active.offsetWidth>right-inset?target+active.offsetWidth-rail.clientWidth+inset:left;
- if(next!==left)rail.scrollTo({left:next,behavior:media.matches?'instant':'smooth'});
+ const following=active.nextElementSibling;
+ const pairEnd=following?.matches('.nav-tab')?following.offsetLeft+following.offsetWidth:target+active.offsetWidth;
+ const end=pairEnd-target<=rail.clientWidth-2*inset?pairEnd:target+active.offsetWidth;
+ const next=Math.min(target-inset,Math.max(left,end-rail.clientWidth+inset));
+ if(Math.abs(next-left)>1)rail.scrollTo({left:next,behavior:previous&&!media.matches?'smooth':'instant'});
  const reduced=()=>{if(media.matches){settle();rail.scrollTo({left:next,behavior:'instant'});}};
  media.addEventListener('change',reduced);
- return()=>{const transform=getComputedStyle(indicator).transform;railPositions.set(app,{left:rail.scrollLeft,indicator:transform==='none'?target:new DOMMatrixReadOnly(transform).m41});settle();media.removeEventListener('change',reduced);};
+ const disposeDrag=mountRailDrag(rail);
+ return()=>{const transform=getComputedStyle(indicator).transform;railPositions.set(app,{left:rail.scrollLeft,indicator:transform==='none'?target:new DOMMatrixReadOnly(transform).m41});settle();disposeDrag();media.removeEventListener('change',reduced);};
+}
+
+/** The page body moves inside the live service header and bottom navigation. */
+export function createServiceTabTransition(app){
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let active;
+ const cancel=()=>{
+  if(!active)return;
+  const {layer,animations}=active;
+  active=null;
+  for(const animation of animations)animation.cancel();
+  layer.remove();
+  delete app.dataset.serviceTabTransition;
+  motion.removeEventListener('change',reduce);
+ };
+ const reduce=()=>{if(motion.matches)cancel();};
+
+ const switchTab=(tab,navigate)=>{
+  cancel();
+  const rail=tab.closest('.service-tabs');
+  if(!rail||!app.contains(rail)||motion.matches)return navigate();
+  const tabs=[...rail.querySelectorAll('.nav-tab')],offset=tabs.indexOf(tab)-tabs.findIndex(node=>node.classList.contains('active'));
+  const scroll=rail.closest('.flow-home-view,.l1-scroll');
+  const content=scroll?.closest('.bottom-nav-content');
+  if(!offset||!content||typeof content.animate!=='function')return navigate();
+
+  const screen=app.closest('.screen');
+  const screenClass=screen.className,screenStyle=screen.style.cssText;
+  const host=scroll.parentElement,hostClass=host.className;
+  const old=app.getBoundingClientRect(),clipTop=rail.getBoundingClientRect().bottom;
+  const width=app.offsetWidth,height=app.offsetHeight,scale=old.width/width;
+  const positions=[scroll,...scroll.querySelectorAll('*')].flatMap(node=>node.scrollTop||node.scrollLeft?[[node,node.scrollTop,node.scrollLeft]]:[]);
+  const header=scroll.querySelector('.home-header360,.service-header');
+  const heights=header?[...header.children].filter(node=>!node.matches('.home-hero')).map(node=>[node,node.offsetHeight]):[];
+
+  const result=navigate();
+  const destination=app.querySelector('.service-tabs');
+  if(content.isConnected||destination?.querySelector('.nav-tab.active')?.dataset.value!==tab.dataset.value)return result;
+  const liveScroll=destination.closest('.flow-home-view,.l1-scroll');
+  if(!liveScroll)return result;
+  const next=app.getBoundingClientRect();
+  const body=[...liveScroll.children].filter(node=>!node.matches('.home-header360,.service-header'));
+  const banner=liveScroll.querySelector('.home-header360 > .home-hero');
+  if(banner)body.unshift(banner);
+
+  // Replace the retained controls with spacers so only the outgoing body is painted.
+  for(const [node,size] of heights){
+   const spacer=app.ownerDocument.createElement('div');
+   spacer.style.height=`${size}px`;
+   node.replaceWith(spacer);
+  }
+  host.className=hostClass;
+  for(const node of content.querySelectorAll('[id]'))node.removeAttribute('id');
+  const layer=app.ownerDocument.createElement('div'),scene=app.ownerDocument.createElement('div');
+  layer.className='service-tab-motion-outgoing';
+  layer.setAttribute('aria-hidden','true');
+  layer.inert=true;
+  layer.style.clipPath=`inset(${Math.max(0,(Math.max(clipTop,destination.getBoundingClientRect().bottom)-next.top)/scale)}px 0 0)`;
+  scene.className=`${screenClass} service-tab-motion-source`;
+  scene.style.cssText=screenStyle;
+  Object.assign(scene.style,{top:`${(old.top-next.top)/scale}px`,left:`${(old.left-next.left)/scale}px`,width:`${width}px`,height:`${height}px`});
+  scene.append(content);
+  layer.append(scene);
+  app.append(layer);
+  for(const [node,top,left] of positions)node.scrollTo({top,left,behavior:'instant'});
+  const distance=Math.sign(offset)*width;
+  const animate=(node,from,to,id)=>{
+   const animation=node.animate([{transform:`translateX(${from}px)`},{transform:`translateX(${to}px)`}],{duration:260,easing:tabEasing,fill:'both'});
+   animation.id=id;
+   return animation;
+  };
+  const animations=[animate(scene,0,-distance,'service-tab-exit'),...body.map(node=>animate(node,distance,0,'service-tab-enter'))];
+  const startTime=animations[0].startTime??document.timeline.currentTime;
+  for(const animation of animations)animation.startTime=startTime;
+  const record={layer,animations};
+  active=record;
+  app.dataset.serviceTabTransition=offset>0?'forward':'back';
+  motion.addEventListener('change',reduce);
+  Promise.allSettled(animations.map(animation=>animation.finished)).then(()=>{if(active===record)cancel();});
+  return result;
+ };
+ return {switchTab,cancel};
 }
 // Exit where the expanded 208px flow meets the compact 90px stack; keep 16px hysteresis.
 const exit=208-90;

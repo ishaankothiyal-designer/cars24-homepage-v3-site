@@ -1,12 +1,28 @@
 /* C3 palette from the supplied artifact; one shared gradient-only orb. */
 :root{--c3-pink-light:#f9edf9;--c3-pink:#d49af5;--c3-blue-light:#e1e0fc;--c3-blue:#7e82f5;--c3-violet-light:#eae4fa;--c3-violet:#8664ee;--c3-ease:cubic-bezier(.23,1,.32,1);--c3-ease-morph:cubic-bezier(.77,0,.175,1)}
-.cargpt-entry-wave{position:absolute;inset:0;z-index:100;overflow:hidden;pointer-events:auto;contain:strict}
-.cargpt-entry-wave i{position:absolute;display:block;border-radius:50%}
-.cargpt-colour-wave{background:linear-gradient(140deg,var(--c3-pink-light),var(--c3-pink) 24%,var(--c3-blue) 58%,var(--c3-violet) 85%,var(--c3-violet-light))}
-.cargpt-paper-wave{background:var(--bg-primary,#fff)}
-/* Staged entry is the requested occasional reveal, not a delay on conversation turns. */
-.cargpt-arriving .cargpt-header{animation:cargpt-content-in 250ms var(--c3-ease) 80ms both}
-.cargpt-arriving .cargpt-feed{animation:cargpt-content-in 250ms var(--c3-ease) 130ms both}
-.cargpt-arriving .cargpt-composer{animation:cargpt-content-in 250ms var(--c3-ease) 180ms both}
-@keyframes cargpt-content-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){.cargpt-arriving .cargpt-header,.cargpt-arriving .cargpt-feed,.cargpt-arriving .cargpt-composer{animation:none!important}}
+/* One surface, anchored to the launcher. Exact travel durations are declared centrally. */
+:root{--c3-open-duration:var(--prototype-cargpt-open-duration);--c3-close-duration:var(--prototype-cargpt-close-duration);--c3-resume-duration:var(--duration-150);--c3-close-ease:cubic-bezier(.32,.72,0,1)}
+html[data-cargpt-screen-transition]::view-transition{clip-path:var(--c3-screen-clip);pointer-events:none}
+html[data-cargpt-screen-transition]::view-transition-group(*),
+html[data-cargpt-screen-transition]::view-transition-image-pair(*),
+html[data-cargpt-screen-transition]::view-transition-old(*),
+html[data-cargpt-screen-transition]::view-transition-new(*){pointer-events:none}
+html[data-cargpt-screen-transition]::view-transition-group(c24-cargpt-screen),
+html[data-cargpt-screen-transition]::view-transition-old(c24-cargpt-screen),
+html[data-cargpt-screen-transition]::view-transition-new(c24-cargpt-screen){animation:none;mix-blend-mode:normal}
+html[data-cargpt-screen-transition]::view-transition-old(c24-cargpt-screen),
+html[data-cargpt-screen-transition]::view-transition-new(c24-cargpt-screen){width:100%;height:100%;transform-origin:50% 50%;backface-visibility:hidden}
+html[data-cargpt-screen-transition=enter]::view-transition-new(c24-cargpt-screen),
+html[data-cargpt-screen-transition=leave]::view-transition-old(c24-cargpt-screen){z-index:2}
+html[data-cargpt-screen-transition=enter]::view-transition-old(c24-cargpt-screen),
+html[data-cargpt-screen-transition=leave]::view-transition-new(c24-cargpt-screen){z-index:1}
+/* Keep the presentation shell's native chrome fixed while the app surface travels. */
+html[data-cargpt-screen-transition]::view-transition-group(c24-cargpt-status),
+html[data-cargpt-screen-transition]::view-transition-group(c24-cargpt-island){z-index:3;animation:none}
+html[data-cargpt-screen-transition]::view-transition-old(c24-cargpt-status),
+html[data-cargpt-screen-transition]::view-transition-new(c24-cargpt-status),
+html[data-cargpt-screen-transition]::view-transition-old(c24-cargpt-island),
+html[data-cargpt-screen-transition]::view-transition-new(c24-cargpt-island){animation:none;mix-blend-mode:normal}
+html[data-cargpt-screen-transition=enter]::view-transition-new(c24-cargpt-status),
+html[data-cargpt-screen-transition=leave]::view-transition-old(c24-cargpt-status),
+html[data-cargpt-screen-transition]::view-transition-old(c24-cargpt-island){display:none}

@@ -57,7 +57,7 @@ export function preferenceSummary(filters){
 export function buyQuestion(answered=[]){
  const key=BUY_FIELDS.find(field=>!answered.includes(field));
  const questions={
-  budget:['What budget would you like to stay within?',[['Under ₹5 lakh','0:5'],['₹5–8 lakh','5:8'],['₹8–12 lakh','8:12'],['Any budget','0:50']]],
+  budget:['What budget would you like to stay within?',[['Under ₹5 lakh','0:5'],['₹5–8 lakh','5:8'],['₹8–12 lakh','8:12'],['Any budget',`0:${Number.MAX_SAFE_INTEGER}`]]],
   body:['Which body type would you prefer?',[['Hatchback','Hatchback'],['Sedan','Sedan'],['SUV','SUV'],['Open to all','Any']]],
   transmission:['Would you prefer an automatic or a manual?',[['Automatic','Automatic'],['Manual','Manual'],['Open to both','Any']]],
   fuel:['Do you have a fuel preference?',[['Petrol','Petrol'],['Diesel','Diesel'],['CNG','CNG'],['Open to all','Any']]],

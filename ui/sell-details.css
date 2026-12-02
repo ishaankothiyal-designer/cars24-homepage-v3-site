@@ -1,0 +1,80 @@
+/* Screenshot geometry at 393 logical px, scaled into the existing 360px shell.
+   Reference-only values are scoped here; colours and typography use shared roles. */
+.sell-registration-entry .form-content>h2{font-size:24px;line-height:30px;margin-bottom:24px}
+.sell-registration-entry [data-action="lookup-sell"]{background:var(--brand);color:var(--surface);font-size:16px;line-height:24px}
+.sell-registration-entry [data-action="sell-manual"]{min-height:48px;font-size:14px;line-height:20px;font-weight:600}
+.sell-registration-entry .field{margin-top:0}
+.sell-registration-entry .reg-wrap{margin-top:0}
+.sell-details-view{background:var(--surface);color:var(--ink);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.sell-details-header{display:flex;align-items:center;gap:8px;flex:none;min-height:64px;padding:8px 12px}
+.sell-details-header h1{font-size:16px;line-height:24px;font-weight:600;margin:0}
+.sell-details-header .icon-btn{width:28px;height:36px;min-width:28px;padding:2px}
+.sell-detail-progress{display:flex;flex:none;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid var(--line);box-shadow:0 2px 4px #0f172b08;min-height:46px}
+.sell-detail-progress::-webkit-scrollbar,.sell-detail-chips::-webkit-scrollbar{display:none}
+.sell-detail-progress button{display:flex;align-items:center;gap:9px;border:0;border-bottom:2px solid transparent;background:none;white-space:nowrap;padding:8px 12px 12px;margin-bottom:-2px;color:var(--ink);font-size:14px;line-height:22px;cursor:pointer;flex:none}
+.sell-detail-progress button:disabled{color:var(--secondary);opacity:.7;cursor:default}
+.sell-detail-progress button[aria-current]{color:var(--brand);border-color:var(--brand);font-weight:600}
+.sell-step-number{display:inline-flex;align-items:center;justify-content:center;flex:0 0 16px;width:16px;height:16px;padding:0;border-radius:50%;font-size:10px;font-weight:500;line-height:16px;letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--surface);background:var(--ink)}
+.sell-step-number .ui-icon{width:10px;height:10px}
+.sell-detail-progress button:disabled .sell-step-number{background:var(--secondary)}
+.sell-detail-progress button[aria-current] .sell-step-number{background:var(--brand)}
+.sell-detail-chips{display:flex;gap:8px;padding:var(--spacing-16) var(--spacing-12);overflow-x:auto;scrollbar-width:none;flex:none}
+.sell-detail-chips button{flex:none;background:var(--bg-brand-subtler,#eeebff);border:0;border-radius:7px;padding:5px 7px;color:var(--brand);font-size:12px;line-height:15px;font-weight:500;white-space:nowrap;cursor:pointer}
+.sell-detail-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding-bottom:12px}
+.sell-detail-question{padding:24px 12px 12px}
+/* Chips own the equal 16px gap above and below; avoid adding the question’s top gap twice. */
+.sell-detail-chips+.sell-detail-scroll .sell-detail-question{padding-top:0}
+.sell-detail-question h2{font-size:18px;line-height:24px;font-weight:600;letter-spacing:0;margin:0 0 14px}
+.sell-detail-question h2:last-child{margin-bottom:0}
+.sell-detail-question h2:focus{outline:none}
+.sell-detail-search{height:48px;border:1px solid var(--color-slate-400,#94a3b8);border-radius:12px;display:flex;gap:12px;align-items:center;padding:0 14px}
+.sell-detail-search .ui-icon{color:var(--brand);width:22px;height:22px;flex:none}
+.sell-detail-search input{border:0;background:none;width:100%;min-width:0;outline:none;font:inherit;font-size:17px;color:var(--ink);padding:0;height:100%}
+.sell-detail-search:focus-within{outline:2px solid var(--brand);outline-offset:2px}
+.sell-detail-search input::placeholder{color:var(--secondary);opacity:1}
+.sell-detail-options{padding-top:0}
+.sell-detail-row{position:relative;display:flex;align-items:center;gap:10px;min-height:56px;padding:9px 12px;width:100%;border:0;background:var(--surface);color:var(--ink);text-align:left;font:inherit;font-size:16px;line-height:22px;cursor:pointer}
+.sell-detail-row::after{content:'';position:absolute;bottom:0;left:12px;right:12px;height:1px;background:var(--line)}
+.sell-detail-row.is-selected{background:var(--active)}
+.sell-detail-row:focus-visible,.sell-detail-chips button:focus-visible,.sell-detail-progress button:focus-visible{outline:2px solid var(--brand);outline-offset:-3px}
+.sell-detail-image{display:grid;place-items:center;flex:none;width:34px;height:36px}
+.sell-detail-image img{max-width:100%;max-height:34px;object-fit:contain}
+.sell-detail-brand-image>img{width:24px;height:22px;object-fit:contain}
+.sell-detail-brand-image .make-logo{width:24px;height:18px}
+.sell-detail-brand-image .make-logo>img{max-width:none;max-height:none}
+.sell-detail-row .transmission-icon{width:24px;height:24px;color:var(--ink)}
+.sell-detail-copy{display:flex;flex:1;flex-direction:column;gap:3px;min-width:0}
+.sell-detail-copy>span{overflow-wrap:anywhere}
+.sell-detail-copy small{font-size:12px;line-height:17px;color:var(--secondary)}
+.sell-detail-row>.ui-icon{width:16px;height:16px;flex:none;color:var(--secondary)}
+.sell-detail-row.has-description{min-height:56px;padding-top:7px;padding-bottom:7px}
+.sell-variant-badge{align-self:flex-start;flex:none;white-space:nowrap;padding:2px 4px;border-radius:4px;background:var(--subtle);color:var(--secondary);font-size:10px;line-height:15px;margin-top:2px}
+.sell-detail-empty{font-size:14px;color:var(--secondary);padding:24px 12px}
+.sell-reference-quote{background:var(--surface);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.sell-reference-scroll{overflow:auto;flex:1;min-height:0;overscroll-behavior:contain;background:linear-gradient(var(--brand) 0 280px,var(--surface) 280px)}
+.sell-reference-header{display:flex;gap:8px;align-items:center;min-height:56px;padding:8px 12px;color:var(--surface);background:var(--brand)}
+.sell-reference-header h1{font-size:16px;font-weight:600;line-height:22px;text-align:center;flex:1;margin:0;padding-right:36px}
+.sell-reference-header .icon-btn{flex:none;width:36px;height:36px;background:var(--brand-dark);color:var(--surface);border-radius:50%}
+.sell-reference-scene{width:100%;height:160px;overflow:hidden;background:var(--brand)}
+.sell-reference-scene>img{display:block;width:100%;height:100%;object-fit:cover}
+.sell-reference-other-scene{display:grid;place-items:center;height:100%;color:white;gap:8px;padding:12px;background:var(--brand)}
+.sell-reference-other-scene>img{width:160px;height:105px;object-fit:contain}
+.sell-reference-other-scene>span{border:1px solid #ffffff80;border-radius:4px;padding:3px 12px;font-size:10px}
+.sell-reference-price{position:relative;margin:0 10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 12px 12px;display:flex;align-items:center;flex-direction:column;gap:17px;box-shadow:0 2px 5px #0f172b06}
+.sell-reference-price>p{display:flex;align-items:center;gap:6px;width:100%;font-size:13px;line-height:20px;white-space:nowrap;margin:0}
+.sell-reference-price>p>span{height:1px;background:var(--line);flex:1}
+.sell-reference-price>strong{font-size:29px;font-weight:700;line-height:38px;white-space:nowrap}
+.sell-reference-price>small{display:flex;align-items:center;gap:3px;white-space:nowrap;border-radius:20px;background:#ecfdf5;color:#297451;padding:4px 6px;font-size:11px;font-weight:500;line-height:17px}
+.sell-reference-price>small>.ui-icon{width:12px;height:12px;flex:none}
+.sell-reference-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:35px 16px 25px;background:var(--surface)}
+.sell-reference-benefits>div{display:flex;align-items:center;flex-direction:column;gap:17px;text-align:center;min-width:0}
+.sell-reference-benefits img{width:85px;max-width:100%;height:85px;object-fit:contain}
+.sell-reference-benefits strong{font-size:13px;line-height:18px;font-weight:600}
+.sell-reference-process{background:var(--surface)}
+.sell-reference-process h2{font-size:17px;line-height:23px;font-weight:600;margin:0;padding:0 12px 14px}
+.sell-reference-process>img{width:100%;display:block;object-fit:cover;aspect-ratio:3.5}
+.sell-reference-process>p{font-size:11px;line-height:17px;color:var(--secondary);padding:12px;margin:0}
+.sell-reference-footer{flex:none;background:var(--surface);border-radius:16px 16px 0 0;padding:12px 12px calc(12px + var(--bottom-chrome-clearance,34px));box-shadow:0 -3px 16px #0f172b0a}
+.sell-reference-footer>button{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:12px 16px;border:0;border-radius:14px;background:var(--brand);color:var(--surface);font:inherit;font-size:18px;line-height:24px;font-weight:600;cursor:pointer}
+.device .screen[class]:has(.sell-reference-quote){--page-canvas-surface:var(--brand);--native-status-ink:var(--ink);--native-status-art-filter:brightness(0)}
+.sell-detail-progress button[aria-current="step"]{box-shadow:inset 0 -2px var(--brand)}

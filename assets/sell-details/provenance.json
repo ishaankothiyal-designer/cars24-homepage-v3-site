@@ -1,0 +1,245 @@
+{
+  "date": "2026-12-02",
+  "authority": "User-supplied current app screenshots in Continue Himanshu\u2019s staging repo",
+  "purpose": "Original illustration crops for the interactive Sell journey; text and controls are native HTML. Screenshot figures remain illustrative prototype fixtures.",
+  "assets": [
+    {
+      "asset": "model-0.png",
+      "source": "IMG_1996.png",
+      "cropOriginalPx": [
+        36,
+        947,
+        146,
+        1041
+      ],
+      "sourceSize": [
+        1179,
+        2556
+      ]
+    },
+    {
+      "asset": "model-1.png",
+      "source": "IMG_1996.png",
+      "cropOriginalPx": [
+        36,
+        1116,
+        146,
+        1209
+      ],
+      "sourceSize": [
+        1179,
+        2556
+      ]
+    },
+    {
+      "asset": "model-2.png",
+      "source": "IMG_1996.png",
+      "cropOriginalPx": [
+        36,
+        1284,
+        146,
+        1378
+      ],
+      "sourceSize": [
+        1179,
+        2556
+      ]
+    },
+    {
+      "asset": "model-3.png",
+      "source": "IMG_1996.png",
+      "cropOriginalPx": [
+        36,
+        1453,
+        146,
+        1546
+      ],
+      "sourceSize": [
+        1179,
+        2556
+      ]
+    },
+    {
+      "asset": "model-4.png",
+      "source": "IMG_1996.png",
+      "cropOriginalPx": [
+        36,
+        1621,
+        146,
+        1715
+      ],
+      "sourceSize": [
+        1179,
+        2556
+      ]
+    },
+    {
+      "asset": "model-5.png",
+      "source": "IMG_1996.png",
+      "cropOriginalPx": [
+        36,
+        1790,
+        146,
+        1883
+      ],
+      "sourceSize": [
+        1179,
+        2556
+      ]
+    },
+    {
+      "asset": "model-6.png",
+      "source": "IMG_1996.png",
+      "cropOriginalPx": [
+        36,
+        1958,
+        146,
+        2052
+      ],
+      "sourceSize": [
+        1179,
+        2556
+      ]
+    },
+    {
+      "asset": "model-7.png",
+      "source": "IMG_1996.png",
+      "cropOriginalPx": [
+        36,
+        2127,
+        146,
+        2220
+      ],
+      "sourceSize": [
+        1179,
+        2556
+      ]
+    },
+    {
+      "asset": "model-8.png",
+      "source": "IMG_1996.png",
+      "cropOriginalPx": [
+        36,
+        2295,
+        146,
+        2389
+      ],
+      "sourceSize": [
+        1179,
+        2556
+      ]
+    },
+    {
+      "asset": "model-9.png",
+      "source": "IMG_1996.png",
+      "cropOriginalPx": [
+        36,
+        2464,
+        146,
+        2556
+      ],
+      "sourceSize": [
+        1179,
+        2556
+      ]
+    },
+    {
+      "asset": "fuel-petrol.png",
+      "source": "IMG_1998.png",
+      "cropOriginalPx": [
+        39,
+        761,
+        142,
+        869
+      ],
+      "sourceSize": [
+        1179,
+        2556
+      ]
+    },
+    {
+      "asset": "fuel-cng.png",
+      "source": "IMG_1998.png",
+      "cropOriginalPx": [
+        39,
+        932,
+        142,
+        1036
+      ],
+      "sourceSize": [
+        1179,
+        2556
+      ]
+    },
+    {
+      "asset": "swift-price-scene.png",
+      "source": "IMG_2006.png",
+      "cropOriginalPx": [
+        0,
+        333,
+        1179,
+        811
+      ],
+      "sourceSize": [
+        1179,
+        2556
+      ]
+    },
+    {
+      "asset": "benefit-price.png",
+      "source": "IMG_2006.png",
+      "cropOriginalPx": [
+        90,
+        1350,
+        349,
+        1578
+      ],
+      "sourceSize": [
+        1179,
+        2556
+      ]
+    },
+    {
+      "asset": "benefit-doorstep.png",
+      "source": "IMG_2006.png",
+      "cropOriginalPx": [
+        455,
+        1350,
+        725,
+        1578
+      ],
+      "sourceSize": [
+        1179,
+        2556
+      ]
+    },
+    {
+      "asset": "benefit-checks.png",
+      "source": "IMG_2006.png",
+      "cropOriginalPx": [
+        840,
+        1350,
+        1102,
+        1578
+      ],
+      "sourceSize": [
+        1179,
+        2556
+      ]
+    },
+    {
+      "asset": "inspection-process.png",
+      "source": "IMG_2006.png",
+      "cropOriginalPx": [
+        0,
+        1941,
+        1179,
+        2251
+      ],
+      "sourceSize": [
+        1179,
+        2556
+      ]
+    }
+  ]
+}

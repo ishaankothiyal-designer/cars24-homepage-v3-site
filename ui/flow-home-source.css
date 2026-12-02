@@ -92,7 +92,7 @@
 .screen.is-flow-home .flow-home-view::before,.screen.is-flow-home.is-home-scrolled .flow-home-view::before{content:none}
 .device .screen.is-flow-home .status-bar{background:var(--home-header-purple)}
 .device .screen.is-flow-home.is-home-scrolled .status-bar{background:var(--home-white)}
-.screen.is-flow-home .home-search-sticky::before{content:'';position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:2px;background:inherit;pointer-events:none}
+.screen.is-flow-home .home-search-sticky::before{content:'';position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:2px;z-index:-1;background:inherit;pointer-events:none}
 .screen.is-flow-home.is-home-chrome-ready.is-home-search-pinned .home-search-sticky::before{transition:height var(--home-chrome-duration) var(--home-chrome-ease),background-color var(--home-chrome-duration) var(--home-chrome-ease)}
 
 /* Header board9156:62369 supplies state-specific art and the compact90px paint endpoint. */
@@ -122,9 +122,95 @@
 .screen.is-flow-home .home-header360 .home-warranty{background:var(--home-header-hero-gradient)}
 .screen.is-flow-home .home-header360 .home-warranty-copy{left:19px;top:21.9683px;width:155px}
 .screen.is-flow-home .home-header360 .home-warranty h2{margin:6px 0 0;width:166.193px;height:36px;font:800 16px/17.6px var(--home-font-sauce);letter-spacing:-.32px;color:var(--home-white)}
-.screen.is-flow-home .home-header360 .home-warranty-action{display:flex;align-items:center;justify-content:center;width:75.5px;height:21px;min-height:21px;margin-top:14px;padding:3.75px 9px;gap:3px;border-radius:999px;background:var(--home-white);color:var(--home-header-hero-ink);box-shadow:var(--home-header-hero-cta-shadow);font:600 8.25px/12.75px var(--font-family-primary);position:relative}
+.screen.is-flow-home .home-header360 button.home-warranty-action{display:flex;align-items:center;justify-content:center;width:75.5px;height:21px;min-height:21px;margin-top:14px;padding:3.75px 9px;gap:3px;border-radius:999px;background:var(--home-white);color:var(--home-header-hero-ink);box-shadow:var(--home-header-hero-cta-shadow);font:600 8.25px/12.75px var(--font-family-primary);position:relative}
 
 .screen.is-flow-home .home-header360 i{font-style:normal}
 .screen.is-flow-home .home-header360 .home-warranty-image,.screen.is-flow-home .home-header360 .home-hero-curve{max-width:none}
 
 .screen.is-flow-home .home-header360 .home-hero-curve{width:auto;height:auto}
+
+/* Keep the search and tabs on the campaign colour until its final edge leaves view. */
+.screen.is-flow-home.is-home-scrolled.is-home-hero-visible .home-search-sticky,
+.screen.is-flow-home.is-home-scrolled.is-home-hero-visible .home-service-tabs .nav-tabs{background:var(--home-header-purple);box-shadow:none}
+.screen.is-flow-home.is-home-scrolled.is-home-hero-visible .home-service-tabs .nav-tab,
+.screen.is-flow-home.is-home-scrolled.is-home-hero-visible .home-service-tabs .nav-tab.active{color:var(--home-white)}
+.screen.is-flow-home.is-home-scrolled.is-home-hero-visible .home-service-tabs .nav-tab.active::after{background:var(--home-white)}
+.device .screen.is-flow-home.is-home-scrolled.is-home-hero-visible{--page-canvas-surface:var(--home-header-purple);--native-status-ink:#fff;--native-status-art-filter:brightness(0) invert(1)}
+.device .screen.is-flow-home.is-home-scrolled.is-home-hero-visible .status-bar{background:var(--home-header-purple);color:#fff}
+.device .screen.is-flow-home.is-home-scrolled.is-home-hero-visible .status-icons,
+.device .screen.is-flow-home.is-home-scrolled.is-home-hero-visible .status-icons img{filter:brightness(0) invert(1)}
+/* Keep the search geometry fixed across the compact change. */
+.screen.is-flow-home.is-home-scrolled .home-search-inner{height:48px;padding:8px 0 0}
+.screen.is-flow-home.is-home-scrolled .home-service-tabs{top:calc(var(--home-native-top-space) + var(--home-source-search-block))}
+
+/* Visual Lab 1451:35334: All shell geometry with supplied artwork from 1460:37763. */
+.home-wireframe{--home-shell-section-gap:18px;--home-shell-media-height:73px}
+.home-wireframe .home-content{gap:var(--home-shell-section-gap);padding-bottom:8px}
+.home-wireframe .home-section-heading{height:auto;min-height:0;padding:20px 16px 0}
+.home-wireframe .home-discovery-grid{align-items:start}
+.home-wireframe .home-card-art{height:var(--home-shell-media-height);aspect-ratio:auto}
+.home-wireframe .home-card-label{font-size:13px;line-height:16px;min-height:32px;overflow-wrap:normal}
+.home-wireframe .home-service-group,.home-wireframe .home-used{height:auto;min-height:0}
+.home-wireframe .home-showroom-image{border-radius:var(--home-art-radius) var(--home-art-radius) 0 0}
+
+/* Source media keeps its proportions inside the existing 73px card slots. */
+.home-wireframe{--home-media-surface:#fafafa}
+.home-wireframe .home-card-art{background:var(--home-media-surface)}
+.home-card-media-scene{display:block;position:absolute;top:0;left:50%;height:100%;aspect-ratio:1;transform:translateX(-50%);overflow:hidden}
+.home-card-media-bound{position:absolute;display:block;overflow:hidden}
+.home-card-media-bound .home-card-source-image{display:block;position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;object-fit:contain}
+.home-wireframe .home-showroom-image{position:relative;overflow:hidden}
+.home-showroom-base,.home-showroom-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.home-showroom-base{object-position:center}
+.home-showroom-dot{width:4px;height:4px;margin:0 6px;display:inline-block;vertical-align:middle}
+.home-offer-art{display:block;width:100%;height:100%}
+.home-wireframe .home-layer-399{mask-image:url("../assets/home-media-1460/offer-layer-ChatGptImageAug72026074922Pm1.svg")}
+
+/* Visual Lab 1520:28811 — Buy module only. The source border is an overlay, not layout padding. */
+.screen.is-flow-home .home-wireframe .home-used{height:auto;border:0;box-shadow:inset 0 0 0 1px var(--home-line)}
+.home-wireframe .home-used .home-section-heading{height:68px;padding:20px 16px 0}
+.home-wireframe .home-used .home-card-art{height:73.4465px;background:var(--home-light);box-shadow:inset 0 0 0 1px var(--home-line)}
+.home-buy-scene{display:block;position:absolute;inset:0;overflow:hidden}
+.home-buy-stage{position:absolute;left:-1px;bottom:-1px;max-width:none;transform:scaleX(-1)}
+.home-buy-under-7 .home-buy-stage{bottom:-1.04px}
+.home-buy-over-15 .home-buy-stage{top:35.45px;bottom:auto}
+.home-buy-car{position:absolute;max-width:none;object-fit:fill}
+.home-buy-under-7 .home-buy-car{left:11.06%;top:21.8%;width:97.27%;height:70.01%}
+.home-buy-7-15 .home-buy-car{left:0;top:7.26%;width:129.76%;height:86.74%}
+.home-buy-over-15 .home-buy-car{inset:0;width:100%;height:100%;transform:scaleX(-1)}
+
+/* Homepage review: readable campaign action and consistent section hierarchy. */
+.screen.is-flow-home .home-header360 button.home-warranty-action{background:#fff;color:var(--home-ink);border:0;opacity:1;box-shadow:0 2px 6px #3233ad26}
+.screen.is-flow-home .home-reference .home-section-heading h2,.screen.is-flow-home .home-reference .home-section-title{text-transform:none}
+.home-wireframe .home-section-heading p{margin-top:2px;font-size:14px;line-height:20px;color:var(--home-muted)}
+.screen.is-flow-home .home-wireframe .home-used .home-section-heading{height:70px}
+.screen.is-flow-home .home-wireframe .home-section:has(#home-trending-title),.screen.is-flow-home .home-wireframe .home-section:has(#home-showrooms-title){height:auto}
+.home-wireframe .home-showroom-copy strong{overflow:hidden;text-overflow:ellipsis}
+.home-wireframe .home-trending .home-sierra-art{isolation:isolate}
+.screen.is-flow-home .home-wireframe .home-trending{border:0;box-shadow:inset 0 0 0 1px var(--home-line)}
+.home-sierra-car-slot{position:absolute;right:0;top:0;width:162px;height:80px;overflow:hidden}
+.home-sierra-background-slot{position:absolute;left:0;top:0;width:301.661px;height:80px;overflow:hidden}
+.home-wireframe .home-trending .home-sierra-car{left:-15.26%;top:-23.39%;width:116.09%;height:123.03%;right:auto}
+.home-wireframe .home-trending .home-sierra-background{left:0;top:-23.12%;width:180.46%;height:123.03%}
+.home-wireframe .home-trending-art{position:relative;background:var(--home-light)}
+.home-trending-rank{position:absolute;left:11.09px;top:0;font:500 69.25px/1.1 var(--font-family-primary);letter-spacing:-1.385px;background:linear-gradient(#c2bfde 50.101%,#fff0 104.95%);background-clip:text;color:transparent;opacity:.4}
+.home-trending-car{position:absolute;max-width:none;object-fit:cover;transform:translate(-50%,-50%)}
+.home-trending-art-0 .home-trending-car{width:190.297px;height:89.16px;left:calc(50% + 35.15px);top:calc(50% + 15.42px)}
+.home-trending-art-1 .home-trending-car{width:189.378px;height:103.501px;left:calc(50% + 34.69px);top:calc(50% + 17.79px)}
+.home-trending-art-2 .home-trending-car{width:155.653px;height:116.74px;left:calc(50% + 26.18px);top:calc(50% + 11.7px)}
+.home-wireframe .home-trust{height:auto;padding-bottom:2.5625rem}
+.home-wireframe .home-trust::after{display:none}
+.home-trust-top{position:absolute;top:-.05px;left:-12.5px;width:400px;height:38px;transform:scaleY(-1)}
+.home-trust-figures{position:relative;width:min(21rem,calc(100% - 2rem));margin:.75rem auto 0;padding:2.3125rem .8125rem 0}
+.home-trust-panel{position:absolute;inset:0 0 auto;width:100%;height:auto}
+.home-wireframe .home-trust-stats{position:relative;inset:auto;width:auto;height:auto;min-height:3.75rem;margin:0;padding:0 .5rem;display:flex;gap:.375rem;align-items:center;border:0;border-radius:0;background:none;box-shadow:none}
+.home-wireframe .home-trust-stats>div{flex:1;min-width:0;border:0}
+.home-trust-divider{position:relative;flex:none;width:1px;height:44px}
+.home-trust-line{position:absolute;left:50%;top:50%;width:44px;height:1px;max-width:none;transform:translate(-50%,-50%) rotate(90deg)}
+.home-trust-bottom{position:absolute;bottom:-.64px;left:0;width:375px;height:53.43px}
+
+.home-wireframe .home-section-heading{padding:20px 16px 4px}
+.home-wireframe .home-offer-section{height:auto;padding-top:0}
+.home-wireframe .home-offer-section .home-section-heading{padding:20px 28px 12px}
+.home-wireframe .home-showroom-photo[src$="experience-hub.jpg"]{transform:scale(1.18)}
+.home-wireframe .home-trust-subtitle{position:relative;margin:8px 16px 0;font:400 12px/18px var(--font-family-primary);color:var(--home-muted)}
