@@ -28,7 +28,6 @@
 .appointment-next ol{padding-left:var(--spacing-20);display:grid;gap:var(--spacing-16)}
 .appointment-next li{font-size:var(--font-size-sm);font-weight:var(--font-weight-medium)}
 .appointment-next small{display:block;font-weight:var(--font-weight-normal);color:var(--secondary);line-height:var(--line-height-body-2);margin-top:var(--spacing-4)}
-.appointment-view button:focus-visible{outline:var(--border-width-regular) solid var(--brand);outline-offset:var(--spacing-4)}
 
 .appointment-periods{grid-template-columns:1fr}
 .appointment-treatment{font-size:var(--font-size-sm);color:var(--secondary);margin-bottom:var(--spacing-12)}
@@ -73,7 +72,6 @@
 .ty-option{width:100%;border:var(--thank-card-border) solid var(--line);background:var(--surface);border-radius:var(--thank-source-radius);display:flex;align-items:center;gap:var(--spacing-12);padding:var(--spacing-12);text-align:left}.ty-option>.appointment-video-art{position:relative;width:var(--thank-video-width);height:var(--thank-video-height);flex:none}.ty-option>span:nth-child(2){display:grid;gap:var(--spacing-4);flex:1;min-width:0}.ty-option strong{font-size:var(--thank-body-size);line-height:var(--spacing-20)}.ty-option small{font-size:var(--thank-caption-size);line-height:var(--spacing-16);color:var(--secondary)}.ty-option b{font-size:var(--thank-caption-size);line-height:var(--spacing-20);color:var(--brand);font-weight:var(--font-weight-medium)}
 .ty-demo{font-size:var(--thank-caption-size);line-height:var(--line-height-body-2);color:var(--secondary);margin:0}.ty-reference{font-size:var(--thank-caption-size);color:var(--secondary)}.ty-reference summary{cursor:pointer;min-height:var(--size-44);display:flex;align-items:center}.ty-reference dl{margin:0;display:grid;gap:var(--spacing-8)}.ty-reference dd{margin:var(--spacing-4) 0 0;overflow-wrap:anywhere}.ty-footer{display:flex;flex-wrap:wrap;gap:var(--spacing-12);justify-content:space-between;border-top:var(--border-width-thin) solid var(--line);padding-top:var(--spacing-8)}
 .device .screen:has(.thank-you-page){--page-canvas-surface:var(--brand);--native-status-ink:var(--surface);--native-status-art-filter:brightness(0) invert(1)}.device .screen:has(.thank-you-page)>.home-indicator{background:var(--color-slate-50)}
-.thank-you-page button:focus-visible,.thank-you-page summary:focus-visible{outline:var(--border-width-regular) solid var(--brand);outline-offset:var(--spacing-4)}.ty-header button:focus-visible,.ty-status-label button:focus-visible{outline-color:var(--surface)}
 /* Autonaut renders via CSS masks; paint the circle on its wrapper, not the masked glyph. */
 .ty-timeline .is-current .ty-step-dot::after{content:"";position:absolute;width:var(--spacing-32);height:var(--spacing-32);border-radius:var(--pill);background:var(--brand)}
 .ty-step-dot>.ui-icon{position:relative;z-index:1;width:var(--spacing-16);height:var(--spacing-16);background:currentColor;color:var(--surface);border-radius:0;display:inline-block}
@@ -81,6 +79,23 @@
 .appointment-context-card .appointment-context-label{display:flex;align-items:center;gap:var(--spacing-8);font-size:var(--font-size-xs);color:var(--secondary)}.appointment-context-label>.ui-icon{color:var(--brand);font-size:var(--spacing-20)}
 .l1-home .appointment-context-card h2{font-size:var(--thank-section-size);line-height:var(--spacing-24);margin:0}.appointment-context-vehicle{font-size:var(--thank-body-size);font-weight:var(--font-weight-medium);line-height:var(--spacing-20)}.appointment-context-meta{font-size:var(--thank-label-size);line-height:var(--spacing-20);color:var(--ink)}.appointment-context-place{font-size:var(--thank-label-size);line-height:var(--spacing-20);color:var(--secondary);overflow-wrap:anywhere}.appointment-context-card>small{font-size:var(--thank-caption-size);color:var(--secondary);line-height:var(--spacing-16)}
 
+/* Turbo UI Button V2 for appointment actions and post-booking navigation. */
+.turbo-action{display:block;min-width:0;width:100%}
+.turbo-action button{display:flex;align-items:center;justify-content:center;width:100%;min-height:var(--size-44);padding:var(--spacing-12) var(--spacing-16);border:var(--border-width-thin) solid var(--border-brand-base);border-radius:var(--radius-alt-lg);font-family:var(--font-family-primary);font-size:var(--font-size-sm);font-weight:var(--font-weight-semibold);line-height:var(--line-height-body-2);cursor:pointer}
+.turbo-action--primary button{background:var(--bg-brand-base);color:var(--text-primary-inverse)}
+.turbo-action--secondary button{background:var(--bg-primary);color:var(--text-brand-base)}
+.turbo-action button:focus-visible{outline:2px solid var(--border-brand-base);outline-offset:2px}
+.ty-inline-actions .turbo-action{width:auto}
+.ty-inline-actions .turbo-action button{min-height:var(--spacing-32);padding:var(--spacing-8) var(--spacing-12)}
+.ty-footer{display:grid;grid-template-columns:1fr 1fr;gap:var(--spacing-8)}
+.ty-footer{grid-template-columns:1fr;gap:var(--spacing-4)}
+.turbo-action--ghost button{background:transparent;color:var(--text-brand-base);border-color:transparent}
+.appointment-view .appointment-context{margin-bottom:var(--spacing-8)}
+
+/* Keep appointment navigation visible while the details scroll. */
+.thank-you-page>.ty-footer{flex:none;position:relative;z-index:2;padding:var(--spacing-8) var(--spacing-12) calc(var(--spacing-8) + var(--bottom-chrome-clearance, 0px));background:var(--color-slate-50)}
+
+/* Reduce the space below Sell inspection actions while keeping them visible. */
 /* Confirmation actions stay outside the scrollable appointment details. */
 .thank-you-page>.ty-footer{flex:none;display:grid;grid-template-columns:1fr;gap:var(--spacing-4);position:relative;z-index:2;padding:var(--spacing-8) var(--spacing-12) calc(var(--spacing-8) + var(--bottom-chrome-clearance, 0px));background:var(--color-slate-50)}
 .thank-you-page>.ty-footer>button{width:100%;min-height:var(--size-44);margin:0}

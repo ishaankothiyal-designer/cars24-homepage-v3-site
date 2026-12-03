@@ -11,9 +11,11 @@
 .l1-widget{width:100%;min-width:0;margin:0;background:var(--bg-primary)}
 .l1-widget>div{height:auto}
 .l1-source .l1-control{cursor:pointer;text-align:inherit;font:inherit;color:inherit;background-color:transparent;margin:0;appearance:none}
-.l1-source .l1-control:focus-visible,.l1-source summary:focus-visible,.l1-registration:focus-visible{outline:var(--border-width-medium) solid var(--border-brand-base);outline-offset:var(--spacing-2)}
 .l1-source .l1-registration{min-width:0;width:100%;border:0;border-radius:0;background:transparent;box-shadow:none;padding:0;color:var(--text-primary);font:inherit;font-size:var(--font-size-xl);font-weight:var(--font-weight-semibold);text-transform:uppercase}
 .l1-registration::placeholder{color:var(--text-tertiary);text-transform:none;font-size:var(--font-size-base)}
+.l1-recent-registration{display:flex;align-items:center;justify-content:flex-start;width:100%;padding:var(--spacing-8) 0}
+.l1-recent-registration button{min-height:var(--size-32);padding:var(--spacing-4) var(--spacing-12);border:var(--border-width-thin) solid var(--border-primary);border-radius:var(--radius-full);background:var(--bg-primary);color:var(--text-primary);font:var(--font-weight-medium) var(--font-size-sm)/var(--spacing-20) var(--font-family-primary);cursor:pointer}
+.l1-recent-registration button:focus-visible{outline:var(--border-width-medium) solid var(--border-brand-base);outline-offset:var(--spacing-2)}
 .l1-source .l1-faq{display:block;cursor:default}
 .l1-faq summary{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-12);list-style:none;cursor:pointer;font-size:var(--font-size-sm);line-height:var(--spacing-20);font-weight:var(--font-weight-medium)}
 .l1-faq summary::-webkit-details-marker{display:none}
@@ -52,3 +54,7 @@
 .l1-home .l1-context .deck-buy{padding:var(--spacing-16);gap:var(--spacing-16)}
 .l1-home .l1-context .deck-buy .buy-results-rail{gap:var(--spacing-16)}
 .l1-home .l1-context .deck-buy .deck-actions{margin-top:0}
+
+/* Keep the service home sections comfortably spaced without changing their content. */
+.l1-home[data-service-page]:not([data-service-page="buy"]) .l1-source>.l1-widget+.l1-widget:not(.l1-footer),
+.l1-view[data-service-page]:not([data-service-page="buy"]) .l1-source>.l1-widget+.l1-widget:not(.l1-footer){margin-top:2px}

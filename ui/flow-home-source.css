@@ -109,7 +109,6 @@
 .screen.is-flow-home .home-header360{display:contents;font-family:var(--font-family-primary);font-size:13px;line-height:16px;color:var(--home-white)}
 .screen.is-flow-home .home-header360 *{box-sizing:border-box}
 .screen.is-flow-home .home-header360 button:not(.search-bar){font-family:inherit;min-width:0;border:0;background:none;padding:0;cursor:pointer}
-.screen.is-flow-home .home-header360 button:focus-visible{outline:2px solid var(--text-brand-base);outline-offset:3px}
 .screen.is-flow-home .home-header360 .home-masthead{position:relative;color:var(--home-white)}
 .screen.is-flow-home .home-header360 .home-location{display:flex;align-items:center}
 .screen.is-flow-home .home-header360 .home-header-icon{position:relative;background:none;color:var(--home-white)}
@@ -127,7 +126,7 @@
 .screen.is-flow-home .home-header360 i{font-style:normal}
 .screen.is-flow-home .home-header360 .home-warranty-image,.screen.is-flow-home .home-header360 .home-hero-curve{max-width:none}
 
-.screen.is-flow-home .home-header360 .home-hero-curve{width:auto;height:auto}
+.screen.is-flow-home .home-header360 .home-hero-curve{width:100%;height:auto}
 
 /* Keep the search and tabs on the campaign colour until its final edge leaves view. */
 .screen.is-flow-home.is-home-scrolled.is-home-hero-visible .home-search-sticky,
@@ -214,3 +213,5 @@
 .home-wireframe .home-offer-section .home-section-heading{padding:20px 28px 12px}
 .home-wireframe .home-showroom-photo[src$="experience-hub.jpg"]{transform:scale(1.18)}
 .home-wireframe .home-trust-subtitle{position:relative;margin:8px 16px 0;font:400 12px/18px var(--font-family-primary);color:var(--home-muted)}
+.screen.is-flow-home.is-home-scrolled .home-search-inner{height:56px}
+.screen.is-flow-home.is-home-scrolled .home-service-tabs{top:calc(var(--home-native-top-space) + 56px)}

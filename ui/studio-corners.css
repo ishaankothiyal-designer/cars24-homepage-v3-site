@@ -3,9 +3,20 @@
   --console-corner-smoothing: .6;
 }
 
+.console-shell > .console-panel,
+.console-shell :is(.console-select-trigger, .console-select-menu, .console-select-option),
+.console-shell ~ .console-versions .console-version-menu {
+  --console-corner-smoothing: .72;
+}
+
+.console-shell :is(.console-nav-row, .console-reset, .console-version-row),
+.console-shell ~ .console-versions .console-version-row {
+  --console-corner-smoothing: 0;
+}
+
 @supports (corner-shape: superellipse(1.6)) {
   .studio[data-console-version] > [data-console-panel],
-  .studio.console-shell :is(.console-nav-row, .console-reset, .console-select-field > select),
+  .studio.console-shell :is(.console-nav-row, .console-reset, .console-select-field > select, .console-sidebar-toggle),
   .studio[data-console-version] :is(.console-select-trigger, .console-select-menu, .console-select-option),
   .studio:is(.console-shell, [data-console-device="android"]) .device,
   .studio:is(.console-shell, [data-console-device="android"]) .device > .screen,

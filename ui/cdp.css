@@ -1065,7 +1065,6 @@
 .cdp-view .cdp-hero-track{top:57px}
 .cdp-view .cdp-hero [data-node-id="3098:92440"]{height:310px}
 .cdp-view .cdp-icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;width:16px;height:16px}
-.cdp-view button.cdp-control:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .cdp-view .cdp-range-widget{position:relative}
 .cdp-view .cdp-source-range{position:absolute;inset:-10px 0 auto;width:100%;height:44px;opacity:0;cursor:pointer}
 .cdp-view .cdp-sticky-actions{position:sticky;bottom:0;z-index:4;background:var(--surface)}
@@ -1165,3 +1164,7 @@
 .cdp-view .cdp-quicknav-shade{position:absolute;inset:0;background:linear-gradient(rgba(10,10,10,.02),rgba(10,10,10,.57))}
 
 .cdp-view .cdp-quicknav-item[data-value="360"] .cdp-quicknav-art{background:#edebff}
+
+/* Source photographs retain the full vehicle within the existing slide frame. */
+.cdp-view .cdp-hero-photo{background:var(--subtle)}
+.cdp-view .cdp-hero-photo>img{width:100%;height:100%;object-fit:contain}

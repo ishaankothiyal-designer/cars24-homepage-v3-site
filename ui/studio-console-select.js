@@ -8,16 +8,66 @@ export function mountConsoleSelects(root, useCustom, useV2Labels) {
  menu.className = 'console-select-menu';
  menu.setAttribute('role', 'listbox');
  menu.setAttribute('popover', 'manual');
- let open, active = -1, search = '', searchedAt = 0;
+ const reducedMotion = doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)');
+ let open, owner, motion, opensAbove = false, active = -1, search = '', searchedAt = 0;
 
- function close() {
-  if (!open) return;
+ function cancelMotion() {
+  motion?.cancel();
+  motion = undefined;
+ }
+
+ function hideMenu() {
+  cancelMotion();
+  if (menu.isConnected) {
+   menu.hidePopover?.();
+   menu.remove();
+  }
+  owner = undefined;
+ }
+
+ function frame() {
+  const {opacity, transform} = getComputedStyle(menu);
+  return {opacity, transform};
+ }
+
+ function tuckedFrame() {
+  return {opacity: 0, transform: `translateY(${opensAbove ? '' : '-'}0.25rem)`};
+ }
+
+ function animate(from, to, finish) {
+  cancelMotion();
+  const style = getComputedStyle(menu);
+  const duration = parseFloat(style.getPropertyValue('--console-menu-duration'));
+  if (!duration || reducedMotion.matches || !menu.animate) {
+   finish?.();
+   return;
+  }
+  const easing = style.getPropertyValue('--console-control-ease').trim();
+  const animation = menu.animate([from, to], {duration, easing, fill: 'both'});
+  motion = animation;
+  animation.onfinish = () => {
+   if (motion !== animation) return;
+   cancelMotion();
+   finish?.();
+  };
+ }
+
+ function close({immediate = false} = {}) {
+  if (!open) {
+   if (immediate) hideMenu();
+   return;
+  }
   open.trigger.setAttribute('aria-expanded', 'false');
   open.trigger.removeAttribute('aria-controls');
   open.trigger.removeAttribute('aria-activedescendant');
-  menu.hidePopover?.();
-  menu.remove();
   open = undefined;
+  if (immediate || reducedMotion.matches) {
+   hideMenu();
+   return;
+  }
+  menu.inert = true;
+  menu.setAttribute('aria-hidden', 'true');
+  animate(frame(), tuckedFrame(), hideMenu);
  }
 
  function position() {
@@ -28,7 +78,7 @@ export function mountConsoleSelects(root, useCustom, useV2Labels) {
   const scroller = drawer || trigger.closest('.console-panel-scroll');
   const pane = scroller?.getBoundingClientRect();
   if (!rect.width || rect.bottom <= Math.max(0, pane?.top ?? 0) || rect.top >= Math.min(innerHeight, pane?.bottom ?? innerHeight)) {
-   close();
+   close({immediate: true});
    return;
   }
   const rem = parseFloat(getComputedStyle(doc.documentElement).fontSize);
@@ -38,15 +88,17 @@ export function mountConsoleSelects(root, useCustom, useV2Labels) {
   const bottom = top + (viewport?.height ?? innerHeight);
   const left = viewport?.offsetLeft ?? 0;
   const viewportWidth = viewport?.width ?? innerWidth;
-  const width = drawer ? Math.min(viewportWidth - 2 * gap, Math.max(rect.width, 12.4375 * rem)) : rect.width;
+  const width = drawer && !useV2Labels()
+   ? Math.min(viewportWidth - 2 * gap, Math.max(rect.width, 12.4375 * rem))
+   : rect.width;
   menu.style.width = `${width}px`;
   menu.style.left = `${Math.max(left + gap, rect.right - width)}px`;
   const below = bottom - rect.bottom - gap;
   const above = rect.top - top - gap;
   const fullHeight = menu.scrollHeight + menu.offsetHeight - menu.clientHeight;
-  const flip = fullHeight > below && above > below;
-  menu.style.maxHeight = `${Math.max(0, flip ? above : below)}px`;
-  menu.style.top = `${flip ? rect.top - gap - menu.offsetHeight : rect.bottom + gap}px`;
+  opensAbove = fullHeight > below && above > below;
+  menu.style.maxHeight = `${Math.max(0, opensAbove ? above : below)}px`;
+  menu.style.top = `${opensAbove ? rect.top - gap - menu.offsetHeight : rect.bottom + gap}px`;
  }
 
  function focusOption(index) {
@@ -63,9 +115,15 @@ export function mountConsoleSelects(root, useCustom, useV2Labels) {
  }
 
  function show(control) {
-  close();
+  if (control.select.disabled) return;
+  const reopening = owner === control && menu.isConnected;
+  const from = reopening ? frame() : null;
+  if (!reopening) close({immediate: true});
   const {select, trigger} = control;
-  open = control;
+  owner = open = control;
+  menu.inert = false;
+  menu.removeAttribute('aria-hidden');
+  menu.dataset.consoleSelectDensity = select.name === 'console-device' ? 'device' : 'standard';
   search = '';
   active = -1;
   menu.setAttribute('aria-label', trigger.getAttribute('aria-label'));
@@ -80,13 +138,16 @@ export function mountConsoleSelects(root, useCustom, useV2Labels) {
    return row;
   }));
   menu.style.maxHeight = '';
-  trigger.after(menu);
-  menu.showPopover?.();
+  if (!reopening) {
+   trigger.after(menu);
+   menu.showPopover?.();
+  }
   position();
   if (!open) return;
   trigger.setAttribute('aria-expanded', 'true');
   trigger.setAttribute('aria-controls', MENU_ID);
   focusOption(select.selectedIndex);
+  animate(from ?? tuckedFrame(), {opacity: 1, transform: 'translateY(0)'});
  }
 
  function choose(index) {
@@ -101,6 +162,7 @@ export function mountConsoleSelects(root, useCustom, useV2Labels) {
  }
 
  function toggle(control) {
+  if (control.select.disabled) return;
   control.trigger.focus({preventScroll: true});
   if (open === control) close();
   else show(control);
@@ -108,7 +170,7 @@ export function mountConsoleSelects(root, useCustom, useV2Labels) {
 
  function onKey(event, control) {
   const {key} = event;
-  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (control.select.disabled || event.altKey || event.ctrlKey || event.metaKey) return;
   const arrow = key === 'ArrowDown' || key === 'ArrowUp';
   const edge = key === 'Home' || key === 'End';
   const accept = key === 'Enter' || key === ' ';
@@ -164,6 +226,9 @@ export function mountConsoleSelects(root, useCustom, useV2Labels) {
    const custom = useCustom();
    if (select.nextElementSibling !== trigger) select.after(trigger);
    trigger.hidden = !custom;
+   trigger.tabIndex = select.disabled ? -1 : 0;
+   trigger.setAttribute('aria-disabled', String(select.disabled));
+   if (select.disabled && open === control) close({immediate: true});
    select.classList.toggle('console-select-native', custom);
    if (custom) {
     select.tabIndex = -1;
@@ -175,7 +240,9 @@ export function mountConsoleSelects(root, useCustom, useV2Labels) {
    trigger.setAttribute('aria-label', select.getAttribute('aria-label'));
    const description = select.getAttribute('aria-describedby');
    if (description) trigger.setAttribute('aria-describedby', description);
-   value.textContent = select.selectedOptions[0]?.text ?? '';
+   const selected = select.selectedOptions[0];
+   trigger.toggleAttribute('data-placeholder', !selected?.value);
+   value.textContent = selected?.text ?? '';
   }
   position();
  }
@@ -210,6 +277,11 @@ export function mountConsoleSelects(root, useCustom, useV2Labels) {
   if (event.target !== menu) position();
  }, {capture: true, passive: true});
  window.visualViewport?.addEventListener('scroll', position);
+ reducedMotion.addEventListener('change', () => {
+  if (!reducedMotion.matches) return;
+  if (open) cancelMotion();
+  else hideMenu();
+ });
 
  return {
   close,

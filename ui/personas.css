@@ -10,6 +10,5 @@
 .persona-card>.ui-icon{width:var(--size-20);height:var(--size-20);flex:none;color:var(--text-secondary)}
 .persona-card[aria-pressed=true]{background:var(--bg-brand-subtler);border-color:var(--border-brand-base)}
 .persona-card:hover{border-color:var(--border-brand-base)}
-.persona-card:focus-visible{outline:var(--border-width-medium) solid var(--border-brand-base);outline-offset:var(--spacing-4)}
 .persona-status{font-size:var(--font-size-xs);line-height:var(--spacing-20);color:var(--text-secondary);margin-top:var(--spacing-16)}
 .persona-panel .studio-link{margin-top:var(--spacing-8)}

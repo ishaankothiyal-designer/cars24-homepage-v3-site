@@ -4,7 +4,6 @@
 .journey-context-rail::-webkit-scrollbar{display:none}
 .journey-context-card{appearance:none;flex:0 0 100%;display:flex;align-items:center;gap:var(--spacing-12);min-width:0;box-sizing:border-box;padding:var(--spacing-16) var(--spacing-12);border:var(--prototype-measure-1px) solid var(--line);border-radius:var(--radius-alt-lg);background:var(--surface);color:var(--black);text-align:left;font:inherit;cursor:pointer;scroll-snap-align:start}
 .journey-context-rail.has-multiple .journey-context-card{flex-basis:calc((100% - var(--spacing-12)) / 1.25)}
-.journey-context-card:focus-visible{outline:var(--spacing-2) solid var(--brand);outline-offset:calc(-1 * var(--spacing-4))}
 .journey-context-card:hover .journey-context-cta{text-decoration:underline}
 .journey-context-card .journey-context-art{flex:none;width:var(--spacing-48);height:var(--spacing-48);margin:0;background-size:300% 200%}
 .journey-context-copy{display:flex;flex-direction:column;align-items:flex-start;gap:var(--spacing-6);min-width:0;flex:1}
@@ -17,11 +16,6 @@
 .journey-context-rail{position:relative;overscroll-behavior-x:contain}
 .journey-context-rail.has-multiple::after{content:"";flex:0 0 calc(20% - var(--spacing-12) / 5)}
 .journey-context-title{margin:0 0 var(--spacing-12);font-size:var(--font-size-base);line-height:var(--line-height-body-2);font-weight:var(--font-weight-semibold)}
-.journey-context-pagination{display:flex;justify-content:center;align-items:center}
-.journey-context-dot{appearance:none;display:grid;place-items:center;width:calc(var(--spacing-40) + var(--spacing-4));height:calc(var(--spacing-40) + var(--spacing-4));padding:0;border:0;background:transparent;cursor:pointer}
-.journey-context-dot span{width:var(--spacing-6);height:var(--spacing-6);border-radius:var(--radius-full);background:var(--secondary)}
-.journey-context-dot[aria-current=true] span{background:var(--brand);width:var(--spacing-16)}
-.journey-context-dot:focus-visible{outline:var(--spacing-2) solid var(--brand);outline-offset:calc(-1 * var(--spacing-4));border-radius:var(--radius-sm)}
 
 .journey-context-rail{align-items:center;gap:var(--spacing-12)}
 .journey-context-rail.has-multiple .journey-context-card{flex:0 0 min(336px,100%);transform:scale(.96);transform-origin:center;transition:transform .25s ease;align-self:center}
@@ -35,18 +29,10 @@
 .journey-context-rail.has-multiple .journey-context-card{flex:0 0 min(336px,calc(100% - 32px));scroll-snap-align:start;transform:scale(.96);transform-origin:center;transition:transform .25s ease,box-shadow .25s ease}
 .journey-context-rail.has-multiple .journey-context-card.is-current{transform:scale(1);box-shadow:var(--drop-shadow-sm)}
 .journey-context-rail.has-multiple::after{content:"";flex:0 0 24px}
-.journey-context-pagination{height:20px;padding-right:var(--spacing-12);color:var(--text-secondary);font-size:var(--font-size-2xs)}
 .journey-context-counter{line-height:16px}
 @media(prefers-reduced-motion:reduce){.journey-context-rail.has-multiple .journey-context-card{transition:none}}
 
 /* Seven-dot moving window; edge dots taper like the supplied reference. */
-.journey-context-pagination{height:28px;gap:4px}
-.journey-context-dot{width:16px;height:28px;flex:none}
-.journey-context-dot span{background:var(--color-neutral-300)}
-.journey-context-dot[data-distance="0"] span{width:10px;height:10px;background:var(--color-bright-blue-500);border-radius:50%}
-.journey-context-dot[data-distance="1"] span{width:10px;height:10px}
-.journey-context-dot[data-distance="2"] span{width:7px;height:7px}
-.journey-context-dot[data-distance="3"] span{width:4px;height:4px}
 
 /* Use the browser's own momentum and snap behavior for the horizontal rail. */
 .journey-context{padding-top:var(--spacing-12)}
@@ -62,7 +48,6 @@
 .journey-context-rail.has-multiple::before,.journey-context-rail.has-multiple::after{content:"";flex:0 0 calc((100% - min(296px, 76%)) / 2 - var(--spacing-8))}
 .journey-context-rail.has-multiple .journey-context-card{flex:0 0 min(296px, 76%);scroll-snap-align:center;transform:scale(.93);transition:transform 200ms ease,box-shadow 200ms ease}
 .journey-context-rail.has-multiple .journey-context-card.is-current{transform:scale(1)}
-.journey-context-pagination{padding-right:0}
 @media(prefers-reduced-motion:reduce){.journey-context-rail.has-multiple .journey-context-card{transition:none}}
 .journey-context-rail:not(.has-multiple){padding-inline:var(--spacing-12)}
 
@@ -81,13 +66,6 @@
 .l1-scroll > .journey-context{padding-top:var(--spacing-32)}
 
 /* Three compact indicators; the active marker grows into a rounded blue pill. */
-.journey-context-pagination{gap:var(--spacing-2);height:28px}
-.journey-context-pagination .journey-context-dot{width:10px;height:28px;transition:width 240ms cubic-bezier(.2,0,0,1)}
-.journey-context-pagination .journey-context-dot:not([hidden]){display:grid}
-.journey-context-pagination .journey-context-dot[hidden]{display:none}
-.journey-context-pagination .journey-context-dot span{width:6px;height:6px;border-radius:var(--radius-full);background:var(--text-secondary);transition:width 240ms cubic-bezier(.2,0,0,1),background-color 240ms ease}
-.journey-context-pagination .journey-context-dot[aria-current=true]{width:16px}
-.journey-context-pagination .journey-context-dot[aria-current=true] span{width:16px;height:6px;border-radius:var(--radius-full);background:var(--color-bright-blue-500)}
 @media(prefers-reduced-motion:reduce){.journey-context-pagination .journey-context-dot,.journey-context-pagination .journey-context-dot span{transition:none}}
 
 /* Service updates and their next section use the same quiet heading style. */
@@ -118,20 +96,62 @@
 .journey-context-rail.has-multiple .journey-context-card:first-child{--context-scale:1}
 /* Separation comes from space on every page, not a visible rule. */
 .journey-context:not(:has(.has-multiple))::after{border:0!important}
+/* When there are no updates, keep comparable space below the service tabs. */
+.l1-scroll:not(:has(> .journey-context)) > .service-header + .l1-source{padding-top:var(--spacing-24)}
+.l1-scroll:not(:has(> .journey-context)) > .service-header + .l1-source:has(> .bd-root){padding-top:var(--spacing-4)}
 
 /* Five-dot window: the track and blue indicator follow the card scroll position. */
-.journey-context-pagination{height:28px;gap:0}
-.journey-context-dots-window{position:relative;width:calc(var(--visible-dots) * 16px);height:28px;overflow:hidden}
-.journey-context-dots-track{position:relative;display:flex;width:max-content;height:28px;will-change:transform}
-.journey-context-pagination .journey-context-dot,.journey-context-pagination .journey-context-dot[aria-current=true],.journey-context-pagination .journey-context-dot:not([hidden]){display:grid;place-items:center;flex:0 0 16px;width:16px;height:28px;transition:none}
-.journey-context-pagination .journey-context-dot span,.journey-context-pagination .journey-context-dot[aria-current=true] span{width:8px;height:8px;border-radius:var(--radius-full);background:var(--text-secondary);transform:scale(var(--dot-scale,1));opacity:var(--dot-opacity,1);transition:none}
-.journey-context-indicator{position:absolute;top:11px;left:0;width:16px;height:6px;border-radius:var(--radius-full);background:var(--color-bright-blue-500);pointer-events:none;will-change:transform}
 
 /* Align the first visible service content to the same inset used at its sides. */
+.l1-scroll:not(:has(> .journey-context)) > .service-header + .l1-source{padding-top:0}
 .l1-scroll:not(:has(> .journey-context)) > .service-header + .l1-source > .l1-widget:first-child{padding-top:0 !important}
+.l1-scroll:not(:has(> .journey-context)) > .service-header + .l1-source:has(> .bd-root){padding-top:0}
 .l1-scroll:not(:has(> .journey-context)) > .service-header + .l1-source > .bd-root{padding-top:var(--spacing-16)}
 /* Keep the artwork at the same vertical position when switching from All. */
 .has-service-chrome:not(.is-service-collapsed) .service-tabs[data-service-tabs-variant=standard] .nav-tab{padding-top:0}
 /* The tab strip extends below its sticky rail; reserve that space before content. */
 .l1-scroll:not(:has(> .journey-context)) > .service-header + .l1-source,
 .l1-scroll:not(:has(> .journey-context)) > .service-header + .l1-source:has(> .bd-root){padding-top:calc(var(--spacing-16) + var(--spacing-2))}
+
+/* Service tabs highlight updates on a brand-coloured background. */
+.journey-context:not([data-contextual-page="all"]){background:var(--bg-brand-base);padding:var(--spacing-16) 0 var(--spacing-8)}
+.journey-context:not([data-contextual-page="all"]):not(:has(.has-multiple))::after{display:none}
+.l1-scroll > .journey-context:not([data-contextual-page="all"]){padding-top:var(--spacing-16)}
+.l1-content-heading{padding:var(--spacing-20) var(--spacing-16) var(--spacing-8)}
+
+/* Keep the service header and update card on the same brand surface. */
+.l1-home.has-visible-context,
+.l1-view.has-visible-context{
+ --l1-header-source-surface:var(--bg-brand-base);
+ --l1-header-source-secondary:var(--text-primary-inverse);
+ --l1-header-source-primary:var(--text-primary-inverse);
+}
+.l1-home.has-visible-context .home-masthead--light,
+.l1-view.has-visible-context .home-masthead--light{
+ --masthead-surface:var(--bg-brand-base);
+ --masthead-ink:var(--text-primary-inverse);
+ --masthead-location:var(--text-primary-inverse);
+ --masthead-pin:var(--text-primary-inverse);
+ --masthead-action-surface:rgba(255,255,255,.16);
+}
+.l1-home.has-visible-context .home-brand-logo,
+.l1-view.has-visible-context .home-brand-logo{filter:brightness(0) invert(1)}
+.l1-home.has-visible-context .service-tabs,
+.l1-view.has-visible-context .service-tabs{--service-tabs-indicator:var(--text-primary-inverse)}
+.l1-home.has-visible-context .service-tabs [data-value="all"] img,
+.l1-view.has-visible-context .service-tabs [data-value="all"] img{filter:brightness(0) invert(1)}
+.device .screen:has(.l1-home.has-visible-context),
+.device .screen:has(.l1-view.has-visible-context){--page-canvas-surface:var(--bg-brand-base);--native-status-ink:var(--text-primary-inverse);--native-status-art-filter:brightness(0) invert(1)}
+/* Keep space below the entire tab strip, including its underline. */
+.l1-scroll > .journey-context:not([data-contextual-page="all"]){padding-top:calc(var(--spacing-16) + var(--spacing-12) + var(--spacing-4))}
+/* Align the next Buy section with the spacing used on other service pages. */
+.journey-context + .l1-source > .bd-root{padding-top:var(--spacing-24)}
+/* A quiet divider runs through the middle of the selected tab's underline. */
+.has-service-chrome .nav-tabs.service-tabs[data-service-tabs-variant=standard],.screen.is-flow-home .home-service-tabs .nav-tabs.service-tabs{background-image:linear-gradient(var(--border-secondary),var(--border-secondary));background-size:100% 1px;background-position:left bottom 2.5px;background-repeat:no-repeat}
+.has-service-chrome.has-visible-context .nav-tabs.service-tabs[data-service-tabs-variant=standard],.screen.is-flow-home:not(.is-home-scrolled) .home-service-tabs .service-tabs,.screen.is-flow-home.is-home-hero-visible .home-service-tabs .service-tabs{background-image:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35))}
+.screen.is-flow-home .home-service-tabs .service-tabs{background-position:left bottom .5px}
+
+/* Shared Cars24 elevation applies only when updates form a carousel. */
+.journey-context-rail.has-multiple{padding-block:var(--spacing-12) var(--spacing-16)}
+.journey-context-rail.has-multiple .journey-context-card,
+.journey-context-rail.has-multiple .journey-context-card.is-current{box-shadow:var(--carousel-card-elevation)}

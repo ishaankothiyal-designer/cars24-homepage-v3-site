@@ -8,7 +8,6 @@
 .search-bar.search-bar--expanded [data-testid=search-input-v2]{width:100%;border:1px solid var(--color-slate-200);background:var(--bg-primary);box-shadow:none}
 :where(.search-bar--compact) input[data-testid=search-input-v2-input]{flex:1;min-width:0;width:100%;padding:0;border:0;outline:0;background:transparent;color:inherit;font:inherit}
 :where(.search-bar--compact) input[data-testid=search-input-v2-input]::placeholder{color:var(--text-placeholder);opacity:1}
-:where(.search-bar--compact) [data-testid=search-input-v2]:focus-within{outline:2px solid var(--border-brand-base);outline-offset:1px}
 :where(.search-bar--compact) button[data-testid=search-input-v2-clear-button]{flex:none;padding:0}
 .search-bar-placeholder{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .search-bar--compact>i{width:var(--spacing-20);height:var(--spacing-20);font-size:var(--spacing-20);line-height:var(--spacing-20);flex:none}

@@ -26,7 +26,6 @@
 .activity-card-amount strong{font-size:var(--prototype-measure-15px);color:var(--ink)}
 .activity-card-description{display:block;min-height:var(--spacing-20);overflow-wrap:anywhere}
 .activity-card-cta{display:flex;align-items:center;justify-content:center;min-height:var(--spacing-32);width:100%;border:var(--border-width-thin) solid var(--brand);border-radius:var(--radius-sm);background:var(--surface);color:var(--brand);font:var(--font-weight-semibold) var(--activity-body-size)/var(--activity-body-leading) var(--font-family-primary);padding:var(--spacing-6) var(--spacing-8);cursor:pointer}
-.activity-card-cta:focus-visible{outline:var(--spacing-2) solid var(--brand);outline-offset:var(--spacing-2)}
 .activity-view,.profile-view{height:100%;min-height:0;min-width:0;background:var(--surface);color:var(--ink);font-family:var(--font-family-primary)}
 .activity-scroll{height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;overflow-anchor:none}
 .activity-chrome{position:sticky;top:0;z-index:3;background:var(--surface)}
@@ -85,7 +84,6 @@
 }
 .activity-segments button[aria-checked=true]{color:var(--ink);font-weight:var(--font-weight-semibold);cursor:grab}
 .activity-segments[data-liquid-dragging=true] button{cursor:grabbing}
-.activity-segments:not([data-liquid-pointer-focus]) button:focus-visible{outline:var(--spacing-2) solid var(--brand);outline-offset:calc(-1 * var(--spacing-2))}
 .activity-segments[data-liquid-pointer-focus] button:focus-visible{outline:none}
 @media (prefers-reduced-transparency:reduce){
  .activity-segment-selection{background:var(--surface)}
@@ -93,7 +91,6 @@
 @media (forced-colors:active){
  .activity-segments{outline:var(--border-width-thin) solid ButtonText}
  .activity-segments button[aria-checked=true]{border:var(--border-width-thin) solid ButtonText}
- .activity-segments:not([data-liquid-pointer-focus]) button:focus-visible{outline:var(--spacing-2) solid Highlight;outline-offset:calc(-1 * var(--spacing-2))}
 }
 .activity-content{padding:0 var(--spacing-12) var(--spacing-24);display:flex;flex-direction:column;gap:var(--spacing-12);min-width:0}
 .activity-date{display:flex;align-items:center;gap:var(--spacing-8);margin:var(--spacing-8) 0 0;color:var(--secondary);font-size:var(--font-size-2xs);line-height:var(--line-height-body-3)}
@@ -208,7 +205,6 @@
 .profile-instagram-camera{inset:20%;width:60%;height:60%}
 .profile-instagram-lens{inset:34.6%;width:30.8%;height:30.8%}
 .profile-instagram-flash{left:62.4%;top:30.4%;width:7.3%;height:7.3%}
-.profile-view button:focus-visible,.profile-view summary:focus-visible{outline:var(--border-width-medium) solid var(--brand);outline-offset:var(--spacing-2)}
 .profile-view button:active{filter:brightness(.96)}
 .profile-scroll>.profile-menu:has(+.profile-social){border-bottom:var(--border-width-thin) solid var(--line)}
 .profile-source-icon{flex:none;width:var(--size-24);height:var(--size-24);object-fit:contain}
@@ -220,7 +216,7 @@
 .activity-order-card.context-card{display:flex;flex-direction:column;align-items:stretch;box-sizing:border-box;overflow:hidden;background:var(--bg-primary);border:1px solid var(--border-secondary);border-radius:var(--radius-alt-lg);color:var(--text-primary)}
 .activity-order-card.context-card.journey-context-card{border:1px solid var(--border-secondary);padding:0;align-self:center}
 .context-card-head{display:flex;align-items:center;gap:var(--spacing-12);padding:var(--spacing-4) var(--spacing-12);min-height:68px;box-sizing:border-box}.context-card-image{width:60px;height:60px;flex:none;display:grid;place-items:center}.context-card-image img{width:100%;height:100%;object-fit:contain}.context-card-copy{min-width:0;flex:1}.context-card-copy h3{margin:0;font:var(--font-weight-medium) var(--font-size-base)/24px var(--font-family-primary);overflow-wrap:anywhere}.context-card-copy p{margin:var(--spacing-2) 0 0;color:var(--text-secondary);font-size:var(--font-size-xs);line-height:16px;overflow-wrap:anywhere}
-.context-card-detail{display:flex;align-items:center;justify-content:center;gap:var(--spacing-8);margin:0 var(--spacing-12);padding:6px var(--spacing-8);min-height:32px;box-sizing:border-box;border-radius:var(--radius-sm);background:var(--bg-brand-subtler);color:var(--text-primary);font-size:var(--font-size-sm);line-height:20px;text-align:center}.context-card-detail.is-warning{margin:0;border-radius:0;background:var(--color-sunburst-yellow-50);color:var(--color-sunburst-yellow-900)}.context-card-footer{display:flex;align-items:center;min-height:48px;box-sizing:border-box;padding:var(--spacing-8)}.context-card-action{width:100%;min-height:44px;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--text-brand-base);font:var(--font-weight-medium) var(--font-size-sm)/18px var(--font-family-primary);cursor:pointer}.context-card-action.is-primary{background:var(--bg-brand-base);color:var(--text-primary-inverse)}.context-card-action:focus-visible{outline:2px solid var(--border-brand-base);outline-offset:-2px}
+.context-card-detail{display:flex;align-items:center;justify-content:center;gap:var(--spacing-8);margin:0 var(--spacing-12);padding:6px var(--spacing-8);min-height:32px;box-sizing:border-box;border-radius:var(--radius-sm);background:var(--bg-brand-subtler);color:var(--text-primary);font-size:var(--font-size-sm);line-height:20px;text-align:center}.context-card-detail.is-warning{margin:0;border-radius:0;background:var(--color-sunburst-yellow-50);color:var(--color-sunburst-yellow-900)}.context-card-footer{display:flex;align-items:center;min-height:48px;box-sizing:border-box;padding:var(--spacing-8)}.context-card-action{width:100%;min-height:44px;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--text-brand-base);font:var(--font-weight-medium) var(--font-size-sm)/18px var(--font-family-primary);cursor:pointer}.context-card-action.is-primary{background:var(--bg-brand-base);color:var(--text-primary-inverse)}
 .activity-order-card.context-card.journey-context-card{gap:0}
 
 /* Contextual card proportions match the 336px Figma card; the 44px control
@@ -247,7 +243,6 @@
 .context-card-detail-text{display:flex;align-items:center;gap:var(--spacing-8);min-width:0;overflow-wrap:anywhere}
 .context-card-chevron{flex:none;font-size:20px;color:var(--text-primary)}
 .context-card-warning{flex:none}
-.context-card-hit:focus-visible{outline:2px solid var(--border-brand-base);outline-offset:-3px}
 
 /* Keep card status scannable; the full status remains in the card's accessible label. */
 .context-card-hit .context-card-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}

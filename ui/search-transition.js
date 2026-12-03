@@ -120,25 +120,23 @@ export function createSearchTransition(app){
   if(!source||!painted(source,screen.getBoundingClientRect())||(direction==='leave'&&!hasOrigin))return false;
   const record={direction,styles:[],cancelled:false,cleaned:false,transition:null,observer:null,animations:[]};active=record;
   const set=(node,name,value)=>{if(!node)return;record.styles.push([node,name,node.style.getPropertyValue(name)]);node.style.setProperty(name,value);};record.set=set;
-  const native=typeof document.startViewTransition==='function',capture=native?null:retainViewport(source);
+  const scoped=typeof screen.startViewTransition==='function',capture=scoped?null:retainViewport(source);
   page.dataset.searchPageTransition=direction;
   const commit=async()=>{
    if(record.cancelled)return;
-   if(!native)set(app,'opacity','0');
+   if(!scoped)set(app,'opacity','0');
    committing=true;try{navigate();}finally{committing=false;}
-   if(!native)record.scene=attachViewport(record,capture);
+   if(!scoped)record.scene=attachViewport(record,capture);
    const target=await targetReady(record,direction);if(record.cancelled)return;record.target=target;
    if(direction==='enter')hasOrigin=true;
-   if(native){if(target)set(target,'view-transition-name','c24-search-bar');if(direction==='leave')findHeaders(target).forEach((header,index)=>set(header,'view-transition-name',`c24-search-header-${index}`));}
+   if(scoped){if(target)set(target,'view-transition-name','c24-search-bar');if(direction==='leave')findHeaders(target).forEach((header,index)=>set(header,'view-transition-name',`c24-search-header-${index}`));}
    else animateFallback(record,capture,target);
   };
-  if(!native){commit().catch(()=>{cleanup(record);});return true;}
-  const frame=screen.getBoundingClientRect();set(page,'view-transition-name','none');
-  set(page,'--search-motion-clip',`inset(${frame.top}px ${innerWidth-frame.right}px ${innerHeight-frame.bottom}px ${frame.left}px round ${getComputedStyle(screen).borderTopLeftRadius})`);
+  if(!scoped){commit().catch(()=>{cleanup(record);});return true;}
   if(direction==='enter')findHeaders(source).forEach((header,index)=>set(header,'view-transition-name',`c24-search-header-${index}`));
   set(screen,'view-transition-name','c24-search-canvas');set(app,'view-transition-name','c24-search-page');set(source,'view-transition-name','c24-search-bar');
   set(status,'view-transition-name','c24-search-status');set(screen.querySelector('.dynamic-island'),'view-transition-name','c24-search-island');
-  record.transition=document.startViewTransition(commit);
+  record.transition=screen.startViewTransition(commit);
   record.transition.ready.catch(()=>{});record.transition.updateCallbackDone.catch(()=>{});record.transition.finished.catch(()=>{}).then(()=>finish(record));
   return true;
  }

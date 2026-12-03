@@ -34,7 +34,6 @@
 .cdp-quicknav-empty-art .ui-icon{width:24px;height:24px}
 .cdp-view .cdp-quicknav-item[aria-current]::after{border:1.5px solid #4736fe}
 .cdp-view .cdp-quicknav-item[aria-current] .cdp-quicknav-label{color:#4736fe}
-.cdp-gallery-view button:focus-visible{outline:2px solid #4736fe;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.cdp-gallery-scroll{scroll-behavior:auto}}
 
 .cdp-gallery-view .cdp-gallery-card::after{content:'';position:absolute;inset:0;border:.5px solid #cad5e2;border-radius:inherit;pointer-events:none}

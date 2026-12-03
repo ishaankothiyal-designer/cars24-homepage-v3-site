@@ -65,7 +65,6 @@
 }
 .service-tabs[data-service-tabs-variant=standard] .nav-tab.active{color:var(--service-tabs-ink);font-weight:600}
 .service-tabs[data-service-tabs-variant=standard] .nav-tab.active::after{bottom:0;height:var(--spacing-2);background:var(--service-tabs-indicator)}
-.service-tabs[data-service-tabs-variant=standard] .nav-tab:focus-visible{outline-color:var(--service-tabs-ink);outline-offset:calc(-1 * var(--spacing-2))}
 .service-tabs[data-service-tabs-variant=standard] .nav-img{
  position:relative;
  display:grid;
@@ -121,6 +120,9 @@
 .service-tabs.has-moving-indicator{position:relative;overflow-anchor:none}
 .service-tabs.has-moving-indicator .nav-tab.active::after{display:none}
 .service-tabs>.service-tab-indicator{position:absolute;left:0;bottom:0;height:2px;background:var(--service-tabs-indicator);pointer-events:none;flex:none}
+/* Keep the collapsed search and tab labels comfortably separated. */
+:root{--shared-header-search-compact-flow:64px}
+.service-tabs[data-service-tabs-variant=standard] .nav-tab.active::after,.service-tabs>.service-tab-indicator{bottom:var(--spacing-2)}
 .service-tabs{user-select:none}
 .service-tab-motion-outgoing{position:absolute;inset:0;overflow:hidden;isolation:isolate;z-index:18;pointer-events:none}
 .screen.service-tab-motion-source{position:absolute;display:block;border-radius:0;pointer-events:none}

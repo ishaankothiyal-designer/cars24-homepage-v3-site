@@ -5,8 +5,8 @@
     --android-chrome-ink: #1d1b20;
     --phone-width: min(
       var(--android-frame-width),
-      calc((100dvh - var(--console-stage-top, 3rem) - 6.8125rem) * 428 / 933),
-      calc(100vw - 2 * var(--console-right-width, 17.5rem) - 3.5rem)
+      calc(var(--console-preview-height, 100dvh - 9.8125rem) * 428 / 933),
+      var(--console-phone-inline-limit, calc(100vw - 38.5rem))
     );
     --android-rem: calc(var(--phone-width) / 26.75);
   }

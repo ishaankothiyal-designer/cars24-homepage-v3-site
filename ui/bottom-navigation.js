@@ -10,14 +10,30 @@ export function renderBottomNav({selected='home',assistantAction='cargpt',classN
 export function mountBottomNav(root){
  const disposeIndicator=mountLiquidIndicator(root);
  const nav=root.querySelector('.bottom-nav-9177');
- const scroll=root.querySelector('.bottom-nav-content > .flow-home-view, .bottom-nav-content > :is(.l1-home,.l1-view) .l1-scroll');
- const footer=scroll?.querySelector('.home-brand-footer, .l1-footer:has([data-footer-slogan])');
- if(!nav||!footer)return disposeIndicator;
+ const scroll=root.querySelector('.bottom-nav-content > .flow-home-view, .bottom-nav-content :is(#l1-scroll,#page-scroll)')
+  ||root.querySelector('garage-3d')?.shadowRoot?.querySelector('.g-scroll');
+ if(!nav||!scroll)return disposeIndicator;
 
+ const footer=scroll?.querySelector('.home-brand-footer, .l1-footer:has([data-footer-slogan])');
  const opacityProperty='--bottom-nav-footer-opacity';
- let frame=0,previousOpacity=1;
+ const position=()=>Math.max(0,Math.min(scroll.scrollTop,scroll.scrollHeight-scroll.clientHeight));
+ const pastThreshold=top=>top>2*scroll.clientHeight;
+ let frame=0,previousOpacity=1,previousTop,downStart,hidden=false;
+ const showBar=visible=>{
+  hidden=!visible;
+  nav.toggleAttribute('data-bottom-nav-scroll-hidden',hidden);
+  // A login sheet independently makes its underlying controls inert.
+  if(nav.inert!==hidden&&!nav.hasAttribute('aria-hidden')){
+   if(hidden&&nav.contains(root.ownerDocument.activeElement))root.focus({preventScroll:true});
+   nav.inert=hidden;
+  }
+ };
  const update=()=>{
   frame=0;
+  const top=position();
+  if(previousTop===undefined)previousTop=downStart=top;
+  if(!pastThreshold(top)&&hidden)showBar(true);
+  if(!footer)return;
   const navHeight=nav.getBoundingClientRect().height;
   if(!navHeight)return;
   const depth=Math.max(0,scroll.getBoundingClientRect().bottom-footer.getBoundingClientRect().top);
@@ -26,25 +42,31 @@ export function mountBottomNav(root){
    root.style.setProperty(opacityProperty,opacity);
    previousOpacity=opacity;
   }
-  const hidden=opacity===0;
-  // A login sheet can independently make all underlying controls inert.
-  if(nav.inert!==hidden&&!nav.hasAttribute('aria-hidden')){
-   if(hidden&&nav.contains(root.ownerDocument.activeElement))root.focus({preventScroll:true});
-   nav.inert=hidden;
-  }
  };
  const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};
+ const onScroll=()=>{
+  const top=position();
+  if(previousTop===undefined||top<previousTop||!pastThreshold(top)){
+   downStart=top;
+   if(hidden)showBar(true);
+  }else if(!hidden&&top>previousTop&&top-downStart>=2){
+   showBar(false);
+  }
+  previousTop=top;
+  schedule();
+ };
  const resize=new ResizeObserver(schedule);
- for(const node of [scroll,...scroll.children,footer,nav])resize.observe(node);
- scroll.addEventListener('scroll',schedule,{passive:true});
+ for(const node of [scroll,...scroll.children,nav])resize.observe(node);
+ if(footer)resize.observe(footer);
+ scroll.addEventListener('scroll',onScroll,{passive:true});
  schedule();
 
  return()=>{
   disposeIndicator();
   cancelAnimationFrame(frame);
   resize.disconnect();
-  scroll.removeEventListener('scroll',schedule);
+  scroll.removeEventListener('scroll',onScroll);
   root.style.removeProperty(opacityProperty);
-  if(!nav.hasAttribute('aria-hidden'))nav.inert=false;
+  showBar(true);
  };
 }

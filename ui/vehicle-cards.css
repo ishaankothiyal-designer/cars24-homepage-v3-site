@@ -1,7 +1,8 @@
+@import "./carousel.css";
 /* Exact Figma card measurements and unmatched colours are scoped reference exceptions.
    Token/source register: knowledge/car-cards.md. Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V4 */
 .vc-card{--vc-touch:44px;--vc-medium-inset:144px;--vc-ink:var(--ink);--vc-muted:var(--secondary);--vc-line:var(--line);--vc-white:var(--surface);--vc-brand:var(--brand);--vc-13:13px;--vc-11:11px;--vc-9:9px;--vc-17:17px;--vc-shadow:0 0 12px #0000000f;--vc-pale:#f3f8ff;--vc-label:#f1f5f9;--vc-green:#dcfce7;--vc-green-ink:#368c61;--vc-purple:#4031e5;--vc-purple-border:#bab4ff;--vc-purple-bg:#f3f2ff;--vc-ribbon-blue:#008dff;--vc-ribbon-pink:#b3147d;--vc-ribbon-dark:#3529bf;--vc-slot:#fff4fc;--vc-slot-line:#fd49c0;--vc-soft:#90a1b9;--vc-border:.5px;--vc-tile-width:245px;--vc-desktop-width:302px;--vc-compact-width:160px;--vc-list-width:336px;--vc-stage-height:116px;--lego-spacing-2:var(--spacing-2);--lego-spacing-4:var(--spacing-4);--radius-xxs:var(--spacing-2);position:relative;box-sizing:border-box;display:flex;flex-direction:column;flex-shrink:0;width:var(--vc-tile-width);max-width:100%;background:var(--vc-white);color:var(--vc-ink);border:var(--vc-border) solid var(--vc-line);border-radius:var(--spacing-16);box-shadow:var(--vc-shadow);overflow:hidden;text-align:left}
-.vc-card *{box-sizing:border-box;min-width:0}.vc-card button{border:0;padding:0;margin:0;background:none;color:inherit;text-align:inherit;cursor:pointer}.vc-card button:disabled{cursor:default}.vc-card button:focus-visible{outline:2px solid var(--vc-brand);outline-offset:-2px;border-radius:var(--spacing-4)}.vc-card p,.vc-card h3{margin:0}
+.vc-card *{box-sizing:border-box;min-width:0}.vc-card button{border:0;padding:0;margin:0;background:none;color:inherit;text-align:inherit;cursor:pointer}.vc-card button:disabled{cursor:default}.vc-card button:focus-visible{border-radius:var(--spacing-4)}.vc-card p,.vc-card h3{margin:0}
 .vc-media{position:relative;flex:none;height:var(--vc-stage-height);width:100%;overflow:hidden}.vc-stage{position:absolute;width:345px;height:76px;left:50%;top:49px;transform:translateX(-50%)}.vc-card .vc-photo{position:absolute;inset:0 0 auto;width:100%;height:106px;display:block}.vc-photo>img{display:block;width:100%;height:100%;object-fit:contain}.vc-image-slot,.vc-missing-image{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:var(--vc-slot);color:var(--vc-ribbon-pink);border:1px dashed var(--vc-slot-line);border-radius:var(--spacing-16) var(--spacing-16) 0 0;}.vc-missing-image{background:var(--subtle);border:0;color:var(--vc-muted)}
 .vc-curve{position:absolute;inset:auto 0 0;height:38px;pointer-events:none;overflow:hidden}.vc-curve>img{position:absolute;left:50%;top:-106px;transform:translateX(-50%);width:433.054px;height:131.299px}.vc-seller{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;color:var(--vc-purple);background:linear-gradient(var(--vc-white),var(--vc-purple-bg));border:var(--vc-border) solid var(--vc-purple-border);border-radius:var(--spacing-40);padding:var(--spacing-2) var(--spacing-4)}.vc-media>.vc-seller{position:absolute;left:50%;top:92px;transform:translateX(-50%);height:18px}.vc-seller:has(img){border:0;padding:0;background:none}.vc-seller img{width:94px;height:18px;object-fit:contain}
 .vc-category-row{position:absolute;bottom:0;left:0;right:0;height:18px;padding:var(--spacing-4) var(--spacing-8);display:flex;align-items:center;justify-content:space-between;pointer-events:none}.vc-category-art{width:36.035px;height:8px;object-fit:contain}.vc-usp{border-radius:var(--spacing-16);padding:var(--spacing-2) var(--spacing-4);color:var(--vc-green-ink);background:linear-gradient(90deg,var(--vc-white),var(--vc-green))}
@@ -86,14 +87,16 @@
 /* India Mobile Card: inspected 404 x 300 source 30136:277697.
    Accessible CTA targets add 12px to the source's 32px action row. */
 .vc-india-mobile{width:404px}
-.vc-india-mobile .vc-body{display:grid;grid-template-columns:minmax(0,1fr) 116px;grid-template-rows:20px 20px 21px;column-gap:var(--spacing-12);row-gap:var(--spacing-2);padding:var(--spacing-4) var(--spacing-12);min-height:76px}
+.vc-india-mobile .vc-body{display:grid;grid-template-columns:minmax(0,1fr) 7.25rem;grid-template-rows:1.25rem 1.25rem minmax(1.3125rem,auto);column-gap:var(--spacing-12);row-gap:var(--spacing-2);padding:var(--spacing-4) var(--spacing-12);min-height:4.75rem}
 .vc-india-mobile .vc-name-row{grid-column:1;grid-row:1}
 .vc-india-mobile .vc-variant{grid-column:1;grid-row:2;margin-top:0!important}
-.vc-india-mobile .vc-tags{grid-column:1;grid-row:3;margin-top:var(--spacing-4);overflow:visible}
-.vc-india-mobile .vc-pricing{grid-column:2;grid-row:1 / 4;text-align:right;align-items:flex-end;margin:0;gap:0}
+.vc-india-mobile .vc-pricing{grid-column:2;grid-row:1 / 3;text-align:right;align-items:flex-end;margin:0;gap:0}
 .vc-india-mobile .vc-price-row{justify-content:flex-end}
 .vc-india-mobile del{font-size:14px;line-height:20px;font-weight:400}
-.vc-india-mobile .vc-finance-row{margin-top:var(--spacing-12)}
+.vc-india-mobile .vc-india-summary{grid-column:1 / -1;grid-row:3;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--spacing-4)}
+.vc-india-mobile .vc-india-summary .vc-tags{min-width:0;flex-wrap:nowrap;gap:var(--spacing-2);margin:0;overflow-x:auto;scrollbar-width:none}
+.vc-india-mobile .vc-india-summary .vc-finance-row{justify-content:flex-end;gap:var(--spacing-2);margin:0}
+.vc-india-mobile .vc-india-summary .vc-emi{text-decoration:none}
 .vc-india-mobile .vc-emi>span{font-size:12px;line-height:18px;font-weight:500}
 .vc-india-mobile .vc-assurance{margin:var(--spacing-2) 0 0;padding-inline:var(--spacing-12);height:28px}
 .vc-india-mobile .vc-assurance-copy .vc-type-caption-semibold{font-size:11px;line-height:17px;font-weight:600}
@@ -107,3 +110,10 @@
 /* Native seller marks have different widths; preserve each source aspect ratio. */
 .vc-desktop-grid .vc-seller img[data-figma-node],.vc-india-mobile .vc-seller img[data-figma-node]{width:auto;height:21px}
 .vc-card .vc-seller img[data-figma-node]{width:auto}
+
+.vc-card .vc-ribbon-new{height:22px;font-size:11px;line-height:22px;font-weight:600}
+.vc-card .vc-ribbon-new>span{padding:0 10px;background:var(--vc-ribbon-dark);border-radius:0 0 8px 0}
+
+.vc-pagination{--carousel-indicator-active:var(--color-base-black-500)}
+.vc-secondary .ui-icon{flex:none;font-size:var(--spacing-12);width:1em;height:1em}
+.vc-location-copy{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

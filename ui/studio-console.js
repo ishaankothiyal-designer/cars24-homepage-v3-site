@@ -33,7 +33,104 @@ function sharedSlots(surface,keepNodes){
 function sidePanels(surface){
  return {journeys:surface.querySelector('[data-console-panel="journeys"]'),controls:surface.querySelector('[data-console-panel="controls"]')};
 }
-export function mountStudioConsole(root,{read,changeLogin,changePermission,enhancePanel,syncDevice}){
+function mountConsoleSidebars(root,phone,panels,desktop,closeMenus){
+ const toggle=root.querySelector('[data-console-sidebar-toggle]');
+ const sides=[
+  {name:'left',panel:panels.journeys,direction:1},
+  {name:'right',panel:panels.controls,direction:-1},
+ ];
+ let collapsed=false,resizeDrag;
+
+ function range(side){
+  const rem=parseFloat(getComputedStyle(root.ownerDocument.documentElement).fontSize);
+  const other=side.name==='left'?sides[1]:sides[0];
+  const left=getComputedStyle(panels.journeys),right=getComputedStyle(panels.controls);
+  const style=side.name==='left'?left:right;
+  const leftInset=parseFloat(left.insetInlineStart),rightInset=parseFloat(right.insetInlineEnd);
+  const canvas=Math.max(20*rem,phone.getBoundingClientRect().width+1.5*rem);
+  const space=root.clientWidth-leftInset-rightInset-canvas-other.panel.getBoundingClientRect().width;
+  const min=parseFloat(style.minWidth);
+  const max=Math.max(min,Math.min(parseFloat(style.maxWidth),Math.floor(space)));
+  return {min,max,rem};
+ }
+ function applyWidth(side,{min,max,rem}){
+  if(side.widthRem===undefined)return;
+  const width=clamp(side.widthRem*rem,min,max);
+  root.style.setProperty(`--console-${side.name}-resized`,`${width/rem}rem`);
+ }
+ function reflectRange(side,{min,max}){
+  side.handle.setAttribute('aria-valuemin',String(Math.round(min)));
+  side.handle.setAttribute('aria-valuemax',String(Math.round(max)));
+  side.handle.setAttribute('aria-valuenow',String(side.panel.offsetWidth));
+ }
+ function resizeSide(side,width,bounds){
+  side.widthRem=clamp(width,bounds.min,bounds.max)/bounds.rem;
+  applyWidth(side,bounds);
+  reflectRange(side,bounds);
+ }
+ function endResize(){
+  if(!resizeDrag)return;
+  const {side,pointerId}=resizeDrag;
+  resizeDrag=undefined;
+  delete root.dataset.consoleSidebarResizing;
+  if(side.handle.hasPointerCapture(pointerId))side.handle.releasePointerCapture(pointerId);
+  if(desktop())for(const side of sides)reflectRange(side,range(side));
+ }
+ function sync(){
+  endResize();
+  const isDesktop=desktop();
+  for(const side of sides)side.panel.inert=isDesktop&&collapsed;
+  if(!isDesktop)return;
+  for(const side of sides)applyWidth(side,range(side));
+  for(const side of sides)reflectRange(side,range(side));
+ }
+ toggle.addEventListener('click',()=>{
+  if(!desktop())return;
+  closeMenus();
+  collapsed=!collapsed;
+  root.toggleAttribute('data-console-sidebars-collapsed',collapsed);
+  const label=collapsed?'Show sidebars':'Collapse sidebars';
+  toggle.setAttribute('aria-label',label);
+  toggle.setAttribute('aria-expanded',String(!collapsed));
+  toggle.title=label;
+  toggle.focus({preventScroll:true});
+  sync();
+ });
+ for(const side of sides){
+  const handle=side.panel.querySelector('[data-console-resize]');
+  side.handle=handle;
+  handle.addEventListener('pointerdown',event=>{
+   if(event.button!==0||!desktop()||collapsed||resizeDrag)return;
+   closeMenus();
+   event.preventDefault();
+   handle.focus({preventScroll:true});
+   resizeDrag={side,pointerId:event.pointerId,x:event.clientX,width:side.panel.getBoundingClientRect().width,bounds:range(side)};
+   root.dataset.consoleSidebarResizing=side.name;
+   handle.setPointerCapture(event.pointerId);
+  });
+  handle.addEventListener('pointermove',event=>{
+   if(resizeDrag?.pointerId!==event.pointerId)return;
+   resizeSide(side,resizeDrag.width+(event.clientX-resizeDrag.x)*side.direction,resizeDrag.bounds);
+  });
+  for(const type of ['pointerup','pointercancel','lostpointercapture']){
+   handle.addEventListener(type,event=>{if(resizeDrag?.pointerId===event.pointerId)endResize();});
+  }
+  handle.addEventListener('keydown',event=>{
+   if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+   event.preventDefault();
+   closeMenus();
+   const bounds=range(side);
+   const step=event.key==='ArrowRight'?bounds.rem:-bounds.rem;
+   const width=event.key==='Home'?bounds.min:event.key==='End'?bounds.max:side.panel.getBoundingClientRect().width+step*side.direction;
+   resizeSide(side,width,bounds);
+   const other=sides.find(panel=>panel!==side);
+   reflectRange(other,range(other));
+  });
+ }
+ window.addEventListener('blur',endResize);
+ return {sync};
+}
+export function mountStudioConsole(root,{read,changeLogin,changePermission,enhancePanel,syncDevice,mountControlSwitch,syncPersona}){
  const assistive=root?.querySelector('[data-console-assistive]');
  const drawer=root?.querySelector('[data-console-drawer]');
  if(!assistive||!drawer)return;
@@ -56,16 +153,25 @@ export function mountStudioConsole(root,{read,changeLogin,changePermission,enhan
  let version='v2',open=false,underlay,drag,position,skipClick=false,dockFrame=0;
  const drawerLocations=new Map();
  const selects=mountConsoleSelects(root,()=>version==='v2'||mobile(),()=>version==='v2');
+ const loginSwitch=mountControlSwitch(root.querySelector('[data-console-switch="console-login"]'),changeLogin);
+ const permissionSwitch=mountControlSwitch(root.querySelector('[data-console-switch="console-location-permission"]'),allowed=>changePermission(allowed?'always-allow':'denied'));
+ const sidebars=mountConsoleSidebars(root,phone,v2.panels,()=>version==='v2'&&!mobile(),()=>{
+  selects.close({immediate:true});
+  if(helpMenu&&!helpMenu.hidden)showHelp(false,{restoreFocus:false});
+ });
 
  function refresh(){
   const state=read();
-  const login=root.querySelector('#console-login');
-  const permission=root.querySelector('#console-location-permission');
   const permissionStatus=root.querySelector('#console-location-permission-status');
   const device=root.querySelector('#console-device');
   if(device)device.value=root.dataset.consoleDevice;
-  login?.setAttribute('aria-checked',String(state.authenticated));
-  permission?.setAttribute('aria-checked',String(state.permission==='always-allow'));
+  if(version==='v2'){
+   loginSwitch(state.authenticated);
+   permissionSwitch(state.permission==='always-allow');
+  }else{
+   root.querySelector('#console-login')?.setAttribute('aria-checked',String(state.authenticated));
+   root.querySelector('#console-location-permission')?.setAttribute('aria-checked',String(state.permission==='always-allow'));
+  }
   if(permissionStatus){
    const label={'not-asked':'not asked yet','always-allow':'Always allow',denied:'Don’t allow'}[state.permission];
    permissionStatus.dataset.permission=state.permission;
@@ -85,7 +191,7 @@ export function mountStudioConsole(root,{read,changeLogin,changePermission,enhan
  }
  function show(visible=false,{restoreFocus=true}={}){
   if(visible===open||visible&&!mobile())return;
-  selects.close();
+  selects.close({immediate:true});
   open=visible;
   assistive.setAttribute('aria-expanded',String(visible));
   if(visible){
@@ -141,13 +247,14 @@ export function mountStudioConsole(root,{read,changeLogin,changePermission,enhan
    status.setAttribute('aria-label',`${title} status bar`);
    status.querySelector('span').textContent=device==='android'?'9:30':'9:41';
   });
+  sidebars.sync();
   if(persist)try{localStorage.setItem(DEVICE_KEY,device);}catch{}
   refresh();
  }
  function applyVersion(next){
   const current=layouts[version],target=layouts[next];
   if(!target?.panels.journeys||!target.panels.controls||next===version)return;
-  selects.close();
+  selects.close({immediate:true});
   if(open)show();
   reflowPhone(()=>{
    for(const kind of ['journeys','controls'])current.panels[kind].replaceWith(target.panels[kind]);
@@ -156,6 +263,8 @@ export function mountStudioConsole(root,{read,changeLogin,changePermission,enhan
    root.dataset.consoleVersion=version;
    root.classList.toggle('console-shell',version==='v2');
   });
+  sidebars.sync();
+  syncPersona?.();
   for(const label of document.querySelectorAll('[data-console-version-label]'))label.textContent=version==='v2'?'Switch to Console v1':'Switch to Console v2';
   for(const option of root.querySelectorAll('option[data-label-v1][data-label-v2]'))option.textContent=version==='v2'?option.dataset.labelV2:option.dataset.labelV1;
   try{localStorage.setItem(VERSION_KEY,version);}catch{}
@@ -206,8 +315,9 @@ export function mountStudioConsole(root,{read,changeLogin,changePermission,enhan
   root.style.setProperty('--console-assistive-y',nextY/16+'rem');
  }
  function resize(){
-  selects.close();
+  selects.close({immediate:true});
   selects.refresh();
+  sidebars.sync();
   if(!mobile()){if(open)show(false,{restoreFocus:false});dock();return;}
   if(helpMenu&&!helpMenu.hidden)showHelp(false,{restoreFocus:false});
   if(position){
@@ -251,8 +361,8 @@ export function mountStudioConsole(root,{read,changeLogin,changePermission,enhan
   }
   else if(target.hasAttribute('data-console-close'))show();
   else if(target.hasAttribute('data-console-version-switch'))applyVersion(version==='v2'?'v1':'v2');
-  else if(target.id==='console-login')changeLogin(target.getAttribute('aria-checked')!=='true');
-  else if(target.id==='console-location-permission')changePermission(target.getAttribute('aria-checked')==='true'?'denied':'always-allow');
+  else if(version==='v1'&&target.id==='console-login')changeLogin(target.getAttribute('aria-checked')!=='true');
+  else if(version==='v1'&&target.id==='console-location-permission')changePermission(target.getAttribute('aria-checked')==='true'?'denied':'always-allow');
   else if(open&&drawer.contains(target)&&target.matches('[data-action],a[href]')&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey)
    show(false,{restoreFocus:false});
  });

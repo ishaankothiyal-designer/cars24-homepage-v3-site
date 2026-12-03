@@ -29,7 +29,7 @@ function reverse(action,direction){
 function run(direction,commit,context){
  const {app,screen}=context,page=document.documentElement;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const native=typeof document.startViewTransition==='function';
+ const scoped=typeof screen.startViewTransition==='function';
  const record={direction,onFinish:null,reversed:false,animation:null,styles:[]};active=record;
  const set=(node,name,value)=>{record.styles.push([node,name,node.style.getPropertyValue(name)]);node.style.setProperty(name,value);};
  const finish=()=>{const done=record.onFinish;record.onFinish=null;done?.();};
@@ -40,16 +40,16 @@ function run(direction,commit,context){
  };
  const animate=(target,pseudoElement)=>{
   // On return use the restored launcher's current position, including viewport changes.
-  const frame=native?screen:app,previousBox=native?context.box:context.appBox;
+  const frame=scoped?screen:app,previousBox=scoped?context.box:context.appBox;
   const targetBox=direction==='leave'?anchorBox(context.findTrigger?.(),frame)||previousBox:previousBox;
   const small=targetBox?collapsed(frame,targetBox):{...expanded,opacity:0};
   // Keep the return leg solid until near the launcher, then hand off to its live orb.
   const frames=reduced?(direction==='leave'?[{opacity:1},{opacity:0}]:[{opacity:0},{opacity:1}]):direction==='leave'?[expanded,{opacity:1,offset:.8},{...small,opacity:0}]:[small,expanded];
   record.animation=target.animate(frames,{...timing(app,direction,reduced),...(pseudoElement?{pseudoElement}:{})});
   if(record.reversed)record.animation.reverse();
-  record.animation.finished.then(finish,()=>{}).finally(()=>{if(!native)cleanup();});
+  record.animation.finished.then(finish,()=>{}).finally(()=>{if(!scoped)cleanup();});
  };
- if(!native){
+ if(!scoped){
   if(direction==='enter'){
    commit();const view=app.querySelector('.cargpt-view');if(view)animate(view);else cleanup();
   }else{
@@ -60,12 +60,10 @@ function run(direction,commit,context){
  }
  // Native snapshots keep the real previous page behind the moving screen, in both directions.
  page.dataset.cargptScreenTransition=direction;
- const bounds=screen.getBoundingClientRect();
- set(page,'view-transition-name','none');set(screen,'view-transition-name','c24-cargpt-screen');
+ set(screen,'view-transition-name','c24-cargpt-screen');
  for(const [selector,name] of [['.status-bar','c24-cargpt-status'],['.dynamic-island','c24-cargpt-island']]){const node=screen.querySelector(selector);if(node)set(node,'view-transition-name',name);}
- set(page,'--c3-screen-clip',`inset(${bounds.top}px ${innerWidth-bounds.right}px ${innerHeight-bounds.bottom}px ${bounds.left}px round ${getComputedStyle(screen).borderTopLeftRadius})`);
- record.transition=document.startViewTransition(commit);
- record.transition.ready.then(()=>animate(page,`::view-transition-${direction==='enter'?'new':'old'}(c24-cargpt-screen)`)).catch(()=>{});
+ record.transition=screen.startViewTransition(commit);
+ record.transition.ready.then(()=>animate(screen,`::view-transition-${direction==='enter'?'new':'old'}(c24-cargpt-screen)`)).catch(()=>{});
  record.transition.updateCallbackDone.catch(()=>{});
  record.transition.finished.catch(()=>{}).then(()=>{finish();cleanup();});
 }

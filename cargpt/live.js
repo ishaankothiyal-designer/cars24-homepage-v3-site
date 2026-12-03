@@ -1,5 +1,6 @@
 import {readVoiceSettings} from '../ui/cargpt-voice-options.js';
 import {liveSetup,mergeCaption,floatToPCM16} from './live-protocol.js';
+import {geminiApiUrl} from '../ui/gemini-connection.js';
 const SOCKET='wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained';
 const failure=(code='GOOGLE_CONNECTION')=>({code,message:code==='GOOGLE_QUOTA'?'Gemini voice quota is unavailable. Try again shortly.':code==='not-allowed'?'Allow Microphone in your browser permissions, then try again.':code==='audio-capture'?'No microphone was found. You can keep typing.':'CarGPT could not connect to Gemini Live. Check your connection and try again.'});
 export function createGeminiLiveClient({scope=globalThis,setup=liveSetup}={}){
@@ -50,7 +51,7 @@ export function createGeminiLiveClient({scope=globalThis,setup=liveSetup}={}){
  async function connect(){
   if(ready)return ready;const version=epoch;
   ready=(async()=>{
-   const response=await scope.fetch('/api/cargpt/session',{method:'POST',signal:AbortSignal.timeout(9000)}),credentials=await response.json();
+   const response=await scope.fetch(geminiApiUrl('/api/cargpt/session',scope),{method:'POST',signal:AbortSignal.timeout(9000)}),credentials=await response.json();
    if(!response.ok)throw Object.assign(Error('connection'),{code:credentials.error});if(!active||version!==epoch)throw Error('cancelled');
    lastToken=credentials.token;
    await new Promise((resolve,reject)=>{
@@ -70,7 +71,7 @@ export function createGeminiLiveClient({scope=globalThis,setup=liveSetup}={}){
   if(stream||!active||!voice||!microphoneEnabled)return;const version=epoch,ac=await ensureAudio();
   const media=await scope.navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
   if(!active||version!==epoch||!voice||!microphoneEnabled){media.getTracks().forEach(t=>t.stop());return;}
-  stream=media;hooks.onPermission?.();await ac.audioWorklet.addModule('/cargpt/pcm-capture.js');
+  stream=media;hooks.onPermission?.();await ac.audioWorklet.addModule(new URL('./pcm-capture.js',import.meta.url).href);
   if(!active||version!==epoch||!voice||!microphoneEnabled){stopMic();return;}
   source=ac.createMediaStreamSource(media);capture=new scope.AudioWorkletNode(ac,'cargpt-capture');silent=ac.createGain();silent.gain.value=0;source.connect(capture);capture.connect(silent);silent.connect(ac.destination);
   capture.port.onmessage=event=>{
@@ -80,7 +81,7 @@ export function createGeminiLiveClient({scope=globalThis,setup=liveSetup}={}){
  }
  return {
   prepareOutput:ensureAudio,
-  async configure(){try{const response=await scope.fetch('/api/cargpt/config',{signal:AbortSignal.timeout(2500)});return response.ok&&(await response.json()).enabled===true;}catch{return false;}},
+  async configure(){try{const response=await scope.fetch(geminiApiUrl('/api/cargpt/config',scope),{signal:AbortSignal.timeout(6000)});return response.ok&&(await response.json()).enabled===true;}catch{return false;}},
   bind(next){hooks=next;context=next.context||context;},
   async start({microphone:useMic=true,outputVoice=useMic,welcome=''}={}){
    active=true;voice=outputVoice;microphoneEnabled=Boolean(useMic);if(!useMic)stopMic();const version=epoch;phase('connecting');

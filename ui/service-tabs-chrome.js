@@ -33,6 +33,8 @@ function mountTabRail(app){
  if(!rail||!active)return()=>{};
  const previous=railPositions.get(app),media=matchMedia('(prefers-reduced-motion: reduce)');
  if(previous)rail.scrollTo({left:previous.left,behavior:'instant'});
+ const tabs=[...rail.querySelectorAll('.nav-tab')],activeIndex=tabs.indexOf(active);
+ const direction=previous&&previous.activeIndex!==activeIndex?Math.sign(activeIndex-previous.activeIndex):previous?.direction??1;
  rail.classList.add('has-moving-indicator');
  const target=active.offsetLeft,indicator=rail.ownerDocument.createElement('span');
  indicator.className='service-tab-indicator';indicator.setAttribute('aria-hidden','true');indicator.style.width=active.offsetWidth+'px';indicator.style.transform=`translateX(${target}px)`;
@@ -40,16 +42,18 @@ function mountTabRail(app){
  let animation;
  const settle=()=>{animation?.cancel();animation=null;};
  if(previous&&previous.indicator!==target&&!media.matches)animation=indicator.animate([{transform:`translateX(${previous.indicator}px)`},{transform:`translateX(${target}px)`}],{duration:240,easing:tabEasing});
- const inset=parseFloat(getComputedStyle(rail).paddingLeft)||0,left=rail.scrollLeft,right=left+rail.clientWidth;
- const following=active.nextElementSibling;
- const pairEnd=following?.matches('.nav-tab')?following.offsetLeft+following.offsetWidth:target+active.offsetWidth;
- const end=pairEnd-target<=rail.clientWidth-2*inset?pairEnd:target+active.offsetWidth;
- const next=Math.min(target-inset,Math.max(left,end-rail.clientWidth+inset));
+ const inset=parseFloat(getComputedStyle(rail).paddingLeft)||0,left=rail.scrollLeft;
+ const neighbor=tabs[activeIndex+direction],activeEnd=target+active.offsetWidth;
+ const pairStart=Math.min(target,neighbor?.offsetLeft??target);
+ const pairEnd=Math.max(activeEnd,neighbor?neighbor.offsetLeft+neighbor.offsetWidth:activeEnd);
+ const pairFits=pairEnd-pairStart<=rail.clientWidth-2*inset;
+ const start=pairFits?pairStart:target,end=pairFits?pairEnd:activeEnd;
+ const next=Math.max(0,Math.min(rail.scrollWidth-rail.clientWidth,start-inset,Math.max(left,end-rail.clientWidth+inset)));
  if(Math.abs(next-left)>1)rail.scrollTo({left:next,behavior:previous&&!media.matches?'smooth':'instant'});
  const reduced=()=>{if(media.matches){settle();rail.scrollTo({left:next,behavior:'instant'});}};
  media.addEventListener('change',reduced);
  const disposeDrag=mountRailDrag(rail);
- return()=>{const transform=getComputedStyle(indicator).transform;railPositions.set(app,{left:rail.scrollLeft,indicator:transform==='none'?target:new DOMMatrixReadOnly(transform).m41});settle();disposeDrag();media.removeEventListener('change',reduced);};
+ return()=>{const transform=getComputedStyle(indicator).transform;railPositions.set(app,{left:rail.scrollLeft,activeIndex,direction,indicator:transform==='none'?target:new DOMMatrixReadOnly(transform).m41});settle();disposeDrag();media.removeEventListener('change',reduced);};
 }
 
 /** The page body moves inside the live service header and bottom navigation. */
@@ -110,7 +114,7 @@ export function createServiceTabTransition(app){
   layer.style.clipPath=`inset(${Math.max(0,(Math.max(clipTop,destination.getBoundingClientRect().bottom)-next.top)/scale)}px 0 0)`;
   scene.className=`${screenClass} service-tab-motion-source`;
   scene.style.cssText=screenStyle;
-  Object.assign(scene.style,{top:`${(old.top-next.top)/scale}px`,left:`${(old.left-next.left)/scale}px`,width:`${width}px`,height:`${height}px`});
+  Object.assign(scene.style,{top:`${(old.top-next.top)/scale}px`,left:`${(old.left-next.left)/scale}px`,width:`${width}px`,height:`${height}px`,borderRadius:'0',overflow:'visible'});
   scene.append(content);
   layer.append(scene);
   app.append(layer);
@@ -152,8 +156,16 @@ export function mountServiceTabsChrome(app,{scrollTop}={}){
  host.classList.add('has-service-chrome');scroll.prepend(header);scroll.scrollTop=top;tabs.scrollTo({left:tabLeft,behavior:'instant'});
  const disposeRail=mountTabRail(app);
  let collapsed=scroll.scrollTop>HEADER_SCROLL_BOUNDS.initial;
- const update=()=>{if(collapsed?scroll.scrollTop<HEADER_SCROLL_BOUNDS.exit:scroll.scrollTop>HEADER_SCROLL_BOUNDS.enter)collapsed=!collapsed;host.classList.toggle('is-service-collapsed',collapsed);};
- scroll.addEventListener('scroll',update,{passive:true});update();
+ const update=()=>{
+  if(collapsed?scroll.scrollTop<HEADER_SCROLL_BOUNDS.exit:scroll.scrollTop>HEADER_SCROLL_BOUNDS.enter)collapsed=!collapsed;
+  host.classList.toggle('is-service-collapsed',collapsed);
+  const card=scroll.querySelector('.journey-context:not([data-contextual-page="all"]) .journey-context-card');
+  const bounds=card?.getBoundingClientRect(),viewport=scroll.getBoundingClientRect(),tabsBottom=tabs.getBoundingClientRect().bottom;
+  host.classList.toggle('has-visible-context',!!bounds&&bounds.bottom>Math.max(viewport.top,tabsBottom)&&bounds.top<viewport.bottom);
+  const anchor=scroll.querySelector('.clp-sticky-filter-anchor'),heading=scroll.querySelector('.clp-personalized-heading'),results=scroll.querySelector('.clp-results');
+  if(anchor&&heading&&results){const visible=heading.getBoundingClientRect().bottom<=tabsBottom&&results.getBoundingClientRect().bottom>tabsBottom;anchor.classList.toggle('is-visible',visible);anchor.inert=!visible;anchor.setAttribute('aria-hidden',String(!visible));}
+ };
+ scroll.addEventListener('scroll',update,{passive:true});header.addEventListener('transitionend',update);update();
  const ready=requestAnimationFrame(()=>{update();host.classList.add('is-service-chrome-ready');});
- return()=>{disposeRail();cancelAnimationFrame(ready);scroll.removeEventListener('scroll',update);host.classList.remove('has-service-chrome','is-service-collapsed','is-service-chrome-ready');};
+ return()=>{disposeRail();cancelAnimationFrame(ready);scroll.removeEventListener('scroll',update);header.removeEventListener('transitionend',update);host.classList.remove('has-service-chrome','is-service-collapsed','is-service-chrome-ready','has-visible-context');};
 }

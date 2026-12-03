@@ -102,6 +102,7 @@
  background:var(--bottom-chrome-fade);
 }
 .device .screen #app .onboarding-cta>.actions{padding-bottom:0}
+.device .screen #app .onboarding-cta.onboard-intent-footer{padding-bottom:var(--spacing-4)}
 .device .screen #app .onboard-login-actions{
  padding-bottom:calc(var(--spacing-16) + var(--bottom-chrome-clearance));
  background:var(--bottom-chrome-fade);
@@ -117,3 +118,5 @@
 /* Keep native spacing and fixed chrome geometry while omitting the visual handle. */
 .device .screen[class]>.home-indicator::after,
 .device .screen[class]>.home-indicator>span{visibility:hidden}
+
+.device .screen #app .onboarding-cta.onboard-intent-footer{padding-bottom:var(--spacing-4)}
