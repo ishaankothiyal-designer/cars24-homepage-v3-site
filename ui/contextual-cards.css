@@ -155,3 +155,8 @@
 .journey-context-rail.has-multiple{padding-block:var(--spacing-12) var(--spacing-16)}
 .journey-context-rail.has-multiple .journey-context-card,
 .journey-context-rail.has-multiple .journey-context-card.is-current{box-shadow:var(--carousel-card-elevation)}
+
+/* Context indicators use the surface contrast; retain gallery indicator colors. */
+.journey-context{--carousel-indicator-active:var(--bg-brand-base)}
+.journey-context:not([data-contextual-page="all"]){--carousel-indicator-active:var(--text-primary-inverse)}
+.journey-context-pagination{margin-bottom:var(--spacing-2)}
