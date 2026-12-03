@@ -245,5 +245,6 @@
 .bd-root .bd-model-top>.bd-model-name{flex:1 1 auto}
 .bd-root .bd-model-card .bd-model-make{margin-bottom:var(--spacing-12)}
 .bd-root .bd-model-card .bd-model-media{flex:none;margin-top:auto}
-.bd-root .bd-model-card .bd-model-top{align-items:baseline;margin-bottom:var(--spacing-12)}
-.bd-root .bd-model-top>.bd-model-make{flex:1 1 auto;margin:0}
+.bd-root .bd-model-card .bd-model-top{justify-content:flex-start;align-items:baseline;gap:var(--spacing-4)}
+.bd-root .bd-model-top>.bd-model-name{flex:0 1 auto}
+.bd-root .bd-model-card .bd-model-top>.bd-model-count{flex:none;font-size:var(--size-body-2);line-height:var(--line-height-body-2);font-weight:var(--font-weight-medium);color:var(--text-secondary)}
