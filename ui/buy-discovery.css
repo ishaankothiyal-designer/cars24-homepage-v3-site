@@ -179,8 +179,6 @@
 .bd-model-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;width:100%}
 .bd-model-count{flex:none;color:var(--text-secondary);font-size:var(--size-body-3);line-height:var(--line-height-body-3);font-weight:var(--font-weight-medium)}
 .l1-scroll .clp-embedded .clp-video-tours header h2{font-size:18px;line-height:24px;font-weight:600;color:#0f172b}
-.l1-scroll .clp-embedded .clp-video-tours header{padding-left:4px}
-.l1-scroll .clp-embedded .clp-video-rail{padding-left:4px}
 
 /* Buy preference setup: white-to-lavender editorial panel. */
 @font-face{font-family:BuyPreferenceSerif;src:url('../assets/flow-home/IBM-Plex-Serif-600.ttf') format('truetype');font-style:italic;font-weight:600;font-display:swap}
@@ -240,6 +238,9 @@
 .bd-root .bd-new-model .bd-model-card{width:100%;height:100%;box-shadow:none}
 .bd-personalized .bd-collection .bd-model-rail{gap:12px;margin-top:14px;padding:0 0 2px}
 .bd-model-count{font-size:12px;line-height:18px;white-space:nowrap}
+
+/* Keep the reviewed video heading gap: 16px inventory gap plus 4px padding. */
+.l1-scroll .clp-embedded .clp-video-tours{margin-top:0;padding-top:var(--spacing-4)}
 /* Model cards: one-line title and make, and an identical image frame pinned to the card bottom, so every card in a rail matches. */
 .bd-root .bd-model-card .bd-model-name,.bd-root .bd-model-card .bd-model-make{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
 .bd-root .bd-model-top>.bd-model-name{flex:1 1 auto}

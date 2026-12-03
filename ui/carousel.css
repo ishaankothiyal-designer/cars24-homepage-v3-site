@@ -13,3 +13,34 @@
 .home-offer-pagination:has(.carousel-pagination)>b{display:none}
 
 .home-offer-section:has(.carousel-pagination){height:auto}
+
+/* Card collections settle on a complete leading card. The trailing flex space
+   lets the final card use the same alignment instead of leaving a cut-off
+   previous card at the start. Media galleries and centred journey carousels
+   retain their separate slide geometry and pagination. */
+.clp-video-rail{--card-rail-item-size:144px;--card-rail-inset:var(--spacing-16);--card-rail-gap:var(--spacing-16)}
+.bd-model-rail{--card-rail-item-size:44%;--card-rail-inset:var(--spacing-2)}
+.bd-personalized .bd-collection .bd-model-rail{--card-rail-inset:0px}
+.bd-recent-rail{--card-rail-item-size:76%;--card-rail-inset:1px}
+.home-reference .home-trending-strip{--card-rail-item-size:120px;--card-rail-inset:var(--spacing-12)}
+.home-reference .home-showroom-strip{--card-rail-item-size:217px;--card-rail-inset:var(--spacing-12)}
+/* Only tile/card rails: free-scrolling filter chips keep their existing behavior. */
+.clp-inline-rail:has(>.clp-inline-tile){--card-rail-item-size:100px;--card-rail-gap:var(--spacing-8)}
+.clp-inline-curated .clp-inline-rail:has(>.clp-inline-tile){--card-rail-item-size:calc((100% - 16px)/3)}
+.clp-inline-rail:has(>.clp-inline-body-choice){--card-rail-item-size:104px;--card-rail-gap:var(--spacing-8)}
+.clp-inline-rail:has(>.clp-inline-brand-choice){--card-rail-item-size:70px;--card-rail-gap:var(--spacing-8)}
+.clp-inline-rail:has(>.clp-inline-seller-card){--card-rail-item-size:140px;--card-rail-gap:var(--spacing-8)}
+.clp-inline-showrooms .clp-inline-rail{--card-rail-item-size:168px;--card-rail-gap:var(--spacing-8)}
+.vehicle-option-rail{--card-rail-item-size:160px;--card-rail-inset:var(--spacing-12)}
+.vehicle-option-rail:has(>car-card[data-family="tile"]){--card-rail-item-size:min(245px,100%)}
+.vehicle-option-rail:has(>car-card[data-family="desktop-grid"]){--card-rail-item-size:min(302px,100%)}
+.vehicle-option-rail:has(>car-card:is([data-family="list"],[data-family="india-mobile"])){--card-rail-item-size:min(336px,100%)}
+.vehicle-option-rail>car-card{width:var(--card-rail-item-size);max-width:100%;scroll-snap-align:start}
+.clp-video-rail,.bd-model-rail,.bd-recent-rail,.home-reference .home-trending-strip,.home-reference .home-showroom-strip,.clp-inline-rail:has(>.clp-inline-tile,>.clp-inline-body-choice,>.clp-inline-brand-choice,>.clp-inline-seller-card,>.clp-inline-showroom),.vehicle-option-rail{
+ scroll-snap-type:x mandatory;scroll-padding-inline:var(--card-rail-inset,0px);overscroll-behavior-x:contain;
+}
+.clp-video-rail::after,.bd-model-rail::after,.bd-recent-rail::after,.home-reference .home-trending-strip::after,.home-reference .home-showroom-strip::after,.clp-inline-rail:has(>.clp-inline-tile,>.clp-inline-body-choice,>.clp-inline-brand-choice,>.clp-inline-seller-card,>.clp-inline-showroom)::after,.vehicle-option-rail::after{
+ content:"";flex:0 0 max(0px,calc(100% - var(--card-rail-item-size) - var(--card-rail-gap,var(--spacing-12))));pointer-events:none;
+}
+
+.clp-inline-rail>:is(.clp-inline-tile,.clp-inline-body-choice,.clp-inline-brand-choice,.clp-inline-seller-card){scroll-snap-align:start}
