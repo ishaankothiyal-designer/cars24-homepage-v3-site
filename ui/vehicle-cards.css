@@ -117,3 +117,7 @@
 .vc-pagination{--carousel-indicator-active:var(--color-base-black-500)}
 .vc-secondary .ui-icon{flex:none;font-size:var(--spacing-12);width:1em;height:1em}
 .vc-location-copy{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Runtime photos share a bounded subject frame; source specimens retain their geometry. */
+.vc-card[data-balanced-photo]:not(.vc-list):not(.vc-carousel-grid) .vc-photo{height:calc(100% - var(--spacing-32));overflow:hidden}
+.vc-card[data-balanced-photo] .vc-photo>.vc-balanced-photo{position:absolute;max-width:none;object-fit:contain}

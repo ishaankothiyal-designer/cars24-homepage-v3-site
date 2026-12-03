@@ -44,3 +44,24 @@
 }
 
 .clp-inline-rail>:is(.clp-inline-tile,.clp-inline-body-choice,.clp-inline-brand-choice,.clp-inline-seller-card){scroll-snap-align:start}
+
+/* Status text must stay accessible inside shadow-root cards as well as pages. */
+.carousel-status{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+
+/* Collection viewports reach the display edge; scroll padding owns the rest inset. */
+.bd-root .bd-discovery .bd-model-rail,.bd-root .bd-recent .bd-recent-rail{box-sizing:border-box;width:calc(100% + var(--spacing-32));max-width:none;margin-inline:calc(-1 * var(--spacing-16));padding-inline:var(--spacing-16);gap:var(--spacing-16);--card-rail-inset:var(--spacing-16);--card-rail-gap:var(--spacing-16)}
+.home-reference .home-section:has(.home-trending-strip,.home-showroom-strip){overflow:visible}
+.home-reference .home-horizontal:is(.home-trending-strip,.home-showroom-strip){box-sizing:border-box;width:calc(100% + 2 * var(--home-source-edge,16px));margin-inline:calc(-1 * var(--home-source-edge,16px));padding-inline:var(--home-source-edge,16px);gap:var(--spacing-16);--card-rail-inset:var(--home-source-edge,16px);--card-rail-gap:var(--spacing-16)}
+.clp-inline-widget:has(.clp-inline-rail>:is(.clp-inline-tile,.clp-inline-body-choice,.clp-inline-brand-choice,.clp-inline-seller-card,.clp-inline-showroom)),.clp-inline-widget:has(.clp-inline-rail>:is(.clp-inline-tile,.clp-inline-body-choice,.clp-inline-brand-choice,.clp-inline-seller-card,.clp-inline-showroom)) .clp-inline-body{overflow:visible}
+.clp-inline-widget .clp-inline-rail:has(>.clp-inline-tile,>.clp-inline-body-choice,>.clp-inline-brand-choice,>.clp-inline-seller-card,>.clp-inline-showroom){box-sizing:border-box;width:calc(100% + var(--spacing-24));max-width:none;margin-inline:calc(-1 * var(--spacing-12));padding-inline:var(--spacing-16);gap:var(--spacing-16);--card-rail-inset:var(--spacing-16);--card-rail-gap:var(--spacing-16)}
+.vehicle-option-rail{padding-inline:var(--spacing-16);gap:var(--spacing-16);--card-rail-inset:var(--spacing-16);--card-rail-gap:var(--spacing-16)}
+
+.similar-cars .similar-cars-rail{--card-rail-item-size:var(--similar-card-width);--card-rail-gap:var(--spacing-16);gap:var(--spacing-16);scroll-snap-type:x mandatory;scroll-padding-inline:var(--spacing-16)}
+.similar-cars .similar-cars-rail>.vc-card{max-width:100%;scroll-snap-align:start}
+.similar-cars-rail:has(>.vc-tile){--card-rail-item-size:min(245px,100%)}
+.similar-cars-rail:has(>.vc-desktop-grid){--card-rail-item-size:min(302px,100%)}
+.similar-cars-rail:has(>.vc-list,>.vc-india-mobile){--card-rail-item-size:min(336px,100%)}
+.similar-cars-rail::after{content:"";flex:0 0 max(0px,calc(100% - var(--card-rail-item-size) - var(--card-rail-gap)));pointer-events:none}
+.home-reference .home-offer-section{overflow:visible}
+.home-reference .home-offers{box-sizing:border-box;width:calc(100% + 2 * var(--home-source-edge,16px));max-width:none;margin-inline:calc(-1 * var(--home-source-edge,16px));padding-inline:var(--home-source-edge,16px);scroll-padding-inline:var(--home-source-edge,16px)}
+.home-reference .home-offer-slide{max-width:100%}
