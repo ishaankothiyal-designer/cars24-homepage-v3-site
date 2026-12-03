@@ -55,10 +55,10 @@
 .bd-root .bd-budget-choice[aria-pressed=true] .bd-choice-check{display:block}
 .bd-root .bd-question-actions{justify-content:space-between}.bd-root .bd-question-actions>div:empty{display:none}.bd-root .bd-question-actions>.bd-primary:only-child{margin-left:auto}
 /* Apply the regular horizontal ChipV2 recipe in the standalone renderer. */
-.bd-root .bd-body-chip{display:inline-flex;align-items:center;justify-content:center;flex:none;gap:var(--spacing-6);min-height:var(--size-44);padding:var(--spacing-8);border:var(--border-width-thin) solid var(--border-primary);border-radius:var(--radius-alt-md);background:var(--bg-primary);color:var(--text-primary);white-space:nowrap;user-select:none;transition:background-color var(--duration) var(--ease),border-color var(--duration) var(--ease)}
+.bd-root .bd-body-chip{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:var(--size-44);min-height:var(--size-44);gap:var(--spacing-6);padding:calc(var(--spacing-8) - var(--border-width-thin));border:var(--border-width-thin) solid var(--border-primary);border-radius:var(--radius-full);corner-shape:round;background:var(--bg-primary);color:var(--text-primary);transition:background-color var(--duration) var(--ease),border-color var(--duration) var(--ease)}
+.bd-root .bd-body-chip [data-testid=chip-label]{font-size:var(--size-label-2);line-height:var(--line-height-label-2);font-weight:var(--font-weight-medium)}
 .bd-root .bd-body-chip[aria-pressed=true]{background:var(--bg-brand-subtler);border-color:var(--border-brand-base)}
 @media(hover:hover){.bd-root .bd-body-chip[aria-pressed=false]:hover{background:var(--bg-primary-hover);border-color:transparent}}
-.bd-body-chip .ui-icon{flex:none;width:var(--spacing-16);height:var(--spacing-16)}
 /* Match fallback body artwork to the right-facing model illustrations. */
 .bd-question[data-step=body] .bd-choice .bd-art{transform:scaleX(-1)}
 
@@ -240,3 +240,10 @@
 .bd-root .bd-new-model .bd-model-card{width:100%;height:100%;box-shadow:none}
 .bd-personalized .bd-collection .bd-model-rail{gap:12px;margin-top:14px;padding:0 0 2px}
 .bd-model-count{font-size:12px;line-height:18px;white-space:nowrap}
+/* Model cards: one-line title and make, and an identical image frame pinned to the card bottom, so every card in a rail matches. */
+.bd-root .bd-model-card .bd-model-name,.bd-root .bd-model-card .bd-model-make{display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
+.bd-root .bd-model-top>.bd-model-name{flex:1 1 auto}
+.bd-root .bd-model-card .bd-model-make{margin-bottom:var(--spacing-12)}
+.bd-root .bd-model-card .bd-model-media{flex:none;margin-top:auto}
+.bd-root .bd-model-card .bd-model-top{align-items:baseline;margin-bottom:var(--spacing-12)}
+.bd-root .bd-model-top>.bd-model-make{flex:1 1 auto;margin:0}

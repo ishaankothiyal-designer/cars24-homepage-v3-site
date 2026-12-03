@@ -223,7 +223,7 @@ export function mountCarGPT(root,{session,bridge}) {
   else if(a==='gallery-share'){const c=galleryContext(hit);navigator.clipboard?.writeText(c.car.listingUrl).then(()=>bridge.notice('Car listing link copied.')).catch(()=>bridge.notice('Open the original listing to share this car.'));}
   else if(a==='address'){const car=lookup(id)||selected(snapshot);bridge.notice(car?.location||car?.city);}
  };
- const onCardSave=event=>{const card=event.target.closest('car-card[data-c3-car]');if(!card)return;bridge.save(card.dataset.c3Car,card.wishlisted);feed.querySelectorAll('car-card[data-c3-car]').forEach(other=>{if(other.dataset.c3Car===card.dataset.c3Car&&other!==card)other.wishlisted=card.wishlisted;});};
+ const onCardSave=event=>{const card=event.target.closest('car-card[data-c3-car]');if(!card)return;const wished=card.wishlisted;card.wishlisted=bridge.saved.has(card.dataset.c3Car);if(!bridge.save(card.dataset.c3Car,wished))return;feed.querySelectorAll('car-card[data-c3-car]').forEach(other=>{if(other.dataset.c3Car===card.dataset.c3Car&&other!==card)other.wishlisted=card.wishlisted;});};
  const onCardDetails=event=>{const card=event.target.closest('car-card[data-c3-car]');if(card){if(snapshot.searchContext){session.suspend();bridge.details(card.dataset.c3Car);}else session.selectCar(card.dataset.c3Car);}};
  const onCardTestDrive=event=>{const card=event.target.closest('car-card[data-c3-car]');if(card)session.beginBooking(card.dataset.c3Car);};
  const onCardAssurance=event=>{const card=event.target.closest('car-card[data-c3-car]');if(card)bridge.notice([card.data.assuranceLead,card.data.assurance,...card.data.assurances||[]].filter(Boolean).join(' · '));};

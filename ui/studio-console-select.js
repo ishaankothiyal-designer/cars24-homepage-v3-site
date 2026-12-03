@@ -1,37 +1,17 @@
 const MENU_ID = 'console-select-menu';
 
-export function mountConsoleSelects(root, useCustom, useV2Labels) {
- const doc = root.ownerDocument;
- const controls = new Map();
- const menu = doc.createElement('span');
- menu.id = MENU_ID;
- menu.className = 'console-select-menu';
- menu.setAttribute('role', 'listbox');
- menu.setAttribute('popover', 'manual');
- const reducedMotion = doc.defaultView.matchMedia('(prefers-reduced-motion: reduce)');
- let open, owner, motion, opensAbove = false, active = -1, search = '', searchedAt = 0;
+export function createConsoleMenuMotion(menu) {
+ const reducedMotion = menu.ownerDocument.defaultView.matchMedia('(prefers-reduced-motion: reduce)');
+ let motion;
 
  function cancelMotion() {
   motion?.cancel();
   motion = undefined;
  }
 
- function hideMenu() {
-  cancelMotion();
-  if (menu.isConnected) {
-   menu.hidePopover?.();
-   menu.remove();
-  }
-  owner = undefined;
- }
-
  function frame() {
   const {opacity, transform} = getComputedStyle(menu);
   return {opacity, transform};
- }
-
- function tuckedFrame() {
-  return {opacity: 0, transform: `translateY(${opensAbove ? '' : '-'}0.25rem)`};
  }
 
  function animate(from, to, finish) {
@@ -50,6 +30,32 @@ export function mountConsoleSelects(root, useCustom, useV2Labels) {
    cancelMotion();
    finish?.();
   };
+ }
+ return {cancelMotion, frame, animate, reducedMotion};
+}
+
+export function mountConsoleSelects(root, useCustom, useV2Labels) {
+ const doc = root.ownerDocument;
+ const controls = new Map();
+ const menu = doc.createElement('span');
+ menu.id = MENU_ID;
+ menu.className = 'console-select-menu';
+ menu.setAttribute('role', 'listbox');
+ menu.setAttribute('popover', 'manual');
+ const {cancelMotion, frame, animate, reducedMotion} = createConsoleMenuMotion(menu);
+ let open, owner, opensAbove = false, active = -1, search = '', searchedAt = 0;
+
+ function hideMenu() {
+  cancelMotion();
+  if (menu.isConnected) {
+   menu.hidePopover?.();
+   menu.remove();
+  }
+  owner = undefined;
+ }
+
+ function tuckedFrame() {
+  return {opacity: 0, transform: `translateY(${opensAbove ? '' : '-'}0.25rem)`};
  }
 
  function close({immediate = false} = {}) {

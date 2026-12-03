@@ -1,4 +1,4 @@
-import {mountConsoleSelects} from './studio-console-select.js';
+import {createConsoleMenuMotion,mountConsoleSelects} from './studio-console-select.js';
 
 const KEY='cars24-console-login-v1';
 const VERSION_KEY='cars24-console-version-v1';
@@ -149,6 +149,9 @@ export function mountStudioConsole(root,{read,changeLogin,changePermission,enhan
  const help=root.ownerDocument.querySelector('[data-console-versions]');
  const helpTrigger=help?.querySelector('[data-console-version-trigger]');
  const helpMenu=help?.querySelector('[data-console-version-menu]');
+ const helpMotion=helpMenu&&createConsoleMenuMotion(helpMenu);
+ const tuckedHelp={opacity:0,transform:'translateY(0.25rem)'};
+ let helpOpen=false;
  const mobile=()=>matchMedia('(max-width: 56.25rem)').matches;
  let version='v2',open=false,underlay,drag,position,skipClick=false,dockFrame=0;
  const drawerLocations=new Map();
@@ -157,7 +160,7 @@ export function mountStudioConsole(root,{read,changeLogin,changePermission,enhan
  const permissionSwitch=mountControlSwitch(root.querySelector('[data-console-switch="console-location-permission"]'),allowed=>changePermission(allowed?'always-allow':'denied'));
  const sidebars=mountConsoleSidebars(root,phone,v2.panels,()=>version==='v2'&&!mobile(),()=>{
   selects.close({immediate:true});
-  if(helpMenu&&!helpMenu.hidden)showHelp(false,{restoreFocus:false});
+  showHelp(false,{restoreFocus:false,immediate:true});
  });
 
  function refresh(){
@@ -221,12 +224,31 @@ export function mountStudioConsole(root,{read,changeLogin,changePermission,enhan
    if(restoreFocus&&mobile())assistive.focus({preventScroll:true});
   }
  }
- function showHelp(visible,{restoreFocus=true}={}){
+ function hideHelp(){
+  helpMotion.cancelMotion();
+  helpMenu.hidden=true;
+ }
+ function showHelp(visible,{restoreFocus=true,immediate=false}={}){
   if(!helpMenu||!helpTrigger)return;
-  helpMenu.hidden=!visible;
+  if(visible===helpOpen){
+   if(!visible&&immediate)hideHelp();
+   return;
+  }
+  const from=helpMenu.hidden?tuckedHelp:helpMotion.frame();
+  helpOpen=visible;
   helpTrigger.setAttribute('aria-expanded',String(visible));
-  if(visible)focusable(helpMenu)[0]?.focus({preventScroll:true});
-  else if(restoreFocus&&!mobile())helpTrigger.focus({preventScroll:true});
+  helpMenu.inert=!visible;
+  if(visible){
+   helpMenu.hidden=false;
+   helpMenu.removeAttribute('aria-hidden');
+   helpMotion.animate(from,{opacity:1,transform:'translateY(0)'});
+   focusable(helpMenu)[0]?.focus({preventScroll:true});
+  }else{
+   helpMenu.setAttribute('aria-hidden','true');
+   if(restoreFocus&&!mobile())helpTrigger.focus({preventScroll:true});
+   if(immediate)hideHelp();
+   else helpMotion.animate(from,tuckedHelp,hideHelp);
+  }
  }
  function reflowPhone(change){
   const positions=[];
@@ -254,6 +276,7 @@ export function mountStudioConsole(root,{read,changeLogin,changePermission,enhan
  function applyVersion(next){
   const current=layouts[version],target=layouts[next];
   if(!target?.panels.journeys||!target.panels.controls||next===version)return;
+  showHelp(false,{restoreFocus:helpOpen,immediate:true});
   selects.close({immediate:true});
   if(open)show();
   reflowPhone(()=>{
@@ -319,7 +342,7 @@ export function mountStudioConsole(root,{read,changeLogin,changePermission,enhan
   selects.refresh();
   sidebars.sync();
   if(!mobile()){if(open)show(false,{restoreFocus:false});dock();return;}
-  if(helpMenu&&!helpMenu.hidden)showHelp(false,{restoreFocus:false});
+  showHelp(false,{restoreFocus:false,immediate:true});
   if(position){
    const {left,top,width,height}=bounds();
    place(left+position.x*width,top+position.y*height);
@@ -370,12 +393,12 @@ export function mountStudioConsole(root,{read,changeLogin,changePermission,enhan
   if(event.target.id==='console-device')applyDevice(event.target.value);
  });
  help?.addEventListener('click',event=>{
-  if(event.target.closest('[data-console-version-trigger]'))showHelp(helpMenu.hidden);
-  else if(event.target.closest('[data-console-version-switch]')){applyVersion(version==='v2'?'v1':'v2');showHelp(false);}
+  if(event.target.closest('[data-console-version-trigger]'))showHelp(!helpOpen);
+  else if(event.target.closest('[data-console-version-switch]'))applyVersion(version==='v2'?'v1':'v2');
   else if(event.target.closest('a[href]'))showHelp(false,{restoreFocus:false});
  });
  root.ownerDocument.addEventListener('click',event=>{
-  if(helpMenu&&!helpMenu.hidden&&!help.contains(event.target))showHelp(false,{restoreFocus:false});
+  if(helpOpen&&!help.contains(event.target))showHelp(false,{restoreFocus:false});
  });
  document.addEventListener('keydown',event=>{
   if(selects.handleKey(event))return;
@@ -384,7 +407,7 @@ export function mountStudioConsole(root,{read,changeLogin,changePermission,enhan
    place(left+(event.key==='ArrowLeft'?-step:event.key==='ArrowRight'?step:0),top+(event.key==='ArrowUp'?-step:event.key==='ArrowDown'?step:0));
    event.preventDefault();
   }
-  if(!open&&helpMenu&&!helpMenu.hidden&&event.key==='Escape'){
+  if(!open&&helpOpen&&event.key==='Escape'){
    event.preventDefault();event.stopImmediatePropagation();showHelp(false);return;
   }
   if(!open)return;
@@ -402,6 +425,11 @@ export function mountStudioConsole(root,{read,changeLogin,changePermission,enhan
  },true);
  window.addEventListener('resize',resize);
  window.visualViewport?.addEventListener('resize',resize);
+ helpMotion?.reducedMotion.addEventListener('change',()=>{
+  if(!helpMotion.reducedMotion.matches)return;
+  if(helpOpen)helpMotion.cancelMotion();
+  else hideHelp();
+ });
  phone.addEventListener('scroll',scheduleDock,{capture:true,passive:true});
  new MutationObserver(scheduleDock).observe(phone,{subtree:true,childList:true,attributes:true,attributeFilter:['inert','class','aria-hidden']});
  try{applyDevice(localStorage.getItem(DEVICE_KEY),{persist:false});}catch{}

@@ -50,7 +50,7 @@
 
 .home-masthead .home-header-icon .home-masthead-glyph,.home-masthead .home-location .home-masthead-glyph{width:auto;height:auto;display:block}
 
-.device .screen button.account-authenticated[data-account-auth=logged-in]{background:var(--bg-brand-base);color:var(--text-primary-inverse)}
+.device .screen button.account-authenticated[data-account-auth=logged-in]{background:var(--bg-primary);color:var(--bg-brand-base)}
 .device .screen .home-header-icon.account-authenticated::before{content:none}
 .account-authenticated .home-header-initial{font-size:var(--font-size-sm);font-weight:var(--font-weight-semibold);line-height:1}
 /* Match the icon and text inset on the purple All header. */

@@ -1074,13 +1074,10 @@
 .cdp-panel>.cdp-page-scroll{padding:16px}
 .cdp-view h1,.cdp-view h2{font:inherit}
 .cdp-view .cdp-hero-track>button{flex-shrink:0}
-/* Hero peek: slides are narrower than the screen so the next photo shows at the right edge. */
-.cdp-view .cdp-hero{--cdp-hero-slide:316px;--cdp-hero-gap:8px;--cdp-hero-view:360px;--cdp-hero-scale:.878}
-/* Scale the first car image with its slide (316/360) so tight cutouts are not clipped at the slide edge. */
-.cdp-view .cdp-hero-track>[data-gallery-slide="0"] .cdp-s657{width:100%;height:calc(var(--cdp-source-293) * var(--cdp-hero-scale))}
-.cdp-view .cdp-hero-track{gap:var(--cdp-hero-gap);transform:translateX(calc(-1 * min(var(--cdp-hero-index,0) * (var(--cdp-hero-slide) + var(--cdp-hero-gap)),var(--cdp-hero-count,1) * (var(--cdp-hero-slide) + var(--cdp-hero-gap)) - var(--cdp-hero-gap) - var(--cdp-hero-view))))}
-.cdp-view .cdp-hero-track>[data-gallery-slide]{width:var(--cdp-hero-slide)}
-.cdp-view .cdp-hero-track>[data-gallery-slide]:not([data-gallery-slide="0"]){border-radius:var(--radius-md)}
+/* Each hero page fills the 360px source viewport, including scaled seller previews. */
+.cdp-view .cdp-hero{--cdp-hero-slide:360px}
+.cdp-view .cdp-hero-track{gap:0;transform:translateX(calc(-1 * var(--cdp-hero-index,0) * var(--cdp-hero-slide)))}
+.cdp-view .cdp-hero-track>[data-gallery-slide]{width:var(--cdp-hero-slide);flex:0 0 var(--cdp-hero-slide);border-radius:0}
 .cdp-view img{display:block}
 .cdp-view .cdp-widget-stack{display:flex;flex-direction:column;gap:12px;background:var(--subtle)}
 .cdp-view>.cdp-sticky-actions{position:relative;flex-shrink:0;width:100%}

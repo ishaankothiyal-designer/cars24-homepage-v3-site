@@ -299,10 +299,10 @@
     --console-stage-end: calc(.8125rem + var(--console-right-effective));
     --console-sidebar-duration: 220ms;
     --console-sidebar-motion: var(--console-sidebar-duration) var(--console-control-ease);
-    --console-canvas-wash: color-mix(in srgb, var(--bg-primary) 96%, transparent);
+    --console-canvas-wash: color-mix(in srgb, var(--bg-secondary) 96%, transparent);
     background:
       linear-gradient(var(--console-canvas-wash), var(--console-canvas-wash)),
-      var(--bg-primary) url("../assets/console/canvas-background.png") repeat -.00625rem 0 / 10.47162rem 7.74167rem;
+      var(--bg-secondary) url("../assets/console/canvas-background.png") repeat -.00625rem 0 / 10.47162rem 7.74167rem;
   }
 
   .console-shell > .console-stage {
@@ -550,9 +550,13 @@
   color: var(--text-secondary);
 }
 
-.console-shell .console-nav-row > .ui-icon:first-child {
-  /* The source instance clips this glyph outside the row but reserves its slot. */
-  visibility: hidden;
+.console-shell .console-nav-row > .console-nav-leading-icon {
+  display: grid;
+  place-items: center;
+  inline-size: var(--size-18);
+  block-size: var(--size-18);
+  font-size: var(--size-18);
+  color: var(--text-primary);
 }
 
 .console-shell .console-nav-row > .ui-icon:last-child {
@@ -867,7 +871,7 @@
 
 .console-shell #clp-display-settings > .study-rule,
 .console-shell .console-v1-copy,
-.studio[data-console-version="v1"] :is(.console-v2-copy, [data-console-shared="test-drive"] > .ui-icon, [data-console-shared="inspection"] > .ui-icon) {
+.studio[data-console-version="v1"] :is(.console-v2-copy, [data-console-shared="test-drive"] > :is(.ui-icon, .console-nav-leading-icon), [data-console-shared="inspection"] > :is(.ui-icon, .console-nav-leading-icon)) {
   display: none;
 }
 
@@ -989,6 +993,10 @@
     min-height: var(--size-40);
     padding-inline: var(--spacing-16);
   }
+
+  .console-shell > .console-personas .console-persona-segment {
+    box-shadow: inset 0 0 0 var(--border-width-thin) var(--border-primary), var(--drop-shadow-sm);
+  }
 }
 
 .quiet-control .console-v1-reset-copy {
@@ -1086,6 +1094,10 @@
 
 .console-version-menu[hidden] {
   display: none;
+}
+
+.console-version-menu[inert] {
+  pointer-events: none;
 }
 
 .console-version-row {

@@ -1,4 +1,13 @@
 /* Experiments 113:40039, 113:42127 and 97:37568. */
+.studio[data-console-version] {
+  --console-dropdown-max-width: 12.5rem;
+}
+
+.console-shell[data-console-version="v2"] .console-select-field,
+.studio[data-console-version="v1"] #console-controls select:not(.console-select-native) {
+  max-inline-size: var(--console-dropdown-max-width);
+}
+
 .console-shell[data-console-version="v2"] {
   --console-control-label-font: var(--font-weight-regular) var(--size-label-2) / var(--line-height-label-2) var(--font-family-primary);
   --console-control-option-font: var(--font-weight-regular) var(--size-label-2) / var(--line-height-body-2) var(--font-family-primary);

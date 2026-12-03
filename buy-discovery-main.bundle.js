@@ -1,1 +1,822 @@
-var R=new Map;function G(r){let n=[];for(let o of r.querySelectorAll(".bd-model-media img")){let c=o.parentElement,p=()=>{if(!o.naturalWidth)return;let h=R.get(o.src)||{x:0,y:0,w:o.naturalWidth,h:o.naturalHeight};if(!R.has(o.src))try{let l=document.createElement("canvas"),$=Math.min(1,256/Math.max(o.naturalWidth,o.naturalHeight));l.width=Math.round(o.naturalWidth*$),l.height=Math.round(o.naturalHeight*$);let P=l.getContext("2d",{willReadFrequently:!0});P.drawImage(o,0,0,l.width,l.height);let N=P.getImageData(0,0,l.width,l.height).data,m=l.width,L=l.height,S=-1,T=-1;for(let M=0;M<l.height;M++)for(let K=0;K<l.width;K++)N[(M*l.width+K)*4+3]>16&&(m=Math.min(m,K),S=Math.max(S,K),L=Math.min(L,M),T=Math.max(T,M));S>=m&&(h={x:m/$,y:L/$,w:(S-m+1)/$,h:(T-L+1)/$}),R.set(o.src,h)}catch{}let y=parseFloat(getComputedStyle(c).getPropertyValue("--spacing-8"))||0,O=c.clientWidth,k=c.clientHeight,x=Math.min((O-y*2)/h.w,(k-y*2)/h.h);x>0&&(Object.assign(o.style,{width:o.naturalWidth*x+"px",height:o.naturalHeight*x+"px",left:(O-h.w*x)/2-h.x*x+"px",top:(k-h.h*x)/2-h.y*x+"px"}),o.dataset.balanced="true")},w=new ResizeObserver(p);w.observe(c),o.addEventListener("load",p),o.complete&&p(),n.push(()=>{w.disconnect(),o.removeEventListener("load",p)})}return()=>n.forEach(o=>o())}var Y={"maruti|swift":"./assets/mock-car-cards-50/MOCK-001.png","maruti|baleno":"./assets/mock-car-cards-50/MOCK-002.png","maruti|dzire":"./assets/mock-car-cards-50/MOCK-003.png","maruti|brezza":"./assets/mock-car-cards-50/MOCK-004.png","maruti|vitara brezza":"./assets/mock-car-cards-50/MOCK-005.png","maruti|alto k 10":"./assets/mock-car-cards-50/MOCK-006.png","maruti|alto 800":"./assets/mock-car-cards-50/MOCK-007.png","maruti|celerio":"./assets/mock-car-cards-50/MOCK-008.png","maruti|ciaz":"./assets/mock-car-cards-50/MOCK-009.png","maruti|ertiga":"./assets/mock-car-cards-50/MOCK-010.png","maruti|grand vitara":"./assets/mock-car-cards-50/MOCK-011.png","maruti|new wagon r":"./assets/mock-car-cards-50/MOCK-012.png","maruti|s cross":"./assets/mock-car-cards-50/MOCK-013.png","maruti|s presso":"./assets/mock-car-cards-50/MOCK-014.png","hyundai|creta":"./assets/mock-car-cards-50/MOCK-015.png","hyundai|venue":"./assets/mock-car-cards-50/MOCK-016.png","hyundai|verna":"./assets/mock-car-cards-50/MOCK-017.png","hyundai|elite i 20":"./assets/mock-car-cards-50/MOCK-018.png","hyundai|grand i 10 nios":"./assets/mock-car-cards-50/MOCK-019.png","hyundai|grand i 10":"./assets/mock-car-cards-50/MOCK-020.png","hyundai|aura":"./assets/mock-car-cards-50/MOCK-021.png","hyundai|exter":"./assets/mock-car-cards-50/MOCK-022.png","hyundai|alcazar":"./assets/mock-car-cards-50/MOCK-023.png","honda|amaze":"./assets/mock-car-cards-50/MOCK-024.png","honda|city":"./assets/mock-car-cards-50/MOCK-025.png","honda|wr v":"./assets/mock-car-cards-50/MOCK-026.png","tata|nexon":"./assets/mock-car-cards-50/MOCK-027.png","tata|punch":"./assets/mock-car-cards-50/MOCK-028.png","tata|altroz":"./assets/mock-car-cards-50/MOCK-029.png","tata|tiago":"./assets/mock-car-cards-50/MOCK-030.png","tata|tigor":"./assets/mock-car-cards-50/MOCK-031.png","tata|harrier":"./assets/mock-car-cards-50/MOCK-032.png","tata|safari":"./assets/mock-car-cards-50/MOCK-033.png","tata|nexon ev":"./assets/mock-car-cards-50/MOCK-034.png","tata|tiago ev":"./assets/mock-car-cards-50/MOCK-035.png","mahindra|thar":"./assets/mock-car-cards-50/MOCK-036.png","mahindra|xuv 300":"./assets/mock-car-cards-50/MOCK-037.png","mahindra|xuv 500":"./assets/mock-car-cards-50/MOCK-038.png","mahindra|xuv 700":"./assets/mock-car-cards-50/MOCK-039.png","mahindra|bolero neo":"./assets/mock-car-cards-50/MOCK-040.png","kia|seltos":"./assets/mock-car-cards-50/MOCK-041.png","kia|sonet":"./assets/mock-car-cards-50/MOCK-042.png","kia|carens":"./assets/mock-car-cards-50/MOCK-043.png","mg|hector":"./assets/mock-car-cards-50/MOCK-044.png","mg|astor":"./assets/mock-car-cards-50/MOCK-045.png","skoda|kushaq":"./assets/mock-car-cards-50/MOCK-046.png","skoda|slavia":"./assets/mock-car-cards-50/MOCK-047.png","nissan|magnite":"./assets/mock-car-cards-50/MOCK-048.png","renault|kiger":"./assets/mock-car-cards-50/MOCK-049.png","renault|kwid":"./assets/mock-car-cards-50/MOCK-050.png"};var ce=["Maruti Suzuki","Mercedes-Benz","Volkswagen","Mahindra","Hyundai","Renault","Toyota","Datsun","Nissan","Skoda","Honda","Tata","Kia","Ford","Jeep","Lexus","Audi","BMW","MG"],H=r=>String(r||"").toLowerCase().replace(/\bmaruti\s+suzuki\b/g,"maruti").replace(/\b(x)\s+(u)\s+(v)\b/g,"xuv").replace(/\bi\s+ten\b/g,"i10").replace(/([a-z])(\d)/g,"$1 $2").replace(/(\d)([a-z])/g,"$1 $2").replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");var D=r=>H(r);function U(r){let n=H(r),o=ce.map(H).sort((c,p)=>p.length-c.length).find(c=>n.startsWith(c+" "));return o?n.slice(o.length+1):n}var V={source:"https://autonaut-icons.vercel.app/",brand:"cars24",retrieved:"2026-11-16",semantic:{buy:"car-front-view",sell:"key-2",loans:"money-hand",checks:"square-checklist-magnifying-glass",challan:"receipt-bill",insurance:"shield-check",ownership:"garage",care:"toolbox",all:"layout-grid-1",home:"home-personal-feed",orders:"receipt-check",garage:"garage",ai:"sparkles-three",search:"magnifying-glass",account:"contacts",back:"arrow-left",close:"cross-large",next:"chevron-right",down:"chevron-down-small",external:"arrow-up-right",forward:"arrow-right",refresh:"arrow-rotate-counter-clockwise",check:"checkmark-1",save:"heart",saved:"heart",location:"map-pin",filter:"filter-1",sort:"sort-arrow-up-down",history:"clock",loan:"money-hand",emi:"calendar-check",gold:"coins",credit:"chart-2",fastag:"tag",pdi:"checklist","vehicle-history":"page-search",rto:"page-text",odometer:"dashboard-middle",roadside:"toolbox",warranty:"shield-check",health:"heart-beat",life:"shield",valuation:"coin-rupees",exchange:"arrows-repeat-right-left",scrap:"arrows-repeat",bike:"bike",car:"car-front-view",wifi:"wifi-full",battery:"battery-full",voice:"microphone","transmission-automatic":"settings-gear-1","transmission-manual":"steering-wheel","fuel-petrol":"gas","fuel-diesel":"drop","fuel-cng":"fire-1","fuel-electric":"lightning",play:"play",recommend:"thumbs-up"},legacy:{"arrow-left-filled":"back","arrow-left-outline":"back","cross-large-outline":"close","cross-large-filled":"close","close-line":"close","chevron-down-small-outline":"down","chevron-right-outline":"next","chevron-small-right-outline":"next","heart-like-outline":"save","magnifying-glass-outline":"search","ownership-line":"account","map-filled":"location","filter-outline":"filter","sparkle-filled":"ai","clock-time-timer-outline":"history","clock-timer-outline":"history","car-outline":"car","car-check-outline":"checks","car-insurance-outline":"insurance","credit-card-2-card-payment-outline":"loans","receipt-bill-purchase-invoice-outline":"challan","home-personal-feed-for-you-filled":"home","receipt-check-outline":"orders","car-front-view":"car","checkmark-1-filled":"check","checkmark-1-outline":"check","microphone-outline":"voice"},rules:[["gold loan","gold"],["credit score","credit"],["emi","emi"],["health insurance","health"],["life insurance","life"],["fastag","fastag"],["roadside","roadside"],["warranty","warranty"],["history","vehicle-history"],["rto","rto"],["odometer","odometer"],["pdi","pdi"],["inspection","pdi"],["challan","challan"],["valuation","valuation"],["exchange","exchange"],["scrap","scrap"],["bike","bike"],["loan","loans"],["insurance","insurance"],["car checks","checks"],["vehicle records","checks"],["care","care"],["ownership","ownership"],["sell","sell"],["buy","buy"],["used cars","buy"],["new cars","buy"]],custom:[]};var de=V.semantic,ue=V.legacy;function pe(r){let n=ue[r]||r;if(!Object.hasOwn(de,n))throw new Error(`Unmapped icon: ${r}`);return n}function E(r,{filled:n=!1,className:o=""}={}){let c=pe(r),p=String(o).replace(/[^a-zA-Z0-9 _-]/g,"");return`<i class="ui-icon ui-icon-${c}${n?" is-filled":""}${p?" "+p:""}" data-icon="${c}" data-icon-source="autonaut-cars24" aria-hidden="true"></i>`}var j=r=>Array.isArray(r)?r.filter(n=>n!=="Any"):r&&r!=="Any"?[r]:[];function J(r,n){if(n==="Any")return"Any";let o=j(r),c=o.includes(n)?o.filter(p=>p!==n):[...o,n];return c.length?c:"Any"}var F=r=>[...new Set((Array.isArray(r)?r:[r]).filter(n=>n&&n!=="Any"))];function Q(r,n){if(n==="Any")return"Any";let o=F(r),c=o.includes(n)?o.filter(p=>p!==n):[...o,n];return c.length>1?c:c[0]||"Any"}var Z=["Petrol","Diesel","CNG"],B=r=>[...new Set((Array.isArray(r)?r:[r]).filter(n=>n&&n!=="Any"))];var we=Object.freeze([["under-5","Under \u20B95 lakh"],["5-8","\u20B95\u20138 lakh"],["8-12","\u20B98\u201312 lakh"],["over-12","Over \u20B912 lakh"]]),Me=Object.freeze([{key:"body",title:"Body type",label:"Body types",options:[["Hatchback","Hatchback"],["SUV","SUV"],["Sedan","Sedan"]]},{key:"fuel",title:"Fuel type",label:"Fuel types",options:[["Petrol","Petrol"],["Diesel","Diesel"],["CNG","CNG"],["Electric","Electric"]]},{key:"km",title:"Kilometres driven",label:"Kilometres driven",options:[["10000","Under 10K"],["20000","Under 20K"],["30000","Under 30K"],["50000","Under 50K"]]},{key:"transmission",title:"Transmission",label:"Transmission",options:[["Manual","Manual"],["Automatic","Automatic"]]},{key:"make",title:"Preferred brands",label:"Car brands",options:[["Maruti Suzuki","Maruti"],["Hyundai","Hyundai"],["Honda","Honda"],["Mahindra","Mahindra"],["Renault","Renault"],["Tata","Tata"],["Kia","Kia"],["Toyota","Toyota"],["Audi","Audi"],["Datsun","Datsun"],["Ford","Ford"],["Jeep","Jeep"],["Lexus","Lexus"],["MG","MG"],["Mercedes Benz","Mercedes"],["Nissan","Nissan"],["Skoda","Skoda"],["Vinfast","Vinfast"],["Volkswagen","Volkswagen"]]}]);function me(r){let n=he(r).find(o=>["10000","20000","30000","50000"].includes(o));return n?{min:0,max:Number(n)-1}:null}var X=r=>{let n=me(r);return n?`Under ${(n.max+1)/1e3}K km`:""};var he=r=>[...new Set((Array.isArray(r)?r:[r]).filter(n=>n&&n!=="Any"&&n!=="any"))];var b=r=>String(r??"").replace(/[&<>"']/g,n=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[n]),q=["budget","body","transmission","fuel"],A=r=>!r||r==="Any"||r==="any"||Array.isArray(r)&&!r.length;function ee(r){let n=["budget","body","make","model","fuel","km","transmission"].some(o=>!A(r.profile?.[o]));return!r.onboarding&&(r.persona==="returning"||r.personaSource==="saved"||!!r.buyDiscovery||!n)}function fe(r){return r==="home"?q.slice(1):q}function be(r,{body:n="All",makes:o=[],query:c=""}={}){let p=new Set,w=F(o),h=c.trim().toLowerCase();return r.filter(y=>{let O=D(y.make)+"|"+U(y.model);return p.has(O)||n!=="All"&&y.body!==n||w.length&&!w.includes(y.make)||h&&!`${y.make} ${y.model}`.toLowerCase().includes(h)?!1:(p.add(O),!0)})}var W=(r,n="")=>`<span class="bd-art ${n}" style="--bd-art-x:${r%3*50}%;--bd-art-y:${Math.floor(r/3)*100/3}%" aria-hidden="true"></span>`,g=(r,n,o="",c="bd-link",p="")=>`<button type="button" class="${c}" data-action="bd-${n}" data-value="${b(o)}" ${p}>${r}</button>`,te=(r,n,o,c=!1)=>g(`${n==="body-filter"?E(o==="All"?"all":"car"):""}${b(r)}${c?E("check"):""}`,n,o,"bd-chip",`aria-pressed="${c}"`),re={budget:"What\u2019s your budget?",body:"What\u2019s your kind of car?",transmission:"How do you like to drive?",fuel:"What powers your drive?"},ge={budget:"Choose a comfortable price range.",body:"Pick one or more. You can change this later.",transmission:"Choose a gearbox that suits your everyday.",fuel:"Choose one or more fuel types."};function Pe({state:r,cars:n,budgets:o,imageFor:c,budgetLabel:p,render:w,persist:h,go:y,onboardSnapshot:O=()=>({})}){let k=r.buyDiscovery||null,x=()=>{};function l(){if(r.buyDiscovery!==k&&(k=r.buyDiscovery||null),!k){let t=structuredClone(r.profile),s=O().answered||[];k=r.buyDiscovery={profile:t,answered:q.filter(e=>s.includes(e)||!A(t[e])),active:{},completed:q.some(e=>s.includes(e)||!A(t[e])),bodyFilter:"All",makeQuery:"",makeOpen:!1}}return k}function $(){return document.querySelector("[data-buy-discovery]")?.dataset.buyDiscovery||"home"}function P(t){return t==="home"&&l().editBudget?q:fe(t)}function N(t){let s=l(),e=P(t);return e.includes(s.active[t])?s.active[t]:e[0]}function m(t="",s=!1){let e=document.querySelector("#page-scroll,#l1-scroll"),i=e?.scrollTop||0,d=e?.id,u=[...document.querySelectorAll(".bd-model-rail")].map(f=>f.scrollLeft);h(),w(),requestAnimationFrame(()=>{let f=d&&document.getElementById(d);f&&(f.scrollTop=i),document.querySelectorAll(".bd-model-rail").forEach((a,v)=>a.scrollLeft=u[v]||0),s?document.querySelector(".bd-question h3")?.focus({preventScroll:!0}):t&&[...document.querySelectorAll("[data-action]")].find(a=>a.dataset.action===t.split("|")[0]&&a.dataset.value===t.split("|").slice(1).join("|"))?.focus({preventScroll:!0}),h()})}function L(t){let s=l().profile;if(t==="budget")return`<div class="bd-budget-options" role="group" aria-label="Budget">${o.filter(u=>u[0]!=="any").map(([u,f],a)=>g(`<img src="./assets/onboarding/${["budget","mid-range","mid-range","premium"][a]}.png" alt=""><span>${b(f)}</span><span class="bd-choice-check">${E("check")}</span>`,"pick",`budget:${u}`,"bd-budget-choice",`aria-pressed="${s.budget===u}"`)).join("")}</div>`;let e=t==="body"?["Hatchback","SUV","Sedan"]:t==="transmission"?["Manual","Automatic"]:Z,i=t==="body"?[0,1,2]:t==="transmission"?[4,5]:[6,7,8],d=t==="body"?j(s.body):t==="fuel"?B(s.fuel):A(s.transmission)?[]:[s.transmission].flat();return`<div class="bd-options" role="group" aria-label="${t==="body"?"Body types":t==="fuel"?"Fuel types":"Transmission"}">${e.map((u,f)=>g(`${W(i[f])}<span>${b(u)}</span><span class="bd-choice-check">${E("check")}</span>`,"pick",`${t}:${u}`,"bd-choice",`aria-pressed="${d.includes(u)}"`)).join("")}</div>`}function S(){let t=l(),s={...t.profile,...$()==="buy"?r.context.searchProfile||r.profile:{}},e=s.clpFilters||{};for(let[i,d]of[["body","body"],["makes","make"],["fuel","fuel"],["transmission","transmission"]])e[i]?.length&&(s[d]=e[i]);return Array.isArray(s.transmission)&&(s.transmission=s.transmission.join(" or ")),e.budget&&(s.budget=`search:${(e.budget.min||0)/1e5}:${(e.budget.max??5e6)/1e5}`),s}function T(){let t=S();return`<section class="bd-summary" aria-label="Your car preferences"><h3>Your car preferences</h3><p>${b([t.model&&t.model!=="Any"?t.model:null,F(t.make).join(" or "),p(t.budget),X(t.km),j(t.body).join(" or ")||"All body types",t.transmission!=="Any"?t.transmission:"Any transmission",B(t.fuel).join(" or ")||"Any fuel"].filter(Boolean).join(" \xB7 "))}</p><div class="bd-summary-actions">${g("Edit preferences","edit","","bd-link")}${g("View cars","finish","","primary bd-primary")}</div></section>`}function M(t){let s=l(),e=N(t),i=P(t),d=i.indexOf(e),u=["body","fuel"].includes(e),f=s.answered.includes(e)&&!A(s.profile[e]);return s.completed?T():`<section class="bd-question" aria-labelledby="bd-question-title" data-step="${e}" key="${e}"><div class="bd-question-heading"><span class="bd-eyebrow">Your preferences</span><span class="bd-step-count">${d+1} of ${i.length}</span></div><div class="bd-question-intro"><div><h3 id="bd-question-title" tabindex="-1">${re[e]}</h3><p class="bd-description">${ge[e]}</p></div>${e==="budget"?W(3,"bd-wallet"):""}</div>${t==="home"&&!A(s.profile.budget)?`<div class="bd-carried-budget"><span>${b(p(s.profile.budget))}</span>${g("Edit budget","budget-edit")}</div>`:""}${L(e)}${d||u?`<div class="bd-question-actions"><div>${d?g("Back","back"):""}</div>${u?g(e==="fuel"?"Share preferences":"Next","next","","primary bd-primary",f?"":"disabled"):""}</div>`:""}<div class="bd-progress" role="progressbar" aria-label="Preference questions" aria-valuemin="1" aria-valuemax="${i.length}" aria-valuenow="${d+1}">${i.map((a,v)=>`<span class="${v<=d?"is-done":""}"></span>`).join("")}</div></section>`}function K(t){let s=Y[D(t.make)+"|"+U(t.model)],e=c(t),i=s||(/^https?:/.test(e)?null:e);return`<span class="bd-model-media">${i?`<img src="${b(i)}" alt="" loading="lazy" decoding="async">`:W(t.body==="SUV"?1:t.body==="Sedan"?2:0,"bd-model-generic")}</span>${s||!i?'<span class="bd-model-illustration">Illustration</span>':""}`}function _(){let t=l(),s=t.profile,e=F(s.make),i=be(n,{body:t.bodyFilter,makes:e}),d=[...new Set(n.map(a=>a.make))].sort(),u=t.makeQuery||"",f=d.filter(a=>a.toLowerCase().includes(u.toLowerCase()));return`<section class="bd-discovery" aria-labelledby="bd-models-title"><div class="bd-discovery-heading"><div><h2 id="bd-models-title">Explore used cars</h2><p>Use filters to find your car</p></div></div><div class="bd-body-filters" role="group" aria-label="Explore models by body type">${["All","SUV","Hatchback","Sedan"].map(a=>te(a,"body-filter",a,t.bodyFilter===a)).join("")}</div>${i.length?`<div class="bd-model-rail" tabindex="0" aria-label="Car models, scroll for more">${i.slice(0,15).map(a=>g(`<span class="bd-model-name">${b(a.model.startsWith(a.make+" ")?a.model.slice(a.make.length+1):a.model)}</span><span class="bd-model-make">${b(a.make)}</span>${K(a)}`,"model",a.id,"bd-model-card",`aria-label="Explore ${b(a.model)}"`)).join("")}</div>`:`<div class="bd-empty"><p>No models match these choices.</p>${g("Clear model filters","clear-models")}</div>`}<div class="bd-make-toggle">${g(`${e.length?b(e.join(", ")):"Explore all makes"} ${E("next")}`,"makes","","bd-link",`aria-expanded="${!!t.makeOpen}" aria-controls="bd-makes-panel"`)}</div>${t.makeOpen?`<section class="bd-makes-panel" id="bd-makes-panel" aria-label="Choose makes"><label class="sr-only" for="bd-make-search">Search makes</label><turbo-search name="bd-make-search" label="Search makes" value="${b(u)}" controls="bd-make-results"></turbo-search><div class="bd-make-results" id="bd-make-results">${f.length?f.map(a=>g(`<make-logo make="${b(a)}"></make-logo><span>${b(a)}</span>${e.includes(a)?E("check"):""}`,"make",a,"bd-make-choice",`aria-pressed="${e.includes(a)}"`)).join(""):"<p>No makes match your search.</p>"}</div>${te("Open to all makes","make","Any",!e.length)}</section>`:""}${t.conflict?`<div class="bd-conflict" role="alert"><p>${b(t.conflict.model)} is a ${b(t.conflict.body)}. Update your body preference to explore it?</p>${g("Update body type","resolve-model",t.conflict.id,"secondary")}${g("Keep my preferences","cancel-model")}</div>`:""}</section>`}function ae(t="home"){let s=t==="home";if(s?!ee(r):r.onboarding)return"";let e=l(),i;return s?i=M(t):e.completed?i=(r.profile.preferenceListing||r.context.searchProfile?T():"")+_():i=_()+M(t),`<div class="bd-root" data-buy-discovery="${t}">${i}<span class="sr-only" role="status" aria-live="polite">${e.notice?b(e.notice):""}</span></div>`}function z(t=null){let s=l(),e={...structuredClone(s.profile),intent:"buy"};t?(e.make=t.make,e.model=t.model):e.model=e.model||"Any",s.profile=structuredClone(e);let i=r.homeTab;if(s.completed=!0,s.conflict=null,r.homeTab="buy",r.profile=e,r.draft=structuredClone(e),r.onboarding=!1,r.onboardingComplete=!0,r.retail.filtersOpen=!1,r.retail.clp={...r.retail.clp,extra:{},seller:"all"},h(),$()==="buy"){r.context={...r.context,searchProfile:structuredClone(e),scrollTop:0},w(),document.querySelector("#l1-scroll")?.scrollTo({top:0,behavior:"instant"});return}y("listings",{legacyComposition:!0,searchProfile:structuredClone(e),discoveryEntry:!0}),r.history.at(-1)&&(r.history.at(-1).homeTab=i),h()}function se(t,s=""){if(t==="home-budget"&&ee(r)){let a=l();return a.profile.budget=`home-price:${s}`,a.answered.includes("budget")||a.answered.push("budget"),h(),y("listings",{legacyComposition:!0,homePriceEntry:!0,searchProfile:{...structuredClone(a.profile),intent:"buy"}}),!0}if(!t.startsWith("bd-"))return!1;let e=l(),i=$(),d=P(i),u=N(i),f=d.indexOf(u);if(t==="bd-pick"){let[a,...v]=s.split(":"),C=v.join(":");if(!q.includes(a))return!0;if(e.profile[a]=a==="body"?J(e.profile.body,C):a==="fuel"?C==="Any"?"Any":B(e.profile.fuel).includes(C)?B(e.profile.fuel).filter(I=>I!==C):[...B(e.profile.fuel),C]:C,a==="body"&&(e.profile.model="Any"),e.answered.includes(a)||e.answered.push(a),e.notice=`${re[a]} ${C==="Any"?"Open to all":C}.`,["body","fuel"].includes(a))m(t+"|"+s);else{let I=d.indexOf(a)+1;I>=d.length?z():(e.active[i]=d[I],m("",!0))}return!0}if(t==="bd-next"||t==="bd-skip")return t==="bd-next"&&(!e.answered.includes(u)||A(e.profile[u]))||(t==="bd-skip"&&(e.profile[u]=u==="budget"?"any":"Any",e.answered.includes(u)||e.answered.push(u)),f===d.length-1?z():(e.active[i]=d[f+1],m("",!0))),!0;if(t==="bd-back")return e.active[i]=d[Math.max(0,f-1)],m("",!0),!0;if(t==="bd-edit")return i==="buy"&&(e.profile=S(),delete e.profile.clpFilters,e.answered=q.filter(a=>!A(e.profile[a]))),e.completed=!1,e.active[i]=d[0],m("",!0),!0;if(t==="bd-finish"){if(i==="buy"&&e.completed){let a=document.querySelector("#l1-scroll"),v=document.querySelector(".clp-toolbar");if(a&&v){let C=a.getBoundingClientRect().height/a.clientHeight;a.scrollTop+=(v.getBoundingClientRect().top-a.getBoundingClientRect().top)/C-(parseFloat(getComputedStyle(v).top)||0)}return!0}return z(),!0}if(t==="bd-budget-edit")return e.completed=!1,e.editBudget=!0,e.active[i]="budget",m("",!0),!0;if(t==="bd-body-filter")return e.bodyFilter=s,m(t+"|"+s),!0;if(t==="bd-makes")return e.makeOpen=!e.makeOpen,m(t+"|"),!0;if(t==="bd-make")return e.profile.make=Q(e.profile.make,s),e.profile.model="Any",m(t+"|"+s),!0;if(t==="bd-clear-models")return e.bodyFilter="All",e.profile.make="Any",m(),!0;if(t==="bd-cancel-model")return e.conflict=null,m(),!0;if(t==="bd-model"||t==="bd-resolve-model"){let a=n.find(v=>v.id===s);return a&&(t==="bd-model"&&j(e.profile.body).length&&!j(e.profile.body).includes(a.body)?(e.conflict={id:a.id,model:a.model,body:a.body},m()):(t==="bd-resolve-model"&&(e.profile.body=[a.body]),z(a))),!0}return!0}function ne(t){if(t.name!=="bd-make-search")return!1;let s=t.value,e=t.selectionStart;return l().makeQuery=s,m(),requestAnimationFrame(()=>{let i=document.querySelector('[name="bd-make-search"]');i?.focus({preventScroll:!0}),i?.setSelectionRange(e,e)}),!0}function oe(t){x(),x=G(t);for(let s of t.querySelectorAll(".bd-model-card img")){let e=()=>{if(s.hidden=!0,!s.parentElement.querySelector(".bd-image-fallback")){let i=document.createElement("span");i.className="bd-image-fallback",i.textContent="Image unavailable",s.parentElement.append(i)}};s.addEventListener("error",e,{once:!0}),s.complete&&!s.naturalWidth&&e()}}return{view:ae,handle:se,input:ne,afterRender:oe,snapshot:()=>k?structuredClone(k):null,reset:()=>{r.buyDiscovery=k=null}}}export{Pe as createBuyDiscovery,ee as discoveryEligible,be as discoveryModels,fe as discoverySteps};
+var N=new Map;function U(s){let i=[];for(let t of s.querySelectorAll(".bd-model-media img")){let n=t.parentElement,h=()=>{if(!t.naturalWidth)return;let u=N.get(t.src)||{x:0,y:0,w:t.naturalWidth,h:t.naturalHeight};if(!N.has(t.src))try{let c=document.createElement("canvas"),C=Math.min(1,256/Math.max(t.naturalWidth,t.naturalHeight));c.width=Math.round(t.naturalWidth*C),c.height=Math.round(t.naturalHeight*C);let K=c.getContext("2d",{willReadFrequently:!0});K.drawImage(t,0,0,c.width,c.height);let z=K.getImageData(0,0,c.width,c.height).data,y=()=>({l:c.width,t:c.height,r:-1,b:-1}),j=(p,M,w)=>{p.l=Math.min(p.l,M),p.r=Math.max(p.r,M),p.t=Math.min(p.t,w),p.b=Math.max(p.b,w)},B=y(),V=y(),T=!1;for(let p=0;p<c.height;p++)for(let M=0;M<c.width;M++){let w=(p*c.width+M)*4;if(z[w+3]<=16){T=!0;continue}j(B,M,p),Math.min(z[w],z[w+1],z[w+2])<238&&j(V,M,p)}let _=T||V.r<0?B:V;_.r>=_.l&&(u={x:_.l/C,y:_.t/C,w:(_.r-_.l+1)/C,h:(_.b-_.t+1)/C}),N.set(t.src,u)}catch{}let $=parseFloat(getComputedStyle(n).getPropertyValue("--spacing-8"))||0,I=n.clientWidth,x=n.clientHeight,S=Math.min((I-$*2)/u.w,(x-$*2)/u.h);S>0&&(Object.assign(t.style,{width:t.naturalWidth*S+"px",height:t.naturalHeight*S+"px",left:(I-u.w*S)/2-u.x*S+"px",top:(x-u.h*S)/2-u.y*S+"px"}),t.dataset.balanced="true")},A=new ResizeObserver(h);A.observe(n),t.addEventListener("load",h),t.complete&&h(),i.push(()=>{A.disconnect(),t.removeEventListener("load",h)})}return()=>i.forEach(t=>t())}var Se=String.raw`<div data-node-id="2788:69550" data-name=".element" class="home-layer-217">
+<div data-node-id="2788:69541" data-name="shape" class="home-layer-218">
+</div>
+<div data-node-id="2788:70966" data-name="shape" class="home-layer-219">
+</div>
+<div data-node-id="2788:74359" data-name="shape" class="home-layer-220">
+</div>
+<div data-node-id="2788:71214" data-name="shape" class="home-layer-221">
+</div>
+<div data-node-id="2788:74851" data-name="shape" class="home-layer-222">
+</div>
+<div data-node-id="2788:75466" data-name="shape" class="home-layer-223">
+</div>
+<div data-node-id="2788:74974" data-name="shape" class="home-layer-224">
+</div>
+<div data-node-id="2788:75467" data-name="shape" class="home-layer-225">
+</div>
+<div data-node-id="2788:75835" data-name="shape" class="home-layer-226">
+</div>
+<div data-node-id="2788:75097" data-name="shape" class="home-layer-227">
+</div>
+<div data-node-id="2788:75468" data-name="shape" class="home-layer-228">
+</div>
+<div data-node-id="2788:75098" data-name="shape" class="home-layer-229">
+</div>
+<div data-node-id="2788:69542" data-name="shape" class="home-layer-230">
+</div>
+<div data-node-id="2788:69543" data-name="shape" class="home-layer-231">
+</div>
+<div data-node-id="2788:69544" data-name="shape" class="home-layer-232">
+</div>
+<div data-node-id="2788:69545" data-name="shape" class="home-layer-233">
+</div>
+<div data-node-id="2788:70222" data-name="shape" class="home-layer-234">
+</div>
+<div data-node-id="2788:70470" data-name="shape" class="home-layer-235">
+</div>
+<div data-node-id="2788:70718" data-name="shape" class="home-layer-236">
+</div>
+<div data-node-id="2788:70967" data-name="shape" class="home-layer-237">
+</div>
+<div data-node-id="2788:74360" data-name="shape" class="home-layer-238">
+</div>
+<div data-node-id="2788:74728" data-name="shape" class="home-layer-239">
+</div>
+<div data-node-id="2788:69546" data-name="shape" class="home-layer-240">
+</div>
+<div data-node-id="2788:69547" data-name="shape" class="home-layer-241">
+</div>
+<div data-node-id="2788:69548" data-name="shape" class="home-layer-242">
+</div>
+<div data-node-id="2788:70408" data-name="shape" class="home-layer-243">
+</div>
+<div data-node-id="2788:70471" data-name="shape" class="home-layer-244">
+</div>
+<div data-node-id="2788:70719" data-name="shape" class="home-layer-245">
+</div>
+<div data-node-id="2788:70968" data-name="shape" class="home-layer-246">
+</div>
+<div data-node-id="2788:74361" data-name="shape" class="home-layer-247">
+</div>
+<div data-node-id="2788:70223" data-name="shape" class="home-layer-248">
+</div>
+<div data-node-id="2788:70472" data-name="shape" class="home-layer-249">
+</div>
+<div data-node-id="2788:70720" data-name="shape" class="home-layer-250">
+</div>
+<div data-node-id="2788:72883" data-name="shape" class="home-layer-251">
+</div>
+<div data-node-id="2788:73621" data-name="shape" class="home-layer-252">
+</div>
+<div data-node-id="2788:70224" data-name="shape" class="home-layer-253">
+</div>
+<div data-node-id="2788:70473" data-name="shape" class="home-layer-254">
+</div>
+<div data-node-id="2788:70721" data-name="shape" class="home-layer-255">
+</div>
+<div data-node-id="2788:72884" data-name="shape" class="home-layer-256">
+</div>
+<div data-node-id="2788:73622" data-name="shape" class="home-layer-257">
+</div>
+<div data-node-id="2788:72885" data-name="shape" class="home-layer-258">
+</div>
+<div data-node-id="2788:73623" data-name="shape" class="home-layer-259">
+</div>
+<div data-node-id="2788:69549" data-name="shape" class="home-layer-260">
+</div>
+<div data-node-id="2788:72886" data-name="shape" class="home-layer-261">
+</div>
+<div data-node-id="2788:73624" data-name="shape" class="home-layer-262">
+</div>
+<div data-node-id="2788:72887" data-name="shape" class="home-layer-263">
+</div>
+<div data-node-id="2788:73625" data-name="shape" class="home-layer-264">
+</div>
+<div data-node-id="2788:72888" data-name="shape" class="home-layer-265">
+</div>
+<div data-node-id="2788:73626" data-name="shape" class="home-layer-266">
+</div>
+</div>`,Ce={brands:String.raw`<div data-node-id="2916:102662" data-name="asset" class="home-layer-34">
+<div data-node-id="2916:102664" class="home-layer-35">
+<div data-node-id="2916:102665" class="home-layer-36">
+<div class="home-layer-37">
+<div class="home-layer-38">
+<div data-node-id="2916:102666" data-name="image 84140629" class="home-layer-39">
+<img alt="" src="./assets/flow-home/2916-102660-Image84140629.png" class="home-layer-15" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>
+<div data-node-id="2916:102667" class="home-layer-40">
+<div class="home-layer-37">
+<div class="home-layer-41">
+<div data-node-id="2916:102668" data-name="image 84140629" class="home-layer-42">
+<img alt="" src="./assets/flow-home/2916-102660-Image84140630.png" class="home-layer-15" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>
+<div data-node-id="2916:102669" class="home-layer-43">
+<div class="home-layer-37">
+<div class="home-layer-44">
+<div data-node-id="2916:102670" data-name="image 84140629" class="home-layer-42">
+<img alt="" src="./assets/flow-home/2916-102660-Image84140631.png" class="home-layer-15" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>
+<div data-node-id="2916:102671" class="home-layer-45">
+<div class="home-layer-37">
+<div class="home-layer-46">
+<div data-node-id="2916:102672" data-name="image 84140629" class="home-layer-42">
+<img alt="" src="./assets/flow-home/2916-102660-Image84140631.png" class="home-layer-15" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>
+<div data-node-id="2916:102673" class="home-layer-47">
+<div class="home-layer-37">
+<div class="home-layer-48">
+<div data-node-id="2916:102674" data-name="image 84140629" class="home-layer-49">
+<img alt="" src="./assets/flow-home/2916-102660-Image84140632.png" class="home-layer-15" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>
+<div data-node-id="2916:102675" class="home-layer-50">
+<div class="home-layer-37">
+<div class="home-layer-51">
+<div data-node-id="2916:102676" data-name="image 84140631" class="home-layer-52">
+<img alt="" src="./assets/flow-home/2916-102660-Image84140633.png" class="home-layer-15" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>
+<div data-node-id="2916:102677" class="home-layer-53">
+<div class="home-layer-37">
+<div class="home-layer-54">
+<div data-node-id="2916:102678" data-name="image 84140632" class="home-layer-55">
+<img alt="" src="./assets/flow-home/2916-102660-Image84140634.png" class="home-layer-15" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>
+<div data-node-id="2916:102679" class="home-layer-56">
+<div class="home-layer-37">
+<div class="home-layer-57">
+<div data-node-id="2916:102680" data-name="image 84140621" class="home-layer-58">
+<img alt="" src="./assets/flow-home/2916-102660-Image84140621.png" class="home-layer-15" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>
+<div data-node-id="2916:102681" class="home-layer-59">
+<div class="home-layer-37">
+<div class="home-layer-60">
+<div data-node-id="2916:102682" data-name="image 84140629" class="home-layer-61">
+<img alt="" src="./assets/flow-home/2916-102660-Image84140635.png" class="home-layer-15" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>
+<div data-node-id="2916:102683" class="home-layer-62">
+<div class="home-layer-37">
+<div class="home-layer-63">
+<div data-node-id="2916:102684" data-name="image 84140630" class="home-layer-64">
+<img alt="" src="./assets/flow-home/2916-102660-Image84140636.png" class="home-layer-15" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>
+<div data-node-id="2916:102685" class="home-layer-65">
+<div class="home-layer-37">
+<div class="home-layer-66">
+<div data-node-id="2916:102686" data-name="image 84140630" class="home-layer-64">
+<img alt="" src="./assets/flow-home/2916-102660-Image84140636.png" class="home-layer-15" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>
+<div data-node-id="2916:102687" class="home-layer-67">
+<div class="home-layer-37">
+<div class="home-layer-68">
+<div data-node-id="2916:102688" data-name="image 84140622" class="home-layer-69">
+<img alt="" src="./assets/flow-home/2916-102660-Image84140622.png" class="home-layer-15" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>
+<div data-node-id="2916:102689" class="home-layer-70">
+<div class="home-layer-37">
+<div class="home-layer-71">
+<div data-node-id="2916:102690" data-name="image 84140633" class="home-layer-72">
+<img alt="" src="./assets/flow-home/2916-102660-Image84140637.png" class="home-layer-15" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>
+<div data-node-id="2916:102691" class="home-layer-73">
+<div class="home-layer-37">
+<div class="home-layer-74">
+<div data-node-id="2916:102692" data-name="image 84140629" class="home-layer-75">
+<img alt="" src="./assets/flow-home/2916-102660-Image84140638.png" class="home-layer-15" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>
+<div data-node-id="2916:102693" class="home-layer-76">
+<div class="home-layer-37">
+<div class="home-layer-77">
+<div data-node-id="2916:102694" data-name="image 84140621" class="home-layer-78">
+<img alt="" src="./assets/flow-home/2916-102660-Image84140623.png" class="home-layer-15" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>
+<div data-node-id="2916:102695" class="home-layer-79">
+<div class="home-layer-37">
+<div class="home-layer-80">
+<div data-node-id="2916:102696" data-name="image 84140621" class="home-layer-78">
+<img alt="" src="./assets/flow-home/2916-102660-Image84140623.png" class="home-layer-15" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>
+</div>
+<div data-node-id="2916:102697" class="home-layer-81">
+</div>
+<div data-node-id="2916:102698" class="home-layer-82">
+<div class="home-layer-83">
+<div class="home-layer-84">
+</div>
+</div>
+</div>
+</div>`,budget:String.raw`<div data-node-id="I2916:102706;1051:44769" data-name="Media slot" class="home-layer-89">
+<div data-node-id="I2916:102706;1051:44769;2916:102704" class="home-layer-90">
+<div class="home-layer-91">
+<div class="home-layer-92">
+<img alt="" src="./assets/flow-home/2916-102660-Rectangle2147225478.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+<div data-node-id="I2916:102706;1051:44769;2916:102705" class="home-layer-93">
+<div class="home-layer-91">
+<div data-name="image 84140620" class="home-layer-94">
+<div class="home-layer-95">
+<img alt="" src="./assets/flow-home/2916-102660-Image84140620.png" class="home-layer-96" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>
+</div>`,premium:String.raw`<div data-node-id="I2916:102710;1051:44769" data-name="Media slot" class="home-layer-89">
+<div data-node-id="I2916:102710;1051:44769;2916:102708" class="home-layer-100">
+<div class="home-layer-91">
+<div class="home-layer-92">
+<img alt="" src="./assets/flow-home/2916-102660-Rectangle2147225478.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+<div data-node-id="I2916:102710;1051:44769;2916:102709" class="home-layer-93">
+<div class="home-layer-101">
+<div data-name="image 84140620" class="home-layer-94">
+<div class="home-layer-95">
+<img alt="" src="./assets/flow-home/2916-102660-Image84140624.png" class="home-layer-102" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>
+</div>`,luxury:String.raw`<div data-node-id="I2916:102714;1051:44769" data-name="Media slot" class="home-layer-104">
+<div data-node-id="I2916:102714;1051:44769;2916:102712" class="home-layer-105">
+<div class="home-layer-91">
+<div class="home-layer-92">
+<img alt="" src="./assets/flow-home/2916-102660-Rectangle2147225478.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+<div data-node-id="I2916:102714;1051:44769;2916:102713" class="home-layer-93">
+<div class="home-layer-91">
+<div data-name="image 84140634" class="home-layer-106">
+<img alt="" src="./assets/flow-home/2916-102660-Image84140639.png" class="home-layer-107" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>`,"trending-0":String.raw`<div data-node-id="I2916:102817;156:3539" data-name="Media slot" class="home-layer-204">
+<div data-node-id="I2916:102817;156:3539;2916:102814" data-name="Trending" class="home-layer-205">
+<div data-node-id="I2916:102817;156:3539;2916:102815" class="home-layer-206">
+<p class="home-layer-10">1</p>
+</div>
+<div data-node-id="I2916:102817;156:3539;2916:102816" data-name="image 84140629" class="home-layer-207">
+<img alt="" src="./assets/flow-home/2916-102799-Image84140629.png" class="home-layer-15" loading="lazy" decoding="async">
+</div>
+</div>
+</div>`,"trending-1":String.raw`<div data-node-id="I2916:102822;156:3539" data-name="Media slot" class="home-layer-204">
+<div data-node-id="I2916:102822;156:3539;2916:102819" data-name="Trending" class="home-layer-205">
+<div data-node-id="I2916:102822;156:3539;2916:102820" class="home-layer-206">
+<p class="home-layer-10">2</p>
+</div>
+<div data-node-id="I2916:102822;156:3539;2916:102821" data-name="image 84140629" class="home-layer-211">
+<img alt="" src="./assets/flow-home/2916-102799-Image84140630.png" class="home-layer-107" loading="lazy" decoding="async">
+</div>
+</div>
+</div>`,"trending-2":String.raw`<div data-node-id="I2916:102828;156:3539" data-name="Media slot" class="home-layer-204">
+<div data-node-id="I2916:102828;156:3539;2916:102824" data-name="Media slot" class="home-layer-212">
+<div data-node-id="I2916:102828;156:3539;2916:102825" data-name="Trending" class="home-layer-205">
+<div data-node-id="I2916:102828;156:3539;2916:102826" class="home-layer-213">
+<p class="home-layer-10">3</p>
+</div>
+<div data-node-id="I2916:102828;156:3539;2916:102827" data-name="image 84140629" class="home-layer-214">
+<img alt="" src="./assets/flow-home/2916-102799-Image84140631.png" class="home-layer-15" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>`,"pixel-border":String.raw`<div data-node-id="2916:102839" data-name=".border" class="home-layer-216">__PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL____PIXEL__<div data-node-id="2788:69550" data-name=".element" class="home-layer-267">
+<div data-node-id="2788:69541" data-name="shape" class="home-layer-218">
+</div>
+<div data-node-id="2788:70966" data-name="shape" class="home-layer-219">
+</div>
+<div data-node-id="2788:74359" data-name="shape" class="home-layer-220">
+</div>
+<div data-node-id="2788:71214" data-name="shape" class="home-layer-221">
+</div>
+<div data-node-id="2788:74851" data-name="shape" class="home-layer-222">
+</div>
+<div data-node-id="2788:75466" data-name="shape" class="home-layer-223">
+</div>
+<div data-node-id="2788:74974" data-name="shape" class="home-layer-224">
+</div>
+<div data-node-id="2788:75467" data-name="shape" class="home-layer-225">
+</div>
+<div data-node-id="2788:75835" data-name="shape" class="home-layer-226">
+</div>
+<div data-node-id="2788:75097" data-name="shape" class="home-layer-227">
+</div>
+<div data-node-id="2788:75468" data-name="shape" class="home-layer-228">
+</div>
+<div data-node-id="2788:75098" data-name="shape" class="home-layer-229">
+</div>
+<div data-node-id="2788:69542" data-name="shape" class="home-layer-230">
+</div>
+<div data-node-id="2788:69543" data-name="shape" class="home-layer-231">
+</div>
+<div data-node-id="2788:69544" data-name="shape" class="home-layer-232">
+</div>
+<div data-node-id="2788:69545" data-name="shape" class="home-layer-233">
+</div>
+<div data-node-id="2788:70222" data-name="shape" class="home-layer-234">
+</div>
+<div data-node-id="2788:70470" data-name="shape" class="home-layer-235">
+</div>
+<div data-node-id="2788:70718" data-name="shape" class="home-layer-236">
+</div>
+<div data-node-id="2788:70967" data-name="shape" class="home-layer-237">
+</div>
+<div data-node-id="2788:74360" data-name="shape" class="home-layer-238">
+</div>
+<div data-node-id="2788:74728" data-name="shape" class="home-layer-239">
+</div>
+<div data-node-id="2788:69546" data-name="shape" class="home-layer-240">
+</div>
+<div data-node-id="2788:69547" data-name="shape" class="home-layer-241">
+</div>
+<div data-node-id="2788:69548" data-name="shape" class="home-layer-242">
+</div>
+<div data-node-id="2788:70408" data-name="shape" class="home-layer-243">
+</div>
+<div data-node-id="2788:70471" data-name="shape" class="home-layer-244">
+</div>
+<div data-node-id="2788:70719" data-name="shape" class="home-layer-245">
+</div>
+<div data-node-id="2788:70968" data-name="shape" class="home-layer-246">
+</div>
+<div data-node-id="2788:74361" data-name="shape" class="home-layer-247">
+</div>
+<div data-node-id="2788:70223" data-name="shape" class="home-layer-248">
+</div>
+<div data-node-id="2788:70472" data-name="shape" class="home-layer-249">
+</div>
+<div data-node-id="2788:70720" data-name="shape" class="home-layer-250">
+</div>
+<div data-node-id="2788:72883" data-name="shape" class="home-layer-251">
+</div>
+<div data-node-id="2788:73621" data-name="shape" class="home-layer-252">
+</div>
+<div data-node-id="2788:70224" data-name="shape" class="home-layer-253">
+</div>
+<div data-node-id="2788:70473" data-name="shape" class="home-layer-254">
+</div>
+<div data-node-id="2788:70721" data-name="shape" class="home-layer-255">
+</div>
+<div data-node-id="2788:72884" data-name="shape" class="home-layer-256">
+</div>
+<div data-node-id="2788:73622" data-name="shape" class="home-layer-257">
+</div>
+<div data-node-id="2788:72885" data-name="shape" class="home-layer-258">
+</div>
+<div data-node-id="2788:73623" data-name="shape" class="home-layer-259">
+</div>
+<div data-node-id="2788:69549" data-name="shape" class="home-layer-260">
+</div>
+<div data-node-id="2788:72886" data-name="shape" class="home-layer-261">
+</div>
+<div data-node-id="2788:73624" data-name="shape" class="home-layer-262">
+</div>
+<div data-node-id="2788:72887" data-name="shape" class="home-layer-263">
+</div>
+<div data-node-id="2788:73625" data-name="shape" class="home-layer-264">
+</div>
+<div data-node-id="2788:72888" data-name="shape" class="home-layer-265">
+</div>
+<div data-node-id="2788:73626" data-name="shape" class="home-layer-266">
+</div>
+</div>
+</div>`,"offer-covered":String.raw`<div data-node-id="2916:102905" data-name="Desktop" class="home-layer-300 ">
+<div data-node-id="2916:102906" class="home-layer-301">
+<div data-node-id="2916:102907" class="home-layer-302">
+<div data-node-id="2916:102908" class="home-layer-303">
+<div class="home-layer-304">
+<img alt="" src="./assets/flow-home/2916-102903-Group2147231563.svg" class="home-layer-125" loading="lazy" decoding="async">
+</div>
+</div>
+<div data-node-id="2916:102914" class="home-layer-305">
+<div data-node-id="2916:102915" class="home-layer-306">
+<div class="home-layer-307">
+<div data-name="Rectangle" class="home-layer-137">
+<div class="home-layer-95">
+<img alt="" src="./assets/flow-home/2916-102903-Rectangle.png" class="home-layer-308" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>
+<div data-node-id="2916:102916" class="home-layer-309">
+<div class="home-layer-307">
+<div data-name="Rectangle" class="home-layer-137">
+<div class="home-layer-95">
+<img alt="" src="./assets/flow-home/2916-102903-Rectangle1.png" class="home-layer-308" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>
+<div data-node-id="2916:102917" class="home-layer-310">
+<div class="home-layer-307">
+<div data-name="Rectangle" class="home-layer-137">
+<div class="home-layer-95">
+<img alt="" src="./assets/flow-home/2916-102903-Rectangle2.png" class="home-layer-308" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>
+<div data-node-id="2916:102918" class="home-layer-311">
+<div class="home-layer-307">
+<div data-name="Rectangle" class="home-layer-137">
+<div class="home-layer-95">
+<img alt="" src="./assets/flow-home/2916-102903-Rectangle3.png" class="home-layer-308" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>
+<div data-node-id="2916:102919" class="home-layer-312">
+<div class="home-layer-307">
+<div data-name="Rectangle" class="home-layer-137">
+<div class="home-layer-95">
+<img alt="" src="./assets/flow-home/2916-102903-Rectangle4.png" class="home-layer-308" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>
+</div>
+<div data-node-id="2916:102920" class="home-layer-313">
+<div data-node-id="2916:102921" data-name="Rectangle" class="home-layer-314">
+<div class="home-layer-95">
+<img alt="" src="./assets/flow-home/2916-102903-Rectangle.png" class="home-layer-308" loading="lazy" decoding="async">
+</div>
+</div>
+<div data-node-id="2916:102922" data-name="Rectangle" class="home-layer-315">
+<div class="home-layer-95">
+<img alt="" src="./assets/flow-home/2916-102903-Rectangle1.png" class="home-layer-308" loading="lazy" decoding="async">
+</div>
+</div>
+<div data-node-id="2916:102923" data-name="Rectangle" class="home-layer-316">
+<div class="home-layer-95">
+<img alt="" src="./assets/flow-home/2916-102903-Rectangle2.png" class="home-layer-308" loading="lazy" decoding="async">
+</div>
+</div>
+<div data-node-id="2916:102924" data-name="Rectangle" class="home-layer-317">
+<div class="home-layer-95">
+<img alt="" src="./assets/flow-home/2916-102903-Rectangle3.png" class="home-layer-308" loading="lazy" decoding="async">
+</div>
+</div>
+<div data-node-id="2916:102925" data-name="Rectangle" class="home-layer-318">
+<div class="home-layer-95">
+<img alt="" src="./assets/flow-home/2916-102903-Rectangle4.png" class="home-layer-308" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+<div data-node-id="2916:102926" class="home-layer-319">
+<div data-node-id="2916:102927" class="home-layer-320">
+<div data-node-id="2916:102928" class="home-layer-321">
+<div data-node-id="2916:102929" class="home-layer-322">
+<div class="home-layer-323">
+<img alt="" src="./assets/flow-home/2916-102903-Ellipse10803.svg" class="home-layer-125" loading="lazy" decoding="async">
+</div>
+</div>
+<div data-node-id="2916:102930" class="home-layer-324">
+<div data-node-id="2916:102931" data-name="Vector" class="home-layer-325">
+<img alt="" src="./assets/flow-home/2916-102903-Vector.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+<div data-node-id="2916:102932" data-name="Group" class="home-layer-326">
+<div data-node-id="2916:102933" data-name="Group" class="home-layer-327">
+<div data-node-id="2916:102934" data-name="Group" class="home-layer-328">
+<img alt="" src="./assets/flow-home/2916-102903-Group.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+<div data-node-id="2916:102936" data-name="Group" class="home-layer-329">
+<img alt="" src="./assets/flow-home/2916-102903-Group1.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+<div data-node-id="2916:102938" data-name="Group" class="home-layer-330">
+<img alt="" src="./assets/flow-home/2916-102903-Group2.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+<div data-node-id="2916:102940" data-name="Group" class="home-layer-331">
+<img alt="" src="./assets/flow-home/2916-102903-Group3.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+<div data-node-id="2916:102942" data-name="Group" class="home-layer-332">
+<img alt="" src="./assets/flow-home/2916-102903-Group4.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+<div data-node-id="2916:102944" data-name="Group" class="home-layer-333">
+<img alt="" src="./assets/flow-home/2916-102903-Group5.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+<div data-node-id="2916:102946" data-name="Group" class="home-layer-334">
+<img alt="" src="./assets/flow-home/2916-102903-Group6.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+</div>
+<div data-node-id="2916:102948" data-name="Vector" class="home-layer-335">
+<img alt="" src="./assets/flow-home/2916-102903-Vector1.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+</div>
+<div data-node-id="2916:102949" data-name="Group" class="home-layer-336">
+<img alt="" src="./assets/flow-home/2916-102903-Group7.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+<div data-node-id="2916:102962" data-name="Vector" class="home-layer-337">
+<img alt="" src="./assets/flow-home/2916-102903-Vector2.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+<p data-node-id="2916:102963" class="home-layer-338">All Covered</p>
+</div>
+<div data-node-id="2916:102964" class="home-layer-339">
+<img alt="" src="./assets/flow-home/2916-102903-Group2147231558.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+</div>
+<div data-node-id="2916:102973" class="home-layer-340">
+<div class="home-layer-341">
+<div data-name="Vector" class="home-layer-137">
+<img alt="" src="./assets/flow-home/2916-102903-Vector3.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+<div data-node-id="2916:102974" class="home-layer-342">
+<div class="home-layer-341">
+<div data-name="Vector" class="home-layer-137">
+<img alt="" src="./assets/flow-home/2916-102903-Vector3.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+<div data-node-id="2916:102975" class="home-layer-343">
+<div class="home-layer-341">
+<div data-name="Vector" class="home-layer-137">
+<img alt="" src="./assets/flow-home/2916-102903-Vector4.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+<div data-node-id="2916:102976" class="home-layer-344">
+<div class="home-layer-341">
+<div data-name="Vector" class="home-layer-137">
+<img alt="" src="./assets/flow-home/2916-102903-Vector5.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>
+<div data-node-id="2916:102977" data-name="Vector" class="home-layer-345">
+<img alt="" src="./assets/flow-home/2916-102903-Vector6.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+</div>
+<div data-node-id="2916:102978" class="home-layer-346">
+<p class="home-layer-347">Your car price now includes warranty, service, </p>
+<p class="home-layer-348">insurance and RC transfer.</p>
+</div>
+</div>
+</div>
+</div>`,"offer-sale":String.raw`<div data-node-id="2916:102979" class="home-layer-349 ">
+<div data-node-id="2916:102980" data-name="Vector" class="home-layer-350">
+<img alt="" src="./assets/flow-home/2916-102903-Vector7.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+<p data-node-id="2916:102981" class="home-layer-351">
+<span class="home-layer-352">Get up to </span>
+<span class="home-layer-353">₹50,000</span>
+<span class="home-layer-352"> off on every car</span>
+</p>
+<div data-node-id="2916:102982" class="home-layer-354">
+<div data-node-id="2916:102983" class="home-layer-355">
+<div data-node-id="2916:102984" class="home-layer-355">
+<div data-node-id="2916:102985" class="home-layer-355">
+<div data-node-id="2916:102986" class="home-layer-355">
+<div data-node-id="2916:102987" class="home-layer-355">
+<div data-node-id="2916:102988" class="home-layer-356">
+<div data-node-id="2916:102989" class="home-layer-357">
+<div class="home-layer-358">
+<div data-name="Vector" class="home-layer-137">
+<img alt="" src="./assets/flow-home/2916-102903-Vector8.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+<div data-node-id="2916:102990" class="home-layer-359">
+<div class="home-layer-360">
+<div data-name="Vector" class="home-layer-137">
+<img alt="" src="./assets/flow-home/2916-102903-Vector9.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+<div data-node-id="2916:102991" class="home-layer-361">
+<div class="home-layer-362">
+<div data-name="Vector" class="home-layer-137">
+<img alt="" src="./assets/flow-home/2916-102903-Vector10.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+<div data-node-id="2916:102992" class="home-layer-363">
+<div class="home-layer-364">
+<div data-name="Vector" class="home-layer-137">
+<img alt="" src="./assets/flow-home/2916-102903-Vector11.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+<div data-node-id="2916:102993" class="home-layer-365">
+<div class="home-layer-366">
+<div data-name="Vector" class="home-layer-137">
+<img alt="" src="./assets/flow-home/2916-102903-Vector12.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+<div data-node-id="2916:102994" class="home-layer-367">
+<div class="home-layer-368">
+<div data-name="Vector" class="home-layer-137">
+<img alt="" src="./assets/flow-home/2916-102903-Vector13.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+<div data-node-id="2916:102995" class="home-layer-369">
+<div class="home-layer-370">
+<div data-name="Vector" class="home-layer-137">
+<img alt="" src="./assets/flow-home/2916-102903-Vector14.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+<div data-node-id="2916:102996" class="home-layer-371">
+<div class="home-layer-372">
+<div data-name="Vector" class="home-layer-137">
+<img alt="" src="./assets/flow-home/2916-102903-Vector15.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+<div data-node-id="2916:102997" class="home-layer-373">
+<div class="home-layer-374">
+<div data-name="Vector" class="home-layer-137">
+<div class="home-layer-375">
+<img alt="" src="./assets/flow-home/2916-102903-Vector16.svg" class="home-layer-125" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>
+<div data-node-id="2916:102998" class="home-layer-376">
+<div class="home-layer-377">
+<div data-name="Union" class="home-layer-137">
+<img alt="" src="./assets/flow-home/2916-102903-Union.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+<div data-node-id="2916:103003" class="home-layer-378">
+<div class="home-layer-379">
+<div data-name="Union" class="home-layer-137">
+<img alt="" src="./assets/flow-home/2916-102903-Union1.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+<div data-node-id="2916:103011" class="home-layer-380">
+<div class="home-layer-381">
+<div data-name="Vector" class="home-layer-137">
+<img alt="" src="./assets/flow-home/2916-102903-Vector17.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+<div data-node-id="2916:103012" class="home-layer-382">
+<div class="home-layer-383">
+<div data-name="Vector" class="home-layer-137">
+<img alt="" src="./assets/flow-home/2916-102903-Vector18.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+<div data-node-id="2916:103013" class="home-layer-384">
+<div class="home-layer-385">
+<div class="home-layer-137">
+<img alt="" src="./assets/flow-home/2916-102903-Group2147231613.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+<div data-node-id="2916:103057" class="home-layer-386">
+<div class="home-layer-387">
+<div class="home-layer-388">
+<p class="home-layer-389">11 - 13  SEP</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div data-node-id="2916:103058" class="home-layer-390">
+<div class="home-layer-391">
+<div data-name="Vector" class="home-layer-137">
+<img alt="" src="./assets/flow-home/2916-102903-Vector19.svg" class="home-layer-6" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div data-node-id="2916:103059" data-name="image 84140627" class="home-layer-392">
+<img alt="" src="./assets/flow-home/2916-102903-Image84140627.png" class="home-layer-15" loading="lazy" decoding="async">
+</div>
+<div data-node-id="2916:103060" data-name="image 84140628" class="home-layer-393">
+<img alt="" src="./assets/flow-home/2916-102903-Image84140628.png" class="home-layer-15" loading="lazy" decoding="async">
+</div>
+</div>`,"offer-finance":String.raw`<div data-node-id="2916:103061" data-name="Desktop" class="home-layer-394">
+<div data-node-id="2916:103062" class="home-layer-395">
+<div data-node-id="2916:103063" class="home-layer-4">
+<div data-node-id="985:42298" class="home-layer-396">
+<div data-node-id="985:42299" class="home-layer-397">
+<div data-node-id="985:42300" data-name="Mask group" class="home-layer-398">
+<div data-node-id="985:42302" data-name="ChatGPT Image Aug 7, 2026, 07_49_22 PM 1" class="home-layer-399">
+<img alt="" src="./assets/flow-home/2916-102903-ChatGptImageAug72026074922Pm2.png" class="home-layer-15" loading="lazy" decoding="async">
+</div>
+</div>
+<div data-node-id="985:42303" class="home-layer-400">
+<div class="home-layer-401">
+<div class="home-layer-402">
+<p class="home-layer-403">Introducing</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p data-node-id="2916:103065" class="home-layer-404">Bring home your dream car with no upfront payment</p>
+</div>
+<div data-node-id="2916:103066" data-name="Button" class="home-layer-405 ">
+<div data-node-id="I2916:103066;12284:6136" data-name="Base" class="home-layer-12">
+<p data-node-id="I2916:103066;12284:6136;12232:1823" class="home-layer-13">Check eligibility</p>
+<i aria-hidden="true" class="arrow-right-outline home-icon">
+</i>
+</div>
+</div>
+</div>
+<div data-node-id="2916:103067" class="home-layer-406">
+<div data-node-id="2916:103068" data-name="ChatGPT Image Aug 12, 2026, 04_35_09 PM 2" class="home-layer-407">
+<div class="home-layer-95">
+<img alt="" src="./assets/flow-home/2916-102903-ChatGptImageAug122026043509Pm2.png" class="home-layer-408" loading="lazy" decoding="async">
+</div>
+</div>
+<div data-node-id="2916:103069" class="home-layer-409">
+<div data-node-id="2916:103070" class="home-layer-409">
+<div data-node-id="2916:103071" class="home-layer-409">
+<div data-node-id="2916:103072" class="home-layer-409">
+<div data-node-id="2916:103073" class="home-layer-409">
+<div data-node-id="2916:103074" class="home-layer-410">
+<div data-node-id="2916:103075" class="home-layer-411">
+<div class="home-layer-412">
+<div class="home-layer-413">
+<div class="home-layer-414">
+<img alt="" src="./assets/flow-home/2916-102903-Vector21.svg" class="home-layer-125" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>
+<div data-node-id="2916:103076" class="home-layer-415">
+<div class="home-layer-416">
+<div class="home-layer-417">
+<p class="home-layer-403">Loan Approved</p>
+</div>
+</div>
+</div>
+</div>
+<div data-node-id="2916:103077" class="home-layer-418">
+<div class="home-layer-419">
+<div class="home-layer-420">
+<div class="home-layer-421">
+<img alt="" src="./assets/flow-home/2916-102903-Group2147231400.svg" class="home-layer-125" loading="lazy" decoding="async">
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>`};var Z={"maruti|swift":"./assets/mock-car-cards-50/MOCK-001.png","maruti|baleno":"./assets/mock-car-cards-50/MOCK-002.png","maruti|dzire":"./assets/mock-car-cards-50/MOCK-003.png","maruti|brezza":"./assets/mock-car-cards-50/MOCK-004.png","maruti|vitara brezza":"./assets/mock-car-cards-50/MOCK-005.png","maruti|alto k 10":"./assets/mock-car-cards-50/MOCK-006.png","maruti|alto 800":"./assets/mock-car-cards-50/MOCK-007.png","maruti|celerio":"./assets/mock-car-cards-50/MOCK-008.png","maruti|ciaz":"./assets/mock-car-cards-50/MOCK-009.png","maruti|ertiga":"./assets/mock-car-cards-50/MOCK-010.png","maruti|grand vitara":"./assets/mock-car-cards-50/MOCK-011.png","maruti|new wagon r":"./assets/mock-car-cards-50/MOCK-012.png","maruti|s cross":"./assets/mock-car-cards-50/MOCK-013.png","maruti|s presso":"./assets/mock-car-cards-50/MOCK-014.png","hyundai|creta":"./assets/mock-car-cards-50/MOCK-015.png","hyundai|venue":"./assets/mock-car-cards-50/MOCK-016.png","hyundai|verna":"./assets/mock-car-cards-50/MOCK-017.png","hyundai|elite i 20":"./assets/mock-car-cards-50/MOCK-018.png","hyundai|grand i 10 nios":"./assets/mock-car-cards-50/MOCK-019.png","hyundai|grand i 10":"./assets/mock-car-cards-50/MOCK-020.png","hyundai|aura":"./assets/mock-car-cards-50/MOCK-021.png","hyundai|exter":"./assets/mock-car-cards-50/MOCK-022.png","hyundai|alcazar":"./assets/mock-car-cards-50/MOCK-023.png","honda|amaze":"./assets/mock-car-cards-50/MOCK-024.png","honda|city":"./assets/mock-car-cards-50/MOCK-025.png","honda|wr v":"./assets/mock-car-cards-50/MOCK-026.png","tata|nexon":"./assets/mock-car-cards-50/MOCK-027.png","tata|punch":"./assets/mock-car-cards-50/MOCK-028.png","tata|altroz":"./assets/mock-car-cards-50/MOCK-029.png","tata|tiago":"./assets/mock-car-cards-50/MOCK-030.png","tata|tigor":"./assets/mock-car-cards-50/MOCK-031.png","tata|harrier":"./assets/mock-car-cards-50/MOCK-032.png","tata|safari":"./assets/mock-car-cards-50/MOCK-033.png","tata|nexon ev":"./assets/mock-car-cards-50/MOCK-034.png","tata|tiago ev":"./assets/mock-car-cards-50/MOCK-035.png","mahindra|thar":"./assets/mock-car-cards-50/MOCK-036.png","mahindra|xuv 300":"./assets/mock-car-cards-50/MOCK-037.png","mahindra|xuv 500":"./assets/mock-car-cards-50/MOCK-038.png","mahindra|xuv 700":"./assets/mock-car-cards-50/MOCK-039.png","mahindra|bolero neo":"./assets/mock-car-cards-50/MOCK-040.png","kia|seltos":"./assets/mock-car-cards-50/MOCK-041.png","kia|sonet":"./assets/mock-car-cards-50/MOCK-042.png","kia|carens":"./assets/mock-car-cards-50/MOCK-043.png","mg|hector":"./assets/mock-car-cards-50/MOCK-044.png","mg|astor":"./assets/mock-car-cards-50/MOCK-045.png","skoda|kushaq":"./assets/mock-car-cards-50/MOCK-046.png","skoda|slavia":"./assets/mock-car-cards-50/MOCK-047.png","nissan|magnite":"./assets/mock-car-cards-50/MOCK-048.png","renault|kiger":"./assets/mock-car-cards-50/MOCK-049.png","renault|kwid":"./assets/mock-car-cards-50/MOCK-050.png"};var le=["Maruti Suzuki","Mercedes-Benz","Volkswagen","Mahindra","Hyundai","Renault","Toyota","Datsun","Nissan","Skoda","Honda","Tata","Kia","Ford","Jeep","Lexus","Audi","BMW","MG"],X=s=>String(s||"").toLowerCase().replace(/\bmaruti\s+suzuki\b/g,"maruti").replace(/\b(x)\s+(u)\s+(v)\b/g,"xuv").replace(/\bi\s+ten\b/g,"i10").replace(/([a-z])(\d)/g,"$1 $2").replace(/(\d)([a-z])/g,"$1 $2").replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");var H=s=>X(s);function G(s){let i=X(s),t=le.map(X).sort((n,h)=>h.length-n.length).find(n=>i.startsWith(n+" "));return t?i.slice(t.length+1):i}var D={source:"https://autonaut-icons.vercel.app/",brand:"cars24",retrieved:"2026-11-16",semantic:{buy:"car-front-view",sell:"key-2",loans:"money-hand",checks:"square-checklist-magnifying-glass",challan:"receipt-bill",insurance:"shield-check",ownership:"garage",care:"toolbox",all:"layout-grid-1",home:"home-personal-feed",orders:"receipt-check",garage:"garage",ai:"sparkles-three",search:"magnifying-glass",account:"contacts",back:"arrow-left",close:"cross-large",next:"chevron-right",down:"chevron-down-small",external:"arrow-up-right",forward:"arrow-right",refresh:"arrow-rotate-counter-clockwise",check:"checkmark-1",save:"heart",saved:"heart",location:"map-pin",filter:"filter-1",sort:"sort-arrow-up-down",history:"clock",loan:"money-hand",emi:"calendar-check",gold:"coins",credit:"chart-2",fastag:"tag",pdi:"checklist","vehicle-history":"page-search",rto:"page-text",odometer:"dashboard-middle",roadside:"toolbox",warranty:"shield-check",health:"heart-beat",life:"shield",valuation:"coin-rupees",exchange:"arrows-repeat-right-left",scrap:"arrows-repeat",bike:"bike",car:"car-front-view",wifi:"wifi-full",battery:"battery-full",voice:"microphone","transmission-automatic":"settings-gear-1","transmission-manual":"steering-wheel","fuel-petrol":"gas","fuel-diesel":"drop","fuel-cng":"fire-1","fuel-electric":"lightning",play:"play",recommend:"thumbs-up"},legacy:{"arrow-left-filled":"back","arrow-left-outline":"back","cross-large-outline":"close","cross-large-filled":"close","close-line":"close","chevron-down-small-outline":"down","chevron-right-outline":"next","chevron-small-right-outline":"next","heart-like-outline":"save","magnifying-glass-outline":"search","ownership-line":"account","map-filled":"location","filter-outline":"filter","sparkle-filled":"ai","clock-time-timer-outline":"history","clock-timer-outline":"history","car-outline":"car","car-check-outline":"checks","car-insurance-outline":"insurance","credit-card-2-card-payment-outline":"loans","receipt-bill-purchase-invoice-outline":"challan","home-personal-feed-for-you-filled":"home","receipt-check-outline":"orders","car-front-view":"car","checkmark-1-filled":"check","checkmark-1-outline":"check","microphone-outline":"voice"},rules:[["gold loan","gold"],["credit score","credit"],["emi","emi"],["health insurance","health"],["life insurance","life"],["fastag","fastag"],["roadside","roadside"],["warranty","warranty"],["history","vehicle-history"],["rto","rto"],["odometer","odometer"],["pdi","pdi"],["inspection","pdi"],["challan","challan"],["valuation","valuation"],["exchange","exchange"],["scrap","scrap"],["bike","bike"],["loan","loans"],["insurance","insurance"],["car checks","checks"],["vehicle records","checks"],["care","care"],["ownership","ownership"],["sell","sell"],["buy","buy"],["used cars","buy"],["new cars","buy"]],custom:[]};var me=D.semantic,he=D.legacy;function ue(s){let i=he[s]||s;if(!Object.hasOwn(me,i))throw new Error(`Unmapped icon: ${s}`);return i}function L(s,{filled:i=!1,className:t=""}={}){let n=ue(s),h=String(t).replace(/[^a-zA-Z0-9 _-]/g,"");return`<i class="ui-icon ui-icon-${n}${i?" is-filled":""}${h?" "+h:""}" data-icon="${n}" data-icon-source="autonaut-cars24" aria-hidden="true"></i>`}var O=s=>Array.isArray(s)?s.filter(i=>i!=="Any"):s&&s!=="Any"?[s]:[];function ee(s,i){if(i==="Any")return"Any";let t=O(s),n=t.includes(i)?t.filter(h=>h!==i):[...t,i];return n.length?n:"Any"}var R=s=>[...new Set((Array.isArray(s)?s:[s]).filter(i=>i&&i!=="Any"))];function W(s,i){if(i==="Any")return"Any";let t=R(s),n=t.includes(i)?t.filter(h=>h!==i):[...t,i];return n.length>1?n:n[0]||"Any"}var Y=["Petrol","Diesel","CNG"],P=s=>[...new Set((Array.isArray(s)?s:[s]).filter(i=>i&&i!=="Any"))];var da=Object.freeze([["under-5","Under \u20B95 lakh"],["5-8","\u20B95\u20138 lakh"],["8-12","\u20B98\u201312 lakh"],["over-12","Over \u20B912 lakh"]]),ta=Object.freeze([{key:"body",title:"Body type",label:"Body types",options:[["Hatchback","Hatchback"],["SUV","SUV"],["Sedan","Sedan"]]},{key:"fuel",title:"Fuel type",label:"Fuel types",options:[["Petrol","Petrol"],["Diesel","Diesel"],["CNG","CNG"],["Electric","Electric"]]},{key:"km",title:"Kilometres driven",label:"Kilometres driven",options:[["10000","Under 10K"],["20000","Under 20K"],["30000","Under 30K"],["50000","Under 50K"]]},{key:"transmission",title:"Transmission",label:"Transmission",options:[["Manual","Manual"],["Automatic","Automatic"]]},{key:"make",title:"Preferred brands",label:"Car brands",options:[["Maruti Suzuki","Maruti"],["Hyundai","Hyundai"],["Honda","Honda"],["Mahindra","Mahindra"],["Renault","Renault"],["Tata","Tata"],["Kia","Kia"],["Toyota","Toyota"],["Audi","Audi"],["Datsun","Datsun"],["Ford","Ford"],["Jeep","Jeep"],["Lexus","Lexus"],["MG","MG"],["Mercedes Benz","Mercedes"],["Nissan","Nissan"],["Skoda","Skoda"],["Vinfast","Vinfast"],["Volkswagen","Volkswagen"]]}]);function pe(s){let i=ve(s).find(t=>["10000","20000","30000","50000"].includes(t));return i?{min:0,max:Number(i)-1}:null}var Q=s=>{let i=pe(s);return i?`Under ${(i.max+1)/1e3}K km`:""};var ve=s=>[...new Set((Array.isArray(s)?s:[s]).filter(i=>i&&i!=="Any"&&i!=="any"))];var ye=s=>String(s??"").replace(/[&<>"']/g,i=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[i]);function ae(s,i){let t=ye(s);return`<turbo-choice-chip data-action="bd-body-filter" data-value="${t}" aria-pressed="${i}">${t}</turbo-choice-chip>`}var v=s=>String(s??"").replace(/[&<>"']/g,i=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[i]),q=["budget","body","transmission","fuel"],E=s=>!s||s==="Any"||s==="any"||Array.isArray(s)&&!s.length;function se(s){let i=["budget","body","make","model","fuel","km","transmission"].some(t=>!E(s.profile?.[t]));return!s.onboarding&&(s.persona==="returning"||s.personaSource==="saved"||!!s.buyDiscovery||!i)}function ge(s){return s==="home"?q.slice(1):q}function fe(s,{body:i="All",makes:t=[],query:n=""}={}){let h=new Set,A=R(t),u=n.trim().toLowerCase();return s.filter($=>{let I=H($.make)+"|"+G($.model);return h.has(I)||i!=="All"&&$.body!==i||A.length&&!A.includes($.make)||u&&!`${$.make} ${$.model}`.toLowerCase().includes(u)?!1:(h.add(I),!0)})}var J=(s,i="")=>`<span class="bd-art ${i}" style="--bd-art-x:${s%3*50}%;--bd-art-y:${Math.floor(s/3)*100/3}%" aria-hidden="true"></span>`,b=(s,i,t="",n="bd-link",h="")=>`<button type="button" class="${n}" data-action="bd-${i}" data-value="${v(t)}" ${h}>${s}</button>`,be=(s,i,t,n=!1)=>b(`${v(s)}${n?L("check"):""}`,i,t,"bd-chip",`aria-pressed="${n}"`),oe={budget:"What\u2019s your budget?",body:"What\u2019s your kind of car?",transmission:"How do you like to drive?",fuel:"What powers your drive?"},$e={budget:"Choose a comfortable price range.",body:"Pick one or more. You can change this later.",transmission:"Choose a gearbox that suits your everyday.",fuel:"Choose one or more fuel types."};function ka({state:s,cars:i,budgets:t,imageFor:n,budgetLabel:h,render:A,persist:u,go:$,onboardSnapshot:I=()=>({})}){let x=s.buyDiscovery||null,S=()=>{};function c(){if(s.buyDiscovery!==x&&(x=s.buyDiscovery||null),!x){let a=structuredClone(s.profile),d=I().answered||[];x=s.buyDiscovery={profile:a,answered:q.filter(e=>d.includes(e)||!E(a[e])),active:{},completed:q.some(e=>d.includes(e)||!E(a[e])),bodyFilter:"All",makeQuery:"",makeOpen:!1}}return x}function C(){return document.querySelector("[data-buy-discovery]")?.dataset.buyDiscovery||"home"}function K(a){return a==="home"&&c().editBudget?q:ge(a)}function z(a){let d=c(),e=K(a);return e.includes(d.active[a])?d.active[a]:e[0]}function y(a="",d=!1){let e=document.querySelector("#page-scroll,#l1-scroll"),r=e?.scrollTop||0,m=e?.id,l=".bd-body-filters,.bd-model-rail",g=[...document.querySelectorAll(l)].map(o=>o.scrollLeft);u(),A(),requestAnimationFrame(()=>{let o=m&&document.getElementById(m);o&&(o.scrollTop=r),document.querySelectorAll(l).forEach((f,k)=>f.scrollLeft=g[k]||0),d?document.querySelector(".bd-question h3")?.focus({preventScroll:!0}):a&&[...document.querySelectorAll("[data-action]")].find(f=>f.dataset.action===a.split("|")[0]&&f.dataset.value===a.split("|").slice(1).join("|"))?.focus({preventScroll:!0}),u()})}function j(a){let d=c().profile;if(a==="budget")return`<div class="bd-budget-options" role="group" aria-label="Budget">${t.filter(l=>l[0]!=="any").map(([l,g],o)=>b(`<img src="./assets/onboarding/${["budget","mid-range","mid-range","premium"][o]}.png" alt=""><span>${v(g)}</span><span class="bd-choice-check">${L("check")}</span>`,"pick",`budget:${l}`,"bd-budget-choice",`aria-pressed="${d.budget===l}"`)).join("")}</div>`;let e=a==="body"?["Hatchback","SUV","Sedan"]:a==="transmission"?["Manual","Automatic"]:Y,r=a==="body"?[0,1,2]:a==="transmission"?[4,5]:[6,7,8],m=a==="body"?O(d.body):a==="fuel"?P(d.fuel):E(d.transmission)?[]:[d.transmission].flat();return`<div class="bd-options" role="group" aria-label="${a==="body"?"Body types":a==="fuel"?"Fuel types":"Transmission"}">${e.map((l,g)=>b(`${J(r[g])}<span>${v(l)}</span><span class="bd-choice-check">${L("check")}</span>`,"pick",`${a}:${l}`,"bd-choice",`aria-pressed="${m.includes(l)}"`)).join("")}</div>`}function B(){let a=c(),d={...a.profile,...C()==="buy"?s.context.searchProfile||s.profile:{}},e=d.clpFilters||{};for(let[r,m]of[["body","body"],["makes","make"],["fuel","fuel"],["transmission","transmission"]])e[r]?.length&&(d[m]=e[r]);return Array.isArray(d.transmission)&&(d.transmission=d.transmission.join(" or ")),e.budget&&(d.budget=`search:${(e.budget.min||0)/1e5}:${(e.budget.max??5e6)/1e5}`),d}function V(){let a=B();return`<section class="bd-summary" aria-label="Your car preferences"><h3>Your car preferences</h3><p>${v([a.model&&a.model!=="Any"?a.model:null,R(a.make).join(" or "),h(a.budget),Q(a.km),O(a.body).join(" or ")||"All body types",a.transmission!=="Any"?a.transmission:"Any transmission",P(a.fuel).join(" or ")||"Any fuel"].filter(Boolean).join(" \xB7 "))}</p><div class="bd-summary-actions">${b("Edit preferences","edit","","bd-link")}${b("View cars","finish","","primary bd-primary")}</div></section>`}function T(a){let d=c(),e=z(a),r=K(a),m=r.indexOf(e),l=["body","fuel"].includes(e),g=d.answered.includes(e)&&!E(d.profile[e]);return d.completed?V():`<section class="bd-question" aria-labelledby="bd-question-title" data-step="${e}" key="${e}"><div class="bd-question-heading"><span class="bd-eyebrow">Your preferences</span><span class="bd-step-count">${m+1} of ${r.length}</span></div><div class="bd-question-intro"><div><h3 id="bd-question-title" tabindex="-1">${oe[e]}</h3><p class="bd-description">${$e[e]}</p></div>${e==="budget"?J(3,"bd-wallet"):""}</div>${a==="home"&&!E(d.profile.budget)?`<div class="bd-carried-budget"><span>${v(h(d.profile.budget))}</span>${b("Edit budget","budget-edit")}</div>`:""}${j(e)}${m||l?`<div class="bd-question-actions"><div>${m?b("Back","back"):""}</div>${l?b(e==="fuel"?"Share preferences":"Next","next","","primary bd-primary",g?"":"disabled"):""}</div>`:""}<div class="bd-progress" role="progressbar" aria-label="Preference questions" aria-valuemin="1" aria-valuemax="${r.length}" aria-valuenow="${m+1}">${r.map((o,f)=>`<span class="${f<=m?"is-done":""}"></span>`).join("")}</div></section>`}function _(a){let d=Z[H(a.make)+"|"+G(a.model)],e=n(a),r=d||(/^https?:/.test(e)?null:e);return`<span class="bd-model-media">${r?`<img src="${v(r)}" alt="" loading="lazy" decoding="async">`:J(a.body==="SUV"?1:a.body==="Sedan"?2:0,"bd-model-generic")}</span>${d||!r?'<span class="bd-model-illustration">Illustration</span>':""}`}function p(){let a=c(),d=a.profile,e=R(d.make),r=fe(i,{body:a.bodyFilter,makes:e}),m=[...new Set(i.map(o=>o.make))].sort(),l=a.makeQuery||"",g=m.filter(o=>o.toLowerCase().includes(l.toLowerCase()));return`<section class="bd-discovery" aria-labelledby="bd-models-title"><div class="bd-discovery-heading"><div><h2 id="bd-models-title">Explore used cars</h2><p>Use filters to find your car</p></div></div><div class="bd-body-filters" role="group" aria-label="Explore models by body type">${["All","SUV","Hatchback","Sedan"].map(o=>ae(o,a.bodyFilter===o)).join("")}</div>${r.length?`<div class="bd-model-rail" tabindex="0" aria-label="Car models, scroll for more">${r.slice(0,15).map(o=>b(`<span class="bd-model-name">${v(o.model.startsWith(o.make+" ")?o.model.slice(o.make.length+1):o.model)}</span><span class="bd-model-make">${v(o.make)}</span>${_(o)}`,"model",o.id,"bd-model-card",`aria-label="Explore ${v(o.model)}"`)).join("")}</div>`:`<div class="bd-empty"><p>No models match these choices.</p>${b("Clear model filters","clear-models")}</div>`}<div class="bd-make-toggle">${b(`${e.length?v(e.join(", ")):"Explore all makes"} ${L("next")}`,"makes","","bd-link",`aria-expanded="${!!a.makeOpen}" aria-controls="bd-makes-panel"`)}</div>${a.makeOpen?`<section class="bd-makes-panel" id="bd-makes-panel" aria-label="Choose makes"><label class="sr-only" for="bd-make-search">Search makes</label><turbo-search name="bd-make-search" label="Search makes" value="${v(l)}" controls="bd-make-results"></turbo-search><div class="bd-make-results" id="bd-make-results">${g.length?g.map(o=>b(`<make-logo make="${v(o)}"></make-logo><span>${v(o)}</span>${e.includes(o)?L("check"):""}`,"make",o,"bd-make-choice",`aria-pressed="${e.includes(o)}"`)).join(""):"<p>No makes match your search.</p>"}</div>${be("Open to all makes","make","Any",!e.length)}</section>`:""}${a.conflict?`<div class="bd-conflict" role="alert"><p>${v(a.conflict.model)} is a ${v(a.conflict.body)}. Update your body preference to explore it?</p>${b("Update body type","resolve-model",a.conflict.id,"secondary")}${b("Keep my preferences","cancel-model")}</div>`:""}</section>`}function M(a="home"){let d=a==="home";if(d?!se(s):s.onboarding)return"";let e=c(),r;return d?r=T(a):e.completed?r=(s.profile.preferenceListing||s.context.searchProfile?V():"")+p():r=p()+T(a),`<div class="bd-root" data-buy-discovery="${a}">${r}<span class="sr-only" role="status" aria-live="polite">${e.notice?v(e.notice):""}</span></div>`}function w(a=null){let d=c(),e={...structuredClone(d.profile),intent:"buy"};a?(e.make=a.make,e.model=a.model):e.model=e.model||"Any",d.profile=structuredClone(e);let r=s.homeTab;if(d.completed=!0,d.conflict=null,s.homeTab="buy",s.profile=e,s.draft=structuredClone(e),s.onboarding=!1,s.onboardingComplete=!0,s.retail.filtersOpen=!1,s.retail.clp={...s.retail.clp,extra:{},seller:"all"},u(),C()==="buy"){s.context={...s.context,searchProfile:structuredClone(e),scrollTop:0},A(),document.querySelector("#l1-scroll")?.scrollTo({top:0,behavior:"instant"});return}$("listings",{legacyComposition:!0,searchProfile:structuredClone(e),discoveryEntry:!0}),s.history.at(-1)&&(s.history.at(-1).homeTab=r),u()}function ie(a,d=""){if(a==="home-budget"&&se(s)){let o=c();return o.profile.budget=`home-price:${d}`,o.answered.includes("budget")||o.answered.push("budget"),u(),$("listings",{legacyComposition:!0,homePriceEntry:!0,searchProfile:{...structuredClone(o.profile),intent:"buy"}}),!0}if(!a.startsWith("bd-"))return!1;let e=c(),r=C(),m=K(r),l=z(r),g=m.indexOf(l);if(a==="bd-pick"){let[o,...f]=d.split(":"),k=f.join(":");if(!q.includes(o))return!0;if(e.profile[o]=o==="body"?ee(e.profile.body,k):o==="fuel"?k==="Any"?"Any":P(e.profile.fuel).includes(k)?P(e.profile.fuel).filter(F=>F!==k):[...P(e.profile.fuel),k]:k,o==="body"&&(e.profile.model="Any"),e.answered.includes(o)||e.answered.push(o),e.notice=`${oe[o]} ${k==="Any"?"Open to all":k}.`,["body","fuel"].includes(o))y(a+"|"+d);else{let F=m.indexOf(o)+1;F>=m.length?w():(e.active[r]=m[F],y("",!0))}return!0}if(a==="bd-next"||a==="bd-skip")return a==="bd-next"&&(!e.answered.includes(l)||E(e.profile[l]))||(a==="bd-skip"&&(e.profile[l]=l==="budget"?"any":"Any",e.answered.includes(l)||e.answered.push(l)),g===m.length-1?w():(e.active[r]=m[g+1],y("",!0))),!0;if(a==="bd-back")return e.active[r]=m[Math.max(0,g-1)],y("",!0),!0;if(a==="bd-edit")return r==="buy"&&(e.profile=B(),delete e.profile.clpFilters,e.answered=q.filter(o=>!E(e.profile[o]))),e.completed=!1,e.active[r]=m[0],y("",!0),!0;if(a==="bd-finish"){if(r==="buy"&&e.completed){let o=document.querySelector("#l1-scroll"),f=document.querySelector(".clp-toolbar");if(o&&f){let k=o.getBoundingClientRect().height/o.clientHeight;o.scrollTop+=(f.getBoundingClientRect().top-o.getBoundingClientRect().top)/k-(parseFloat(getComputedStyle(f).top)||0)}return!0}return w(),!0}if(a==="bd-budget-edit")return e.completed=!1,e.editBudget=!0,e.active[r]="budget",y("",!0),!0;if(a==="bd-body-filter")return e.bodyFilter=d,y(a+"|"+d),!0;if(a==="bd-makes")return e.makeOpen=!e.makeOpen,y(a+"|"),!0;if(a==="bd-make")return e.profile.make=W(e.profile.make,d),e.profile.model="Any",y(a+"|"+d),!0;if(a==="bd-clear-models")return e.bodyFilter="All",e.profile.make="Any",y(),!0;if(a==="bd-cancel-model")return e.conflict=null,y(),!0;if(a==="bd-model"||a==="bd-resolve-model"){let o=i.find(f=>f.id===d);return o&&(a==="bd-model"&&O(e.profile.body).length&&!O(e.profile.body).includes(o.body)?(e.conflict={id:o.id,model:o.model,body:o.body},y()):(a==="bd-resolve-model"&&(e.profile.body=[o.body]),w(o))),!0}return!0}function de(a){if(a.name!=="bd-make-search")return!1;let d=a.value,e=a.selectionStart;return c().makeQuery=d,y(),requestAnimationFrame(()=>{let r=document.querySelector('[name="bd-make-search"]');r?.focus({preventScroll:!0}),r?.setSelectionRange(e,e)}),!0}function te(a){S(),S=U(a);for(let d of a.querySelectorAll(".bd-model-card img")){let e=()=>{if(d.hidden=!0,!d.parentElement.querySelector(".bd-image-fallback")){let r=document.createElement("span");r.className="bd-image-fallback",r.textContent="Image unavailable",d.parentElement.append(r)}};d.addEventListener("error",e,{once:!0}),d.complete&&!d.naturalWidth&&e()}}return{view:M,handle:ie,input:de,afterRender:te,snapshot:()=>x?structuredClone(x):null,reset:()=>{s.buyDiscovery=x=null}}}export{ka as createBuyDiscovery,se as discoveryEligible,fe as discoveryModels,ge as discoverySteps};

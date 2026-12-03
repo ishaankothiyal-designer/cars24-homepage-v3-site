@@ -53,14 +53,15 @@
 .screen.is-flow-home .home-header-icon .home-header-avatar{width:18px;height:18px}
 
 /* The compact source header keeps its expanded flow space so scrolling never changes the page height. */
-.screen.is-flow-home{--home-source-search-outline:#cbd5e1;--home-source-compact-divider:#e2e8f0;--home-source-compact-text:#0f172b;--home-source-compact-secondary:#62748e;--home-source-compact-surface:#f6f6ff}
+.screen.is-flow-home{--home-source-search-outline:#cbd5e1;--home-source-compact-text:#0f172b;--home-source-compact-secondary:#62748e;--home-source-compact-surface:#f6f6ff}
 .screen.is-flow-home.is-home-scrolled .home-search-sticky{top:var(--home-native-top-space);padding:0;background:var(--home-source-compact-surface)}
 .screen.is-flow-home.is-home-scrolled .home-header360 .home-search{background:var(--home-white);border:1px solid var(--home-source-search-outline);box-shadow:var(--home-source-search-shadow);color:var(--home-source-search-ink)}
 .screen.is-flow-home.is-home-scrolled .home-service-tabs{top:calc(var(--home-native-top-space) + var(--shared-header-search-compact-flow));background:transparent;pointer-events:none}
-.screen.is-flow-home.is-home-scrolled .home-service-tabs .nav-tabs{height:var(--shared-header-tabs-compact-height);min-height:var(--shared-header-tabs-compact-height);max-height:var(--shared-header-tabs-compact-height);padding:0 12px;gap:8px;background:var(--home-source-compact-surface);border-bottom:0;box-shadow:inset 0 -1px 0 var(--home-source-compact-divider);pointer-events:auto}
+.screen.is-flow-home.is-home-scrolled .home-service-tabs .nav-tabs{height:var(--shared-header-tabs-compact-height);min-height:var(--shared-header-tabs-compact-height);max-height:var(--shared-header-tabs-compact-height);padding:0 12px;gap:8px;background:var(--home-source-compact-surface);border-bottom:0;pointer-events:auto}
 .screen.is-flow-home.is-home-scrolled .home-service-tabs .nav-tab{height:var(--shared-header-tabs-compact-height);min-height:var(--shared-header-tabs-compact-height);padding:8px 0 0;gap:0;justify-content:flex-start;color:var(--home-source-compact-secondary)}
 .screen.is-flow-home.is-home-scrolled .home-service-tabs .nav-img{height:0;opacity:0;transform:translateY(-8px);overflow:hidden}
 .screen.is-flow-home.is-home-scrolled .home-service-tabs .nav-tab.active::after{bottom:0;background:var(--text-brand-base)}
+.screen.is-flow-home.is-home-scrolled:not(.is-home-hero-visible) .home-service-tabs .service-tabs{--service-tabs-indicator:var(--text-brand-base)}
 
 /* Opaque campaign backing prevents fractional sticky-layer edges exposing the white page. */
 .screen.is-flow-home .home-hero{background:var(--home-header-purple)}

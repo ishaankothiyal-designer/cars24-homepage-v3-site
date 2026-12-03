@@ -105,7 +105,7 @@
 .has-service-chrome .service-tabs{pointer-events:auto}
 .has-service-chrome.is-service-collapsed .service-search-inner{height:var(--shared-header-search-compact-flow);padding:var(--shared-header-search-compact-top) 0 0}
 .has-service-chrome.is-service-collapsed .service-tabs-rail{top:var(--shared-header-search-compact-flow)}
-.has-service-chrome.is-service-collapsed .service-tabs{height:var(--shared-header-tabs-compact-height);min-height:var(--shared-header-tabs-compact-height);max-height:var(--shared-header-tabs-compact-height);box-shadow:inset 0 -1px 0 var(--border-secondary)}
+.has-service-chrome.is-service-collapsed .service-tabs{height:var(--shared-header-tabs-compact-height);min-height:var(--shared-header-tabs-compact-height);max-height:var(--shared-header-tabs-compact-height)}
 .has-service-chrome.is-service-collapsed .service-tabs .nav-tab{height:var(--shared-header-tabs-compact-height);min-height:var(--shared-header-tabs-compact-height);padding:8px 0 0;gap:0}
 .has-service-chrome.is-service-collapsed .service-tabs .nav-img{height:0;opacity:0;transform:translateY(-8px);overflow:hidden}
 .has-service-chrome.is-service-chrome-ready{--service-chrome-duration:220ms;--service-chrome-ease:cubic-bezier(.2,0,0,1)}
