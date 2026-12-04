@@ -12,10 +12,23 @@
  color:var(--text-primary);
  font-family:var(--font-family-primary);
 }
-.device .screen:has(>.location-picker-host[data-location-phase="open"])>.status-bar[aria-label] {
+.device .screen:has(>.location-picker-host[data-location-phase="open"],>[data-onboarding-location])>.status-bar[aria-label] {
  --native-status-ink:var(--text-primary);
  --native-status-art-filter:brightness(0);
  background:transparent;
+}
+#app[data-onboarding-location] {--location-app-top:var(--home-native-top-space,0px);overflow:visible;}
+.screen:is(.is-flow-home,.is-flow-listing)>#app[data-onboarding-location] {--location-app-top:0px;}
+[data-onboarding-location]>[hidden] {display:none;}
+.location-picker-host.onboard-location {inset:calc(-1 * var(--location-app-top)) 0 0;height:auto;animation:none;}
+.onboard-location .location-picker-frame {padding-top:var(--home-native-top-space,0px);}
+.location-picker-onboarding-header {position:relative;z-index:2;flex:none;}
+.location-picker-onboarding-header h2 {margin:0;}
+.location-picker-onboarding-header,.location-picker-search {background-color:transparent;transition:background-color 240ms ease;}
+.location-picker-page[data-list-present="true"] .location-picker-onboarding-header,
+.location-picker-page[data-list-present="true"] .location-picker-search {background-color:var(--bg-primary);}
+@media (prefers-reduced-motion:reduce) {
+ .location-picker-onboarding-header,.location-picker-search {transition:none;}
 }
 .location-picker-page {
  --location-point:calc(100cqw / 375);
@@ -106,7 +119,6 @@
  --location-map-land:var(--bg-primary);
  --location-map-water:#aad4fe;
  --location-map-fade-top:9.25rem;
- --location-map-bottom:calc(var(--location-carousel-anchor) + var(--location-photo) + var(--spacing-20) + var(--spacing-36) + var(--spacing-32) + var(--spacing-4));
  position:absolute;
  inset:0;
  z-index:-1;
@@ -120,11 +132,12 @@
  height:100%;
 }
 .location-picker-google-map[data-visible="false"] {opacity:0;pointer-events:none;}
-.location-picker-google-map {
- height:max(260px,calc(100% - var(--location-map-bottom)));
- inset-block-end:auto;
-}
 .location-picker-native-map {width:100%;height:100%;}
+.location-picker-google-map .gm-style :is(.gm-style-cc,a:has(img[alt="Google"],img[src*="/mapfiles/api-3/images/google"]),button[aria-label*="keyboard shortcuts" i]) {
+ opacity:0 !important;
+ visibility:hidden !important;
+ pointer-events:none !important;
+}
 .location-picker-google-map[data-visible="true"]+.location-picker-fallback-surface {visibility:hidden;}
 .location-picker-fallback-surface {
  touch-action:none;
@@ -188,16 +201,12 @@
  inset-block:var(--location-map-fade-top) 0;
  background:linear-gradient(var(--color-alpha-white-0),var(--bg-secondary) 61.9471%);
 }
-.location-picker-map[data-map-native="true"]::after {
- inset-block-start:auto;
- height:min(var(--location-map-bottom),calc(100% - 260px));
- background:linear-gradient(var(--location-map-land),var(--bg-secondary) 61.9471%);
-}
 .location-picker-survey-attribution {
  position:absolute;
  z-index:2;
  inset:auto var(--spacing-8) calc(var(--location-carousel-anchor) + var(--location-photo) + 64px) auto;
  color:var(--text-secondary);
+ opacity:0;
  font-size:clamp(8px,calc(10 * var(--location-point)),12px);
  line-height:1.1;
  pointer-events:none;

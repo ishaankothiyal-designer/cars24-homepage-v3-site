@@ -50,7 +50,7 @@
 
 /* USER-HOMEPAGE-SLIDE-SELECTIONS: shared service tabs and retained navigation behavior. */
 .screen.is-flow-home .home-service-tabs{position:sticky;top:calc(var(--home-native-top-inset) + var(--spacing-56));z-index:22;background:var(--bg-primary)}
-.screen.is-flow-home .home-service-tabs .nav-tabs{height:var(--spacing-88);min-height:var(--spacing-88);padding-top:var(--spacing-4);border-bottom:var(--border-width-thin) solid var(--border-secondary)}
+.screen.is-flow-home .home-service-tabs .nav-tabs{height:var(--spacing-88);min-height:var(--spacing-88);padding-top:var(--spacing-4);border-bottom:0}
 .screen.is-flow-home .bottom-nav-content{height:100%}
 .screen.is-flow-home .flow-home-view{padding-bottom:calc(var(--bottom-nav-height) + var(--home-native-bottom-inset))}
 .screen.is-flow-home .home-service-tabs .nav-tab{font-family:var(--font-family-primary)}
@@ -70,8 +70,9 @@
  backdrop-filter:blur(var(--spacing-16));-webkit-backdrop-filter:blur(var(--spacing-16));
  mask-image:linear-gradient(to top,var(--bg-primary) 20%,color-mix(in srgb,var(--bg-primary) 85%,transparent) 48%,color-mix(in srgb,var(--bg-primary) 35%,transparent) 76%,transparent);
  -webkit-mask-image:linear-gradient(to top,var(--bg-primary) 20%,color-mix(in srgb,var(--bg-primary) 85%,transparent) 48%,color-mix(in srgb,var(--bg-primary) 35%,transparent) 76%,transparent);
- z-index:19;pointer-events:none;opacity:var(--bottom-nav-footer-opacity,1);
+ z-index:19;pointer-events:none;opacity:calc(var(--bottom-nav-footer-opacity,1) * var(--bottom-nav-scroll-opacity,1));transition:opacity 220ms cubic-bezier(.2,.7,.25,1);
 }
+@media(prefers-reduced-motion:reduce){#app.has-bottom-nav:has(.l1-scroll)::after,.screen.is-flow-home #app::after{transition:none}}
 
 /* Keep the last footer anchored when users continue scrolling at the boundary. */
 .screen.is-flow-home .flow-home-view{overscroll-behavior-y:none}

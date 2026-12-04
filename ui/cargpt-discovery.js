@@ -10,14 +10,15 @@ export function carGPTDiscoveryMarkup({surface='listing',carId=''}={}){
 
 // CDP suggestions depend only on the main hero leaving the viewport, not price or scroll direction.
 // Derive this again on route return; CLP stays compact.
-export function mountCarGPTDiscovery(root){
+export function mountCarGPTDiscovery(root,{excludeBottomNav=false}={}){
  let dead=false;const cleanups=[],placements=[];
+ const surfaces=selector=>[...root.querySelectorAll(selector)].filter(node=>!excludeBottomNav||!node.closest('.bottom-nav-9177'));
  // Non-detail entries share Home coordinates; CDP keeps its original footer owner.
  // Move the existing assistance entry (including its live canvas) into the same
  // app overlay as Home's navigation; route-specific handlers stay delegated.
  for(const entry of root.querySelectorAll('[data-cargpt-discovery]:not([data-surface=detail])'))if(entry.parentElement!==root){placements.push({entry,parent:entry.parentNode,next:entry.nextSibling});root.append(entry);}
- for(const surface of root.querySelectorAll('.bottom-nav-pill,.bottom-nav-search,.cargpt-discovery-material'))cleanups.push(mountGlassLens(surface));
- for(const canvas of root.querySelectorAll('[data-cargpt-orb]')){
+ for(const surface of surfaces('.bottom-nav-pill,.bottom-nav-search,.cargpt-discovery-material'))cleanups.push(mountGlassLens(surface));
+ for(const canvas of surfaces('[data-cargpt-orb]')){
   let orb,speed,visible=false;
   const media=matchMedia('(prefers-reduced-motion: reduce)');
   const update=()=>speed?.update({active:visible&&!document.hidden,reducedMotion:media.matches});

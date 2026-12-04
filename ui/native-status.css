@@ -52,7 +52,7 @@
  filter:var(--native-status-art-filter);
 }
 .device .screen .status-bar .status-icons>*{visibility:hidden}
-.device .screen .dynamic-island{visibility:visible}
+.device .screen > .dynamic-island{visibility:visible;z-index:1001}
 /* Only mounted CLP chrome animates its theme; route entry paints its initial theme immediately. */
 .device .screen:has(.clp-source.is-clp-chrome-ready) > .status-bar{
  transition:color 220ms cubic-bezier(.2,0,0,1);
@@ -69,8 +69,8 @@
 .device .screen:has(.search-source)>.status-bar[aria-label]{--native-status-ink:#020617;--native-status-art-filter:brightness(0);background:transparent}
 
 /* The route canvas continues behind native chrome; full-bleed content paints below its viewport. */
-.device .screen:has(.home-masthead--light){--page-canvas-surface:#f6f6ff}
-.device .screen:has(.is-service-collapsed .home-masthead--light){--page-canvas-surface:#f6f6ff}
+.device .screen:has(.home-masthead--light){--page-canvas-surface:var(--shared-header-light-surface)}
+.device .screen:has(.is-service-collapsed .home-masthead--light){--page-canvas-surface:var(--shared-header-light-surface)}
 .device .screen:is(.is-flow-home,.is-flow-listing)>#app{clip-path:inset(var(--home-native-top-space) 0 0)}
 .device .screen:is(.is-home-chrome-ready,.is-listing-chrome-ready):not(.is-splash),
 .device .screen:has(.clp-source.is-clp-chrome-ready){transition:background-color 220ms cubic-bezier(.2,0,0,1)}

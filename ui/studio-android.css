@@ -73,7 +73,6 @@
     height: calc(var(--android-rem) * 1.5);
     background: var(--android-chrome-ink);
     border-radius: 50%;
-    z-index: 1000;
   }
 
   .studio[data-console-device="android"] .screen > .home-indicator {

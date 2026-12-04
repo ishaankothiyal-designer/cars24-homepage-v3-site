@@ -1,0 +1,110 @@
+/* V4 · Bottom navigation (user request, 3 Dec 2026): liquid-glass sections bar with a gooey split.
+ * Scoped to .section-nav; the V3 bar (.bottom-nav-9177) is untouched.
+ * Glass levels (named after duanebester/gooey's old glass styles, as tokens only):
+ *   glass-regular  the bar          --section-nav-tint
+ *   glass-clear    selected/pressed --section-nav-clear
+ *   blur           no backdrop-filter support
+ *   none           prefers-reduced-transparency
+ */
+.device .screen .section-nav{
+ --section-nav-tint:.68;
+ --section-nav-card-extra:53%;
+ --section-nav-clear:color-mix(in srgb,var(--text-primary) 7%,transparent);
+ --section-nav-clear-pressed:color-mix(in srgb,var(--text-primary) 11%,transparent);
+ --section-nav-ink:var(--text-primary);
+ --section-nav-muted:var(--color-slate-700);
+ --section-nav-rim:color-mix(in srgb,var(--bg-primary) 95%,transparent);
+ --section-nav-rim-low:color-mix(in srgb,var(--bg-primary) 45%,transparent);
+ --section-nav-stroke:color-mix(in srgb,var(--color-slate-900) 8%,transparent);
+ --section-nav-shadow:0 12px 32px color-mix(in srgb,var(--color-slate-900) 14%,transparent),0 2px 8px color-mix(in srgb,var(--color-slate-900) 6%,transparent);
+ --section-nav-blur:blur(12px) saturate(180%);
+ --section-nav-ease:cubic-bezier(.2,.8,.2,1);
+ position:absolute;inset:auto 0 0;z-index:20;height:var(--bottom-nav-height);margin:0;padding:0;
+ color:var(--section-nav-muted);font-family:var(--font-family-primary);pointer-events:none;
+ transition:transform 180ms var(--section-nav-ease);
+}
+.device .screen.is-flow-home .section-nav{bottom:var(--home-native-bottom-inset,0px)}
+.device .screen .section-nav[data-bottom-nav-scroll-hidden]{transform:translateY(calc(100% + var(--spacing-16)))}
+.device .screen .section-nav[inert]{pointer-events:none}
+
+/* Layer 1: glass shapes. Opaque white shapes under one group opacity keep overlaps uniform. */
+.section-nav-shapes{position:absolute;left:0;top:-360px;width:100%;height:calc(100% + 360px);overflow:visible;pointer-events:none}
+.section-nav-tint{opacity:var(--section-nav-tint)}
+.section-nav.is-morphing .section-nav-tint{opacity:1}
+.section-nav-flood-tint{flood-color:var(--bg-primary);flood-opacity:var(--section-nav-tint)}
+.section-nav-flood-rim{flood-color:var(--bg-primary);flood-opacity:.95}
+.section-nav-flood-rim-low{flood-color:var(--bg-primary);flood-opacity:.45}
+.section-nav-flood-stroke{flood-color:var(--color-slate-900);flood-opacity:.08}
+
+/* Layer 2: DOM pieces at the same positions: backdrop blur, rim, content. */
+.section-nav-piece{position:absolute;left:0;top:12px;height:56px;pointer-events:auto;transform-origin:center;will-change:transform,width}
+.section-nav-glass{position:absolute;inset:0;border-radius:999px;pointer-events:none;
+ -webkit-backdrop-filter:var(--section-nav-blur);backdrop-filter:var(--section-nav-blur);
+ box-shadow:inset 0 1px 0 var(--section-nav-rim),inset 0 -1px 0 var(--section-nav-rim-low),0 0 0 1px var(--section-nav-stroke),var(--section-nav-shadow);
+ transform:scale(var(--section-nav-squash-x,1),var(--section-nav-squash-y,1));
+}
+/* While the goo filter draws the rim on the fused shape, the pieces keep only blur and shadow. */
+.section-nav.is-morphing .section-nav-glass{box-shadow:var(--section-nav-shadow)}
+.section-nav-piece.is-pressed .section-nav-glass{box-shadow:inset 0 1px 0 var(--bg-primary),inset 0 -1px 0 var(--section-nav-rim),0 0 0 1px var(--section-nav-stroke),var(--section-nav-shadow)}
+
+/* The section circle and assistant circle exist only in the nested bar. */
+.section-nav-piece:is([data-piece=L],[data-piece=R]){z-index:1;opacity:0;transition:opacity 180ms ease 300ms}
+.section-nav[data-mode=nested] .section-nav-piece:is([data-piece=L],[data-piece=R]){opacity:1;transition:opacity 220ms ease 140ms}
+
+.section-nav-clip{position:absolute;inset:0;border-radius:999px;overflow:hidden}
+.section-nav-row{position:absolute;top:4px;left:50%;display:flex;width:max-content;height:48px;padding:0 4px;transform:translateX(-50%)}
+.section-nav-row[data-row=primary]{opacity:1;transition:opacity 180ms ease 360ms}
+.section-nav[data-mode=nested] .section-nav-row[data-row=primary]{opacity:0;transition:opacity 120ms ease}
+.section-nav-row[data-row=pages]{opacity:0;transition:opacity 120ms ease}
+.section-nav[data-mode=nested] .section-nav-row[data-row=pages]{opacity:1;transition:opacity 220ms ease 200ms}
+.section-nav.is-instant,.section-nav.is-instant *{transition:none!important}
+
+.section-nav-selection{position:absolute;left:0;top:0;width:0;height:48px;border-radius:999px;background:var(--section-nav-clear);box-shadow:inset 0 1px 0 var(--section-nav-rim);pointer-events:none;will-change:transform,width}
+.section-nav-row:not(:has([aria-current=page])) .section-nav-selection{display:none}
+
+.section-nav-item{position:relative;z-index:1;display:flex;flex:none;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:64px;height:48px;margin:0;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--section-nav-muted);font:500 11px/14px var(--font-family-primary);letter-spacing:0;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.section-nav-item[aria-current=page]{color:var(--section-nav-ink)}
+.section-nav-item:active{background:var(--section-nav-clear-pressed)}
+.section-nav-label{display:block;text-shadow:0 0 3px var(--section-nav-rim)}
+.section-nav .section-nav-icon{font-size:24px}
+
+.section-nav-switcher,.section-nav-assistant{position:absolute;inset:0;display:grid;place-items:center;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:999px;background:none;color:var(--section-nav-ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.section-nav-switcher[aria-expanded=true]{background:var(--section-nav-clear)}
+.section-nav-assistant>.cargpt-entry-live{display:block;width:40px;height:40px;pointer-events:none}
+.section-nav button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* Section menu: the circle swells into a card above the bar. */
+.section-nav-card{position:absolute;left:0;top:0;z-index:2;border-radius:var(--section-nav-card-radius,28px);overflow:hidden;pointer-events:auto;will-change:transform,width,height}
+.section-nav-card[hidden]{display:none}
+.section-nav-card .section-nav-glass{border-radius:inherit;background:color-mix(in srgb,var(--bg-primary) var(--section-nav-card-extra),transparent);transform:none}
+.section-nav-menu{position:relative;display:grid;width:max-content;min-width:100%;padding:8px}
+.section-nav-menu-item{display:flex;align-items:center;gap:12px;min-width:200px;height:48px;margin:0;padding:0 12px;border:0;border-radius:16px;background:none;color:var(--section-nav-ink);font:500 15px/20px var(--font-family-primary);text-align:left;white-space:nowrap;cursor:pointer;opacity:0;transform:translateY(6px);transition:opacity 90ms ease,transform 90ms ease}
+.section-nav-menu-item[aria-current]{background:var(--section-nav-clear)}
+.section-nav-menu-item:focus-visible{outline-offset:-2px}
+.section-nav-check{margin-left:auto;font-size:20px;color:var(--brand)}
+.section-nav.is-menu-open .section-nav-menu-item{opacity:1;transform:none;transition:opacity 180ms ease,transform 260ms var(--section-nav-ease)}
+.section-nav.is-menu-open .section-nav-menu-item:nth-child(1){transition-delay:190ms}
+.section-nav.is-menu-open .section-nav-menu-item:nth-child(2){transition-delay:225ms}
+.section-nav.is-menu-open .section-nav-menu-item:nth-child(3){transition-delay:260ms}
+.section-nav.is-menu-open .section-nav-menu-item:nth-child(4){transition-delay:295ms}
+.section-nav-veil{position:absolute;inset:0;z-index:19;background:color-mix(in srgb,var(--color-base-black-500) 18%,transparent);animation:section-nav-veil 200ms ease both}
+@keyframes section-nav-veil{from{opacity:0}}
+
+/* blur level: no backdrop-filter support, so the glass is near-opaque. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .device .screen .section-nav{--section-nav-tint:.94;--section-nav-card-extra:60%}
+}
+/* none level: reduced transparency keeps rim and shadow on opaque white. */
+@media (prefers-reduced-transparency:reduce){
+ .device .screen .section-nav{--section-nav-tint:1;--section-nav-blur:none}
+}
+/* Reduced motion: no goo, no springs; the menu appears with a quick fade. */
+@media (prefers-reduced-motion:reduce){
+ .section-nav,.section-nav *{transition-duration:0ms!important;transition-delay:0ms!important}
+ .section-nav.is-menu-open .section-nav-menu-item{transition:opacity 120ms ease!important;transform:none}
+ .section-nav-card:not([hidden]){animation:section-nav-veil 120ms ease both}
+ .section-nav-veil{animation-duration:120ms}
+}
+
+/* V4 has no service tabs: the sticky Buy listing filter sits under the compact search instead. */
+.has-service-chrome.has-no-service-tabs{--buy-listing-sticky-top:calc(var(--spacing-56) + var(--spacing-2))}

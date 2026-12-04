@@ -1,0 +1,16 @@
+/* Intent-led Garage only. Named native snapshots avoid cloning the 3D element.
+   Navigation changes immediately; all movement is compositor transform/opacity. */
+:root[data-garage-transition]{view-transition-name:none}
+:root[data-garage-transition] .bottom-nav-content{view-transition-name:garage-page}
+:root[data-garage-transition]::view-transition{pointer-events:none;clip-path:inset(var(--garage-transition-top) var(--garage-transition-right) var(--garage-transition-bottom) var(--garage-transition-left) round var(--garage-transition-radius))}
+:root[data-garage-transition]::view-transition-group(*){animation-duration:220ms;animation-timing-function:cubic-bezier(.23,1,.32,1)}
+:root[data-garage-transition]::view-transition-group(garage-page){clip-path:inset(0 0 var(--garage-transition-nav-height) 0)}
+:root[data-garage-transition]::view-transition-old(garage-page){animation:garage-page-out 160ms cubic-bezier(.23,1,.32,1) both;mix-blend-mode:normal}
+:root[data-garage-transition]::view-transition-new(garage-page){animation:garage-page-in 220ms cubic-bezier(.23,1,.32,1) both;mix-blend-mode:normal}
+:root[data-garage-transition=enter]{--garage-page-in:24px;--garage-page-out:-12px}
+:root[data-garage-transition=leave]{--garage-page-in:-24px;--garage-page-out:12px}
+@keyframes garage-page-in{from{opacity:0;transform:translateX(var(--garage-page-in))}to{opacity:1;transform:translateX(0)}}
+@keyframes garage-page-out{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(var(--garage-page-out))}}
+@media(prefers-reduced-motion:reduce){
+ :root[data-garage-transition]::view-transition-group(*),:root[data-garage-transition]::view-transition-old(*),:root[data-garage-transition]::view-transition-new(*){animation:none}
+}

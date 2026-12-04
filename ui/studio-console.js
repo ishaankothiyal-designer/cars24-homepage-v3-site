@@ -178,7 +178,7 @@ export function mountStudioConsole(root,{read,changeLogin,changePermission,enhan
   if(permissionStatus){
    const label={'not-asked':'not asked yet','always-allow':'Always allow',denied:'Don’t allow'}[state.permission];
    permissionStatus.dataset.permission=state.permission;
-   permissionStatus.textContent=state.permissionOnce?label+' · This session':label;
+   permissionStatus.textContent=state.permissionOnce?'Allow While Using App · This session':label;
   }
   selects.refresh();
  }

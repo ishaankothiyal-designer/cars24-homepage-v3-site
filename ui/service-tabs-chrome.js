@@ -36,8 +36,9 @@ function mountTabRail(app){
  const tabs=[...rail.querySelectorAll('.nav-tab')],activeIndex=tabs.indexOf(active);
  const direction=previous&&previous.activeIndex!==activeIndex?Math.sign(activeIndex-previous.activeIndex):previous?.direction??1;
  rail.classList.add('has-moving-indicator');
- const target=active.offsetLeft,indicator=rail.ownerDocument.createElement('span');
- indicator.className='service-tab-indicator';indicator.setAttribute('aria-hidden','true');indicator.style.width=active.offsetWidth+'px';indicator.style.transform=`translateX(${target}px)`;
+ let target=active.offsetLeft,width=active.offsetWidth;
+ const indicator=rail.ownerDocument.createElement('span');
+ indicator.className='service-tab-indicator';indicator.setAttribute('aria-hidden','true');indicator.style.width=width+'px';indicator.style.transform=`translateX(${target}px)`;
  rail.append(indicator);
  let animation;
  const settle=()=>{animation?.cancel();animation=null;};
@@ -53,7 +54,14 @@ function mountTabRail(app){
  const reduced=()=>{if(media.matches){settle();rail.scrollTo({left:next,behavior:'instant'});}};
  media.addEventListener('change',reduced);
  const disposeDrag=mountRailDrag(rail);
- return()=>{const transform=getComputedStyle(indicator).transform;railPositions.set(app,{left:rail.scrollLeft,activeIndex,direction,indicator:transform==='none'?target:new DOMMatrixReadOnly(transform).m41});settle();disposeDrag();media.removeEventListener('change',reduced);};
+ const resize=new ResizeObserver(()=>{
+  const offset=active.offsetLeft,size=active.offsetWidth;
+  if(offset===target&&size===width)return;
+  settle();target=offset;width=size;
+  indicator.style.width=width+'px';indicator.style.transform=`translateX(${target}px)`;
+ });
+ resize.observe(rail);resize.observe(active);
+ return()=>{resize.disconnect();const transform=getComputedStyle(indicator).transform;railPositions.set(app,{left:rail.scrollLeft,activeIndex,direction,indicator:transform==='none'?target:new DOMMatrixReadOnly(transform).m41});settle();disposeDrag();media.removeEventListener('change',reduced);};
 }
 
 /** The page body moves inside the live service header and bottom navigation. */
@@ -140,32 +148,37 @@ export function createServiceTabTransition(app){
 // Exit where the expanded 208px flow meets the compact 90px stack; keep 16px hysteresis.
 const exit=208-90;
 export const HEADER_SCROLL_BOUNDS=Object.freeze({exit,enter:exit+16,initial:exit+8});
-/** One scroll root preserves the expanded header space while its controls remain sticky. */
+/** One scroll root preserves the expanded header space while its controls remain sticky.
+ * V4 · Bottom navigation renders the same header without service tabs; the masthead and search keep their behaviour. */
 export function mountServiceTabsChrome(app,{scrollTop}={}){
  const host=app.querySelector('.l1-home,.l1-view'),scroll=host?.querySelector('.l1-scroll'),header=host?.querySelector('.service-header');
  if(!host||!scroll||!header)return mountTabRail(app);
  const row=header.querySelector('.home-masthead,.brand-row'),search=header.querySelector('.header-search'),tabs=header.querySelector('.service-tabs');
- if(!row||!search||!tabs)return mountTabRail(app);
- const top=scrollTop??scroll.scrollTop,tabLeft=tabs.scrollLeft,expanded=header.offsetHeight,document=host.ownerDocument;
+ if(!row||!search)return mountTabRail(app);
+ const top=scrollTop??scroll.scrollTop,tabLeft=tabs?.scrollLeft||0,expanded=header.offsetHeight,document=host.ownerDocument;
+ if(!header.classList.contains('has-home-masthead')){
  const scale=header.getBoundingClientRect().height/expanded,origin=header.getBoundingClientRect().top;
  const y=node=>(node.getBoundingClientRect().top-origin)/scale;
- const geometry={'masthead-height':y(search)-8,'row-top':y(row),'search-flow':y(tabs)-y(search)+8,'tabs-flow':expanded-y(tabs),'search-height':search.offsetHeight};
+ const geometry={'masthead-height':y(search)-8,'row-top':y(row),'search-flow':tabs?y(tabs)-y(search)+8:search.offsetHeight+20,'tabs-flow':tabs?expanded-y(tabs):0,'search-height':search.offsetHeight};
  for(const [name,value] of Object.entries(geometry))host.style.setProperty(`--service-${name}`,`${Math.round(value)}px`);
+ }
  const wrap=(name,child)=>{const node=document.createElement('div');node.className=name;node.append(child);return node;};
- header.replaceChildren(wrap('service-masthead',row),wrap('service-search-rail',wrap('service-search-inner',search)),wrap('service-tabs-rail',tabs));
- host.classList.add('has-service-chrome');scroll.prepend(header);scroll.scrollTop=top;tabs.scrollTo({left:tabLeft,behavior:'instant'});
+ const searchRail=wrap('service-search-rail',wrap('service-search-inner',search));
+ header.replaceChildren(wrap('service-masthead',row),searchRail,...(tabs?[wrap('service-tabs-rail',tabs)]:[]));
+ host.classList.add('has-service-chrome');host.classList.toggle('has-no-service-tabs',!tabs);scroll.prepend(header);scroll.scrollTop=top;tabs?.scrollTo({left:tabLeft,behavior:'instant'});
  const disposeRail=mountTabRail(app);
- let collapsed=scroll.scrollTop>HEADER_SCROLL_BOUNDS.initial;
+ let collapsed=Math.round(scroll.scrollTop)>HEADER_SCROLL_BOUNDS.initial;
  const update=()=>{
-  if(collapsed?scroll.scrollTop<HEADER_SCROLL_BOUNDS.exit:scroll.scrollTop>HEADER_SCROLL_BOUNDS.enter)collapsed=!collapsed;
+  const scrollTop=Math.round(scroll.scrollTop);
+  if(collapsed?scrollTop<HEADER_SCROLL_BOUNDS.exit:scrollTop>HEADER_SCROLL_BOUNDS.enter)collapsed=!collapsed;
   host.classList.toggle('is-service-collapsed',collapsed);
   const card=scroll.querySelector('.journey-context:not([data-contextual-page="all"]) .journey-context-card');
-  const bounds=card?.getBoundingClientRect(),viewport=scroll.getBoundingClientRect(),tabsBottom=tabs.getBoundingClientRect().bottom;
+  const bounds=card?.getBoundingClientRect(),viewport=scroll.getBoundingClientRect(),tabsBottom=(tabs||searchRail).getBoundingClientRect().bottom;
   host.classList.toggle('has-visible-context',!!bounds&&bounds.bottom>Math.max(viewport.top,tabsBottom)&&bounds.top<viewport.bottom);
   const anchor=scroll.querySelector('.clp-sticky-filter-anchor'),heading=scroll.querySelector('.clp-personalized-heading'),results=scroll.querySelector('.clp-results');
   if(anchor&&heading&&results){const visible=heading.getBoundingClientRect().bottom<=tabsBottom&&results.getBoundingClientRect().bottom>tabsBottom;anchor.classList.toggle('is-visible',visible);anchor.inert=!visible;anchor.setAttribute('aria-hidden',String(!visible));}
  };
  scroll.addEventListener('scroll',update,{passive:true});header.addEventListener('transitionend',update);update();
  const ready=requestAnimationFrame(()=>{update();host.classList.add('is-service-chrome-ready');});
- return()=>{disposeRail();cancelAnimationFrame(ready);scroll.removeEventListener('scroll',update);header.removeEventListener('transitionend',update);host.classList.remove('has-service-chrome','is-service-collapsed','is-service-chrome-ready','has-visible-context');};
+ return()=>{disposeRail();cancelAnimationFrame(ready);scroll.removeEventListener('scroll',update);header.removeEventListener('transitionend',update);host.classList.remove('has-service-chrome','has-no-service-tabs','is-service-collapsed','is-service-chrome-ready','has-visible-context');};
 }

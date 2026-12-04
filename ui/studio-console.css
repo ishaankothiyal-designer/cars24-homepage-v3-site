@@ -1423,14 +1423,9 @@
     position: relative;
     inset: auto;
     z-index: auto;
-    width: var(--spacing-32);
-    min-height: var(--spacing-32);
-    height: var(--spacing-32);
-    padding: 0;
-    border: 0;
-    border-radius: var(--pill);
-    background: var(--masthead-action-surface, transparent);
-    color: var(--masthead-ink, var(--home-white));
+    border-radius: 50%;
+    background: var(--masthead-action-surface);
+    color: var(--masthead-ink);
     box-shadow: none;
   }
 

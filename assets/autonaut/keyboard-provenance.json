@@ -1,0 +1,17 @@
+{
+  "brand": "cars24",
+  "retrieved": "2026-12-03",
+  "usage": "Intent-led CarGPT show-typing utility control; keyboard-up is the typing keyboard, while the catalogue keyboard glyph depicts a musical keyboard",
+  "assets": [
+    {
+      "file": "keyboard-up-regular.svg",
+      "source": "https://autonaut-icons.vercel.app/raw/elsway/cars24/regular/keyboard-up.svg",
+      "sha256": "5418e2f44e191f65487b4d918eaf0cee34f7af186db3c572be47bb73e090c157"
+    },
+    {
+      "file": "keyboard-up-fill.svg",
+      "source": "https://autonaut-icons.vercel.app/raw/elsway/cars24/fill/keyboard-up.svg",
+      "sha256": "0b10ae50f5045858cc98535099c9d2b7713f2945f96ae52e86e7dc132ca44992"
+    }
+  ]
+}

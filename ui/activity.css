@@ -28,8 +28,8 @@
 .activity-card-cta{display:flex;align-items:center;justify-content:center;min-height:var(--spacing-32);width:100%;border:var(--border-width-thin) solid var(--brand);border-radius:var(--radius-sm);background:var(--surface);color:var(--brand);font:var(--font-weight-semibold) var(--activity-body-size)/var(--activity-body-leading) var(--font-family-primary);padding:var(--spacing-6) var(--spacing-8);cursor:pointer}
 .activity-view,.profile-view{height:100%;min-height:0;min-width:0;background:var(--surface);color:var(--ink);font-family:var(--font-family-primary)}
 .activity-scroll{height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;overflow-anchor:none}
-.activity-chrome{position:sticky;top:0;z-index:3;background:var(--surface)}
-.activity-view .service-tabs{--service-tabs-surface:var(--surface);--service-tabs-ink:var(--ink);--service-tabs-indicator:var(--brand)}
+.activity-chrome{position:sticky;top:0;z-index:3;background:var(--shared-header-light-surface)}
+.activity-view .service-tabs{--service-tabs-surface:var(--shared-header-light-surface);--service-tabs-ink:var(--ink);--service-tabs-indicator:var(--brand)}
 .activity-view.is-compact .service-tabs{--service-tabs-height:var(--size-44)}
 .activity-view.is-compact .service-tabs .nav-img{display:none}
 .activity-view.is-compact .service-tabs .nav-tab{justify-content:center;padding-top:0}
@@ -266,3 +266,8 @@
 .context-card-hit .context-card-head{min-height:64px;padding:var(--spacing-6) var(--spacing-12)}
 /* Artwork includes transparent edges; bring it closer to the trailing card edge. */
 .context-card-hit .context-card-head{padding-right:var(--spacing-8)}
+
+/* Action-needed alert cards (3 Dec 2026): an orange strip replaces the brand-tinted strip and leads the rail. */
+.context-card-detail.is-alert{margin:0;border-radius:0;background:var(--color-orange-50);color:var(--color-orange-900)}
+.context-card-detail.is-alert .context-card-warning{display:inline-grid;place-items:center;width:var(--spacing-16);height:var(--spacing-16);border-radius:50%;background:var(--color-orange-600);color:var(--base-white);font-size:11px;line-height:1;font-weight:var(--font-weight-bold)}
+.context-card-detail.is-alert .context-card-chevron{color:var(--color-orange-900)}

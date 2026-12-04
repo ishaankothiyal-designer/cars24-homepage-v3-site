@@ -114,15 +114,14 @@
 .l1-scroll:not(:has(> .journey-context)) > .service-header + .l1-source:has(> .bd-root){padding-top:calc(var(--spacing-16) + var(--spacing-2))}
 
 /* Service tabs highlight updates on a brand-coloured background. */
-.journey-context:not([data-contextual-page="all"]){background:var(--bg-brand-base);padding:var(--spacing-16) 0 var(--spacing-8)}
+.journey-context:not([data-contextual-page="all"]){background:var(--bg-brand-base);padding:var(--spacing-16) 0 0}
 .journey-context:not([data-contextual-page="all"]):not(:has(.has-multiple))::after{display:none}
-.l1-scroll > .journey-context:not([data-contextual-page="all"]){padding-top:var(--spacing-16)}
 .l1-content-heading{padding:var(--spacing-20) var(--spacing-16) var(--spacing-8)}
 
 /* Keep the service header and update card on the same brand surface. */
 .l1-home.has-visible-context,
 .l1-view.has-visible-context{
- --l1-header-source-surface:var(--bg-brand-base);
+ --l1-header-source-surface:var(--service-context-header-surface,var(--bg-brand-base));
  --l1-header-source-secondary:var(--text-primary-inverse);
  --l1-header-source-primary:var(--text-primary-inverse);
 }
@@ -143,20 +142,58 @@
 .device .screen:has(.l1-home.has-visible-context),
 .device .screen:has(.l1-view.has-visible-context){--page-canvas-surface:var(--bg-brand-base);--native-status-ink:var(--text-primary-inverse);--native-status-art-filter:brightness(0) invert(1)}
 /* Keep space below the entire tab strip, including its underline. */
-.l1-scroll > .journey-context:not([data-contextual-page="all"]){padding-top:calc(var(--spacing-16) + var(--spacing-12) + var(--spacing-4))}
+.l1-scroll > .journey-context:not([data-contextual-page="all"]){padding-top:var(--spacing-20)}
 /* Align the next Buy section with the spacing used on other service pages. */
 .journey-context + .l1-source > .bd-root{padding-top:var(--spacing-24)}
 /* A quiet divider runs through the middle of the selected tab's underline. */
-.has-service-chrome .nav-tabs.service-tabs[data-service-tabs-variant=standard],.screen.is-flow-home .home-service-tabs .nav-tabs.service-tabs{background-image:linear-gradient(var(--border-secondary),var(--border-secondary));background-size:100% 1px;background-position:left bottom 2.5px;background-repeat:no-repeat}
-.has-service-chrome.has-visible-context .nav-tabs.service-tabs[data-service-tabs-variant=standard],.screen.is-flow-home:not(.is-home-scrolled) .home-service-tabs .service-tabs,.screen.is-flow-home.is-home-hero-visible .home-service-tabs .service-tabs{background-image:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35))}
-.screen.is-flow-home .home-service-tabs .service-tabs{background-position:left bottom .5px}
+.has-service-chrome .nav-tabs.service-tabs[data-service-tabs-variant=standard],.screen.is-flow-home .home-service-tabs .nav-tabs.service-tabs{background-image:linear-gradient(var(--border-secondary),var(--border-secondary));background-size:100% 1px;background-position:left bottom 0;background-repeat:no-repeat}
+.has-service-chrome.has-visible-context .nav-tabs.service-tabs[data-service-tabs-variant=standard],.has-service-chrome:has(.service-header--brand):not(.is-service-collapsed) .nav-tabs.service-tabs[data-service-tabs-variant=standard],.screen.is-flow-home:not(.is-home-scrolled) .home-service-tabs .service-tabs,.screen.is-flow-home.is-home-hero-visible .home-service-tabs .service-tabs{background-image:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35))}
+.screen.is-flow-home .home-service-tabs .service-tabs{background-position:left bottom 0}
 
 /* Shared Cars24 elevation applies only when updates form a carousel. */
 .journey-context-rail.has-multiple{padding-block:var(--spacing-12) var(--spacing-16)}
+.journey-context:not([data-contextual-page="all"]) .journey-context-rail.has-multiple{padding-bottom:var(--spacing-12)}
 .journey-context-rail.has-multiple .journey-context-card,
 .journey-context-rail.has-multiple .journey-context-card.is-current{box-shadow:var(--carousel-card-elevation)}
 
 /* Context indicators use the surface contrast; retain gallery indicator colors. */
 .journey-context{--carousel-indicator-active:var(--bg-brand-base)}
-.journey-context:not([data-contextual-page="all"]){--carousel-indicator-active:var(--text-primary-inverse)}
+.home-intent-context .journey-context{background:transparent}
 .journey-context-pagination{margin-bottom:var(--spacing-2)}
+.journey-context:not([data-contextual-page="all"]) .journey-context-pagination{
+ --carousel-pagination-height:var(--spacing-20);
+ margin-bottom:0;
+}
+
+/* Service journeys fade into the page surface; All keeps its existing solid treatment. */
+.journey-context:not([data-contextual-page="all"]){
+ --journey-context-accent:var(--service-context-header-surface,var(--bg-brand-base));
+ background:linear-gradient(180deg,var(--journey-context-accent) 0%,color-mix(in srgb,var(--journey-context-accent) 24%,transparent) 44%,rgb(255 255 255 / 0%) 76%);
+}
+.device .screen:has(.journey-context:not([data-contextual-page="all"])):not(:has(.service-header--brand)){
+ --page-canvas-surface:var(--bg-primary);
+}
+.device .screen:has(.journey-context:not([data-contextual-page="all"])) .status-bar{
+ background:var(--bg-brand-base);
+}
+.journey-context:not([data-contextual-page="all"]) .journey-context-dot>span{
+ width:6px;
+ height:6px;
+ transform:none;
+ background:var(--text-secondary);
+ opacity:1;
+ transition:opacity 180ms ease;
+}
+.journey-context:not([data-contextual-page="all"]) .journey-context-dot[aria-current="true"]>span{
+ opacity:0;
+}
+.journey-context:not([data-contextual-page="all"]) .journey-context-indicator{
+ width:16px;
+ height:6px;
+ background:var(--carousel-indicator-active);
+ transition:transform 180ms ease;
+}
+@media(prefers-reduced-motion:reduce){
+ .journey-context:not([data-contextual-page="all"]) .journey-context-dot>span,
+ .journey-context:not([data-contextual-page="all"]) .journey-context-indicator{transition:none}
+}

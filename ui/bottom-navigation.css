@@ -19,7 +19,7 @@
  position:absolute;inset:auto 0 0;z-index:20;display:flex;align-items:flex-start;justify-content:normal;width:360px;height:var(--bottom-nav-height);zoom:1;gap:8px;padding:8px var(--bottom-nav-9177-edge) var(--bottom-nav-9177-bottom);border:0;background:transparent;color:var(--bottom-nav-9177-ink);font-family:var(--font-family-primary);opacity:1;transform:none;pointer-events:auto;
 }
 .device .screen.is-flow-home .bottom-nav.bottom-nav-9177{bottom:0}
-.device .screen .bottom-nav.bottom-nav-9177{transition:transform 180ms cubic-bezier(.2,.8,.2,1)}
+.device .screen .bottom-nav.bottom-nav-9177{transition:transform 220ms cubic-bezier(.2,.7,.25,1)}
 .device .screen .bottom-nav.bottom-nav-9177[data-bottom-nav-scroll-hidden]{transform:translateY(calc(100% + var(--spacing-16)))}
 @media(prefers-reduced-motion:reduce){
  .device .screen .bottom-nav.bottom-nav-9177{transition:none}
@@ -37,8 +37,15 @@
 .device .screen .bottom-nav-9177 .bottom-nav-pill[data-selected=activity] .bottom-nav-selection{left:84px}
 .device .screen .bottom-nav-9177 .bottom-nav-pill[data-selected=garage] .bottom-nav-selection{left:164px}
 .device .screen .bottom-nav-9177 .bottom-nav-tab[aria-current=page]::after{content:none}
-.device .screen .bottom-nav-9177 .bottom-nav-tab>img{display:block;flex:none;width:auto;height:auto;max-width:none;transform:none}
-.device .screen .bottom-nav-9177 .bottom-nav-tab>span{display:block;min-width:100%;line-height:16px}
+.device .screen .bottom-nav-9177 .bottom-nav-icon{display:grid;flex:none;width:24px;height:24px;isolation:isolate}
+.device .screen .bottom-nav-9177 .bottom-nav-icon>img{grid-area:1/1;display:block;width:100%;height:100%;transition:opacity 160ms ease-in-out}
+.device .screen .bottom-nav-9177 .bottom-nav-icon>[data-icon-state=active]{opacity:0;mix-blend-mode:plus-lighter}
+.device .screen .bottom-nav-9177 [aria-current=page] .bottom-nav-icon>[data-icon-state=rest]{opacity:0}
+.device .screen .bottom-nav-9177 [aria-current=page] .bottom-nav-icon>[data-icon-state=active]{opacity:1}
+@media(prefers-reduced-motion:reduce){
+ .device .screen .bottom-nav-9177 .bottom-nav-icon>img{transition:none}
+}
+.device .screen .bottom-nav-9177 .bottom-nav-label{display:block;min-width:100%;line-height:16px}
 .device .screen .bottom-nav-9177 .bottom-nav-search{
  position:relative;isolation:isolate;display:block;flex:none;width:var(--bottom-nav-9177-slot);height:var(--bottom-nav-9177-slot);padding:0;border:0;border-radius:999px;background:var(--bottom-nav-glass);box-shadow:var(--bottom-nav-glass-shadow);backdrop-filter:var(--bottom-nav-glass-filter);-webkit-backdrop-filter:var(--bottom-nav-glass-filter);overflow:hidden;
 }
@@ -52,4 +59,37 @@
 .device .screen .bottom-nav-9177 .bottom-nav-search:active{transform:scale(.96)}
 
 /* Keep foreground labels legible over moving content. */
-.device .screen .bottom-nav-9177 .bottom-nav-tab>span{text-shadow:0 1px 1px var(--bg-primary),0 0 3px var(--bg-primary)}
+.device .screen .bottom-nav-9177 .bottom-nav-label{text-shadow:0 1px 1px var(--bg-primary),0 0 3px var(--bg-primary)}
+
+/* Intent-led version only: Figma 9943:100840 / 9943:104684.
+   Source uses 54px slots, 11px edges and 16px top space. The authored 164px
+   Garage capsule peeks 71px into the viewport from its right edge. */
+.device .screen .bottom-nav.bottom-nav-intent{
+ --bottom-nav-9177-slot:54px;
+ --bottom-nav-9177-tab:50px;
+ --bottom-nav-9177-edge:11px;
+ display:grid;
+ grid-template-columns:var(--bottom-nav-9177-slot) minmax(0,1fr) var(--spacing-64);
+ gap:11px;
+ height:calc(var(--spacing-16) + var(--bottom-nav-9177-slot) + var(--bottom-nav-9177-bottom));
+ padding:var(--spacing-16) var(--bottom-nav-9177-edge) var(--bottom-nav-9177-bottom);
+}
+.device .screen .bottom-nav-intent .bottom-nav-pill{padding:2px;height:var(--bottom-nav-9177-slot)}
+.device .screen .bottom-nav-intent .bottom-nav-tab{margin:0;gap:0;font-size:10px;line-height:12px}
+.device .screen .bottom-nav-intent .bottom-nav-tab>span{line-height:12px}
+.device .screen .bottom-nav-intent .bottom-nav-selection{left:2px;top:2px;width:calc((100% - 4px) / 2);height:var(--bottom-nav-9177-tab)}
+.device .screen .bottom-nav-intent .bottom-nav-main[data-selected=activity] .bottom-nav-selection{left:50%}
+.device .screen .bottom-nav-intent .bottom-nav-main[data-selected=garage] .bottom-nav-selection{left:2px;visibility:hidden}
+.device .screen .bottom-nav-intent .bottom-nav-garage{position:absolute;right:-93px;top:var(--spacing-16);width:164px;padding:0}
+.device .screen .bottom-nav-intent .bottom-nav-garage .bottom-nav-tab{position:absolute;left:0;top:0;width:71px;height:54px;padding:6px 0 7px 8px}
+.device .screen .bottom-nav-intent .bottom-nav-garage .bottom-nav-tab[aria-current=page]{background:var(--bottom-nav-selected);box-shadow:var(--bottom-nav-9177-selection-shadow)}
+.device .screen .bottom-nav-intent .bottom-nav-search>.cargpt-entry-live{left:calc((var(--bottom-nav-9177-slot) - var(--spacing-48)) / 2);top:calc((var(--bottom-nav-9177-slot) - var(--spacing-48)) / 2);width:var(--spacing-48);height:var(--spacing-48)}
+
+/* Mirror the edge entry with a compact, fully clickable Home return. */
+.device .screen .bottom-nav.bottom-nav-intent-garage{--bottom-nav-9177-bottom:25px;display:block;padding:0;pointer-events:none}
+.device .screen .bottom-nav-intent-garage .bottom-nav-home-return{position:absolute;left:-93px;bottom:var(--bottom-nav-9177-bottom);width:164px;height:54px;padding:0;pointer-events:auto}
+.device .screen .bottom-nav-home-return .bottom-nav-tab{position:absolute;left:93px;top:0;flex:none;width:71px;height:54px;padding:6px 8px 7px 0}
+
+/* Garage content continues behind its floating controls on every tab. */
+.device .screen #app.has-bottom-nav:has(garage-3d[footer-layout=intent])>.bottom-nav-content{height:100%}
+.device .screen #app.has-bottom-nav:has(garage-3d[footer-layout=intent])::after{background:none;opacity:0;backdrop-filter:none}

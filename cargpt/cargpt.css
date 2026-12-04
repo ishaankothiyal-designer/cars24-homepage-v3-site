@@ -125,3 +125,5 @@
 .cargpt-user-message{min-width:0}.cargpt-user-message p{max-width:100%;overflow-wrap:anywhere}
 .cargpt-ticket-actions{height:44px}.cargpt-date,.cargpt-slot{font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){.cargpt-directions:active{transform:none}}
+
+.cargpt-control>.ui-icon{width:24px;height:24px;font-size:24px}

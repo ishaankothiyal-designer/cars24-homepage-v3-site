@@ -1,12 +1,23 @@
 .carousel-rail{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 .carousel-rail::-webkit-scrollbar{display:none}
 .carousel-rail>[data-carousel-slide]{flex:0 0 100%;min-width:0;scroll-snap-align:center}
-.carousel-pagination{display:flex;justify-content:center;align-items:center;height:28px;gap:0}
-.carousel-pagination .carousel-dots-window{position:relative;width:calc(var(--visible-dots) * 16px);height:28px;overflow:hidden}
-.carousel-pagination .carousel-dots-track{position:relative;display:flex;width:max-content;height:28px;will-change:transform}
-.carousel-pagination .carousel-dot{appearance:none;display:grid;place-items:center;flex:0 0 16px;width:16px;height:28px;padding:0;border:0;background:transparent;cursor:pointer}
+.carousel-pagination{display:flex;justify-content:center;align-items:center;height:var(--carousel-pagination-height,28px);gap:0}
+.carousel-pagination .carousel-dots-window{position:relative;width:calc(var(--visible-dots) * 16px);height:var(--carousel-pagination-height,28px);overflow:hidden}
+.carousel-pagination .carousel-dots-track{position:relative;display:flex;width:max-content;height:var(--carousel-pagination-height,28px);will-change:transform}
+.carousel-pagination .carousel-dot{appearance:none;display:grid;place-items:center;flex:0 0 16px;width:16px;height:var(--carousel-pagination-height,28px);padding:0;border:0;background:transparent;cursor:pointer}
 .carousel-pagination .carousel-dot>span{display:block;width:8px;height:8px;border-radius:var(--radius-full);background:var(--color-neutral-300);transform:scale(var(--dot-scale,1));opacity:var(--dot-opacity,1)}
-.carousel-pagination .carousel-indicator{position:absolute;top:11px;left:0;width:16px;height:6px;border-radius:var(--radius-full);background:var(--carousel-indicator-active);pointer-events:none;will-change:transform}
+.carousel-pagination .carousel-indicator{position:absolute;top:calc((var(--carousel-pagination-height,28px) - 6px) / 2);left:0;width:16px;height:6px;border-radius:var(--radius-full);background:var(--carousel-indicator-active);pointer-events:none;will-change:transform}
+.carousel-pagination--round{--round-dot-step:10px;--round-dot-size:6px}
+.carousel-pagination--round .carousel-dots-window{width:calc(var(--visible-dots)*var(--round-dot-step))}
+.carousel-pagination--round .carousel-dots-track{transform:translateX(calc(-1 * var(--first-dot) * var(--round-dot-step)));transition:transform 180ms ease-out}
+.carousel-pagination--round .carousel-dot{flex-basis:var(--round-dot-step);width:var(--round-dot-step)}
+.carousel-pagination--round .carousel-dot[aria-hidden=true]{pointer-events:none}
+.carousel-pagination--round .carousel-dot>span{width:var(--round-dot-size);height:var(--round-dot-size);background:var(--color-neutral-300);transform:scale(1);transition:transform 180ms ease-out,background-color 180ms ease-out}
+.carousel-pagination--round .carousel-dot[aria-current=true]>span{background:var(--color-bright-blue-500)}
+.carousel-pagination--round .carousel-dot[data-tapered=true]>span{transform:scale(.65)}
+@media(prefers-reduced-motion:reduce){
+ .carousel-pagination--round .carousel-dots-track,.carousel-pagination--round .carousel-dot>span{transition:none}
+}
 /* Existing gallery overlays keep their placement; dots use the shared component. */
 .cdp-tour-dots>.carousel-pagination[aria-hidden=true]{pointer-events:none}
 .home-offer-pagination:has(.carousel-pagination){height:28px;padding:0;display:flex;justify-content:center}

@@ -1,3 +1,4 @@
+export const SERVICE_SEARCH_PLACEHOLDER='Search';
 export const SEARCH_BAR_PLACEHOLDER='Search for cars or ask anything';
 const escape=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 export function searchBarAttributes(variant='compact',className=''){
