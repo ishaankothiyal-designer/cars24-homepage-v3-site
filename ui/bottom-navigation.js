@@ -14,7 +14,7 @@ export function renderBottomNav({selected='home',assistantAction='cargpt',classN
 
 export function mountBottomNav(root){
  const disposeIndicator=root.querySelector('.bottom-nav-intent')?mountLiquidIndicator(root,{stateKey:'intent-bottom-navigation'}):mountLiquidIndicator(root);
- const nav=root.querySelector('.bottom-nav-9177,[data-section-nav]');
+ const nav=root.querySelector('.bottom-nav-9177');
  const scroll=root.querySelector('.bottom-nav-content > .flow-home-view, .bottom-nav-content :is(#l1-scroll,#page-scroll)')
   ||root.querySelector('garage-3d')?.shadowRoot?.querySelector('.g-scroll');
  if(!nav||!scroll)return disposeIndicator;
