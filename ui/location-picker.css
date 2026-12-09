@@ -154,6 +154,20 @@
  line-height:var(--location-action-leading);
  font-weight:var(--font-weight-semibold);
 }
+/* Onboarding's embedded location step shares the same header chrome
+   (icon-btn back button, h2 sizing) as every other onboarding screen. */
+.location-picker-onboarding-chrome.onboarding-header {
+ justify-content:flex-start;
+ gap:var(--spacing-4);
+ min-height:var(--size-56);
+ padding:var(--spacing-4) var(--spacing-8);
+}
+.location-picker-onboarding-chrome.onboarding-header h2 {
+ flex:1;
+ min-width:0;
+ font-size:var(--font-size-base);
+ line-height:var(--spacing-20);
+}
 .location-picker-onboarding-body {
  flex:1;
  min-height:0;
@@ -351,4 +365,9 @@
  font-size:var(--location-label-size);
  line-height:var(--location-label-leading);
  list-style:none;
+}
+
+/* Search review controls are body portals; keep them out of the active city picker. */
+body:has(.location-picker-host) > .search-experience.search-review-controls {
+ display:none;
 }

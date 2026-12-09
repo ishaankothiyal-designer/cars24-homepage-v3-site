@@ -311,23 +311,24 @@
 .bd-figma-options[data-field=transmission] .bd-figma-option:last-child img{left:-4.56%;top:2.31%;width:108.48%;height:126.67%}
 .bd-figma-options[data-field=fuel] img{object-fit:cover}
 .bd-figma-options[data-field=budget] .bd-figma-option-art>span{position:absolute;left:8px;top:7px;max-width:80%;text-align:left}
-.bd-root .bd-figma-stock,.bd-root .bd-figma-used{
+.bd-root .bd-figma-stock,.bd-figma-used{
  border:0;box-shadow:inset 0 0 0 1px #ebf1f5;background:var(--bg-primary)
 }
-.bd-root :is(.bd-figma-stock,.bd-figma-used) .service-module-card-heading h2{
+.bd-root .bd-figma-stock .service-module-card-heading h2,.service-module-card.bd-figma-used .service-module-card-heading h2{
  font:600 20px/24px var(--font-family-primary);letter-spacing:-.4px;text-transform:none
 }
-.bd-root .bd-figma-used .service-module-card-heading{min-height:68px}
-.bd-root .bd-figma-used .service-module-card-heading p{font:400 14px/20px var(--font-family-primary);color:var(--text-secondary)}
-.bd-root :is(.bd-figma-stock,.bd-figma-used) .service-module-card-action{background:rgb(10 10 10 / 4%)}
-.bd-root .bd-buy-price{display:block;min-width:0;padding:0;border:0;background:none;color:inherit;text-align:center}
+.bd-figma-used .service-module-card-heading{min-height:68px}
+.bd-figma-used .service-module-card-heading p{font:400 14px/20px var(--font-family-primary);color:var(--text-secondary)}
+.bd-root .bd-figma-stock .service-module-card-action,.bd-figma-used .service-module-card-action{background:rgb(10 10 10 / 4%)}
+.bd-buy-price{display:block;min-width:0;padding:0;border:0;background:none;color:inherit;text-align:center}
+.bd-figma-used button.bd-buy-price{text-align:center}
 .bd-buy-price-media{position:relative;display:block;height:73.447px;overflow:hidden;border-radius:16px;background:#f5f8fa;box-shadow:inset 0 0 0 1px #ebf1f5}
 .bd-buy-price-media img{position:absolute;display:block;max-width:none}
 .bd-buy-price-ground{inset:auto 0 0;width:100%;height:37px;transform:scaleX(-1)}
 .bd-buy-price-photo{left:8.33%;top:21.8%;width:97.27%;height:70.01%}
 .bd-buy-price:nth-child(2) .bd-buy-price-photo{left:0;top:7.26%;width:129.76%;height:86.74%}
 .bd-buy-price:nth-child(3) .bd-buy-price-photo{inset:0;width:100%;height:100%;object-position:bottom;transform:scaleX(-1)}
-.bd-buy-price-label{display:block;padding:8px 2px;font-size:13px;line-height:16px;font-weight:500}
+.bd-buy-price-label{display:block;padding:8px 2px;font-size:13px;line-height:16px;font-weight:500;text-align:center}
 .bd-root .bd-figma-stock .service-module-card-body{min-width:0;padding:0}
 .bd-root .bd-figma-stock .service-module-card-footer{padding-top:4px}
 .bd-root .bd-figma-stock-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:8px 12px}
@@ -342,7 +343,7 @@
 .bd-figma-stock-card strong{font-size:16px;line-height:20px;font-weight:500}
 .bd-stock-media{position:relative;display:block;width:100%;aspect-ratio:155 / 101;overflow:hidden}
 .bd-stock-media img{position:absolute;display:block;max-width:none}
-.bd-root .bd-figma-stock-card:focus-visible,.bd-root .bd-buy-price:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.bd-root .bd-figma-stock-card:focus-visible,.bd-buy-price:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
 .bd-feed-loader{min-height:55vh;display:grid;align-content:center;justify-items:center;gap:16px;font-weight:600}
 .bd-feed-loader span{width:26px;height:26px;border:2px solid var(--border-primary);border-top-color:var(--brand);border-radius:50%;animation:bd-feed-spin .8s linear infinite}
 @keyframes bd-feed-spin{to{transform:rotate(1turn)}}

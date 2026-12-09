@@ -630,7 +630,7 @@ function continueSell(){
 function openServiceForm(route,context,beforeOpen){
  const family=route.split('-')[0];
  const open=()=>{beforeOpen?.();return go(route,context);};
- return state.route.startsWith(family+'-')?open():beginServiceLocation(open);
+ return state.route.startsWith(family+'-')||NO_LOCATION_TRIGGER_PAGES.includes(family)?open():beginServiceLocation(open);
 }
 function openSuggestedService(service,family,{registration}={}){
  if(service==='New cars'){state.serviceFamily=family;return openService(service);}
@@ -664,7 +664,7 @@ function continueIntent(intent){
 }
 function ownershipGroups(){return `<div class="options ownership-groups">${OWNERSHIP_GROUPS.map(([id,label,sub,g])=>choice(label,'ownership-family',id,sub,g)).join('')}</div>`;}
 function openOwnershipFamily(family){
- const needsLocation=state.onboarding?!state.locationStepComplete:['garage','challan'].includes(family);
+ const needsLocation=state.onboarding?!state.locationStepComplete:family==='garage';
  return needsLocation?beginServiceLocation(()=>showOwnershipFamily(family)):showOwnershipFamily(family);
 }
 function showOwnershipFamily(family){if(state.onboarding)state.homepageIntent={intent:family==='garage'?'ownership':family,task:''};if(family==='garage'){state.profile.intent='ownership';state.onboardingTask='Manage my car in Garage';state.homeTab='ownership';return completeOnboarding();}state.serviceFamily=family;state.onboardingTask='';state.homeTab='ownership';if(state.onboarding)state.profile.intent='ownership';if(family==='challan'){state.onboardingTask='Check challans';return go('challan-entry');}go(state.onboarding?'ownership-setup':'category',{family});}
@@ -944,8 +944,10 @@ function renderRecentCars(){const inv=currentInventory();const seen=[...new Set(
 function activityDetail(){const record=currentActivities().find(r=>r.id===state.context.activityId)||ACTIVITY_CASES.flatMap((_,index)=>demoActivityRecords(String(index))).find(r=>r.id===state.context.activityId)||demoContextRecord(state.context.activityId);return focusView(record?.serviceLabel||'Activity',record?`<p class="subcopy">${e(record.detail)}</p><dl class="result-summary"><div><dt>Reference</dt><dd>${e(record.reference)}</dd></div><div><dt>Status</dt><dd>${e(record.statusLabel)}</dd></div>${record.amountDisplay?`<div><dt>${e(record.amountLabel)}</dt><dd>${e(record.amountDisplay)}</dd></div>`:''}</dl><p class="field-hint">${record.demo?'Synthetic example. ':''}This prototype does not connect to live orders, reports, payments or refunds. No document or transaction is generated.</p>`:'<p class="subcopy">This activity is no longer available in this session.</p>',footer(action('Back to activity','back')));}
 function resumeJourney(v){if(!state.buyerAuthenticated)return;const selected=contextualCases({...state,persona:'returning',buyerAuthenticated:true},{cars:ALL_DEMO_CARS}).find(c=>c.id===v)||(demoContextRecord(v)?{id:v,action:'example',record:demoContextRecord(v)}:null);if(!selected)return;if(selected.action==='example')return go('activity-detail',{activityId:selected.record.id});state.context.contextualFocus=v;if(selected.action==='booking')return go('appointment-thank-you',selected.funnel==='sell'?{contextualReturn:'sell'}:{});if(selected.action==='sell'){const saved=state.journeyActivity.sell;state.vehicle={...saved.vehicle};return go(saved.stage==='valuation'?'sell-valuation':!state.vehicle.model?'sell-manual':!state.vehicle.year||!state.vehicle.variant?'sell-year':!state.vehicle.km?'sell-km':'sell-manual');}const saved=state.journeyActivity.buy;if(saved){state.retail.accountSearch||={clp:state.retail.clp,emiActive:state.retail.emiActive};state.retail.clp=structuredClone(saved.clp||{});state.retail.emiActive=saved.emiActive;return go('listings',{searchProfile:structuredClone(saved.profile),activityQuery:saved.query||'',legacyComposition:true});}return go('listings',{legacyComposition:true});}
 function setupHome(){if(sourceFlowRendered)return;const root=$('#home-view');if(!root||root.classList.contains('l1-home'))return;homeDeck=mountHomeDeck(root,{initial:homeDeckTab===state.homeTab?homeDeckIndex:0,onChange:index=>{homeDeckTab=state.homeTab;homeDeckIndex=index;}});}
+const NO_LOCATION_TRIGGER_PAGES=['loans','checks','challan','insurance'];
 function openService(service,context={}){
  if(service==='New cars'){state.profile.intent='buy';state.homeTab='buy';return go('new-cars');}
+ if(NO_LOCATION_TRIGGER_PAGES.includes(state.context.page||state.homeTab))return showService(service,context);
  return beginServiceLocation(()=>showService(service,context));
 }
 function showService(s,context){if(s==='Used-car loan'){state.profile.intent='loans';state.homeTab='loans';state.onboardingTask=s;state.consent=false;return go('loan-profile');}state.serviceFamily=catalogs[state.homeTab]?.items.some(([label])=>label===s)?state.homeTab:state.serviceFamily;state.service=s;state.error='';if(['Sell my car','Car valuation','Exchange my car'].includes(s)){state.profile.intent='sell';return go('sell-entry');}if(s==='Used cars')return showBuyPreferences();if(s==='Check challans'){state.profile.intent='ownership';state.homeTab='ownership';return go('challan-entry');}go('service-entry',context);}
