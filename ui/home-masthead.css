@@ -4,7 +4,7 @@
  --masthead-pin:var(--masthead-ink);
  --masthead-action-surface:rgb(255 255 255 / 15%);
 }
-.home-masthead .home-header-actions{display:flex;gap:var(--spacing-6)}
+.home-masthead .home-header-actions{display:flex;align-items:center;gap:var(--spacing-6);min-width:0}
 .home-masthead .home-header-icon{
  display:grid;place-items:center;position:relative;flex:none;
  width:var(--spacing-32);height:var(--spacing-32);min-height:var(--spacing-32);
@@ -30,12 +30,12 @@
 .home-masthead:not(.home-masthead--light) .home-brand-logo{filter:brightness(0) invert(1)}
 .home-masthead--light .home-header-icon i{font-size:18px;line-height:18px}
 .home-masthead--light .home-header-avatar{display:block;width:18px;height:18px}
-.home-masthead .home-location-row{height:var(--shared-header-location-row);display:flex;align-items:flex-start;padding:0 var(--shared-header-inline)}
-.home-masthead .home-location{position:relative;display:flex;align-items:center;height:var(--shared-header-location-height);min-height:var(--shared-header-location-height);gap:var(--shared-header-tab-label-gap);max-width:100%;padding:0;border:0;font-size:12px;line-height:16px;font-weight:500;color:var(--masthead-location)}
-.home-masthead .home-location::after{content:"";position:absolute;inset:-14px auto -14px 0;width:min(100%,240px);min-height:44px}
-.home-masthead .home-location-pin{display:grid;place-items:center;width:16px;height:16px;flex:none;color:var(--masthead-pin)}
+.home-masthead .home-location-row{display:flex;align-items:center;min-width:0;height:auto;padding:0}
+.home-masthead .home-location{position:relative;display:flex;align-items:center;height:var(--spacing-32);min-height:var(--spacing-32);gap:calc(4 * var(--header-unit));max-width:100%;padding:0 var(--spacing-8);border:0;border-radius:999px;background:var(--masthead-action-surface);font-size:12px;line-height:16px;font-weight:500;color:var(--masthead-ink);cursor:pointer}
+.home-masthead .home-location::after{content:"";position:absolute;inset:-6px 0}
+.home-masthead .home-location-pin{display:grid;place-items:center;width:16px;height:16px;flex:none;color:var(--masthead-ink)}
 .home-masthead .home-location i{font-size:16px;line-height:16px;flex:none}
-.home-masthead .home-location-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.home-masthead .home-location-name{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .has-service-chrome .service-masthead:has(>.home-masthead){padding-top:0}
 .has-service-chrome .service-header .home-masthead{margin-bottom:0}
 .has-service-chrome:has(.has-home-masthead){
@@ -52,7 +52,7 @@
 .has-service-chrome:has(.has-home-masthead) .service-tabs{--service-tabs-surface:var(--l1-header-source-surface);--service-tabs-ink:var(--l1-header-source-secondary)}
 .has-service-chrome:has(.has-home-masthead) .service-tabs .nav-tab.active{color:var(--l1-header-source-primary)}
 .has-service-chrome:has(.has-home-masthead) .service-tabs [data-value=all] img{filter:none;opacity:1}
-.has-service-chrome:has(.has-home-masthead) .service-tabs [data-value=buy].active img{width:48px;height:48px}
+.has-service-chrome:has(.has-home-masthead) .service-tabs [data-value=buy] [data-tab-art=active] img{width:48px;height:48px}
 .has-service-chrome:has(.has-home-masthead).is-service-collapsed .service-search-inner{height:var(--shared-header-search-compact-flow);padding:var(--shared-header-search-compact-top) 0 0;background:var(--l1-header-source-surface)}
 .has-service-chrome:has(.has-home-masthead).is-service-collapsed .service-tabs{--service-tabs-surface:var(--l1-header-source-surface)}
 
@@ -63,10 +63,10 @@
 .service-header.has-home-masthead .header-search i{width:20px;height:20px;font-size:20px;line-height:20px;flex:none}
 
 .has-service-chrome:has(.has-home-masthead).is-service-collapsed .service-tabs-rail{top:var(--shared-header-search-compact-flow)}
-.has-service-chrome:has(.has-home-masthead) .service-tabs [data-value=buy]:not(.active) img{width:50px;height:50px}
-.has-service-chrome:has(.has-home-masthead) .service-tabs [data-value=sell].active img{transform:translateY(2px)}
+.has-service-chrome:has(.has-home-masthead) .service-tabs [data-value=buy] [data-tab-art=inactive] img{width:50px;height:50px}
+.has-service-chrome:has(.has-home-masthead) .service-tabs [data-value=sell] [data-tab-art=active] img{transform:translateY(2px)}
 .has-service-chrome:has(.has-home-masthead) .service-tabs [data-value=checks] img{transform:translateY(3px)}
-.has-service-chrome:has(.has-home-masthead) .service-tabs [data-value=checks].active img{width:44px;height:44px;transform:none}
+.has-service-chrome:has(.has-home-masthead) .service-tabs [data-value=checks] [data-tab-art=active] img{width:44px;height:44px;transform:none}
 
 .home-masthead .home-header-icon .home-masthead-glyph,.home-masthead .home-location .home-masthead-glyph{width:auto;height:auto;display:block}
 

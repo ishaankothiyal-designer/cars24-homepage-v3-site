@@ -4,7 +4,7 @@
  --shared-header-brand-surface:#5b4dfa;
  --shared-header-light-surface:#f6f6ff;
  --shared-header-brand-row:calc(48 * var(--header-unit));
- --shared-header-location-row:calc(24 * var(--header-unit));
+ --shared-header-location-row:0px;
  --shared-header-location-height:calc(16 * var(--header-unit));
  --shared-header-masthead-height:calc(var(--shared-header-brand-row) + var(--shared-header-location-row));
  --shared-header-search-height:calc(40 * var(--header-unit));
@@ -16,13 +16,14 @@
  --shared-header-search-block:calc(10 * var(--header-unit));
  --shared-header-search-inline:calc(12 * var(--header-unit));
  --shared-header-search-gap:calc(8 * var(--header-unit));
- --shared-header-tabs-height:calc(88 * var(--header-unit));
+ --shared-header-tabs-height:calc(78 * var(--header-unit));
  --shared-header-tabs-compact-height:calc(34 * var(--header-unit));
  --shared-header-tab-width:calc(72 * var(--header-unit));
  --shared-header-tab-art-height:calc(50 * var(--header-unit));
  --shared-header-tab-inline:calc(12 * var(--header-unit));
  --shared-header-tab-gap:calc(8 * var(--header-unit));
- --shared-header-tab-label-gap:calc(4 * var(--header-unit));
+ --shared-header-tab-top:calc(4 * var(--header-unit));
+ --shared-header-tab-label-gap:calc(2 * var(--header-unit));
 }
 @media (width > 56.25rem){
  .screen.is-flow-home,.has-service-chrome:has(.has-home-masthead){--header-unit:var(--desktop-preview-unit,1px)}
@@ -103,6 +104,11 @@
 .service-tabs[data-service-tabs-variant=standard] [data-value=loans] img{width:var(--service-tabs-loans-art);height:var(--service-tabs-loans-art)}
 .service-tabs[data-service-tabs-variant=standard] [data-value=challan] img{width:var(--service-tabs-art-height);height:var(--service-tabs-challan-height)}
 .service-tabs[data-service-tabs-variant=standard] .nav-img .home-insurance-layer{position:absolute;left:var(--spacing-10);top:0}
+.service-tabs .nav-img{isolation:isolate}
+.service-tabs .service-tab-art{grid-area:1/1;display:grid;place-items:center;width:100%;height:100%}
+.service-tabs [data-tab-art=active]{opacity:0;z-index:1;mix-blend-mode:plus-lighter}
+.service-tabs .active [data-tab-art=inactive]{opacity:0}
+.service-tabs .active [data-tab-art=active]{opacity:1}
 /* The 88px strip replaces a 64px strip; keep its selected indicator inside the header. */
 .card-home:has(>.service-header){--deck-header:190px}
 .l1-view>.service-header{border-bottom:0}

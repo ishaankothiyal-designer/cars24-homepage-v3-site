@@ -12,8 +12,8 @@
 .screen.is-flow-home .home-masthead{height:var(--home-source-masthead-height);padding-top:0;background:transparent;overflow:visible}
 .screen.is-flow-home .home-brand-row{height:var(--shared-header-brand-row);display:flex;align-items:center;justify-content:space-between;padding:0 var(--shared-header-inline)}
 .screen.is-flow-home .home-header-icon i,.screen.is-flow-home .home-header-icon img{width:20px;height:20px;font-size:20px}
-.screen.is-flow-home .home-location-row{height:var(--shared-header-location-row);align-items:flex-start;padding:0 var(--shared-header-inline)}
-.screen.is-flow-home .home-location{height:var(--shared-header-location-height);min-height:var(--shared-header-location-height);gap:var(--shared-header-tab-label-gap);max-width:100%;font-size:12px;line-height:16px;font-weight:500;color:var(--home-white)}
+.screen.is-flow-home .home-location-row{height:auto;align-items:center;padding:0}
+.screen.is-flow-home .home-location{height:var(--spacing-32);min-height:var(--spacing-32);gap:calc(4 * var(--header-unit));max-width:100%;padding:0 var(--spacing-8);border-radius:999px;background:var(--masthead-action-surface);font-size:12px;line-height:16px;font-weight:500;color:var(--home-white)}
 .screen.is-flow-home .home-location-pin{background:none;box-shadow:none;width:16px;height:16px;border-radius:0}
 .screen.is-flow-home .home-location i{font-size:16px;line-height:16px;flex:none}
 .screen.is-flow-home .home-location-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
@@ -44,7 +44,7 @@
 .screen.is-flow-home.is-home-scrolled .home-search{background:var(--home-light)}
 
 .screen.is-flow-home .home-location{position:relative}
-.screen.is-flow-home .home-location::after{content:"";position:absolute;inset:-14px auto -14px 0;width:min(100%,240px);min-height:44px}
+.screen.is-flow-home .home-location::after{content:"";position:absolute;inset:-6px 0}
 
 .screen.is-flow-home .home-header-icon .home-header-avatar{width:18px;height:18px}
 
@@ -97,10 +97,10 @@
 .screen.is-flow-home .home-location-pin .home-masthead-glyph{display:block}
 .screen.is-flow-home.is-home-scrolled .home-search-sticky{padding-bottom:0}
 .screen.is-flow-home.is-home-scrolled .home-service-tabs .nav-tab.active{color:var(--home-source-compact-text)}
-.screen.is-flow-home .home-service-tabs [data-value=buy].active img{width:48px;height:48px}
-.screen.is-flow-home .home-service-tabs [data-value=sell].active img{transform:translateY(2px)}
+.screen.is-flow-home .home-service-tabs [data-value=buy] [data-tab-art=active] img{width:48px;height:48px}
+.screen.is-flow-home .home-service-tabs [data-value=sell] [data-tab-art=active] img{transform:translateY(2px)}
 .screen.is-flow-home .home-service-tabs [data-value=checks] img{transform:translateY(3px)}
-.screen.is-flow-home .home-service-tabs [data-value=checks].active img{width:44px;height:44px;transform:none}
+.screen.is-flow-home .home-service-tabs [data-value=checks] [data-tab-art=active] img{width:44px;height:44px;transform:none}
 
 /* Shared header and campaign use360px; the body below the campaign keeps its375px canvas. */
 .screen.is-flow-home .home-header360{display:contents;font-family:var(--font-family-primary);font-size:13px;line-height:16px;color:var(--home-white)}
@@ -205,3 +205,5 @@
 .home-wireframe .home-offer-section .home-section-heading{padding:20px 28px 12px}
 .home-wireframe .home-showroom-photo[src$="experience-hub.jpg"]{transform:scale(1.18)}
 .home-wireframe .home-trust-subtitle{position:relative;margin:8px 16px 0;font:400 12px/18px var(--font-family-primary);color:var(--home-muted)}
+.screen.is-flow-home .home-header360 button.home-location{background:var(--masthead-action-surface);padding:0 var(--spacing-8)}
+.screen.is-flow-home:not(.is-home-scrolled) .home-service-tabs .nav-tab{padding-top:var(--shared-header-tab-top)}

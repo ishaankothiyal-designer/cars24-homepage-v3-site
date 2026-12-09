@@ -35,6 +35,20 @@ function mountTabRail(app){
  if(previous)rail.scrollTo({left:previous.left,behavior:'instant'});
  const tabs=[...rail.querySelectorAll('.nav-tab')],activeIndex=tabs.indexOf(active);
  const direction=previous&&previous.activeIndex!==activeIndex?Math.sign(activeIndex-previous.activeIndex):previous?.direction??1;
+ const artwork=tabs.flatMap(tab=>[...tab.querySelectorAll('[data-tab-art]')].map(layer=>({
+  layer,key:`${tab.dataset.value}:${layer.dataset.tabArt}`,
+ })));
+ const artAnimations=[];
+ // The route remounts the strip, so a rapid switch starts from its last painted opacity.
+ if(previous?.action===active.dataset.action&&!media.matches){
+  for(const {layer,key} of artwork){
+   const from=previous.artwork.get(key),to=Number(getComputedStyle(layer).opacity);
+   if(from!==undefined&&Math.abs(from-to)>.001){
+    const fade=layer.animate([{opacity:from},{opacity:to}],{duration:160,easing:'ease-in-out'});
+    artAnimations.push(fade);
+   }
+  }
+ }
  rail.classList.add('has-moving-indicator');
  let target=active.offsetLeft,width=active.offsetWidth;
  const indicator=rail.ownerDocument.createElement('span');
@@ -51,7 +65,8 @@ function mountTabRail(app){
  const start=pairFits?pairStart:target,end=pairFits?pairEnd:activeEnd;
  const next=Math.max(0,Math.min(rail.scrollWidth-rail.clientWidth,start-inset,Math.max(left,end-rail.clientWidth+inset)));
  if(Math.abs(next-left)>1)rail.scrollTo({left:next,behavior:previous&&!media.matches?'smooth':'instant'});
- const reduced=()=>{if(media.matches){settle();rail.scrollTo({left:next,behavior:'instant'});}};
+ const cancelArtwork=()=>artAnimations.forEach(animation=>animation.cancel());
+ const reduced=()=>{if(media.matches){settle();cancelArtwork();rail.scrollTo({left:next,behavior:'instant'});}};
  media.addEventListener('change',reduced);
  const disposeDrag=mountRailDrag(rail);
  const resize=new ResizeObserver(()=>{
@@ -61,7 +76,13 @@ function mountTabRail(app){
   indicator.style.width=width+'px';indicator.style.transform=`translateX(${target}px)`;
  });
  resize.observe(rail);resize.observe(active);
- return()=>{resize.disconnect();const transform=getComputedStyle(indicator).transform;railPositions.set(app,{left:rail.scrollLeft,activeIndex,direction,indicator:transform==='none'?target:new DOMMatrixReadOnly(transform).m41});settle();disposeDrag();media.removeEventListener('change',reduced);};
+ return()=>{
+  resize.disconnect();
+  const transform=getComputedStyle(indicator).transform;
+  const paintedArtwork=new Map(artwork.map(({layer,key})=>[key,Number(getComputedStyle(layer).opacity)]));
+  railPositions.set(app,{left:rail.scrollLeft,activeIndex,direction,indicator:transform==='none'?target:new DOMMatrixReadOnly(transform).m41,action:active.dataset.action,artwork:paintedArtwork});
+  settle();cancelArtwork();disposeDrag();media.removeEventListener('change',reduced);
+ };
 }
 
 /** The page body moves inside the live service header and bottom navigation. */

@@ -39,3 +39,10 @@
 
 /* Keep the source pointer outside the clipped body while the teaser unfolds. */
 .similar-cars-body{min-width:0}
+
+/* Wishlist-triggered inline similar rail: reuses .similar-cars chrome, adds a close button. */
+.wishlist-similar-slot{margin-block:var(--spacing-12)}
+.wishlist-similar .similar-cars-header{position:relative;padding-right:var(--spacing-48)}
+.wishlist-similar .wishlist-similar-close{position:absolute;top:var(--spacing-8);right:var(--spacing-12);width:var(--size-32);height:var(--size-32);display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--ink);cursor:pointer;border-radius:50%}
+.wishlist-similar .wishlist-similar-close:hover,.wishlist-similar .wishlist-similar-close:focus-visible{background:var(--line)}
+.wishlist-similar .wishlist-similar-close .ui-icon{width:var(--size-20);height:var(--size-20)}

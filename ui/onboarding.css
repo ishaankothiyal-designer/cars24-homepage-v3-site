@@ -13,10 +13,8 @@
 .onboard-intent-link{display:inline-flex;align-items:center;gap:var(--spacing-4);color:var(--text-brand-base);font-size:var(--font-size-xs);line-height:var(--spacing-16);margin-top:auto}
 .onboard-glass{display:block;flex-shrink:0;background-image:url('../assets/home-imgConceptGlassBuySuv.png');background-size:300% 200%;background-repeat:no-repeat;background-color:var(--bg-primary);width:var(--size-120);height:var(--size-120);align-self:center}
 .onboard-glass-0{background-position:0 0}.onboard-glass-1{background-position:50% 0}.onboard-glass-2{background-position:100% 0}.onboard-glass-3{background-position:0 100%}.onboard-glass-4{background-position:50% 100%}.onboard-glass-5{background-position:100% 100%}
-.onboard-intent-footer{margin-top:auto;flex-shrink:0}
 .onboard-header{display:flex;align-items:center;gap:var(--spacing-4);padding:var(--spacing-4) var(--spacing-8);min-height:var(--size-56);flex-shrink:0}
 .onboard-header h2{font-size:var(--font-size-base);font-weight:var(--font-weight-semibold);line-height:var(--spacing-20);flex:1}
-.onboard-header>.text-btn{width:auto;padding-inline:var(--spacing-12)}
 .onboard-scroll{flex:1;min-height:0;overflow-y:auto;padding:var(--spacing-16);scrollbar-width:none;position:relative}
 .onboard-section{margin-bottom:var(--spacing-32)}
 .onboard-section h3{font-size:var(--font-size-sm);font-weight:var(--font-weight-medium);line-height:var(--spacing-20);margin-bottom:var(--spacing-12)}
@@ -168,7 +166,6 @@
 .onboarding-header>h2,.onboarding-header-brand{flex:1;min-width:0}
 .onboarding-header-brand{display:flex;align-items:center}
 .onboarding-header-brand .mini-brand{width:auto;height:var(--size-20);max-width:100%;object-fit:contain}
-.onboarding-header>.text-btn{flex:none;min-width:var(--size-44);min-height:var(--size-44);margin-left:auto}
 .onboard-intent{padding:0;gap:0;overflow:hidden}
 .onboard-intent-content{flex:1;min-height:0;overflow-y:auto;padding:var(--spacing-16);display:flex;flex-direction:column;gap:var(--spacing-16);scrollbar-width:none}
 .onboarding-shell>.form-content{padding-bottom:var(--spacing-24)}
@@ -217,8 +214,9 @@
 
 /* Floating result action over the preference scroll area. */
 .onboard-preferences{position:relative}
-.onboard-preferences .onboard-floating-cars{position:absolute;z-index:5;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:center;padding:28px 16px 18px;border:0;background:linear-gradient(to top,var(--bg-primary) 28%,rgba(255,255,255,.92) 55%,transparent);pointer-events:none}
+.onboard-preferences .onboard-floating-cars{position:absolute;z-index:5;left:0;right:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:var(--spacing-8);padding:24px 16px 14px;border:0;background:linear-gradient(to top,var(--bg-primary) 28%,rgba(255,255,255,.92) 55%,transparent);pointer-events:none}
 .onboard-preferences .onboard-floating-cars>.onboard-submit{pointer-events:auto;width:auto;max-width:100%;min-height:48px;padding:12px 24px;border-radius:999px;box-shadow:0 8px 24px rgba(64,46,255,.23)}
+.onboard-preferences .onboard-floating-cars>.onboard-preferences-skip{pointer-events:auto;min-height:var(--size-44);padding-inline:var(--spacing-16);color:var(--text-brand-base);font-weight:var(--font-weight-medium)}
 .onboard-preferences .onboard-scroll{padding-bottom:100px}
 
 /* The body type name belongs inside the same selectable card as its image. */
@@ -307,15 +305,11 @@
 .onboard-intent-card{grid-template-columns:minmax(0,1fr) calc(var(--size-80) + var(--spacing-16));height:calc(var(--size-96) + var(--spacing-16));min-height:calc(var(--size-96) + var(--spacing-16));padding:0}
 .onboard-intent-card .onboard-glass{width:var(--size-80);height:var(--size-80);margin-right:var(--spacing-16)}
 .onboard-intent-copy{min-width:0;gap:var(--spacing-4);padding:var(--spacing-16)}
-.onboard-intent-footer{padding:var(--spacing-4) var(--spacing-16) var(--spacing-8)}
-.onboard-intent-footer>.text-btn{min-height:var(--size-44);font-size:var(--font-size-sm)}
 .onboarding-cta::before{content:none}
 
-.onboard-preferences-header{gap:0}
 .onboard-location-tag{min-width:0;display:inline-flex;align-items:center;gap:var(--spacing-4);min-height:var(--size-44);padding:0 var(--spacing-8) 0 0;border:0;background:transparent;color:var(--text-primary);font:inherit;font-size:var(--font-size-sm);font-weight:var(--font-weight-semibold);cursor:pointer}
 .onboard-location-tag .ui-icon{color:var(--text-brand-base);flex-shrink:0}
 .onboard-location-tag>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.onboard-preferences-skip{margin-left:auto;flex-shrink:0;min-width:var(--size-44);min-height:var(--size-44);padding:0 var(--spacing-12);border:0;background:transparent;color:var(--text-brand-base);font:inherit;font-size:var(--font-size-sm);line-height:var(--spacing-20);font-weight:var(--font-weight-medium);cursor:pointer}
 .onboard-preferences-title{margin:0 0 var(--spacing-20);font-size:var(--font-size-xl);line-height:var(--line-height-heading-h2);font-weight:var(--font-weight-semibold);letter-spacing:var(--letter-spacing-heading-h2)}
 
 /* USER-PREFERENCES-LIGHT-KM-2026-12-02: quieter 144px budget cards, inset EMI ribbons

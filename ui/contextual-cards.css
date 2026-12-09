@@ -108,7 +108,7 @@
 .l1-scroll:not(:has(> .journey-context)) > .service-header + .l1-source:has(> .bd-root){padding-top:0}
 .l1-scroll:not(:has(> .journey-context)) > .service-header + .l1-source > .bd-root{padding-top:var(--spacing-16)}
 /* Keep the artwork at the same vertical position when switching from All. */
-.has-service-chrome:not(.is-service-collapsed) .service-tabs[data-service-tabs-variant=standard] .nav-tab{padding-top:0}
+.has-service-chrome:not(.is-service-collapsed) .service-tabs[data-service-tabs-variant=standard] .nav-tab{padding-top:var(--shared-header-tab-top)}
 /* The tab strip extends below its sticky rail; reserve that space before content. */
 .l1-scroll:not(:has(> .journey-context)) > .service-header + .l1-source,
 .l1-scroll:not(:has(> .journey-context)) > .service-header + .l1-source:has(> .bd-root){padding-top:calc(var(--spacing-16) + var(--spacing-2))}
