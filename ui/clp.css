@@ -305,7 +305,7 @@ body:has(.screen.is-clp) .clp-source-note{display:block;}
 .clp-source .clp-search-inner{height:52px;padding:0 0 12px;background:var(--clp-source-brand)}
 .clp-source .clp-banner-space{position:relative;height:118px}
 .clp-source .clp-toolbar{top:52px;z-index:5}
-.clp-source.is-clp-toolbar-pinned .clp-toolbar{background:var(--clp-source-white)}
+.clp-source.is-clp-toolbar-pinned .clp-toolbar{background:var(--clp-source-white);padding-top:4px;padding-bottom:8px;min-height:0}
 .clp-source.is-clp-collapsed .clp-search-inner{height:62px;padding:14px var(--spacing-16) 8px;background:var(--clp-source-white)}
 .clp-source.is-clp-collapsed .clp-toolbar{top:62px}
 .clp-source.is-clp-collapsed .clp-search{box-shadow:inset 0 0 0 1px var(--clp-source-search-outline),var(--clp-source-search-shadow)}

@@ -1,9 +1,15 @@
 /* Reviewed Similar Cars geometry exceptions: Figma 9073:41894 / 9103:45937.
-   The 132/74/148 card, 24x12 pointer and 14% halo are scoped here, not global card defaults. */
-.similar-cars-slot{--similar-card-width:var(--prototype-measure-132px);--similar-media-height:var(--similar-cars-media);--similar-card-height:var(--similar-cars-height);--similar-surface:var(--similar-cars-surface);position:relative;min-width:0;margin-inline:calc(-1 * var(--spacing-12));width:calc(100% + var(--spacing-24));container-type:inline-size}
+   The 132/74/148 card and 14% halo are scoped here, not global card defaults.
+   Similar cars widget top pointer (Figma 302:31985 "border-top"): a 24px flat segment, a 30x13 tip
+   asset, then a gradient fade line — composed as three stacked backgrounds on one element so the
+   `.similar-cars-pointer` span stays a single, markup-free source of truth for every consumer. */
+.similar-cars-slot{--similar-card-width:var(--prototype-measure-132px);--similar-media-height:var(--similar-cars-media);--similar-card-height:var(--similar-cars-height);--similar-surface:var(--similar-cars-surface);position:relative;min-width:0;margin-inline:calc(-1 * var(--spacing-12));margin-block-start:var(--spacing-12);width:calc(100% + var(--spacing-24));container-type:inline-size}
 .clp-source .clp-card.similar-cars-source{box-shadow:var(--similar-cars-source-shadow);border-radius:var(--spacing-16)}
 .similar-cars{position:relative;isolation:isolate;background:var(--similar-surface);color:var(--ink);width:100%;font-family:var(--font-family-body,Geist,sans-serif)}
-.similar-cars-pointer{position:absolute;z-index:1;left:var(--spacing-16);top:-12px;width:24px;height:12px;background:var(--similar-surface);clip-path:polygon(50% 0,100% 100%,0 100%);pointer-events:none}
+.similar-cars-pointer{position:absolute;z-index:1;left:0;right:0;top:-13px;height:13px;pointer-events:none;background-repeat:no-repeat;
+ background-image:url("../assets/similar-cars/similar-cars-widget-pointer-tip.svg"),linear-gradient(90deg,#9c91ff,var(--similar-cars-surface)),linear-gradient(90deg,#9c91ff,#9c91ff);
+ background-position:24px bottom,54px bottom,left bottom;
+ background-size:30px 13px,calc(100% - 54px) 1px,24px 1px}
 .similar-cars-intro{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-8);width:100%;min-height:100px;padding:var(--spacing-12) var(--spacing-16);border:0;background:none;color:inherit;text-align:left;cursor:pointer}
 .similar-cars-intro>span:first-child{min-width:0}.similar-cars-intro strong{display:block;color:var(--brand);font-size:17px;font-weight:600;line-height:22px}.similar-cars-intro small{display:block;margin-top:var(--spacing-8);font-size:11px;line-height:17px;color:var(--secondary)}
 .similar-cars-previews{position:relative;flex:none;width:104px;height:76px;pointer-events:none}

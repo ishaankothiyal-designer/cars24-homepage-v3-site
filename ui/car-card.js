@@ -67,7 +67,10 @@ Error generating stack: `+i.message+`
 .vc-card .ui-icon{font-size:var(--spacing-12)}
 .vc-emi .ui-icon{font-size:var(--spacing-12)}
 .vc-assurance .ui-icon{font-size:var(--spacing-8)}
-.vc-wishlist .ui-icon{font-size:var(--spacing-24)}
+.vc-wishlist .ui-icon{font-size:var(--spacing-24);transition:transform 240ms cubic-bezier(.34,1.56,.64,1)}
+.vc-wishlist:active .ui-icon{transform:scale(.85)}
+.vc-wishlist[aria-pressed="true"] .ui-icon{transform:scale(1.08)}
+@media(prefers-reduced-motion:reduce){.vc-wishlist .ui-icon{transition:none}}
 .vc-desktop-grid .vc-secondary .ui-icon{font-size:var(--spacing-12)}
 .vc-carousel-grid .vc-wishlist .ui-icon{font-size:var(--spacing-20)}
 .vc-list .vc-wishlist .ui-icon{font-size:var(--spacing-20)}
@@ -128,6 +131,8 @@ Error generating stack: `+i.message+`
 /* Runtime photos share a bounded subject frame; source specimens retain their geometry. */
 .vc-card[data-balanced-photo]:not(.vc-list):not(.vc-carousel-grid) .vc-photo{height:calc(100% - var(--spacing-32));overflow:hidden}
 .vc-card[data-balanced-photo] .vc-photo>.vc-balanced-photo{position:absolute;max-width:none;object-fit:contain}
+
+.vc-card .vc-wishlist:focus-visible{outline:2px solid var(--vc-brand);outline-offset:-3px}
 `;var zn=`.carousel-rail{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 .carousel-rail::-webkit-scrollbar{display:none}
 .carousel-rail>[data-carousel-slide]{flex:0 0 100%;min-width:0;scroll-snap-align:center}
@@ -173,9 +178,9 @@ Error generating stack: `+i.message+`
 .clp-inline-rail:has(>.clp-inline-seller-card){--card-rail-item-size:140px;--card-rail-gap:var(--spacing-8)}
 .clp-inline-showrooms .clp-inline-rail{--card-rail-item-size:168px;--card-rail-gap:var(--spacing-8)}
 .vehicle-option-rail{--card-rail-item-size:160px;--card-rail-inset:var(--spacing-12)}
-.vehicle-option-rail:has(>car-card[data-family="tile"]){--card-rail-item-size:min(245px,100%)}
-.vehicle-option-rail:has(>car-card[data-family="desktop-grid"]){--card-rail-item-size:min(302px,100%)}
-.vehicle-option-rail:has(>car-card:is([data-family="list"],[data-family="india-mobile"])){--card-rail-item-size:min(336px,100%)}
+.vehicle-option-rail:has(>.vc-tile,>car-card[data-family="tile"]){--card-rail-item-size:min(245px,100%)}
+.vehicle-option-rail:has(>.vc-desktop-grid,>car-card[data-family="desktop-grid"]){--card-rail-item-size:min(302px,100%)}
+.vehicle-option-rail:has(>.vc-list,>.vc-india-mobile,>car-card:is([data-family="list"],[data-family="india-mobile"])){--card-rail-item-size:min(336px,100%)}
 .vehicle-option-rail>car-card{width:var(--card-rail-item-size);max-width:100%;scroll-snap-align:start}
 .clp-video-rail,.bd-model-rail,.bd-recent-rail,.home-reference .home-trending-strip,.home-reference .home-showroom-strip,.clp-inline-rail:has(>.clp-inline-tile,>.clp-inline-body-choice,>.clp-inline-brand-choice,>.clp-inline-seller-card,>.clp-inline-showroom),.vehicle-option-rail{
  scroll-snap-type:x mandatory;scroll-padding-inline:var(--card-rail-inset,0px);overscroll-behavior-x:contain;
@@ -198,11 +203,12 @@ Error generating stack: `+i.message+`
 .vehicle-option-rail{padding-inline:var(--spacing-16);gap:var(--spacing-16);--card-rail-inset:var(--spacing-16);--card-rail-gap:var(--spacing-16)}
 
 .similar-cars .similar-cars-rail{--card-rail-item-size:var(--similar-card-width);--card-rail-gap:var(--spacing-16);gap:var(--spacing-16);scroll-snap-type:x mandatory;scroll-padding-inline:var(--spacing-16)}
-.similar-cars .similar-cars-rail>.vc-card{max-width:100%;scroll-snap-align:start}
-.similar-cars-rail:has(>.vc-tile){--card-rail-item-size:min(245px,100%)}
-.similar-cars-rail:has(>.vc-desktop-grid){--card-rail-item-size:min(302px,100%)}
-.similar-cars-rail:has(>.vc-list,>.vc-india-mobile){--card-rail-item-size:min(336px,100%)}
+.similar-cars .similar-cars-rail>:is(.vc-card,car-card){flex:0 0 var(--card-rail-item-size);max-width:100%;scroll-snap-align:start}
+.similar-cars-rail:has(>.vc-tile,>car-card[data-family="tile"]){--card-rail-item-size:min(245px,100%)}
+.similar-cars-rail:has(>.vc-desktop-grid,>car-card[data-family="desktop-grid"]){--card-rail-item-size:min(302px,100%)}
+.similar-cars-rail:has(>.vc-list,>.vc-india-mobile,>car-card:is([data-family="list"],[data-family="india-mobile"])){--card-rail-item-size:min(336px,100%)}
 .similar-cars-rail::after{content:"";flex:0 0 max(0px,calc(100% - var(--card-rail-item-size) - var(--card-rail-gap)));pointer-events:none}
+.similar-cars-rail:has(>:is(.vc-card,car-card):only-child)::after{content:none}
 .home-reference .home-offer-section{overflow:visible}
 .home-reference .home-offers{box-sizing:border-box;width:calc(100% + 2 * var(--home-source-edge,16px));max-width:none;margin-inline:calc(-1 * var(--home-source-edge,16px));padding-inline:var(--home-source-edge,16px);scroll-padding-inline:var(--home-source-edge,16px)}
 .home-reference .home-offer-slide{max-width:100%}

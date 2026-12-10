@@ -60,7 +60,10 @@
 .vc-card .ui-icon{font-size:var(--spacing-12)}
 .vc-emi .ui-icon{font-size:var(--spacing-12)}
 .vc-assurance .ui-icon{font-size:var(--spacing-8)}
-.vc-wishlist .ui-icon{font-size:var(--spacing-24)}
+.vc-wishlist .ui-icon{font-size:var(--spacing-24);transition:transform 240ms cubic-bezier(.34,1.56,.64,1)}
+.vc-wishlist:active .ui-icon{transform:scale(.85)}
+.vc-wishlist[aria-pressed="true"] .ui-icon{transform:scale(1.08)}
+@media(prefers-reduced-motion:reduce){.vc-wishlist .ui-icon{transition:none}}
 .vc-desktop-grid .vc-secondary .ui-icon{font-size:var(--spacing-12)}
 .vc-carousel-grid .vc-wishlist .ui-icon{font-size:var(--spacing-20)}
 .vc-list .vc-wishlist .ui-icon{font-size:var(--spacing-20)}
@@ -121,3 +124,5 @@
 /* Runtime photos share a bounded subject frame; source specimens retain their geometry. */
 .vc-card[data-balanced-photo]:not(.vc-list):not(.vc-carousel-grid) .vc-photo{height:calc(100% - var(--spacing-32));overflow:hidden}
 .vc-card[data-balanced-photo] .vc-photo>.vc-balanced-photo{position:absolute;max-width:none;object-fit:contain}
+
+.vc-card .vc-wishlist:focus-visible{outline:2px solid var(--vc-brand);outline-offset:-3px}
