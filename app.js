@@ -590,7 +590,9 @@ const homepageVersionParam=new URLSearchParams(location.search).get('homeVersion
 // A fresh demo always starts with Current. An explicit URL keeps a presenter's choice on refresh.
 let homepageVersion=normalizeHomepageVersion(homepageVersionParam);
 const isIntentHomepage=()=>homepageVersion==='intent';
-let buyHomeVersion=localStorage.getItem('cars24-buy-home-version')==='personalized'?'personalized':'main';
+// Mayank’s reviewed personalisation is canonical; migrate the retired Main viewing setting.
+let buyHomeVersion='personalized';
+localStorage.setItem('cars24-buy-home-version',buyHomeVersion);
 const currentInventory=()=>ALL_DEMO_CARS;
 const selectedDiscovery=()=>buyHomeVersion==='personalized'?personalizedDiscovery:mainDiscovery;
 const noSavedBuyPreferences=()=>!(state.profile.preferenceAnswers||[]).some(key=>['budget','body','fuel','km','transmission','make'].includes(key))&&!personalizedDiscovery.setupComplete();
@@ -598,7 +600,7 @@ const discovery={view:surface=>buyHomeVersion==='main'?`<div class="buy-main-ver
 const personalizedBuy=()=>buyHomeVersion==='personalized'&&personalizedDiscovery.setupComplete();
 function buyValueProps(title='Reasons to choose Cars24'){const a='./assets/buy-discovery/value-props/',wave='./assets/clp/inline-8727/';const layer=(cls,name)=>`<img class="${cls}" src="${a+name}.svg" alt="">`;return `<section class="clp-inline-widget clp-value-props" aria-label="${e(title)}"><img class="clp-inline-border" src="${wave}wave-top.svg" alt=""><div class="clp-inline-body"><h2>${e(title)}</h2><div class="clp-value-prop"><span class="clp-value-art">${layer('v-return','2798e')}</span><div><h3>Only 30-day car return in India</h3><p>Buy it. Drive it. Return it if it’s not right for you</p></div></div><div class="clp-value-prop"><span class="clp-value-art">${layer('v-warranty','b76c7')}</span><div><h3>Lifetime warranty</h3><p>Engine, gearbox and drivetrain covered for life</p></div></div><div class="clp-value-prop"><span class="clp-value-art">${[['v-a','b41a4'],['v-b','ca264'],['v-c','a8cd3'],['v-d','3fe51'],['v-e','62571'],['v-f','457fd'],['v-g','007e4'],['v-h','53cc3']].map(([cls,name])=>layer(cls,name)).join('')}</span><div><h3>Best price guaranteed</h3><p>Always the lowest price on the model you want</p></div></div></div><img class="clp-inline-border" src="${wave}wave-bottom.svg" alt=""></section>`;}
 const buyListing=()=>retail.buyListing(buyListingWidgets({figma:buyHomeVersion==='main'}),buyHomeVersion==='personalized'?(noSavedBuyPreferences()?{personalized:false,noSparkle:true,firstTime:true}:{personalized:true,valueProp:buyValueProps()}):{mainVersion:true});
-document.addEventListener('change',event=>{if(event.target.name!=='buy-home-version')return;buyHomeVersion=event.target.value==='personalized'?'personalized':'main';localStorage.setItem('cars24-buy-home-version',buyHomeVersion);state.context.scrollTop=0;render();});
+document.addEventListener('change',event=>{if(event.target.name!=='buy-home-version')return;buyHomeVersion='personalized';localStorage.setItem('cars24-buy-home-version',buyHomeVersion);state.context.scrollTop=0;render();});
 let onboardingLocationOrder=localStorage.getItem('cars24-onboarding-location-order')==='before'?'before':'after';
 
 document.addEventListener('change',event=>{if(event.target.name!=='homepage-version')return;garageTransition?.cancel();homepageVersion=normalizeHomepageVersion(event.target.value);const url=new URL(location.href);url.searchParams.set('homeVersion',homepageVersion);history.replaceState(history.state,'',url);if(state.route==='l1'){state.onboarding=false;go('home',{reviewEntry:true});}else render();saveSession();});

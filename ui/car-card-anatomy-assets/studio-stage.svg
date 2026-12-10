@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="336" height="75" viewBox="0 0 336 75" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path id="studio-stage" d="M168 0C107.438 0 50.3122 3.48538 0 14.8854V75H336V14.8854C285.688 3.48538 228.562 0 168 0Z" fill="url(#paint0_linear_33988_803126)"/>
+<defs>
+<linearGradient id="paint0_linear_33988_803126" x1="167.434" y1="-3.46585e-09" x2="167.421" y2="75" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F0EFFD" style="stop-color:#F0EFFD;stop-color:color(display-p3 0.9412 0.9373 0.9922);stop-opacity:1;"/>
+<stop offset="1" stop-color="white" style="stop-color:white;stop-opacity:1;"/>
+</linearGradient>
+</defs>
+</svg>
