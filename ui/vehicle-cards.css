@@ -60,7 +60,13 @@
 .vc-card .ui-icon{font-size:var(--spacing-12)}
 .vc-emi .ui-icon{font-size:var(--spacing-12)}
 .vc-assurance .ui-icon{font-size:var(--spacing-8)}
-.vc-wishlist .ui-icon{font-size:var(--spacing-24);transition:transform 240ms cubic-bezier(.34,1.56,.64,1)}
+/* Keep the outline and translucent fill on separate layers so neither clips the other. */
+.vc-wishlist .ui-icon{position:relative;font-size:var(--spacing-24);background:none;mask:none;-webkit-mask:none;transition:transform 240ms cubic-bezier(.34,1.56,.64,1)}
+.vc-wishlist .ui-icon::before,.vc-wishlist .ui-icon::after{content:'';position:absolute;inset:0;pointer-events:none}
+.vc-wishlist .ui-icon::before{content:''!important;z-index:1;background-color:var(--secondary);mask:url('../assets/autonaut/heart-outline-thin.svg') center/contain no-repeat;-webkit-mask:url('../assets/autonaut/heart-outline-thin.svg') center/contain no-repeat}
+.vc-wishlist .ui-icon::after{background-color:rgb(255 255 255 / .7);mask:var(--autonaut-filled) center/contain no-repeat;-webkit-mask:var(--autonaut-filled) center/contain no-repeat}
+.vc-wishlist .ui-icon.is-filled{background-image:linear-gradient(135deg,#ff4d4f 0%,#e7000b 100%);mask:var(--autonaut-filled) center/contain no-repeat;-webkit-mask:var(--autonaut-filled) center/contain no-repeat}
+.vc-wishlist .ui-icon.is-filled::before,.vc-wishlist .ui-icon.is-filled::after{content:none!important}
 .vc-wishlist:active .ui-icon{transform:scale(.85)}
 .vc-wishlist[aria-pressed="true"] .ui-icon{transform:scale(1.08)}
 @media(prefers-reduced-motion:reduce){.vc-wishlist .ui-icon{transition:none}}
