@@ -69,5 +69,49 @@
     ],
     "reducedMotion": "120ms opacity only, no transforms or stagger",
     "keyboard": "Immediate; keyboard activity settles a running reveal"
+  },
+  "comparisonRefresh": {
+    "fileKey": "ttwWd3vH4lRPzfPLM8rOun",
+    "chatCard": "10189:71750",
+    "fullPage": "10189:71848",
+    "verified": "2026-12-14",
+    "assets": [
+      {
+        "file": "price.svg",
+        "nodeId": "10189:71854",
+        "sha256": "5f65f8413334167ae6f3358dce94991563b370e7583c3a9d18f851b6f6579110",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "file": "odometer.svg",
+        "nodeId": "10189:71870",
+        "sha256": "2c5d6caadef24d189cba78c21f1e2f79b4ef4615b48aa63ec1251872ef2de142",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "file": "ownership.svg",
+        "nodeId": "10189:71886",
+        "sha256": "3e715d381744ef0640624a2e9f9d24cd7a3dc32bedabd546978ecb7b5478d2f8",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "file": "condition.svg",
+        "nodeId": "10189:71902",
+        "sha256": "c497add3fe80fb299b9c001127327a6d64c768452dbc0c62f2780a298fa60908",
+        "width": 24,
+        "height": 24
+      },
+      {
+        "file": "divider.svg",
+        "nodeId": "10189:71860",
+        "sha256": "42857ffb9b97c06d7cc5447380af391b6782ee102cf87e555b8817b0a9e96180",
+        "width": 319,
+        "height": 1
+      }
+    ],
+    "adaptation": "Reuse matching ground and versus artwork. Keep the vector OUR PICK and rays with live CLP cutouts. Reuse the single-sparkle glyph from the CLP."
   }
 }

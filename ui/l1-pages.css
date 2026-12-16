@@ -2,7 +2,7 @@
 @font-face{font-family:L1Parkinsans;src:url('../assets/l1/Parkinsans.ttf') format('truetype');font-weight:300 800;font-display:swap}
 .l1-view{display:flex;flex-direction:column;height:100%;min-height:0;background:var(--bg-primary)}
 .l1-view>.app-header{position:relative;inset:auto;flex:none}
-.l1-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:clip;overscroll-behavior:none;scrollbar-width:none;background:var(--bg-primary);padding-bottom:0}
+.l1-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:clip;overscroll-behavior:none;scrollbar-width:none;background:var(--bg-primary);padding-bottom:calc(var(--bottom-nav-height) + var(--spacing-32))}
 .l1-scroll::-webkit-scrollbar{display:none}
 .l1-source{width:360px;max-width:100%;color:var(--text-primary);font-family:var(--prototype-font-family);font-size:var(--font-size-sm);line-height:normal;--font-syle:var(--prototype-font-family);--font-family\/active:var(--prototype-font-family);--color-black:var(--text-primary);--color-white:var(--bg-primary)}
 .l1-source *,.l1-source *::before,.l1-source *::after{box-sizing:border-box;border-width:0;border-style:solid}

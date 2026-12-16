@@ -233,6 +233,7 @@
 
 /* First-time browsing uses the same body illustrations as onboarding. */
 .bd-root.bd-first-time{row-gap:32px}
+.bd-cars-first{overflow-x:clip}
 .bd-root .bd-body-discovery .bd-discovery-heading h2{font-size:18px;line-height:24px;font-weight:600;color:#0f172b}
 .bd-browse-body-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
 .bd-root .bd-browse-body{min-width:0;padding:0;border:0;background:transparent;cursor:pointer;color:#0f172b}

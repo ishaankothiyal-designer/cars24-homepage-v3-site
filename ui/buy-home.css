@@ -124,7 +124,7 @@
 .bh-root .bh-filter--make .bh-option{flex:0 0 72.75px;height:84px}
 .bh-filter--make .bh-option-face>img{inset:10px auto auto calc(50% - 20px);width:40px;height:40px;object-fit:contain}
 .bh-filter--make .bh-option-title{top:56px;left:2px;right:2px;font-size:12px}
-.bh-number{display:block;padding-top:9.5px;font-size:13px;line-height:17px;font-weight:var(--font-weight-medium);color:var(--bh-grey)}
+.bh-number{display:grid;align-content:center;justify-items:center;block-size:100%;font-size:13px;line-height:17px;font-weight:var(--font-weight-medium);color:var(--bh-grey)}
 .bh-number>:is(span,b){display:block}
 .bh-number>b{margin-top:8px;font-size:21px;line-height:24px;font-weight:var(--font-weight-semibold);color:var(--bh-label)}
 .bh-tick{position:absolute;overflow:visible;z-index:1;top:-5.25px;right:-5.25px;width:20px;height:20px;padding:2px;box-sizing:border-box;border-radius:50%;background:var(--bg-primary);fill:var(--brand);opacity:0;transform:scale(.2);transition:opacity .1s ease-out,transform 0s .1s;pointer-events:none}

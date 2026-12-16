@@ -534,6 +534,11 @@ body:has(.screen.is-clp) .clp-source-note{display:block;}
 .clp-source .clp-search-wishlist::after{content:'';position:absolute;inset:-2px}
 .clp-source.is-clp-collapsed .clp-search-wishlist{background:var(--clp-source-white);box-shadow:inset 0 0 0 1px var(--clp-source-search-outline),var(--clp-source-search-shadow);color:var(--ink)}
 
+.clp-source .clp-ai-followup{display:grid;gap:var(--spacing-16);padding:var(--spacing-16)}
+.clp-source .clp-ai-followup h2{margin:0 0 var(--spacing-8);font-size:var(--font-size-16,16px)}
+.clp-source .clp-ai-services{display:grid;gap:var(--spacing-4)}
+.clp-source .clp-ai-services .suggestion-row{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:var(--spacing-12);border-radius:var(--radius-8);background:var(--bg-primary);color:var(--text-primary)}
+.clp-source .clp-ai-services small{display:block;color:var(--text-secondary);margin-top:var(--spacing-4)}
 /* CMS parallax banner (clp-banner.tsx): replaces the static campaign art and fake dots once mounted. */
 .clp-source .clp-banner-art{position:absolute;inset:0 0 auto;height:226px;overflow:hidden;z-index:0}
 .clp-source.has-parallax-banner .clp-header::before,.clp-source.has-parallax-banner .clp-banner-dots{display:none}

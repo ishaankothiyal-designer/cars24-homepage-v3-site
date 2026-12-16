@@ -13,10 +13,28 @@ export function resolveChatDate(value,dates=[]){
  if(dates.includes(text))return text;
  return dates.find(date=>new Date(date+'T12:00:00+05:30').toLocaleDateString('en-IN',{weekday:'long',timeZone:'Asia/Kolkata'}).toLowerCase()===text)||'';
 }
+export const CHAT_SLOT_PREVIEW_COUNT=8;
 /** One picker is used by in-chat test drives and seller inspections. */
-export function renderChatSlotPicker({dates=[],slots=[],unavailable=[],date='',slot='',kind='test-drive',vehicle='',location='',error=''}={}){
+export function renderChatSlotPicker({dates=[],slots=[],unavailable=[],date='',slot='',kind='test-drive',expanded=false,error=''}={}){
  const label=kind==='inspection'?'inspection':'test drive',day=d=>new Date(d+'T12:00:00+05:30').toLocaleDateString('en-IN',{day:'numeric',month:'short',timeZone:'Asia/Kolkata'});
- return `<section class="cargpt-slot-picker" role="region" aria-label="${label==='inspection'?'Inspection':'Test drive'} date and time"><h2>Book ${kind==='inspection'?'an inspection':'a test drive'}</h2><p class="cargpt-response small">${e(vehicle)}${location?' · '+e(location):''}</p><h3>Select date</h3><div class="cargpt-date-rail" role="group" aria-label="Appointment date">${dates.map((d,i)=>`<button type="button" class="cargpt-date" data-c3-action="date" data-date="${e(d)}" aria-pressed="${date===d}" aria-label="${e(day(d))}"><span>${i===0?'Tomorrow':new Date(d+'T12:00:00+05:30').toLocaleDateString('en-IN',{weekday:'short',timeZone:'Asia/Kolkata'})}</span><strong>${e(day(d))}</strong></button>`).join('')}</div><hr><h3>Select time · IST</h3><div class="cargpt-slot-grid" role="group" aria-label="Appointment time">${slots.map(t=>`<button type="button" class="cargpt-slot" data-c3-action="slot" data-slot="${e(t)}" aria-pressed="${slot===t}" ${unavailable.includes(t)?'disabled':''}>${e(t)}</button>`).join('')}</div><p class="cargpt-booking-error" role="alert">${e(error)}</p><button type="button" class="cargpt-primary" data-c3-action="confirm-booking" ${date&&slot&&!unavailable.includes(slot)?'':'disabled'}>Book ${label}</button><p class="cargpt-response small">Demo appointment · no real slot reserved</p></section>`;
+ const dateButtons=dates.map((d,i)=>`<button type="button" class="cargpt-date" data-c3-action="date" data-date="${e(d)}" aria-pressed="${date===d}" aria-label="${e(day(d))}"><span>${i===0?'Tomorrow':new Date(d+'T12:00:00+05:30').toLocaleDateString('en-IN',{weekday:'short',timeZone:'Asia/Kolkata'})}</span><strong>${e(day(d))}</strong></button>`).join('');
+ const visibleSlots=expanded?slots:slots.slice(0,CHAT_SLOT_PREVIEW_COUNT);
+ const timeButtons=visibleSlots.map((time,index)=>{
+  const disabled=unavailable.includes(time);
+  const badge=index===0&&!disabled?`<span class="cargpt-filling" id="cargpt-first-slot-status">Filling fast</span>`:'';
+  return `<button type="button" class="cargpt-slot" data-c3-action="slot" data-slot="${e(time)}" aria-label="${e(time)}" aria-pressed="${slot===time}"${badge?' aria-describedby="cargpt-first-slot-status"':''}${disabled?' disabled':''}>${badge}${e(time)}</button>`;
+ }).join('');
+ const toggle=slots.length>CHAT_SLOT_PREVIEW_COUNT?`<button type="button" class="cargpt-see-more" data-c3-action="more-slots" aria-controls="cargpt-appointment-times" aria-expanded="${expanded}">${expanded?'See fewer':'See more'}<i class="chevron-down-large-filled" aria-hidden="true"></i></button>`:'';
+ return `<section class="cargpt-slot-picker" role="region" aria-label="${label==='inspection'?'Inspection':'Test drive'} date and time">
+  <div class="cargpt-slot-section"><h2>Select date</h2><div class="cargpt-date-rail" role="group" aria-label="Appointment date">${dateButtons}</div></div>
+  <hr>
+  <div class="cargpt-slot-section"><h3>Select Time Slot</h3><div class="cargpt-slot-grid" id="cargpt-appointment-times" role="group" aria-label="Appointment time, IST">${timeButtons}</div></div>
+  ${toggle}
+  ${slot&&!visibleSlots.includes(slot)?`<p class="cargpt-response small">Selected time · ${e(slot)}</p>`:''}
+  ${error?`<p class="cargpt-booking-error" role="alert">${e(error)}</p>`:''}
+  <button type="button" class="cargpt-primary" data-c3-action="confirm-booking" ${date&&slot&&!unavailable.includes(slot)?'':'disabled'}>Book ${label}</button>
+  <p class="cargpt-response small">Demo appointment · no real slot reserved</p>
+ </section>`;
 }
 export function demoChallans(registration){
  const items=[{id:'DEMO-CH-01',type:'Speeding',offense:'Driving above the posted speed limit',amount:1200,location:'Golf Course Road, Gurugram',date:'2026-11-19'}, {id:'DEMO-CH-02',type:'Traffic signal',offense:'Crossing a red signal',amount:1000,location:'IFFCO Chowk, Gurugram',date:'2026-11-23'}, {id:'DEMO-CH-03',type:'Parking',offense:'Parking in a no-parking area',amount:500,location:'Sector 29 Market, Gurugram',date:'2026-11-27'}];

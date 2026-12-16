@@ -61,6 +61,11 @@ export function preferenceKmRange(value){
  const limits=preferenceValues(value).filter(v=>['10000','20000','30000','50000'].includes(v)).map(Number);
  return limits.length?{min:0,max:Math.max(...limits)-1}:null;
 }
+/** The single selection displayed when reopening older saved kilometre limits. */
+export function preferenceKmSelection(value){
+ const range=preferenceKmRange(value);
+ return range?[String(range.max+1)]:[];
+}
 export const preferenceKmLabel=value=>{const range=preferenceKmRange(value);return range?`Under ${(range.max+1)/1000}K km`:'';};
 export const isPreferenceBudget=value=>value==='any'||PREFERENCE_BUDGETS.some(([id])=>id===value);
 /** Any single value or array, without the legacy 'Any' sentinel. */
@@ -70,12 +75,12 @@ export function togglePreference(value,option){const selected=preferenceValues(v
 export function preferencePicks(source={}){
  const picks={budget:isPreferenceBudget(source?.budget)?source.budget:null};
  for(const {key,options} of PREFERENCE_SECTIONS){const allowed=options.map(([value])=>value);picks[key]=[...new Set(preferenceValues(source?.[key]).map(v=>key==='make'&&/^maruti$/i.test(v)?'Maruti Suzuki':v))].filter(v=>allowed.includes(v));}
+ picks.km=preferenceKmSelection(picks.km);
  return picks;
 }
 /** Saved form: empty optional sections keep 'Any' (no filter); other hidden listing filters are cleared. Kilometres become one upper limit. */
 export function preferenceProfile(source={}){
- const picks=preferencePicks(source),limit=preferenceKmRange(picks.km);
- if(limit)picks.km=[String(limit.max+1)];
+ const picks=preferencePicks(source);
  return {...source,intent:'buy',model:'Any',seats:'Any',budget:picks.budget,...Object.fromEntries(PREFERENCE_SECTIONS.map(({key})=>[key,picks[key].length?picks[key]:'Any']))};
 }
 // The location picker offers "New Delhi" and older copy uses "Gurgaon"; the dataset says Delhi / Gurugram.

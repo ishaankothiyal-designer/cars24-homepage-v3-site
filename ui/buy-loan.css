@@ -1,0 +1,245 @@
+.bh-list > [data-buy-loan-slot] { margin-inline: var(--bh-margin, 16px); }
+.bh-list > [data-buy-loan-slot]:has(.buy-loan-band) { margin-inline: 0; }
+.clp-inventory > [data-buy-loan-slot]:has(.buy-loan-band) { margin-inline: -12px; }
+.clp-results > [data-buy-loan-slot] { margin: 0 12px 16px; }
+.clp-results > [data-buy-loan-slot]:has(.buy-loan-band) { margin-inline: 0; }
+.buy-loan-card {
+  position: relative;
+  overflow: hidden;
+  padding: var(--spacing-16);
+  border: 1px solid var(--color-brand-100);
+  border-radius: var(--radius-16, 16px);
+  background: linear-gradient(135deg, var(--color-cobalt-blue-50), var(--color-brand-100));
+  color: var(--color-slate-950);
+}
+.buy-loan-card h2, .buy-loan-sheet h2 {
+  color: var(--color-slate-950);
+  font-size: 21px;
+  line-height: 1.18;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -.02em;
+  margin: 0;
+}
+.buy-loan-card p, .buy-loan-sheet p { font-size: 13px; line-height: 1.4; margin: 6px 0 0; }
+.buy-loan-band { overflow: visible; border: 0; border-radius: 0; background: transparent; padding: 20px 16px 24px; }
+.buy-loan-card.buy-loan-banner { padding: 0; }
+.buy-loan-banner .buy-loan-banner-button { display: block; width: 100%; padding: 0; border: 0; background: none; }
+.buy-loan-banner-button img { display: block; width: 100%; height: auto; }
+.buy-loan-band-fill {
+  position: absolute; inset: 0; background: var(--color-slate-100);
+}
+.buy-loan-band-fill, .buy-loan-banner-button img {
+  -webkit-mask: url('../assets/buy-home/wave.svg') 0 0/1012.048px 5px no-repeat, url('../assets/buy-home/wave-bottom.svg') 0 100%/1012.048px 5px no-repeat, linear-gradient(#000 0 0) 0 4.9px/100% calc(100% - 9.8px) no-repeat;
+  mask: url('../assets/buy-home/wave.svg') 0 0/1012.048px 5px no-repeat, url('../assets/buy-home/wave-bottom.svg') 0 100%/1012.048px 5px no-repeat, linear-gradient(#000 0 0) 0 4.9px/100% calc(100% - 9.8px) no-repeat;
+}
+.buy-loan-band-line { position: absolute; inset: 0 0 auto; height: 5px; background: linear-gradient(90deg,var(--bg-primary),#c6c1ff,var(--bg-primary)); -webkit-mask: url('../assets/buy-home/wave-line.svg') 0 0/1012.048px 5px no-repeat; mask: url('../assets/buy-home/wave-line.svg') 0 0/1012.048px 5px no-repeat; pointer-events: none; }
+.buy-loan-band-line-bottom { inset: auto 0 0; transform: scaleY(-1); }
+.buy-loan-offer { padding: 16px; }
+.buy-loan-offer .buy-loan-band-fill { background: linear-gradient(180deg, var(--color-brand-alt-50), var(--color-brand-alt-100)); }
+.buy-loan-offer-content { position: relative; }
+.buy-loan-offer-header { display: grid; grid-template-columns: minmax(0, 1fr) 80px; gap: var(--spacing-8); align-items: center; }
+.buy-loan-card .buy-loan-offer-label { margin: 0; color: var(--color-slate-500); font-size: 12px; line-height: 18px; font-weight: var(--font-weight-regular, 400); text-transform: uppercase; }
+.buy-loan-offer h2 { margin-top: var(--spacing-4); font-size: 15px; line-height: 18px; font-weight: var(--font-weight-semibold); letter-spacing: 0; }
+.buy-loan-offer h2 span { display: block; }
+.buy-loan-offer-art { position: relative; height: 66px; pointer-events: none; }
+.buy-loan-offer-art img {
+  position: absolute;
+  display: block;
+  height: auto;
+  max-width: none;
+  object-fit: contain;
+}
+.buy-loan-offer-documents { inset: 0 auto auto -7px; width: 58.846px; }
+.buy-loan-offer-shadow { inset: 45.61px auto auto 16.65px; }
+.buy-loan-offer-car { inset: 9.42px auto auto 15.5px; width: 62.505px; }
+/* Figma h5 is 15/18 here. The installed theme maps those metrics to h4 size and h5 leading. */
+.buy-loan-card.buy-loan-eligibility {
+  border: var(--border-width-thin) solid var(--border-primary);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-12) var(--spacing-16) var(--spacing-4);
+  background: linear-gradient(180deg, var(--bg-success-subtler), var(--bg-success-subtle));
+}
+.buy-loan-eligibility .buy-loan-offer-label { color: var(--text-secondary); font-size: var(--size-body-3); line-height: var(--line-height-body-3); }
+.buy-loan-eligibility h2 { margin-top: var(--spacing-4); font-size: var(--size-heading-h4); line-height: var(--line-height-heading-h5); font-weight: var(--font-weight-semibold); letter-spacing: 0; }
+.buy-loan-eligibility h2 span { display: block; }
+.buy-loan-benefits { display: flex; justify-content: center; gap: var(--spacing-18); margin: var(--spacing-16) 0 0; padding: var(--spacing-4) var(--spacing-12); border-radius: var(--radius-alt-xs); background: var(--bg-success-subtler); }
+.buy-loan-benefits > span { display: flex; align-items: center; gap: var(--spacing-4); font-size: var(--size-label-3); line-height: var(--line-height-label-3); font-weight: var(--font-weight-medium); white-space: nowrap; }
+.buy-loan-benefit-media {
+  position: relative;
+  flex: none;
+  display: block;
+  width: var(--spacing-24);
+  height: var(--spacing-24);
+  overflow: hidden;
+}
+.buy-loan-benefit-media img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--spacing-32);
+  height: auto;
+  max-width: none;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+}
+.buy-loan-eligibility-actions { display: grid; gap: var(--spacing-4); padding-top: var(--spacing-16); }
+.buy-loan-eligibility-actions .turbo-action, .buy-loan-eligibility-actions button { display: flex; width: 100%; }
+.buy-loan-eligibility .buy-loan-eligibility-actions button {
+  justify-content: center; height: var(--spacing-32); min-height: var(--spacing-32);
+  padding: var(--spacing-6) var(--spacing-12); border: 0; border-radius: var(--radius-alt-sm);
+  background: var(--bg-primary-inverse); color: var(--text-primary-inverse);
+  font-size: var(--size-label-2); line-height: var(--line-height-label-2); font-weight: var(--font-weight-medium);
+}
+.buy-loan-card .buy-loan-eligibility-actions p { display: flex; align-items: center; justify-content: center; min-height: var(--spacing-32); margin: 0; color: var(--text-secondary); font-size: var(--size-label-3); line-height: var(--line-height-label-3); }
+@media (max-width: 360px) { .buy-loan-benefits { gap: var(--spacing-8); padding-inline: var(--spacing-4); } }
+.buy-loan-card .buy-loan-offer-prompt { margin: 0; text-align: center; font-size: 14px; line-height: 20px; font-weight: var(--font-weight-regular, 400); }
+.buy-loan-card .buy-loan-note, .buy-loan-sheet .buy-loan-note { color: var(--color-slate-600); font-size: 12px; }
+.buy-loan-sheet form .turbo-action button {
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--color-cobalt-blue-500);
+  color: white;
+  font-weight: var(--font-weight-semibold);
+}
+.buy-loan-sheet form .turbo-action button:hover { background: var(--color-cobalt-blue-600); }
+.buy-loan-offer-prompt .turbo-action { display: inline-flex; width: auto; vertical-align: baseline; }
+.buy-loan-offer-prompt .turbo-action button { display: inline; width: auto; height: auto; min-height: 0; padding: 0; border: 0; background: transparent; color: var(--color-cobalt-blue-500); font: inherit; font-weight: var(--font-weight-medium); white-space: nowrap; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.buy-loan-card.buy-loan-approved { padding-bottom: var(--spacing-16); }
+.buy-loan-approved .buy-loan-approved-actions .buy-loan-offer-prompt { gap: var(--spacing-4); margin-top: var(--spacing-8); min-height: var(--spacing-16); font-size: var(--size-label-3); line-height: var(--line-height-label-3); color: var(--text-primary); }
+.buy-loan-approved-actions .buy-loan-offer-prompt .turbo-action { display: inline-flex; width: auto; }
+.buy-loan-approved-actions .buy-loan-offer-prompt button { display: inline; width: auto; height: auto; min-height: 0; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--color-cobalt-blue-500); font-size: inherit; line-height: inherit; font-weight: var(--font-weight-medium); }
+
+.buy-loan-overlay { position: absolute; inset: 0; z-index: 60; display: grid; align-items: end; }
+.buy-loan-login.onboarding-host { position: absolute; inset: 0; background: transparent; }
+.buy-loan-login .ob-login[data-backdrop] { background: var(--bg-overlay); }
+.buy-loan-login > .buy-loan-close { z-index: 2; }
+.buy-loan-scrim { position: absolute; inset: 0; background: rgb(15 23 42 / .53); }
+.buy-loan-sheet {
+  position: relative;
+  overflow: auto;
+  max-height: 94%;
+  padding: 32px 16px max(24px, env(safe-area-inset-bottom));
+  background: var(--bg-primary, white);
+  color: var(--color-slate-950);
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -8px 32px rgb(15 23 42 / .16);
+  animation: buy-loan-rise 220ms ease-out both;
+}
+.buy-loan-sheet h2 { padding-right: 30px; }
+.buy-loan-sheet h2:focus { outline: none; }
+.buy-loan-handle { position: absolute; top: 8px; left: calc(50% - 18px); width: 36px; height: 4px; border-radius: 99px; background: var(--color-slate-200); }
+.buy-loan-close { position: absolute; top: 22px; right: 10px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--color-slate-50); color: var(--color-slate-950); }
+.buy-loan-sheet form { display: grid; gap: var(--spacing-12); margin-top: var(--spacing-16); }
+.buy-loan-sheet label { display: grid; gap: 6px; font-size: 13px; font-weight: var(--font-weight-semibold); }
+.buy-loan-sheet :is(input, select) {
+  min-width: 0;
+  width: 100%;
+  padding: 10px 12px;
+  min-height: 44px;
+  border: 1px solid var(--color-slate-300);
+  border-radius: 12px;
+  background: var(--bg-primary, white);
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  font-weight: var(--font-weight-regular, 400);
+}
+.buy-loan-phone { display: flex; align-items: center; gap: 4px; }
+.buy-loan-phone > span { padding: 12px 10px; border: 1px solid var(--color-slate-300); border-radius: 12px; }
+.buy-loan-sheet form .turbo-action button { width: 100%; min-height: 48px; padding: 10px 14px; font-size: 14px; }
+:is(.buy-loan-sheet, .buy-loan-card) :is(button, input, select):focus-visible { outline: 2px solid var(--color-cobalt-blue-500); outline-offset: 2px; }
+.buy-loan-scrim:has(+ .buy-loan-success) { background: var(--bg-overlay); }
+.buy-loan-sheet.buy-loan-success {
+  padding: 0;
+  background: var(--bg-success-subtler);
+  border-radius: 20px 20px 0 0;
+  box-shadow: none;
+  text-align: center;
+}
+.buy-loan-success-content {
+  display: grid;
+  gap: var(--spacing-24);
+  padding: var(--spacing-24) var(--spacing-16);
+  background: linear-gradient(var(--bg-success-subtle), var(--bg-success-subtler));
+}
+.buy-loan-success-hero { display: grid; gap: var(--spacing-8); color: var(--text-success-bold); }
+.buy-loan-success .buy-loan-success-hero h2 {
+  padding: 0 var(--spacing-32);
+  color: inherit;
+  font-size: var(--size-label-3);
+  line-height: var(--line-height-label-3);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.buy-loan-success-hero strong {
+  font-size: var(--size-title-display-1, 48px);
+  line-height: var(--line-height-title-display-1, 54px);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -.05px;
+}
+.buy-loan-success .buy-loan-success-close {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  right: 12px;
+  background: var(--color-slate-100);
+  border-radius: 50%;
+}
+.buy-loan-success-close .ui-icon { width: 16px; height: 16px; }
+.buy-loan-success-benefits h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-12);
+  margin: 0;
+  color: var(--text-success-bold);
+  font-size: 10px;
+  line-height: var(--line-height-label-3);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.buy-loan-success-benefits h3::before, .buy-loan-success-benefits h3::after {
+  content: "";
+  flex: 1;
+  max-width: 65px;
+  height: 1px;
+  background: currentColor;
+  opacity: .22;
+}
+.buy-loan-success-benefits ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-8);
+  list-style: none;
+  margin: var(--spacing-16) 0 0;
+  padding: 0;
+}
+.buy-loan-success-benefits li {
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-8);
+  font-size: var(--size-label-3);
+  line-height: var(--line-height-label-3);
+  font-weight: var(--font-weight-medium);
+}
+.buy-loan-success-media { position: relative; width: 36px; height: 36px; overflow: hidden; }
+.buy-loan-success-media img { position: absolute; top: -3px; left: -3px; width: 46px; height: 46px; max-width: none; }
+.buy-loan-success-benefits li:first-child img { top: -6.75px; left: -5.625px; width: 47.25px; height: 47.25px; }
+.buy-loan-success-benefits li:nth-child(2) img { top: -5px; left: -6px; width: 46.125px; height: 46.125px; }
+.buy-loan-success-actions { padding: var(--spacing-16) var(--spacing-16) 40px; }
+.buy-loan-success-actions > .turbo-action, .buy-loan-success-actions > .turbo-action button { display: flex; width: 100%; }
+.buy-loan-success-actions > .turbo-action button {
+  justify-content: center;
+  min-height: 48px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--bg-primary-inverse);
+  color: var(--text-primary-inverse);
+  font-weight: var(--font-weight-medium);
+}
+.buy-loan-success-actions .buy-loan-offer-prompt { margin-top: var(--spacing-12); font-size: var(--size-label-2); line-height: var(--line-height-label-2); }
+.device:not(.is-android) .screen:has(.buy-loan-success) > .home-indicator::after { visibility: visible; }
+@keyframes buy-loan-rise { from { transform: translateY(32px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .buy-loan-sheet { animation: none; } }

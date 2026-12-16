@@ -83,3 +83,15 @@
 .sell-details-skip{min-width:44px;min-height:44px;padding:0 var(--spacing-16);border:0;background:transparent;color:var(--text-brand-base);font:inherit;font-size:var(--font-size-sm);font-weight:var(--font-weight-medium);cursor:pointer}
 
 .sell-reference-footer{padding-bottom:var(--spacing-12)}
+
+/* Keep the Sell pages opened from onboarding on the same content insets. */
+.sell-details-view--onboarding :is(.sell-details-header,.sell-detail-chips,.sell-detail-question,.sell-detail-row,.sell-detail-empty),
+.sell-reference-quote--onboarding :is(.sell-reference-header,.sell-reference-process>h2,.sell-reference-process>p,.sell-reference-footer){
+ padding-inline:var(--spacing-16);
+}
+.sell-details-view--onboarding .sell-detail-row::after{inset-inline:var(--spacing-16)}
+.sell-details-view--onboarding .sell-detail-scroll,.sell-reference-quote--onboarding .sell-reference-scroll{padding-bottom:var(--spacing-16)}
+.sell-details-view--onboarding .sell-details-footer,.sell-reference-quote--onboarding .sell-reference-footer{
+ padding-bottom:calc(var(--spacing-16) + var(--home-native-bottom-inset,0px));
+}
+.sell-reference-quote--onboarding .sell-reference-price{margin-inline:var(--spacing-16)}

@@ -42,7 +42,7 @@
 .bh-glass>*{position:relative}
 :is(#service-top,.bh-service-top) :is(.bh-round,.console-assistive){justify-content:center;width:30.72px;min-width:0;min-height:0;padding:0;border-radius:50%}
 :is(#service-top,.bh-service-top) .console-assistive i{color:#fff;font-size:16px}
-:is(#service-top,.bh-service-top) .bh-city{gap:4px;min-width:0;flex:0 1 auto;padding:0 10px 0 8px;border-radius:15.36px;font-size:13px;font-weight:var(--font-weight-semibold)}
+:is(#service-top,.bh-service-top,.onboarding-host) .bh-city{display:flex;align-items:center;height:30.72px;gap:4px;min-width:0;flex:0 1 auto;padding:0 10px 0 8px;border-radius:15.36px;font-size:13px;font-weight:var(--font-weight-semibold)}
 .bh-city>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bh-city>img:first-child{width:16px;height:16px;flex:none}.bh-city>img:last-child{width:13.44px;height:13.44px;flex:none}
 :is(#service-top,.bh-service-top) .bh-account{font-size:12px;font-weight:var(--font-weight-semibold)}.bh-account>img{width:18px;height:18px}
@@ -92,10 +92,10 @@
 .bh-offers{position:relative;height:133px;overflow:hidden}
 :is(#service-top,.bh-service-top) .home-hero{height:133px;background:var(--bh-blue)}
 :is(#service-top,.bh-service-top) .home-hero-curve{display:none}
+/* The named service pages start directly below their tabs; All/Buy retain their source inset. */
+:is(#service-top,.bh-service-top)~.l1-source:is([data-l1-page="all"],[data-l1-page="buy"]):nth-child(2){padding-top:12px}
 /* Whatever lies on top of something else in the page stays under the bar. */
 :is(#service-top,.bh-service-top)~:is(.l1-source,.home-reference){isolation:isolate}
-/* The pages without cars. */
-:is(#service-top,.bh-service-top)~.l1-source:nth-child(2){padding-top:12px}
 /* The page of another tab comes in under a header that looks as if it had stayed. */
 [data-bh-comes-in]>:not(#service-top){animation:bh-page-in .25s ease-out}
 @keyframes bh-page-in{from{opacity:0}}
