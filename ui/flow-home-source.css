@@ -85,9 +85,9 @@
 .screen.is-flow-home.is-home-scrolled .home-search-inner{height:var(--shared-header-search-compact-flow);padding:var(--shared-header-search-compact-top) 0 0}
 .screen.is-flow-home.is-home-chrome-ready .home-search-inner{transition:height var(--home-chrome-duration) var(--home-chrome-ease),padding var(--home-chrome-duration) var(--home-chrome-ease)}
 .screen.is-flow-home .home-header360{--home-header-hero-gradient:linear-gradient(178.32813235772238deg,rgb(91,78,250) 11.392%,rgb(134,184,255) 118.74%);--home-header-hero-ink:#0f172b;--home-header-hero-cta-shadow:0 1px 4px #6d78fc}
-.screen.is-flow-home .home-header360 .home-hero{position:relative;width:100%;height:144px;overflow:hidden}
-.screen.is-flow-home .home-header360 .home-warranty{background:var(--home-header-hero-gradient)}
-.screen.is-flow-home .home-header360 .home-warranty-copy{left:19px;top:21.9683px;width:155px}
+.screen.is-flow-home .home-header360 .home-hero{position:relative;width:100%;height:124px;overflow:hidden}
+.screen.is-flow-home .home-header360 .home-warranty{height:100%;background:var(--home-header-hero-gradient)}
+.screen.is-flow-home .home-header360 .home-warranty-copy{left:19px;top:12px;width:155px}
 .screen.is-flow-home .home-header360 .home-warranty h2{margin:6px 0 0;width:166.193px;height:36px;font:800 16px/17.6px var(--home-font-sauce);letter-spacing:-.32px;color:var(--home-white)}
 .screen.is-flow-home .home-header360 button.home-warranty-action{display:flex;align-items:center;justify-content:center;width:75.5px;height:21px;min-height:21px;margin-top:14px;padding:3.75px 9px;gap:3px;border-radius:999px;background:var(--home-white);color:var(--home-header-hero-ink);box-shadow:var(--home-header-hero-cta-shadow);font:600 8.25px/12.75px var(--font-family-primary);position:relative}
 
@@ -179,7 +179,6 @@
 .home-hero .home-banner-art{position:absolute;inset:0;overflow:hidden;z-index:0}
 /* The CMS art sits low in its 360x270 canvas; the tightest slide (zero down payment) has 32px of flat colour
    above its content at 144px. 124px starts the art just under the tabs with ~12px of air. */
-.screen.is-flow-home .home-hero.has-parallax-banner{height:124px}
 .home-hero.has-parallax-banner>.home-warranty{visibility:hidden}
 .home-hero.has-parallax-banner .home-warranty-action{visibility:hidden}
 .home-hero.has-parallax-banner .home-hero-curve{z-index:2}

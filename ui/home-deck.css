@@ -23,7 +23,8 @@
 .deck-loans,.deck-checks,.deck-insurance{gap:var(--spacing-8)}
 .deck-ownership{gap:var(--spacing-8)}
 /* Keep the concurrently added make catalogue within the same one-fold contract. */
-.deck-makes .make-rail{display:grid;grid-template-columns:none;grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:44%;overflow-x:auto;scroll-snap-type:x mandatory;min-height:0;height:var(--prototype-measure-210px);padding-bottom:var(--spacing-4)}
+.deck-makes .make-rail{display:grid;grid-template-columns:none;grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:44%;overflow-x:auto;scroll-snap-type:x mandatory;min-height:0;height:var(--prototype-measure-210px);padding-bottom:var(--spacing-4);scrollbar-width:none}
+.deck-makes .make-rail::-webkit-scrollbar{display:none}
 .deck-makes .make-rail-button{min-width:0;scroll-snap-align:start}
 /* Semantic service icons share the action corner instead of adding a new grid row. */
 .deck-service>.ui-icon{position:absolute;right:var(--spacing-8);top:var(--spacing-8);width:var(--spacing-16);height:var(--spacing-16)}

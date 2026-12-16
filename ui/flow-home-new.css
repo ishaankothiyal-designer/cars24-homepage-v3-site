@@ -26,6 +26,12 @@
    The new variant's wrapper intentionally omits .home-wireframe, so restore
    those rules scoped to this variant only via its own data attribute. */
 [data-home-version="new"] .home-showroom-image{position:relative;overflow:hidden}
+/* Top banner (375:21221): Figma rounds the banner's own bottom corners (24px) for an
+   arched bottom edge, instead of the reference design's separate hero-curve.svg strip.
+   renderFlowHomeHeader() renders the header/banner outside the data-home-version wrapper
+   used elsewhere in this file, so scope to .flow-home-view's own version attribute instead. */
+[data-homepage-version="new"] :is(.home-warranty-image,.home-banner-art){border-radius:0 0 24px 24px}
+[data-homepage-version="new"] .home-hero-curve{display:none}
 /* Same missing-ancestor issue as above, for the reused Trending Cars tiles:
    .home-trending-car is position:absolute, left/top:50%+offset, meant to center
    within .home-trending-art — which only gets position:relative under
@@ -45,7 +51,7 @@
 [data-home-version="new"] .home-trust-subtitle{position:relative;margin:8px 16px 0;font:400 12px/18px var(--font-family-primary);color:var(--home-muted)}
 /* Offers carousel (offers(), reused as-is): without .home-wireframe the
    section keeps a fixed height, clipping/blanking the carousel. */
-[data-home-version="new"] .home-offer-section{height:auto;padding-top:0;margin-top:16px}
+[data-home-version="new"] .home-offer-section{height:auto;padding-top:0}
 [data-home-version="new"] .home-offer-section .home-section-heading{padding:20px 28px 12px}
 /* Shared section heading/subtitle + showroom copy, reused by Trending Cars,
    Nearby Showrooms and Offers headings. */
@@ -78,9 +84,14 @@
 .hn-section-buy .hn-tile-media{height:78px}
 .hn-section-quick .hn-tile-media{height:73px}
 .hn-tile-label{font-size:var(--font-size-sm);font-weight:var(--font-weight-medium);color:var(--ink);text-align:center}
-/* Single pre-composed banner image (copy + art together, supplied for this shell) fills the slot. */
-.hn-loan-banner{display:block;width:100%;height:80px;padding:0;border:0;border-radius:var(--radius-lg,16px);cursor:pointer;overflow:hidden}
-.hn-loan-banner img{width:100%;height:100%;object-fit:cover}
+/* Single pre-composed banner image (copy + art together, supplied for this shell) fills the slot.
+   Border is a top-to-bottom gradient on the container itself (not drawn into the image): the
+   padding-box/border-box background trick, since CSS can't gradient a plain border. Selector is
+   qualified with the section's own class (not just `.hn-loan-banner`) to out-specificity the
+   shared `.home-reference button` reset (flow-home.css), which otherwise wins on specificity
+   alone and strips the padding/border/background straight back off. */
+.hn-section-loan .hn-loan-banner{display:block;box-sizing:border-box;width:100%;height:80px;padding:1px;border:1px solid transparent;border-radius:var(--radius-lg,16px);cursor:pointer;overflow:hidden;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(180deg,#E2FAFF,#B1D6FB) border-box}
+.hn-section-loan .hn-loan-banner img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 .service-module-card.hn-section-explore .service-module-card-heading,
 .service-module-card.hn-section-quick .service-module-card-heading{padding:var(--spacing-16) var(--spacing-16) var(--spacing-4)}
 .hn-explore-grid{display:flex;gap:var(--spacing-12);padding:var(--spacing-12);overflow-x:auto;scrollbar-width:none}

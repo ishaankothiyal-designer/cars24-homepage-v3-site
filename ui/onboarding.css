@@ -277,8 +277,9 @@
 .ob-sell-actions::before{content:"";position:absolute;inset:-20px calc(-1*var(--ob-margin)) -1000px;z-index:-1;pointer-events:none;background:linear-gradient(transparent,var(--bg-primary) 20px)}
 .ob-sell[data-keyboard] .ob-sell-actions{bottom:calc(var(--ob-keys) + 24*var(--ob-pt))}
 .ob-sell-error{position:absolute;inset:auto 0 calc(100% + 4px);font-size:12px;line-height:16px;color:var(--text-error-base,#b91c1c);text-align:center}
-.ob-fetch{display:block;width:100%;transition:transform var(--ob-time-touch,280ms),opacity .18s ease-out}
-.ob-fetch:disabled{opacity:.4}
+.ob-fetch{display:block;width:100%;transition:transform var(--ob-time-touch,280ms)}
+.onboarding-host .ob-fetch:disabled{opacity:1}
+.ob-fetch:disabled .ob-pill{background:var(--bg-disabled);color:var(--color-slate-600)}
 .onboarding-host .ob-link{position:relative;justify-self:center;font-size:15px;line-height:18px;font-weight:var(--font-weight-semibold);color:var(--brand)}
 .ob-link::after{content:"";position:absolute;inset:-12px}
 

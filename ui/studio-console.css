@@ -1410,6 +1410,15 @@
     pointer-events: none;
   }
 
+  @media (orientation: portrait) {
+    /* Keep the default launcher out of the registration and fetch controls. */
+    .studio[data-console-version]:has(.ob-sell) .console-assistive:not([data-console-docked]) {
+      --console-assistive-size: var(--size-44);
+      --console-assistive-left: var(--console-assistive-x, calc(100vw - var(--size-44) - max(var(--spacing-64), 13vw)));
+      --console-assistive-top: var(--console-assistive-y, var(--spacing-8));
+    }
+  }
+
   /* Keep the Console utility clear of map credits and city choices. */
   .studio[data-console-version]:has(.location-picker-host) .console-assistive:not([data-console-docked]) {
     left: calc(100vw - var(--spacing-80) - var(--size-44));

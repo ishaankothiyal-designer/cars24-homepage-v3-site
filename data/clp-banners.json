@@ -33,7 +33,7 @@
           "name": "back",
           "type": "image",
           "source": {
-            "uri": "/assets/clp/parallax/banners/1/back.png"
+            "uri": "./assets/clp/parallax/banners/1/back.png"
           },
           "parallaxFactor": 0
         },
@@ -42,7 +42,7 @@
           "name": "front",
           "type": "image",
           "source": {
-            "uri": "/assets/clp/parallax/banners/1/front.png"
+            "uri": "./assets/clp/parallax/banners/1/front.png"
           },
           "parallaxFactor": 0.25,
           "zIndex": 1
@@ -52,7 +52,7 @@
           "name": "middle",
           "type": "image",
           "source": {
-            "uri": "/assets/clp/parallax/banners/1/middle.png"
+            "uri": "./assets/clp/parallax/banners/1/middle.png"
           },
           "parallaxFactor": 0.5,
           "zIndex": 2
@@ -74,7 +74,7 @@
           "name": "back",
           "type": "image",
           "source": {
-            "uri": "/assets/clp/parallax/banners/2/back.png"
+            "uri": "./assets/clp/parallax/banners/2/back.png"
           },
           "parallaxFactor": 0
         },
@@ -83,7 +83,7 @@
           "name": "front",
           "type": "image",
           "source": {
-            "uri": "/assets/clp/parallax/banners/2/front.png"
+            "uri": "./assets/clp/parallax/banners/2/front.png"
           },
           "parallaxFactor": 0.25,
           "zIndex": 1
@@ -93,7 +93,7 @@
           "name": "middle",
           "type": "image",
           "source": {
-            "uri": "/assets/clp/parallax/banners/2/middle.png"
+            "uri": "./assets/clp/parallax/banners/2/middle.png"
           },
           "parallaxFactor": 0.5,
           "zIndex": 2
@@ -115,7 +115,7 @@
           "name": "back",
           "type": "image",
           "source": {
-            "uri": "/assets/clp/parallax/banners/3/back.png"
+            "uri": "./assets/clp/parallax/banners/3/back.png"
           },
           "parallaxFactor": 0
         },
@@ -124,7 +124,7 @@
           "name": "front",
           "type": "image",
           "source": {
-            "uri": "/assets/clp/parallax/banners/3/front.png"
+            "uri": "./assets/clp/parallax/banners/3/front.png"
           },
           "parallaxFactor": 0.25,
           "zIndex": 1
@@ -134,7 +134,7 @@
           "name": "middle",
           "type": "image",
           "source": {
-            "uri": "/assets/clp/parallax/banners/3/middle.png"
+            "uri": "./assets/clp/parallax/banners/3/middle.png"
           },
           "parallaxFactor": 0.5,
           "zIndex": 2

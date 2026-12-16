@@ -26,7 +26,8 @@
 .retail-view .chips{gap:var(--spacing-8);flex-wrap:wrap}
 .retail-view .progress-label{margin-block-end:var(--spacing-16)}
 
-.retail-view .retail-presets{flex-wrap:nowrap;overflow-x:auto;padding-block-end:var(--spacing-4)}
+.retail-view .retail-presets{flex-wrap:nowrap;overflow-x:auto;padding-block-end:var(--spacing-4);scrollbar-width:none}
+.retail-view .retail-presets::-webkit-scrollbar{display:none}
 .retail-view .retail-presets button{flex-shrink:0;white-space:nowrap}
 .retail-view .retail-filter-editor{margin-block:var(--spacing-4);padding-block:var(--spacing-4)}
 

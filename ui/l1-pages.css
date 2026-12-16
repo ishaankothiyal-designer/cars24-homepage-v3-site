@@ -43,7 +43,8 @@
 .l1-home .l1-context .deck-card{height:auto;min-height:0;overflow:visible;gap:var(--spacing-12)}
 .l1-home .l1-context .deck-actions{margin-top:var(--spacing-8)}
 .l1-home .l1-context .buy-preferences .subcopy{overflow:visible;display:block}
-.l1-home .l1-context .buy-results-rail{flex:none;overflow-x:auto;overflow-y:hidden}
+.l1-home .l1-context .buy-results-rail{flex:none;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.l1-home .l1-context .buy-results-rail::-webkit-scrollbar{display:none}
 .l1-home .l1-context .deck-vehicle strong{font-size:var(--font-size-base)}
 
 .l1-source [data-name="Brand_carousal"]{overflow-x:auto;scrollbar-width:none}
