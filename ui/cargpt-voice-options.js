@@ -1,3 +1,13 @@
+export const INDIAN_ENGLISH_LOCALE='en-IN';
+export const INDIAN_ENGLISH_DELIVERY='Speak English with a natural Indian English accent. Keep the same voice when speaking Hindi, Hinglish or the user’s requested language.';
+
+export function geminiSpeechConfig({model,voice,language}){
+ const voiceConfig={prebuiltVoiceConfig:{voiceName:voice}};
+ // Gemini 2.5 native audio detects language without a locale field.
+ if(model.startsWith('gemini-2.5-'))return {voiceConfig};
+ return {voiceConfig,languageCode:language==='hi'?'hi-IN':INDIAN_ENGLISH_LOCALE};
+}
+
 // Gemini's 30 prebuilt Live voices; names verified against Google's voice guide.
 export const GEMINI_VOICES=['Sulafat','Aoede','Achernar','Kore','Puck','Zephyr','Charon','Fenrir','Leda','Orus','Callirrhoe','Autonoe','Enceladus','Iapetus','Umbriel','Algieba','Despina','Erinome','Algenib','Rasalgethi','Laomedeia','Alnilam','Schedar','Gacrux','Pulcherrima','Achird','Zubenelgenubi','Vindemiatrix','Sadachbia','Sadaltager'];
 export const DEFAULT_VOICE_SETTINGS={provider:'gemini',voice:'Sulafat',language:'automatic'};

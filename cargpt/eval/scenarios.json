@@ -1,0 +1,218 @@
+[
+ {
+  "id": "open-body",
+  "profile": {"intent": "buy", "body": "Open to all", "budget": "8-12", "city": "Gurugram"},
+  "screen": {"route": "home"},
+  "turns": [
+    {
+      "user": "show me cars",
+      "calls": [["search_cars", {"filters": {}}]],
+      "reply": "I found cars within your budget. You can open any listing."
+    }
+  ],
+  "checks": ["first-car", "budget", "no-known-questions"]
+ },
+ {
+  "id": "family-diesel",
+  "profile": {"city": "Gurugram"},
+  "screen": {"route": "home"},
+  "turns": [
+    {
+      "user": "We are a family of 7, want diesel",
+      "calls": [["search_cars", {"filters": {"seatsMin": 7, "include": {"fuel": ["Diesel"]}}}]],
+      "reply": "I found 104 matches, including cars in nearby cities. You can open a listing to check its details."
+    }
+  ],
+  "checks": ["first-car", "family", "no-known-questions"]
+ },
+ {
+  "id": "creta-anywhere",
+  "profile": {},
+  "screen": {"route": "home"},
+  "turns": [
+    {
+      "user": "creta any city",
+      "calls": [["search_cars", {"filters": {"city": "any", "include": {"model": ["Hyundai Creta"]}}}]],
+      "reply": "I found 13 Cretas across cities. Open one to see its details."
+    }
+  ],
+  "checks": ["first-car", "creta"]
+ },
+ {
+  "id": "refine-and-sort",
+  "profile": {},
+  "screen": {"route": "home"},
+  "turns": [
+    {
+      "user": "automatic petrol SUV under 10 lakh",
+      "calls": [["search_cars", {"filters": {"max": 10, "include": {"body": ["SUV"], "fuel": ["Petrol"], "transmission": ["Automatic"]}}}]],
+      "reply": "Here are the automatic petrol SUVs within your budget. Open one to see its details."
+    },
+    {
+      "user": "only petrol",
+      "calls": [["refine", {"add": {"include": {"fuel": ["Petrol"]}}}]],
+      "reply": "The shortlist is filtered to petrol. Open a car to see its details."
+    },
+    {
+      "user": "cheaper ones",
+      "calls": [["refine", {"sort": "price"}]],
+      "reply": "The shortlist now starts with the lowest prices. Open any car to see its details."
+    }
+  ],
+  "checks": ["first-car", "refine", "no-known-questions"]
+ },
+ {
+  "id": "listed-deal-facts",
+  "profile": {},
+  "screen": {"route": "cdp", "openCar": "10064572122"},
+  "turns": [
+    {
+      "user": "is this a good deal?",
+      "calls": [["get_car", {"id": "10064572122"}]],
+      "reply": "This 2019 Compass is listed at ₹7.96 lakh with 43,331 km. You can compare it with another listing."
+    }
+  ],
+  "checks": ["deal"]
+ },
+ {
+  "id": "compare-in-order",
+  "profile": {},
+  "screen": {"route": "home"},
+  "turns": [
+    {
+      "user": "show me Cretas in any city",
+      "calls": [["search_cars", {"filters": {"city": "any", "include": {"model": ["Hyundai Creta"]}}}]],
+      "reply": "Here are the Cretas across cities. Open a listing to see its details."
+    },
+    {
+      "user": "compare the first two",
+      "calls": [["compare", {"ids": ["$first", "$second"]}]],
+      "reply": "Here’s the comparison in the order you saw them. Open a listing for more details."
+    }
+  ],
+  "checks": ["first-car", "ordered-comparison"]
+ },
+ {
+  "id": "emi-amount",
+  "profile": {},
+  "screen": {"route": "cdp", "openCar": "10064572122"},
+  "turns": [
+    {
+      "user": "EMI for this with 2 lakh down for 5 years",
+      "calls": [["calc_emi", {"id": "10064572122", "downRupees": 200000, "months": 60}]],
+      "reply": "The estimated EMI is ₹$monthlyRupees a month. Use it to compare your payment options."
+    }
+  ],
+  "checks": ["emi"]
+ },
+ {
+  "id": "confirm-booking",
+  "profile": {},
+  "screen": {"route": "cdp", "openCar": "10064572122"},
+  "turns": [
+    {
+      "user": "book a test drive tomorrow at 6 PM",
+      "calls": [["book_test_drive", {"id": "10064572122", "date": "tomorrow", "slot": "6 PM"}]],
+      "reply": "There’s a demo test drive tomorrow at $slot. Shall I book it?"
+    },
+    {
+      "user": "yes please",
+      "confirm": true
+    }
+  ],
+  "checks": ["booking"]
+ },
+ {
+  "id": "pink-ferrari",
+  "profile": {},
+  "screen": {"route": "search"},
+  "handoff": "pink ferrari under 1 lakh",
+  "turns": [
+    {
+      "user": "pink ferrari under 1 lakh",
+      "calls": [["search_cars", {"filters": {"max": 1, "colours": ["pink"], "include": {"make": ["Ferrari"]}}}]],
+      "reply": "Ferrari isn’t stocked, and pink isn’t listed. Would you consider these closest cars with a different make and colour?"
+    }
+  ],
+  "checks": ["pink"]
+ },
+ {
+  "id": "unlisted-mileage",
+  "profile": {},
+  "screen": {"route": "cdp", "openCar": "31516370108"},
+  "turns": [
+    {
+      "user": "what's the mileage of this car",
+      "calls": [["get_car", {"id": "31516370108"}]],
+      "reply": "Mileage is not listed for this car. You can check the other listing specifications."
+    }
+  ],
+  "checks": ["mileage"]
+ },
+ {
+  "id": "sell-baleno",
+  "profile": {},
+  "screen": {"route": "home"},
+  "turns": [
+    {
+      "user": "sell my baleno",
+      "calls": [["services", {"intent": "sell_valuation"}]],
+      "reply": "I can help value your Baleno. Open Car valuation to continue."
+    }
+  ],
+  "checks": ["sell"]
+ },
+ {
+  "id": "loan-creta",
+  "profile": {},
+  "screen": {"route": "home"},
+  "turns": [
+    {
+      "user": "loan for a creta",
+      "calls": [["search_cars", {"filters": {"include": {"model": ["Hyundai Creta"]}}}], ["services", {"intent": "loan_eligibility", "carId": "$first"}]],
+      "reply": "Here are Creta listings. Open loan eligibility to continue with the selected car."
+    }
+  ],
+  "checks": ["first-car", "loan"]
+ },
+ {
+  "id": "voice-open-body",
+  "voice": true,
+  "profile": {"intent": "buy", "body": "Open to all", "budget": "8-12", "city": "Gurugram"},
+  "screen": {"route": "home"},
+  "turns": [
+    {
+      "user": "show me cars",
+      "calls": [["search_cars", {"filters": {}}]],
+      "reply": "Here are cars within your budget. Tap any listing to take a closer look."
+    }
+  ],
+  "checks": ["first-car", "budget", "no-known-questions", "voice"]
+ },
+ {
+  "id": "remembered-suv",
+  "profile": {"intent": "buy", "body": "SUV", "make": ["Tata", "Hyundai"], "budget": "8-12", "city": "Gurugram"},
+  "screen": {"route": "home"},
+  "turns": [
+    {
+      "user": "suggest something",
+      "calls": [["search_cars", {"filters": {}}]],
+      "reply": "Here are Tata and Hyundai SUVs within your budget. Open a listing to see its details."
+    }
+  ],
+  "checks": ["first-car", "personalized", "no-known-questions"]
+ },
+ {
+  "id": "unclear",
+  "profile": {},
+  "screen": {"route": "home"},
+  "turns": [
+    {
+      "user": "asdf",
+      "calls": [["search_cars", {"filters": {"intent": "unclear"}}]],
+      "reply": "I didn’t get that. What would you like help with?"
+    }
+  ],
+  "checks": ["unclear"]
+ }
+]

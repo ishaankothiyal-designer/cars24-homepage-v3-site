@@ -1,33 +1,20 @@
-import {carGPTOrbMarkup} from './cargpt-discovery.js';
 import {mountLiquidIndicator} from './liquid-indicator.js';
-const asset=name=>`./assets/bottom-bar-9177/${name}.svg`;
-const tabs=[['home','Home','Home'],['activity','Activity','Activity'],['garage','Garage','My Garage']];
-// "Home - New" (Figma 375:21915) adds a Showroom tab, ordered Home/Activity/Showroom/Garage
-// per later user direction; the `showrooms` destination and its bottom nav already exist for
-// every shell, so the "new" shell is the only one that gains a way to reach it from the tab bar.
-const newShellTabs=[tabs[0],tabs[1],['showrooms','Showroom','Showroom'],tabs[2]];
+const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/** The place of the bar in a page. `renderCoreMarkup` puts the React component BottomBar there. */
 export function renderBottomNav({selected='home',assistantAction='cargpt',className='',variant='current'}={}){
- const activeTabs=variant==='new'?newShellTabs:tabs;
- const active=activeTabs.some(([id])=>id===selected)?selected:'home';
- if(variant==='intent'&&active==='garage')return `<nav class="bottom-nav bottom-nav-9177 bottom-nav-intent bottom-nav-intent-garage ${className}" aria-label="Main navigation" data-theme="cars24"><div class="bottom-nav-pill bottom-nav-home-return"><button type="button" class="bottom-nav-tab" data-action="bottom-nav" data-value="home" aria-label="Home"><img src="${asset('home-rest')}" alt=""><span>Home</span></button></div></nav>`;
- if(variant==='intent'){
-  const tab=([id,label,accessible])=>`<button type="button" class="bottom-nav-tab" data-action="bottom-nav" data-value="${id}" aria-label="${accessible}"${id===active?' aria-current="page"':''}><img src="${asset(id+'-'+(id===active?'active':'rest'))}" alt=""><span>${label}</span></button>`;
-  return `<nav class="bottom-nav bottom-nav-9177 bottom-nav-intent ${className}" aria-label="Main navigation" data-theme="cars24"><button type="button" class="bottom-nav-search" data-action="${assistantAction}" aria-label="Open CarGPT">${carGPTOrbMarkup()}</button><div class="bottom-nav-pill bottom-nav-main" data-selected="${active}"><span class="bottom-nav-selection" aria-hidden="true"></span>${tabs.slice(0,2).map(tab).join('')}</div><div class="bottom-nav-pill bottom-nav-garage">${tab(tabs[2])}</div></nav>`;
- }
- // The "showrooms" route id doesn't match its icon asset filenames (showroom-rest.svg,
- // not showrooms-rest.svg), so the icon stem is looked up separately from the tab id.
- const iconStem={showrooms:'showroom'};
- return `<nav class="bottom-nav bottom-nav-9177${variant==='new'?' bottom-nav-new':''} ${className}" aria-label="Main navigation" data-theme="cars24"><div class="bottom-nav-pill" data-selected="${active}"><span class="bottom-nav-selection" aria-hidden="true"></span>${activeTabs.map(([id,label,accessible])=>{const stem=iconStem[id]||id;return `<button type="button" class="bottom-nav-tab" data-action="bottom-nav" data-value="${id}" aria-label="${accessible}"${id===active?' aria-current="page"':''}><span class="bottom-nav-icon" aria-hidden="true"><img data-icon-state="rest" src="${asset(stem+'-rest')}" alt=""><img data-icon-state="active" src="${asset(stem+'-active')}" alt=""></span><span class="bottom-nav-label">${label}</span></button>`;}).join('')}</div><button type="button" class="bottom-nav-search" data-action="${assistantAction}" aria-label="Open CarGPT">${carGPTOrbMarkup()}</button></nav>`;
+ return `<bottom-bar selected="${escape(selected)}" variant="${escape(variant)}" assistant-action="${escape(assistantAction)}" class="${escape(className)}"></bottom-bar>`;
 }
 
-export function mountBottomNav(root){
+/** A page can have its own rules for when the bar goes: `presence` is told how far it has scrolled, and tells the bar. */
+export function mountBottomNav(root,{presence=null}={}){
  const disposeIndicator=root.querySelector('.bottom-nav-intent')?mountLiquidIndicator(root,{stateKey:'intent-bottom-navigation'}):mountLiquidIndicator(root);
  const nav=root.querySelector('.bottom-nav-9177');
  const scroll=root.querySelector('.bottom-nav-content > .flow-home-view, .bottom-nav-content :is(#l1-scroll,#page-scroll)')
   ||root.querySelector('garage-3d')?.shadowRoot?.querySelector('.g-scroll');
  if(!nav||!scroll)return disposeIndicator;
 
- const footer=scroll?.querySelector('.home-brand-footer, .l1-footer:has([data-footer-slogan])');
+ const footer=scroll?.querySelector('.home-brand-footer, .bh-footer, .l1-footer:has([data-footer-slogan])');
  const opacityProperty='--bottom-nav-footer-opacity';
  const position=()=>Math.max(0,Math.min(scroll.scrollTop,scroll.scrollHeight-scroll.clientHeight));
  const pastThreshold=top=>top>scroll.clientHeight*.5;
@@ -46,7 +33,7 @@ export function mountBottomNav(root){
   frame=0;
   const top=position();
   if(previousTop===undefined)previousTop=downStart=top;
-  if(!pastThreshold(top)&&hidden)showBar(true);
+  if(!presence&&!pastThreshold(top)&&hidden)showBar(true);
   if(!footer)return;
   const navHeight=nav.getBoundingClientRect().height;
   if(!navHeight)return;
@@ -59,6 +46,7 @@ export function mountBottomNav(root){
  };
  const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};
  const onScroll=()=>{
+  if(presence){presence.follow(scroll.scrollTop,scroll.scrollHeight-scroll.clientHeight);schedule();return;}
   const top=position();
   if(previousTop===undefined||top<previousTop||!pastThreshold(top)){
    downStart=top;
@@ -73,10 +61,12 @@ export function mountBottomNav(root){
  for(const node of [scroll,...scroll.children,nav])resize.observe(node);
  if(footer)resize.observe(footer);
  scroll.addEventListener('scroll',onScroll,{passive:true});
+ const stopListening=presence?.listen(isAway=>showBar(!isAway));
  schedule();
 
  return()=>{
   disposeIndicator();
+  stopListening?.();
   cancelAnimationFrame(frame);
   resize.disconnect();
   scroll.removeEventListener('scroll',onScroll);

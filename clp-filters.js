@@ -1,3 +1,4 @@
+import {carColour,normalizeColour} from './inventory-colour.js';
 import {CLP_FILTER_OPTIONS} from './clp-filter-options.js';
 import {preferenceKmRange,homePriceBand,sameCity} from './discovery-controls.js';
 
@@ -47,7 +48,9 @@ export function filterClpCars(cars,{profile={},extra={},catalog=CLP_FILTER_OPTIO
    const actual=key==='owners'?(car.owners??car.ownerCount):car.seats;
    for(const choices of [list(profile[key]),list(extra[key])])if(choices.length&&(actual===undefined||actual===null||!choices.some(v=>numberChoice(v)===numberChoice(actual))))return false;
   }
-  for(const key of ['color','features','safety','airbags','showrooms']){
+  const colours=list(extra.color).map(normalizeColour).filter(Boolean);
+  if(list(extra.color).length&&!colours.includes(carColour(car)?.value))return false;
+  for(const key of ['features','safety','airbags','showrooms']){
    const requested=list(extra[key]);if(!requested.length)continue;
    const recorded=list(car[key==='showrooms'?'showroom':key==='features'?(car.featureLabels?'featureLabels':'features'):key]);
    if(!recorded.length||!requested.some(v=>recorded.some(actual=>norm(actual)===norm(v))))return false;

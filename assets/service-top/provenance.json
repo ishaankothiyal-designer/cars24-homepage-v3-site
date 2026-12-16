@@ -1,0 +1,83 @@
+{
+ "origin": "The user's iOS prototype (Onboarding-Trial-iOS), whose artwork was exported from the project's Figma design",
+ "copied": "2026-12-15",
+ "conversion": "PNG to WebP at the same size; SVG unchanged",
+ "files": [
+  {
+   "file": "banner.webp",
+   "source": "Assets.xcassets/Home/banner.imageset/banner@3x.png",
+   "sourceSha256": "9ee110c17d83b6f95d309814e1ed0f5846a061bf17bfafdeb206959b8d68ccc0"
+  },
+  {
+   "file": "tab-all.webp",
+   "source": "Assets.xcassets/Home/tabAll.imageset/tabAll@3x.png",
+   "sourceSha256": "e9ba0fc43cdd4005778c9370dd5fd9e22c38166892308b497819233c3552751d"
+  },
+  {
+   "file": "tab-buy.webp",
+   "source": "Assets.xcassets/Home/tabBuy.imageset/tabBuy@3x.png",
+   "sourceSha256": "60ae122c1b5cbfbfc7fd8eeedd7089307dd13583012389e18ad7f56711b58304"
+  },
+  {
+   "file": "tab-sell.webp",
+   "source": "Assets.xcassets/Home/tabSell.imageset/tabSell@3x.png",
+   "sourceSha256": "063eb82ab9612e5b0ff7b27829386292139a664edaf7bbd18922d9315cd690ea"
+  },
+  {
+   "file": "tab-loans.webp",
+   "source": "Assets.xcassets/Home/tabLoan.imageset/tabLoan@3x.png",
+   "sourceSha256": "655bc90b6afb6bb847a7667b9d52d427bf1e34a5fc8d9c71e208120577a480bc"
+  },
+  {
+   "file": "tab-checks.webp",
+   "source": "Assets.xcassets/Home/tabCheck.imageset/tabCheck@3x.png",
+   "sourceSha256": "6d1ea670d645b665b42b27195fb918e87ab3d7d3662b67ca441daf1eaba13942"
+  },
+  {
+   "file": "tab-challan.webp",
+   "source": "Assets.xcassets/Home/tabChallan.imageset/tabChallan@3x.png",
+   "sourceSha256": "fe268b457de0696d0104905a5bc24d24803bf3e50d35fc9219706750d3a14b2a"
+  },
+  {
+   "file": "tab-insurance.webp",
+   "source": "Assets.xcassets/Home/tabInsurance.imageset/tabInsurance@3x.png",
+   "sourceSha256": "d2588a599121e284191e97a3eff8855ea144db7f1ea7014ef566057860c8a77d"
+  },
+  {
+   "file": "arrow-right.svg",
+   "source": "Assets.xcassets/Home/arrowRight.imageset/arrowRight.svg",
+   "sourceSha256": "08fa4962e025ce05256e94a019b31a841ee04c68e1af73aed8ea97c752f234c2"
+  },
+  {
+   "file": "banner-title.svg",
+   "source": "Assets.xcassets/Home/bannerTitle.imageset/bannerTitle.svg",
+   "sourceSha256": "94c22d3493c5fc54713183a6c01ebaa5466ad73a9bb4dbb70bb848d7f5392ddc"
+  },
+  {
+   "file": "city-chevron.svg",
+   "source": "Assets.xcassets/Home/cityChevron.imageset/cityChevron.svg",
+   "sourceSha256": "4753ec3568505894a4337fc7b4667097e14a4b1b2beab73e7da1ed16786e53db"
+  },
+  {
+   "file": "heart.svg",
+   "source": "Assets.xcassets/Home/heart.imageset/heart.svg",
+   "sourceSha256": "c76e856f4719784f220f07ccd34188bdb9d9f619919b38d8496c7cc2766cdb76"
+  },
+  {
+   "file": "pin.svg",
+   "source": "Assets.xcassets/Home/pin.imageset/pin.svg",
+   "sourceSha256": "73fdab65a5471c8ef8eb24fadf21c6d232858b0f5142e1f69491dc9a1ab69bd3"
+  },
+  {
+   "file": "search.svg",
+   "source": "Assets.xcassets/Home/search.imageset/search.svg",
+   "sourceSha256": "f078a47206e030011114a3a5ebd0279c876bceef054408b39a2e494e4a1b921a"
+  },
+  {
+   "file": "warranty.svg",
+   "source": "Assets.xcassets/Home/warranty.imageset/warranty.svg",
+   "sourceSha256": "a11aff60c1b7395111e38fb231c4e6a1be8cbcd01caabc1239bdbb4f517c7bef"
+  }
+ ],
+ "drawn": "wave*.svg follow the wavy edge of the iOS prototype's InlineBand"
+}

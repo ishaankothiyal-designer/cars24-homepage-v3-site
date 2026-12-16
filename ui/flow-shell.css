@@ -49,14 +49,9 @@
 .screen.is-flow-listing #app::after{content:'';position:absolute;inset:auto 0 0;height:calc(var(--home-native-bottom-inset) + var(--spacing-24));background:linear-gradient(to top,var(--bg-primary),transparent);backdrop-filter:blur(var(--spacing-12));-webkit-backdrop-filter:blur(var(--spacing-12));mask-image:linear-gradient(to top,var(--bg-primary),transparent);z-index:19;pointer-events:none}
 
 /* USER-HOMEPAGE-SLIDE-SELECTIONS: shared service tabs and retained navigation behavior. */
-.screen.is-flow-home .home-service-tabs{position:sticky;top:calc(var(--home-native-top-inset) + var(--spacing-56));z-index:22;background:var(--bg-primary)}
-.screen.is-flow-home .home-service-tabs .nav-tabs{height:var(--spacing-88);min-height:var(--spacing-88);padding-top:var(--spacing-4);border-bottom:0}
+
 .screen.is-flow-home .bottom-nav-content{height:100%}
 .screen.is-flow-home .flow-home-view{padding-bottom:calc(var(--bottom-nav-height) + var(--home-native-bottom-inset))}
-.screen.is-flow-home .home-service-tabs .nav-tab{font-family:var(--font-family-primary)}
-.screen.is-flow-home .home-service-tabs .nav-tabs{height:calc(var(--spacing-88) + var(--spacing-8));min-height:calc(var(--spacing-88) + var(--spacing-8))}
-.screen.is-flow-home .home-service-tabs .nav-tab{font-size:var(--prototype-measure-11px)}
-.screen.is-flow-home .home-service-tabs .nav-tab.active::after{bottom:var(--spacing-4);background:var(--text-brand-base)}
 
 /* USER-L1-FOOTER-END: artwork ends behind floating navigation, with no trailing band. */
 .bottom-nav-content:has(>.l1-view){height:100%}

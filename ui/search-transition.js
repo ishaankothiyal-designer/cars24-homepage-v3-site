@@ -5,10 +5,13 @@ const duration=150,easing='cubic-bezier(.42,0,.58,1)';
 const sourceOut='cubic-bezier(.18,.8,.32,1)',sourceIn='cubic-bezier(.68,0,.82,.2)';
 const statusSwap={enter:.1,leave:.9};
 const cssText=(node,pseudo)=>{const css=getComputedStyle(node,pseudo);return [...css].map(name=>`${name}:${css.getPropertyValue(name)};`).join('');};
+// Without the design variables, thousands per part: for parts whose parent is copied with them.
+let ownNames;
+const ownCssText=node=>{const css=getComputedStyle(node);ownNames||=[...css].filter(name=>!name.startsWith('--'));return ownNames.map(name=>`${name}:${css.getPropertyValue(name)};`).join('');};
 const painted=(node,frame)=>{const box=node.getBoundingClientRect();return box.width>0&&box.height>0&&box.bottom>frame.top&&box.top<frame.bottom&&box.right>frame.left&&box.left<frame.right;};
 function paintedClone(node){
  const clone=node.cloneNode(true),originals=[node,...node.querySelectorAll('*')],copies=[clone,...clone.querySelectorAll('*')];
- copies.forEach((copy,index)=>{copy.style.cssText=cssText(originals[index]);copy.removeAttribute('id');if(copy instanceof HTMLInputElement)copy.value=originals[index].value;});
+ copies.forEach((copy,index)=>{copy.style.cssText=index?ownCssText(originals[index]):cssText(originals[index]);copy.removeAttribute('id');if(copy instanceof HTMLInputElement)copy.value=originals[index].value;});
  return clone;
 }
 
@@ -17,11 +20,9 @@ export function createSearchTransition(app){
  const screen=app.closest('.screen'),page=document.documentElement;
  const status=screen?.querySelector('.status-bar'),statusIcons=status?.querySelector('.status-icons');
  const findHeaders=source=>{
-  const home=source?.closest('.home-header360'),header=source?.closest('.app-header'),clp=source?.closest('.clp-source');
-  const nodes=home?[...home.querySelectorAll('.home-masthead-group,.home-search-sticky,.home-service-tabs,.home-hero')]:
-   header?(header.querySelector('.service-masthead')?[...header.querySelectorAll('.service-masthead,.service-search-rail,.service-tabs-rail')]:[header]):[...(clp?.querySelectorAll(headerParts)||[])];
-  const l1Banner=header?.closest('.l1-home,.l1-view')?.querySelector('.l1-scroll > .home-hero');
-  if(l1Banner&&painted(l1Banner,l1Banner.parentElement.getBoundingClientRect()))nodes.push(l1Banner);
+  const home=source?.closest('.home-header360'),header=source?.closest('.app-header'),service=source?.closest('#service-top'),clp=source?.closest('.clp-source');
+  const nodes=home?[...home.querySelectorAll('.home-masthead-group,.home-search-sticky,.home-hero')]:
+   service?[...service.children].map(node=>node.matches('.bh-top-back')?node.firstElementChild:node):header?[header]:[...(clp?.querySelectorAll(headerParts)||[])];
   const frame=screen.getBoundingClientRect();
   return nodes.filter(node=>painted(node,frame));
  };
@@ -56,10 +57,10 @@ export function createSearchTransition(app){
  function retainViewport(source){
   const frame=screen.getBoundingClientRect(),box=app.getBoundingClientRect(),scale=frame.width/screen.clientWidth,zoom=parseFloat(getComputedStyle(app).zoom)||1;
   const nodes=[...app.children],searchRoot=app.querySelector('#unified-search-root'),searchView=searchRoot?.firstElementChild;
-  const headers='.home-masthead-group,.home-search-sticky,.home-search-inner,.home-masthead,.home-brand-row,.home-brand-logo,.home-location,.home-header-actions,.app-header,.service-masthead,.service-search-rail,.service-search-inner,.service-tabs-rail,.nav-tabs,.home-service-tabs';
+  const headers='.home-masthead-group,.home-search-sticky,.home-search-inner,.home-masthead,.home-brand-row,.home-brand-logo,.home-location,.home-header-actions,.app-header,#service-top,#service-top :not(svg *),.nav-tabs';
   const movingHeaders=findHeaders(source),banner=movingHeaders.find(node=>node.matches('.home-hero'));
   const visible=[...nodes,...app.querySelectorAll(`.view,.flow-home-view,.home-reference,.home-header360,.l1-home,.clp-source,.clp-scroll,.search-experience,.unified-search-header,.search-body,.bottom-nav,#l1-scroll,#page-scroll,${headers}`)].filter(node=>node.matches(headers)||painted(node,frame));
-  const frozen=[...new Set([...visible,...(banner?[banner,...banner.querySelectorAll('*')]:[])])].map(node=>[node,cssText(node)]);
+  const frozen=[...new Set([...visible,...(banner?[banner,...banner.querySelectorAll('*')]:[])])].map(node=>[node,node.parentElement?.closest('#service-top')?ownCssText(node):cssText(node)]);
   const scrolls=[...app.querySelectorAll('*')].filter(node=>node.scrollTop||node.scrollLeft).map(node=>[node,node.scrollTop,node.scrollLeft]);
   const offscreen=[...app.querySelectorAll('car-card')].filter(node=>!painted(node,frame)).map(node=>({node,height:node.getBoundingClientRect().height/(scale*zoom),width:node.getBoundingClientRect().width/(scale*zoom)}));
   return {headers:movingHeaders,source,nodes,searchRoot,searchView,frozen,scrolls,offscreen,frame,box,scale,zoom,style:cssText(app),canvas:retainCanvas(),statusInk:status&&getComputedStyle(status).color,statusArt:statusIcons&&getComputedStyle(statusIcons).filter,bar:paintedClone(source),barBox:source.getBoundingClientRect(),barWidth:source.offsetWidth,barHeight:source.offsetHeight};
@@ -95,7 +96,8 @@ export function createSearchTransition(app){
    animate(header,entering?[{transform:original},{transform:`translateY(-48px) ${base}`}]:[{transform:`translateY(-48px) ${base}`},{transform:original}],entering?outgoing:incoming);
   }
   if(target&&targetBox){
-   capture.source.style.visibility='hidden';
+   // Not by its visibility: what is in it has a style of its own by now.
+   capture.source.style.opacity='0';
    const targetClone=paintedClone(target),start=capture.barBox,end=targetBox,scale=capture.scale;
    const barPair=document.createElement('div');barPair.className='search-motion-bar-pair';record.layer.append(barPair);
    const place=(node,width,height)=>{Object.assign(node.style,{position:'absolute',inset:'auto',left:`${(start.left-capture.frame.left)/scale}px`,top:`${(start.top-capture.frame.top)/scale}px`,width:`${width}px`,height:`${height}px`,margin:'0',zoom:'1',transformOrigin:'0 0',pointerEvents:'none',mixBlendMode:'plus-lighter'});barPair.append(node);};

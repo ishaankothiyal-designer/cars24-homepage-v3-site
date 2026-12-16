@@ -1,0 +1,148 @@
+{
+ "origin": "The user's iOS prototype (Onboarding-Trial-iOS), whose artwork was exported from the project's Figma design",
+ "copied": "2026-12-15",
+ "conversion": "PNG to WebP at the same size; SVG unchanged",
+ "files": [
+  {
+   "file": "meet-banner.webp",
+   "source": "Assets.xcassets/Home/meetBanner.imageset/meetBanner@3x.png",
+   "sourceSha256": "0ba677f43a7f6f28a508b72792c6372dc7e16948fe864b1c66353a9f6a93f41e"
+  },
+  {
+   "file": "budget-under-7.webp",
+   "source": "Assets.xcassets/Home/budgetUnder7.imageset/budgetUnder7@3x.png",
+   "sourceSha256": "c82062c9d7426857dfd20a99391fd2fa1cac7bc37fa4d7ac6dc1fe8e3aa09b8e"
+  },
+  {
+   "file": "budget-7-to-15.webp",
+   "source": "Assets.xcassets/Home/budget7To15.imageset/budget7To15@3x.png",
+   "sourceSha256": "a0f1a341c80f275402b12ac20fe47f346c3008c2622a8f2adfe8df6142401a4e"
+  },
+  {
+   "file": "budget-above-15.webp",
+   "source": "Assets.xcassets/Home/budgetAbove15.imageset/budgetAbove15@3x.png",
+   "sourceSha256": "7aad2b83437374d60cb3e19e0939f1b93616424d6ef31db9c8c73a5356d27543"
+  },
+  {
+   "file": "body-hatchback.webp",
+   "source": "Assets.xcassets/Home/bodyHatchback.imageset/bodyHatchback@3x.png",
+   "sourceSha256": "ec82de50f53c98361899dcbcf05b1b1e10a1aad42904478916aeaa0312ea5aa3"
+  },
+  {
+   "file": "body-suv.webp",
+   "source": "Assets.xcassets/Home/bodySUV.imageset/bodySUV@3x.png",
+   "sourceSha256": "e99362c58fe4bff64c8960100a9300e3f92326aace26900e560fec4ca0ad0fe5"
+  },
+  {
+   "file": "body-sedan.webp",
+   "source": "Assets.xcassets/Home/bodySedan.imageset/bodySedan@3x.png",
+   "sourceSha256": "ac81938f688cd87d4c7717568aa9bd9c27a7d4a7843075c129c4aa158f700149"
+  },
+  {
+   "file": "fuel-petrol.webp",
+   "source": "Assets.xcassets/Home/fuelPetrol.imageset/fuelPetrol@3x.png",
+   "sourceSha256": "530c41f0b56984c7c005515ffa271d00635d66df16912f207c541000e7705aff"
+  },
+  {
+   "file": "fuel-diesel.webp",
+   "source": "Assets.xcassets/Home/fuelDiesel.imageset/fuelDiesel@3x.png",
+   "sourceSha256": "34ac39b5a9d678d7358ac40b38234a6b9c2a0b6d72591f4c60c2bdaf59e04173"
+  },
+  {
+   "file": "fuel-cng.webp",
+   "source": "Assets.xcassets/Home/fuelCNG.imageset/fuelCNG@3x.png",
+   "sourceSha256": "6d6c405f3cf7894c4e0d32919cc307fa571f715dde4a877841fc634c6d1fe26b"
+  },
+  {
+   "file": "fuel-electric.webp",
+   "source": "Assets.xcassets/Home/fuelElectric.imageset/fuelElectric@3x.png",
+   "sourceSha256": "d0cd8408e87061159966207c91e46579e8a34a460f1dfea1dbfdb11868a7b5ca"
+  },
+  {
+   "file": "why-warranty.webp",
+   "source": "Assets.xcassets/Home/whyWarranty.imageset/whyWarranty@3x.png",
+   "sourceSha256": "81af8de9ab95b1dd8a289d1a08fd7e663346ae81ca10abcac2aeddbd09b0712a"
+  },
+  {
+   "file": "why-best-value.webp",
+   "source": "Assets.xcassets/Home/whyBestValue.imageset/whyBestValue@3x.png",
+   "sourceSha256": "a14c35bfd2b48be2d45c5ad03cfb8b8a86746bd47e17ba091f2716cc5c2de9dd"
+  },
+  {
+   "file": "why-return.webp",
+   "source": "Assets.xcassets/Home/whyReturn.imageset/whyReturn@3x.png",
+   "sourceSha256": "99d56ae4d2dfa7a27940ad410f8fe830d42b67b42be05eb6902e595b3628936a"
+  },
+  {
+   "file": "manual.webp",
+   "source": "Assets.xcassets/Buy/manual.imageset/manual@3x.png",
+   "sourceSha256": "ffcf226f0b94d486d05ca33a2aa5cbd829c3e747a8f5156648c61c909f29f47e"
+  },
+  {
+   "file": "automatic.webp",
+   "source": "Assets.xcassets/Buy/automatic.imageset/automatic@3x.png",
+   "sourceSha256": "68128711e645f25461b77e20c40d1ad0a442bb75535a877a8ea7e33f15da42f4"
+  },
+  {
+   "file": "brands/maruti.webp",
+   "source": "Assets.xcassets/Buy/maruti.imageset/maruti@3x.png",
+   "sourceSha256": "3896916a242b34f4167b60b9055bbbee55c2d814d86dc744301701a78171691e"
+  },
+  {
+   "file": "brands/hyundai.webp",
+   "source": "Assets.xcassets/Buy/hyundai.imageset/hyundai@3x.png",
+   "sourceSha256": "4ce772cf4740180835dd04275ed347176f3ac558f55b96346fa497b7bb17626d"
+  },
+  {
+   "file": "brands/honda.webp",
+   "source": "Assets.xcassets/Buy/honda.imageset/honda@3x.png",
+   "sourceSha256": "aa719b2cc71fb135623b4fa700fb35896f0e6be20e4e3fcf2c598ed80a9be022"
+  },
+  {
+   "file": "brands/mahindra.webp",
+   "source": "Assets.xcassets/Buy/mahindra.imageset/mahindra@3x.png",
+   "sourceSha256": "1d55d603e850abd9ea00871ea11646b7d5a45a52c15f966c245e2d489d36c16f"
+  },
+  {
+   "file": "brands/renault.webp",
+   "source": "Assets.xcassets/Buy/renault.imageset/renault@3x.png",
+   "sourceSha256": "14363850e17b791fe5411f6a67758bcfbe97850d687177e3ece68d82ff019d8f"
+  },
+  {
+   "file": "brands/tata.webp",
+   "source": "Assets.xcassets/Buy/tata.imageset/tata@3x.png",
+   "sourceSha256": "7abb5a135f126df600362860fe2fe2def00a40dae70249dc3868db7a31c4e2b7"
+  },
+  {
+   "file": "brands/kia.svg",
+   "source": "Assets.xcassets/Buy/kia.imageset/kia.svg",
+   "sourceSha256": "7e7efdab6f923540a1f00f9ea22f28172a898a2a76e27f353d421b68cb47e6ec"
+  },
+  {
+   "file": "brands/ford.webp",
+   "source": "Assets.xcassets/Buy/ford.imageset/ford@3x.png",
+   "sourceSha256": "f1047a8247b90f7506e66cb752ace74615bf5ee2244350a827473a196c96dbca"
+  },
+  {
+   "file": "brands/toyota.svg",
+   "source": "Assets.xcassets/Buy/toyota.imageset/toyota.svg",
+   "sourceSha256": "718f2a902194a49f210b165107b163f262fea7492e001ee39ad98116a9e7cb91"
+  },
+  {
+   "file": "brands/volkswagen.svg",
+   "source": "Assets.xcassets/Buy/volkswagen.imageset/volkswagen.svg",
+   "sourceSha256": "87f088ee906e48e86ad9a64d4a0166e1186db6168ce5ce1b0c40dbf3e08cc280"
+  },
+  {
+   "file": "brands/skoda.svg",
+   "source": "Assets.xcassets/Buy/skoda.imageset/skoda.svg",
+   "sourceSha256": "de9290f3a33c101ee6bcf68e8a7c269d34cf29aab6e0727ca723a71fb30b2651"
+  },
+  {
+   "file": "brands/mg.svg",
+   "source": "Assets.xcassets/Buy/mg.imageset/mg.svg",
+   "sourceSha256": "b65a79edbfea47914d1d13f6518bbf6144cbff19a4d23a0834b8e547008c4b85"
+  }
+ ],
+ "drawn": "wave*.svg follow the wavy edge of the iOS prototype's InlineBand"
+}

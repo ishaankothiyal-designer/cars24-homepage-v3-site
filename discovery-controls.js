@@ -56,10 +56,10 @@ export const PREFERENCE_SECTIONS=Object.freeze([
  {key:'transmission',title:'Transmission',label:'Transmission',options:[['Manual','Manual'],['Automatic','Automatic']]},
  {key:'make',title:'Preferred brands',label:'Car brands',options:[['Maruti Suzuki','Maruti'],['Hyundai','Hyundai'],['Honda','Honda'],['Mahindra','Mahindra'],['Renault','Renault'],['Tata','Tata'],['Kia','Kia'],['Toyota','Toyota'],['Audi','Audi'],['Datsun','Datsun'],['Ford','Ford'],['Jeep','Jeep'],['Lexus','Lexus'],['MG','MG'],['Mercedes Benz','Mercedes'],['Nissan','Nissan'],['Skoda','Skoda'],['Vinfast','Vinfast'],['Volkswagen','Volkswagen'],['BMW','BMW'],['Citroen','Citroen'],['Chevrolet','Chevrolet'],['Volvo','Volvo'],['Land Rover','Land Rover'],['Porsche','Porsche']]}
 ]);
-/** Optional distance cap, expressed as an inclusive integer-kilometre range for listing editors. */
+/** Optional distance cap, expressed as an inclusive integer-kilometre range for listing editors. Of several, the largest covers the others. */
 export function preferenceKmRange(value){
- const limit=preferenceValues(value).find(v=>['10000','20000','30000','50000'].includes(v));
- return limit?{min:0,max:Number(limit)-1}:null;
+ const limits=preferenceValues(value).filter(v=>['10000','20000','30000','50000'].includes(v)).map(Number);
+ return limits.length?{min:0,max:Math.max(...limits)-1}:null;
 }
 export const preferenceKmLabel=value=>{const range=preferenceKmRange(value);return range?`Under ${(range.max+1)/1000}K km`:'';};
 export const isPreferenceBudget=value=>value==='any'||PREFERENCE_BUDGETS.some(([id])=>id===value);
@@ -70,12 +70,12 @@ export function togglePreference(value,option){const selected=preferenceValues(v
 export function preferencePicks(source={}){
  const picks={budget:isPreferenceBudget(source?.budget)?source.budget:null};
  for(const {key,options} of PREFERENCE_SECTIONS){const allowed=options.map(([value])=>value);picks[key]=[...new Set(preferenceValues(source?.[key]).map(v=>key==='make'&&/^maruti$/i.test(v)?'Maruti Suzuki':v))].filter(v=>allowed.includes(v));}
- if(picks.km.length>1)picks.km=picks.km.slice(0,1);
  return picks;
 }
-/** Saved form: empty optional sections keep 'Any' (no filter); other hidden listing filters are cleared. */
+/** Saved form: empty optional sections keep 'Any' (no filter); other hidden listing filters are cleared. Kilometres become one upper limit. */
 export function preferenceProfile(source={}){
- const picks=preferencePicks(source);
+ const picks=preferencePicks(source),limit=preferenceKmRange(picks.km);
+ if(limit)picks.km=[String(limit.max+1)];
  return {...source,intent:'buy',model:'Any',seats:'Any',budget:picks.budget,...Object.fromEntries(PREFERENCE_SECTIONS.map(({key})=>[key,picks[key].length?picks[key]:'Any']))};
 }
 // The location picker offers "New Delhi" and older copy uses "Gurgaon"; the dataset says Delhi / Gurugram.

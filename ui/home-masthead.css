@@ -36,37 +36,20 @@
 .home-masthead .home-location-pin{display:grid;place-items:center;width:16px;height:16px;flex:none;color:var(--masthead-ink)}
 .home-masthead .home-location i{font-size:16px;line-height:16px;flex:none}
 .home-masthead .home-location-name{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.has-service-chrome .service-masthead:has(>.home-masthead){padding-top:0}
-.has-service-chrome .service-header .home-masthead{margin-bottom:0}
-.has-service-chrome:has(.has-home-masthead){
- --service-masthead-height:var(--shared-header-masthead-height);
- --service-search-flow:var(--shared-header-search-flow);
- --service-tabs-flow:calc(var(--shared-header-tabs-height) - var(--spacing-16) - var(--spacing-2));
-}
 
 /* L1 uses Home’s masthead, Search and service-strip spacing. */
 :is(.l1-home,.l1-view):has(.has-home-masthead){--l1-header-source-surface:var(--shared-header-light-surface);--l1-header-source-secondary:#62748e;--l1-header-source-primary:#0f172b;--l1-header-source-search-ink:#64748b;--l1-header-source-search-outline:#cbd5e1;--l1-header-source-search-shadow:0 6px 16px #1f29370a,0 2px 8px #1f293705}
-.has-service-chrome .service-masthead:has(>.home-masthead),.has-service-chrome:has(.has-home-masthead) .service-search-inner{background:var(--l1-header-source-surface)}
 .service-header.has-home-masthead .header-search{margin:0 var(--shared-header-inline);border:1px solid var(--l1-header-source-search-outline);background:var(--bg-primary);color:var(--l1-header-source-search-ink);box-shadow:var(--l1-header-source-search-shadow)}
-.has-service-chrome:has(.has-home-masthead) .header-search{width:calc(100% - 2 * var(--shared-header-inline));margin:0 var(--shared-header-inline)}
-.has-service-chrome:has(.has-home-masthead) .service-tabs{--service-tabs-surface:var(--l1-header-source-surface);--service-tabs-ink:var(--l1-header-source-secondary)}
-.has-service-chrome:has(.has-home-masthead) .service-tabs .nav-tab.active{color:var(--l1-header-source-primary)}
-.has-service-chrome:has(.has-home-masthead) .service-tabs [data-value=all] img{filter:none;opacity:1}
-.has-service-chrome:has(.has-home-masthead) .service-tabs [data-value=buy] [data-tab-art=active] img{width:48px;height:48px}
-.has-service-chrome:has(.has-home-masthead).is-service-collapsed .service-search-inner{height:var(--shared-header-search-compact-flow);padding:var(--shared-header-search-compact-top) 0 0;background:var(--l1-header-source-surface)}
-.has-service-chrome:has(.has-home-masthead).is-service-collapsed .service-tabs{--service-tabs-surface:var(--l1-header-source-surface)}
 
 .home-masthead .home-location-glyph{display:grid;place-items:center;width:16px;height:16px;flex:none}
-.has-service-chrome:has(.has-home-masthead).is-service-collapsed .header-search{width:calc(100% - 2 * var(--shared-header-inline));margin:0 var(--shared-header-inline)}
-
-.has-service-chrome:has(.has-home-masthead) .header-search:is(:hover,:focus,:active){background:var(--bg-primary);color:var(--l1-header-source-search-ink)}
 .service-header.has-home-masthead .header-search i{width:20px;height:20px;font-size:20px;line-height:20px;flex:none}
 
-.has-service-chrome:has(.has-home-masthead).is-service-collapsed .service-tabs-rail{top:var(--shared-header-search-compact-flow)}
-.has-service-chrome:has(.has-home-masthead) .service-tabs [data-value=buy] [data-tab-art=inactive] img{width:50px;height:50px}
-.has-service-chrome:has(.has-home-masthead) .service-tabs [data-value=sell] [data-tab-art=active] img{transform:translateY(2px)}
-.has-service-chrome:has(.has-home-masthead) .service-tabs [data-value=checks] img{transform:translateY(3px)}
-.has-service-chrome:has(.has-home-masthead) .service-tabs [data-value=checks] [data-tab-art=active] img{width:44px;height:44px;transform:none}
+/* Buy L1 page only (header-search-wishlist is only ever rendered for it): matches CLP's
+   own search-bar wishlist icon, so the search bar shares space with it instead of the
+   button overflowing the row. Other L1 pages have no such sibling, so their search bar
+   keeps the plain full-width layout above untouched. */
+.header-search-wishlist{position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;min-height:40px;margin-right:var(--shared-header-inline);padding:0;border-radius:50%;border:1px solid var(--l1-header-source-search-outline);background:var(--bg-primary);color:var(--l1-header-source-search-ink);box-shadow:var(--l1-header-source-search-shadow);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.header-search-wishlist i{width:20px;height:20px;font-size:20px;line-height:20px;flex:none}
 
 .home-masthead .home-header-icon .home-masthead-glyph,.home-masthead .home-location .home-masthead-glyph{width:auto;height:auto;display:block}
 
@@ -74,27 +57,5 @@
 .account-authenticated .home-header-initial{font-size:var(--font-size-sm);font-weight:var(--font-weight-semibold);line-height:1}
 
 /* Returning services share All’s brand surface until the compact header clears the updates. */
-.has-service-chrome:has(.service-header--brand){--service-context-header-surface:var(--shared-header-brand-surface)}
-.service-header--brand .home-masthead{--masthead-surface:var(--shared-header-brand-surface)}
-.has-service-chrome:has(.service-header--brand):is(:not(.is-service-collapsed),.has-visible-context){
- --l1-header-source-surface:var(--shared-header-brand-surface);
- --l1-header-source-secondary:var(--text-primary-inverse);
- --l1-header-source-primary:var(--text-primary-inverse);
- --l1-header-source-search-outline:transparent;
-}
-.has-service-chrome:has(.service-header--brand):is(:not(.is-service-collapsed),.has-visible-context) .service-tabs{
- --service-tabs-indicator:var(--text-primary-inverse);
-}
-.has-service-chrome:has(.service-header--brand):is(:not(.is-service-collapsed),.has-visible-context) .service-tabs [data-value=all] img{
- filter:brightness(0) invert(1);
-}
+
 /* Paint the header beneath native chrome so the status bar has no separate fill. */
-.device .screen:has(.has-service-chrome .service-header--brand){
- --page-canvas-surface:var(--shared-header-light-surface);
-}
-.device .screen:has(.has-service-chrome:is(:not(.is-service-collapsed),.has-visible-context) .service-header--brand){
- --page-canvas-surface:var(--shared-header-brand-surface);
- --native-status-ink:var(--text-primary-inverse);
- --native-status-art-filter:brightness(0) invert(1);
-}
-.device .screen:has(.has-service-chrome .service-header--brand)>.status-bar[aria-label]{background:transparent}

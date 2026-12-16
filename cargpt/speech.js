@@ -1,3 +1,5 @@
+import {INDIAN_ENGLISH_LOCALE} from '../ui/cargpt-voice-options.js';
+
 // Recognition uses the browser's service, which may process audio remotely.
 export function createSpeechAdapter({scope=globalThis}={}) {
  const Recognition=scope.SpeechRecognition||scope.webkitSpeechRecognition;
@@ -15,7 +17,7 @@ export function createSpeechAdapter({scope=globalThis}={}) {
   recognitionRevision++;
   if(!recognition)return;
   const current=recognition;recognition=null;
-  current.onstart=current.onresult=current.onerror=current.onend=null;
+  current.onstart=current.onresult=current.onspeechend=current.onerror=current.onend=null;
   try{current.abort();}catch{}
  }
  function cancelSpeech(){
@@ -30,16 +32,17 @@ export function createSpeechAdapter({scope=globalThis}={}) {
  }
  return {
   supported:Boolean(Recognition),ttsSupported:Boolean(synth&&Utterance),
-  start({requestPermission=false,onPermission=()=>{},onStart=()=>{},onTranscript=()=>{},onEnd=()=>{},onError=()=>{}}={}){
+  start({requestPermission=false,onPermission=()=>{},onStart=()=>{},onTranscript=()=>{},onSpeechEnd=()=>{},onEnd=()=>{},onError=()=>{}}={}){
    stop();cancelSpeech();cancelCue();
    if(destroyed)return false;
    if(!Recognition){onError('unsupported');return false;}
    const revision=recognitionRevision;
    let current;
    try{current=new Recognition();}catch{onError('unsupported');return false;}
-   recognition=current;current.lang='en-IN';current.continuous=false;current.interimResults=true;current.maxAlternatives=1;
+   recognition=current;current.lang=INDIAN_ENGLISH_LOCALE;current.continuous=false;current.interimResults=true;current.maxAlternatives=1;
    const valid=()=>!destroyed&&recognitionRevision===revision&&recognition===current;
    current.onstart=()=>{if(valid())onStart();};
+   current.onspeechend=()=>{if(valid())onSpeechEnd();};
    current.onresult=event=>{
     if(!valid())return;
     const results=Array.from(event.results||[]),text=results.map(r=>r[0]?.transcript||'').join(' ').trim();
@@ -68,8 +71,10 @@ export function createSpeechAdapter({scope=globalThis}={}) {
    cancelSpeech();
    if(destroyed)return false;
    if(!synth||!Utterance){onError('unsupported');return false;}
-   const revision=speechRevision,current=new Utterance(String(text));utterance=current;current.lang='en-IN';current.rate=1;
-   const voice=synth.getVoices?.().find(v=>v.lang==='en-IN');if(voice)current.voice=voice;
+   const voice=synth.getVoices?.().find(item=>item.lang?.toLowerCase()===INDIAN_ENGLISH_LOCALE.toLowerCase());
+   if(!voice){onError('voice-unavailable');return false;}
+   const revision=speechRevision,current=new Utterance(String(text));utterance=current;
+   current.lang=INDIAN_ENGLISH_LOCALE;current.voice=voice;current.rate=1;
    const valid=()=>!destroyed&&revision===speechRevision&&utterance===current;
    current.onstart=()=>{if(valid())onStart();};
    current.onboundary=event=>{if(valid())onBoundary({charIndex:Math.max(0,Number(event.charIndex)||0),charLength:Math.max(0,Number(event.charLength)||0),name:event.name||'word'});};

@@ -481,7 +481,6 @@ body:has(.screen.is-clp) .clp-source-note{display:block;}
 .clp-embedded .clp-inline-buy{min-width:0;grid-column:1/-1;margin-inline:calc(-1 * var(--spacing-12));padding-block:var(--spacing-24);background:var(--bg-primary)}
 .clp-inline-buy>.l1-source{width:100%;max-width:100%;overflow:clip}
 .clp-inline-buy .l1-source>*{max-width:100%}
-.has-service-chrome{--buy-listing-sticky-top:calc(var(--spacing-56) + var(--spacing-32) + var(--spacing-2))}
 
 /* Reuse the L1 footer after the last real listing; embedded Buy already has one. */
 .clp-brand-footer{margin-top:var(--spacing-24);width:100%;overflow:hidden}
@@ -506,7 +505,7 @@ body:has(.screen.is-clp) .clp-source-note{display:block;}
 .clp-source .clp-personalized-toolbar .clp-reset,.clp-source .clp-sticky-filter-anchor .clp-reset{width:auto;justify-content:flex-start}
 .clp-embedded .clp-personalized-toolbar:has(+ .clp-sticky-filter-anchor) ~ .clp-results{padding-top:0}
 .clp-embedded .clp-personalized-toolbar ~ .clp-results .clp-inventory{padding-top:8px}
-.clp-sticky-filter-anchor{position:sticky;top:calc(var(--shared-header-search-compact-flow,64px) + var(--shared-header-tabs-compact-height,34px));height:0;z-index:5;visibility:hidden;pointer-events:none}
+.clp-sticky-filter-anchor{position:sticky;top:var(--buy-listing-sticky-top,82.4px);height:0;z-index:5;visibility:hidden;pointer-events:none}
 .clp-sticky-filter-anchor.is-visible{visibility:visible;pointer-events:auto}
 .clp-embedded .clp-sticky-filter-anchor>.clp-toolbar{position:absolute;top:0;left:0;right:0;display:block;padding:12px 0;background:#fff;border-bottom:0;box-shadow:none}
 .clp-embedded .clp-sticky-filter-anchor>.clp-toolbar{padding-block:12px}
@@ -517,7 +516,6 @@ body:has(.screen.is-clp) .clp-source-note{display:block;}
 
 .clp-source .clp-sticky-filter-anchor .clp-available-filters,.clp-source .clp-sticky-filter-anchor .clp-active-filters{padding-inline:16px;scroll-padding-inline:16px}
 /* Align first-time Buy filters with the compact service tabs. */
-.l1-scroll:has(.bd-first-time) .clp-embedded .clp-toolbar{top:calc(var(--shared-header-search-compact-flow,64px) + var(--shared-header-tabs-compact-height,34px))}
 
 /* Compact showroom discovery uses existing catalogue IDs and directory navigation. */
 .clp-inline-showrooms .clp-inline-heading p{font-size:13px;line-height:18px}
@@ -549,6 +547,12 @@ body:has(.screen.is-clp) .clp-source-note{display:block;}
 .clp-source.has-parallax-banner[data-app-bar-tone=dark]:not(.is-clp-collapsed) .clp-search-wishlist{background:rgb(255 255 255/.42);color:var(--clp-source-ink)}
 .clp-source.has-parallax-banner .clp-header,.clp-source.has-parallax-banner .clp-header-row img,.clp-source.has-parallax-banner .clp-search-wishlist,.clp-source.has-parallax-banner .clp-search{transition:color var(--clp-chrome-duration) var(--clp-chrome-ease),filter var(--clp-chrome-duration) var(--clp-chrome-ease),background-color var(--clp-chrome-duration) var(--clp-chrome-ease),box-shadow var(--clp-chrome-duration) var(--clp-chrome-ease),text-shadow var(--clp-chrome-duration) var(--clp-chrome-ease)}
 
+/* Car pull-to-refresh: the stage sits in a zero-height slot between chips and list; the opaque list covers it at rest. */
+.clp-source.has-car-refresh .clp-scroll{overscroll-behavior-y:contain}
+.clp-source.has-car-refresh .clp-refresh-slot{position:relative;height:0;z-index:1}
+.clp-source.has-car-refresh .clp-results{position:relative;z-index:3;background:var(--clp-source-page);will-change:transform}
+.clp-source.has-car-refresh:not(.is-clp-toolbar-pinned) .clp-toolbar{background:var(--clp-source-page)}
+
 /* Banner page control = the V2 car card dots (car-card-anatomy.css .cca-pagination/.cca-dot, on-photo variant).
    That stylesheet only ships inside the card's shadow root, so the same rules are mirrored here. */
 .clp-banner-art .cca-pagination{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:4px;pointer-events:none}
@@ -564,3 +568,31 @@ body:has(.screen.is-clp) .clp-source-note{display:block;}
 .clp-source.has-parallax-banner[data-app-bar-tone=light]:not(.is-clp-collapsed) .clp-header-row{text-shadow:0 1px 2px rgb(2 6 23/.22)}
 .clp-source.has-parallax-banner[data-app-bar-tone=light]:not(.is-clp-collapsed) .clp-header-row img{filter:drop-shadow(0 1px 1.5px rgb(2 6 23/.22))}
 
+/* Pull-to-refresh: car cards turn into skeleton loaders while the list refreshes (clp-refresh.tsx toggles
+   .is-clp-refreshing). The overlay keeps each card's exact box, radius and hairline (V2 card: 16px, #e2e8f0),
+   so nothing reflows when the real cards return. */
+.clp-results{--clp-skeleton-fill:color-mix(in srgb,var(--text-primary) 6%,var(--bg-primary));--clp-skeleton-sheen:color-mix(in srgb,var(--bg-primary) 70%,transparent)}
+.clp-results.is-clp-refreshing .clp-card{overflow:hidden;border-radius:16px;isolation:isolate}
+/* The card's shadow DOM has its own z-indexed layers; a stacking context on the host keeps them under the overlay. */
+.clp-results.is-clp-refreshing .clp-card>*{position:relative;z-index:0}
+.clp-results.is-clp-refreshing .clp-card::after{content:'';position:absolute;inset:0;z-index:2;border-radius:16px;
+ box-shadow:inset 0 0 0 .5px var(--clp-source-line,#e2e8f0);pointer-events:none;
+ background:
+  linear-gradient(var(--clp-skeleton-fill) 0 0) 12px 12px/calc(100% - 24px) 118px,
+  linear-gradient(var(--clp-skeleton-fill) 0 0) 16px 146px/52% 16px,
+  linear-gradient(var(--clp-skeleton-fill) 0 0) right 16px top 146px/22% 16px,
+  linear-gradient(var(--clp-skeleton-fill) 0 0) 16px 172px/36% 11px,
+  linear-gradient(var(--clp-skeleton-fill) 0 0) 16px 194px/64% 11px,
+  linear-gradient(var(--clp-skeleton-fill) 0 0) 16px 224px/48% 11px,
+  var(--bg-primary);
+ background-repeat:no-repeat}
+.clp-results.is-clp-refreshing .clp-card::before{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;
+ background:linear-gradient(100deg,transparent 30%,var(--clp-skeleton-sheen) 50%,transparent 70%);
+ transform:translateX(-100%);animation:clp-skeleton-sheen 1.2s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes clp-skeleton-sheen{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.clp-results.is-clp-refreshing .clp-card::before{animation:none;display:none}}
+.clp-source .clp-ai-followup{display:grid;gap:var(--spacing-16);padding:var(--spacing-16)}
+.clp-source .clp-ai-followup h2{margin:0 0 var(--spacing-8);font-size:var(--font-size-16,16px)}
+.clp-source .clp-ai-services{display:grid;gap:var(--spacing-4)}
+.clp-source .clp-ai-services .suggestion-row{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:var(--spacing-12);border-radius:var(--radius-8);background:var(--bg-primary);color:var(--text-primary)}
+.clp-source .clp-ai-services small{display:block;color:var(--text-secondary);margin-top:var(--spacing-4)}

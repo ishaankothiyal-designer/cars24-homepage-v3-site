@@ -94,34 +94,34 @@
       "sha256": "a52e879ca1cd688bb9a7880b2c3de7fd3baf2537d19d872537bc8e79c298d0eb"
     },
     {
-      "file": "buy/hatchback.webp",
+      "file": "buy/body-hatchback.webp",
       "pixels": [
-        305,
-        212
+        376,
+        341
       ],
-      "source": "OnboardingTrial/Assets.xcassets/Buy/hatchback.imageset/hatchback@3x.png",
-      "sourceSha256": "68ac8ad67bcfbe90fe54434db9d6a576f2b561ca43bd272c18078299513930ca",
-      "sha256": "c54d4079fe20544b3d227e7f0a4a3e4e5deb134e36407b4bc5fb8b85ff36b80d"
+      "source": "OnboardingTrial/Assets.xcassets/Home/bodyHatchback.imageset/bodyHatchback@3x.png",
+      "sourceSha256": "ec82de50f53c98361899dcbcf05b1b1e10a1aad42904478916aeaa0312ea5aa3",
+      "sha256": "beedceba4d1a62b53d7f5babef0b7ee5f41ac65cbc492b2da8144f7cdb7e7fdd"
     },
     {
-      "file": "buy/suv.webp",
+      "file": "buy/body-suv.webp",
       "pixels": [
-        343,
-        300
+        376,
+        341
       ],
-      "source": "OnboardingTrial/Assets.xcassets/Buy/suv.imageset/suv@3x.png",
-      "sourceSha256": "d8064be9b58c38f6c001e0d27bf51fac818288f6132fb7681113da4c852b45cf",
-      "sha256": "37c51bcd486572a916a86642150e3b0b6988631693cc478213591e94aef18c6e"
+      "source": "OnboardingTrial/Assets.xcassets/Home/bodySUV.imageset/bodySUV@3x.png",
+      "sourceSha256": "e99362c58fe4bff64c8960100a9300e3f92326aace26900e560fec4ca0ad0fe5",
+      "sha256": "c02f199c2068d63b15a9b740a9351d7f6511039c73e1497f4b813631a708817d"
     },
     {
-      "file": "buy/sedan.webp",
+      "file": "buy/body-sedan.webp",
       "pixels": [
-        388,
-        236
+        376,
+        341
       ],
-      "source": "OnboardingTrial/Assets.xcassets/Buy/sedan.imageset/sedan@3x.png",
-      "sourceSha256": "57e14bc72006f0b1f80c1dd5d9f09e34e3f0b6b7f6e1d439bd5deb6f310c0768",
-      "sha256": "1b7635a2727ac0b5f6575c0ba61dc157367d1f15ba05130606d930aeebfa6799"
+      "source": "OnboardingTrial/Assets.xcassets/Home/bodySedan.imageset/bodySedan@3x.png",
+      "sourceSha256": "ac81938f688cd87d4c7717568aa9bd9c27a7d4a7843075c129c4aa158f700149",
+      "sha256": "d64720c1346042796a5735927bb4c7d194290aec60e473c4224b0f6020d616ff"
     },
     {
       "file": "buy/petrol.webp",

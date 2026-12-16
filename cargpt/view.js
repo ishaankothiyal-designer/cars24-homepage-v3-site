@@ -1,39 +1,100 @@
+import {nextActions} from './next-actions.js';
 import {renderChatSlotPicker,renderDemoChallans,renderSellEstimate} from '../ui/cargpt-services.js';
-import {getCardFamily} from '../car-card-settings.js';
 import {CARS} from './catalogue.js';
 import {JOURNEY_SERVICES} from './context.js';
 import {renderCarGPTServicePicker} from '../ui/cargpt-service-picker.js';
 import '../components/car-card/car-card.js';
 import {carImage,cardData} from '../car-card-adapter.js';
+import {getCardFamily} from '../car-card-settings.js';
 import {BOOKING_SLOTS,BOOKING_UNAVAILABLE} from './session.js';
 import {mountC3Visuals} from './visuals.js';
 import {leaveCarGPT} from './entry.js';
 import {mountAttachments,mountCarGPTMenu,mountVoiceSettings} from '../ui/cargpt-attachments.js';
 import {galleryMarkup,gallerySelection} from '../ui/cargpt-gallery.js';
 import {mountComparisonWidget,mountComparisonChoices,mountComparisonPage} from '../ui/car-comparison-ui.js';
+import {createReplyReveal} from './reply-reveal.js';
 const e=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const icon=name=>`<i class="cargpt-icon" data-icon="${name}" aria-hidden="true"></i>`;
 const asset=name=>`./cargpt/assets/${name}.svg`;
 const button=(label,action,extra='',cls='cargpt-chip')=>`<button type="button" class="${cls}" data-c3-action="${action}" ${extra}>${label}</button>`;
+const operationMarkup='<p class="cargpt-operation" role="status" hidden></p>';
 const introduction='Hey I’m CarGPT, your voice assistant. Tell the brand and budget of car you want to buy and I’ll help you short list it.';
 const examples=['Show me cars within ₹12 Lakh budget','Car for 6 people under ₹8 lakhs','Kia Seltos under ₹7 lakhs'];
-const stream=(text,s)=>{const full=String(text??'');return `<span class="cargpt-stream" data-c3-current="${Boolean(s.messages)}" data-c3-full="${e(full)}"><span class="cargpt-stream-visible">${e(full)}</span><span class="cargpt-stream-pending" aria-hidden="true"></span></span>`;};
+const stream=(text,s,{paced=false}={})=>{
+ const full=String(text??''),live=paced||(s.narration?.live&&s.narration.text===full);
+ const source=live?'data-c3-live':`data-c3-full="${e(full)}"`;
+ return `<span class="cargpt-stream" data-c3-current="${Boolean(s.messages)}" ${source}><span class="cargpt-stream-visible">${live?'':e(full)}</span><span class="cargpt-stream-pending" aria-hidden="true"></span></span>`;
+};
+function resultContext(note){
+ const breakdown=note.match(/^(\d+ in .+) · nearest first$/);
+ if(breakdown)return `That includes ${breakdown[1]}. The closest listings appear first.`;
+ const text=note.replace(/ · ([a-z])/gi,(_,letter)=>`. ${letter.toUpperCase()}`);
+ return /[.!?]$/.test(text)?text:`${text}.`;
+}
+const isCarResult=message=>['results','alternatives'].includes(message?.kind);
+const resultGroups=message=>[...(message.previousResults||[]),message];
+function resultText(message){
+ const groups=resultGroups(message);
+ const notes=groups.filter(group=>group.contextNote).map(group=>{
+  const prefix=group.resultLabel&&groups.length>1?`${group.resultLabel}. `:'';
+  return prefix+resultContext(group.contextNote);
+ });
+ return [message.text,...notes].filter(Boolean).join(' ');
+}
+const presentedResultsBySession=new WeakMap();
 const identity=()=>'<div class="cargpt-identity"><span aria-hidden="true">✦</span> CarGPT</div>';
-const labels={idle:'Ready',connecting:'Connecting',listening:'Listening',thinking:'Thinking',streaming:'Responding',speaking:'Speaking','permission-required':'Ready','permission-denied':'Mic permission needed','voice-paused':'Voice paused','mic-off':'Mic off'};
+const labels={idle:'Ready',listening:'Listening',thinking:'Thinking',streaming:'Responding',speaking:'Speaking','permission-required':'Ready','permission-denied':'Mic permission needed','voice-paused':'Voice paused','mic-off':'Mic off'};
 
 export function mountCarGPT(root,{session,bridge}) {
- const shell=`<section class="cargpt-view" aria-label="CarGPT voice assistant" data-stage="intro"><header class="cargpt-header"><div class="cargpt-menu-controls"></div><strong>CarGPT</strong><button type="button" class="cargpt-header-control" data-c3-action="exit" aria-label="Close CarGPT">${icon('cross-large-outline')}</button></header><div class="cargpt-feed" tabindex="-1"></div><footer class="cargpt-dock"><div class="cargpt-visuals"></div><p class="cargpt-transcript" aria-live="polite"></p><div class="cargpt-controls"><button type="button" class="cargpt-control" data-c3-action="microphone" aria-label="Start microphone"><img src="${asset('mic-on')}" alt=""></button><span class="cargpt-orb-space" aria-hidden="true"></span><button type="button" class="cargpt-control" data-c3-action="close" aria-label="${bridge.voiceToTextIcon?'Switch to typing':'Close voice'}">${bridge.voiceToTextIcon||`<img src="${asset('close')}" alt="">`}</button></div><p class="cargpt-status" role="status"></p></footer><form class="cargpt-composer" aria-label="Message CarGPT"><div class="cargpt-draft-attachments"></div><div class="cargpt-composer-body"><div class="cargpt-attachment-controls"></div><input name="cargpt-prompt" aria-label="Message CarGPT" placeholder="Type a prompt..." maxlength="600" autocomplete="off"><button type="submit" class="cargpt-send" aria-label="Start voice chat">${icon('voice-1-wave-outline')}</button></div></form></section>`;
+ const shell=`<section class="cargpt-view" aria-label="CarGPT voice assistant" data-stage="intro"><header class="cargpt-header"><div class="cargpt-menu-controls"></div><strong>CarGPT</strong><button type="button" class="cargpt-header-control" data-c3-action="exit" aria-label="Close CarGPT">${icon('cross-large-outline')}</button></header><div class="cargpt-feed" tabindex="-1"></div><footer class="cargpt-dock"><div class="cargpt-visuals"></div><p class="cargpt-transcript" aria-live="polite"></p><div class="cargpt-controls"><button type="button" class="cargpt-control" data-c3-action="microphone" aria-label="Start microphone"><img src="${asset('mic-on')}" alt=""></button><span class="cargpt-orb-space" aria-hidden="true"></span><button type="button" class="cargpt-control" data-c3-action="close" aria-label="Switch to typing"><i class="keyboard-cable-outline icon-2xl" aria-hidden="true"></i></button></div><p class="cargpt-status" role="status"></p></footer><form class="cargpt-composer" aria-label="Message CarGPT"><div class="cargpt-draft-attachments"></div><div class="cargpt-composer-body"><div class="cargpt-attachment-controls"></div><input name="cargpt-prompt" aria-label="Message CarGPT" placeholder="Type a prompt..." maxlength="600" autocomplete="off"><button type="submit" class="cargpt-send" aria-label="Start voice chat">${icon('voice-1-wave-outline')}</button></div></form></section>`;
  if(bridge.renderMarkup)bridge.renderMarkup(root,shell);else root.innerHTML=shell;
  const view=root.firstElementChild,feed=view.querySelector('.cargpt-feed'),transcript=view.querySelector('.cargpt-transcript'),status=view.querySelector('.cargpt-status');
+ const replyReveal=createReplyReveal(feed,finishResult);
  const visuals=mountC3Visuals(view.querySelector('.cargpt-visuals'));
+ let operationHost=null;
+ function paintOperation(label){
+  if(!operationHost||operationHost.textContent===label)return;
+  const wasHidden=operationHost.hidden;
+  operationHost.hidden=!label;
+  operationHost.textContent=label;
+  if(wasHidden&&label)operationHost.scrollIntoView({block:'nearest',behavior:'instant'});
+ }
  session.refreshVoiceSettings?.();
  let voiceSettingsPanel=null;
- let snapshot=session.snapshot(),lastMarkup='',firstPaint=true,destroyed=false,date='',slot='',expanded=false,voiceMode=bridge.entryMode==='voice'||(snapshot.outputMode!=='text'&&!bridge.textEntry&&!snapshot.searchContext),conversationScroll=0,queuedQuery=String(bridge.initialQuery||''),photoViewer=null,viewerOpening=false,viewerRevision=0;const messageTimes=new Map(),galleryStates={get:key=>session.getGalleryState(key),set:(key,value)=>session.setGalleryState(key,value)};
+ let snapshot=session.snapshot(),lastMarkup='',firstPaint=true,destroyed=false,date='',slot='',voiceMode=bridge.entryMode==='voice'||(snapshot.outputMode!=='text'&&!bridge.textEntry&&!snapshot.searchContext),conversationScroll=0,queuedQuery=String(bridge.initialQuery||''),photoViewer=null,viewerOpening=false,viewerRevision=0;const messageTimes=new Map(),galleryStates={get:key=>session.getGalleryState(key),set:(key,value)=>session.setGalleryState(key,value)};
  let comparisonDisposers=[],comparisonPage=null,comparisonInput='pointer';
+ const comparisonWidgets=new Map();
  const revealedComparisons=new Set(snapshot.messages.filter(turn=>turn.kind==='comparison').map(turn=>String(turn.id)));
+ const presentedResults=presentedResultsBySession.get(session)||new Set();
+ presentedResultsBySession.set(session,presentedResults);
+ function pendingResult(s){
+  const turn=s.messages.at(-1);
+  if(!isCarResult(turn)||presentedResults.has(turn.id))return null;
+  const waiting=s.liveResultReplyId===turn.id;
+  // Wait for the provider to finish its sentence before adding the inventory context.
+  return {id:turn.id,waiting,text:waiting?(turn.liveResponse?turn.text:''):resultText(turn)};
+ }
+ function finishResult(){
+  const result=pendingResult(snapshot);
+  if(destroyed||!result||result.waiting||replyReveal.pending)return;
+  const text=feed.querySelector('[data-c3-pending-results] .cargpt-stream-visible');
+  if(!text||text.textContent!==result.text)return;
+  const fade=text.lastElementChild?.getAnimations().find(animation=>animation.playState==='running'||animation.pending);
+  if(fade){fade.finished.then(finishResult,finishResult);return;}
+  presentedResults.add(result.id);
+  paint(snapshot);
+ }
  const markComparisonInput=event=>{comparisonInput=event.type==='keydown'||event.detail===0?'keyboard':'pointer';};
  view.addEventListener('keydown',markComparisonInput,true);view.addEventListener('click',markComparisonInput,true);
- const clearComparisons=()=>{comparisonDisposers.forEach(dispose=>dispose());comparisonDisposers=[];};
+ const clearComparisons=(retainId)=>{
+  comparisonDisposers.forEach(dispose=>dispose());
+  comparisonDisposers=[];
+  for(const [id,widget] of comparisonWidgets){
+   if(id===retainId)continue;
+   widget.dispose();
+   comparisonWidgets.delete(id);
+  }
+ };
  const composer=view.querySelector('.cargpt-composer'),input=composer.querySelector('input'),send=composer.querySelector('.cargpt-send');
  const welcome=()=>`<div class="cargpt-welcome">${identity()}<p>${introduction}</p>${prompts()}</div>`;
  let serviceSelection=null;
@@ -51,15 +112,56 @@ export function mountCarGPT(root,{session,bridge}) {
   await Promise.all(pending.animations.map(animation=>animation.finished.catch(()=>{})));if(destroyed||serviceSelection!==pending)return;
   cancelServiceSelection();session.setContinuousVoice(true);session.chooseJourney(journey);
  }
- const prompts=()=>`<div class="cargpt-prompts">${(snapshot.searchContext?['Show me cars under ₹12 lakh','Any make','Search in Gurugram']:examples).map(q=>button(e(q),'example',`data-query="${e(q)}" aria-label="Try example: ${e(q)}"`)).join('')}</div>`;
+ const prompts=()=>{
+  const replies=snapshot.searchContext?.replies||(snapshot.searchContext?['Show me cars under ₹12 lakh','Any make','Search in Gurugram']:examples);
+  const contextual=Boolean(snapshot.searchContext?.engineFilters);
+  const suggested=replies.map(q=>button(e(q),'example',`data-query="${e(q)}" aria-label="${contextual?e(q):'Try example: '+e(q)}"`)).join('');
+  const actions=actionable(nextActions(snapshot).filter(action=>!replies.includes(action.label))).replace(/^<div[^>]*>|<\/div>$/g,'');
+  return `<div class="cargpt-prompts"${contextual?' role="group" aria-label="Suggested next steps"':''}>${suggested}${actions}</div>`;
+ };
+ const actionable=actions=>actions.length?`<div class="cargpt-prompts cargpt-follow-ups" role="group" aria-label="Suggested next steps">${actions.map(action=>button(e(action.label),'next-action',`data-id="${e(action.id)}"`)).join('')}</div>`:'';
  const lookup=id=>session.getCar(id);
  const selected=s=>s.selectedCar||CARS.find(c=>c.id===s.booking?.carId)||null;
  function dateLabel(value,options={day:'numeric',month:'short',year:'numeric'}){return value?new Date(`${value}T12:00:00`).toLocaleDateString('en-IN',options):'';}
- function card(car){return `<car-card class="cargpt-result-card" data-c3-car="${e(car.id)}" data-car-id="${e(car.id)}"></car-card>`;}
- function hydrateCards(){feed.querySelectorAll('car-card[data-c3-car]').forEach(card=>{const car=lookup(card.dataset.c3Car);if(car){card.classList.add('cargpt-result-card');card.data={...cardData(car,bridge.saved.has(car.id),true),layout:'slider',family:getCardFamily('contextual')};}});}
+ function card(car){return `<car-card class="cargpt-result-card" data-card-surface="cargpt" data-c3-car="${e(car.id)}" data-car-id="${e(car.id)}"></car-card>`;}
+ function resultCards(group,key,showLabel){
+  const cars=(group.carIds||[]).map(lookup).filter(Boolean);
+  return `${showLabel&&group.resultLabel?`<p class="cargpt-response">${e(group.resultLabel)}</p>`:''}${group.kind==='alternatives'?'<p class="cargpt-response">Nearby alternatives · differ from your request</p>':''}<div class="cargpt-recommendations" data-c3-rail="${e(key)}" role="region" tabindex="0" aria-label="${e(showLabel&&group.resultLabel||'Recommended cars')}">${cars.map(car=>{
+   const redundantNotes=[car.make,car.model].filter(Boolean).map(name=>`${name} instead`);
+   const note=group.carDifferences?.[car.id]?.filter(text=>
+    !redundantNotes.some(label=>text===label||text.startsWith(`${label} of `))
+   ).join(' · ');
+   return note?`<div>${card(car)}<p class="cargpt-context-note">${e(note)}</p></div>`:card(car);
+  }).join('')}</div>`;
+ }
+ const serviceActions=services=>services?.length?`<div class="cargpt-prompts">${services.map(service=>button(e(service.label),'service',`data-route="${e(service.route)}" data-family="${e(service.family)}"`)).join('')}</div>`:'';
+ function hydrateCards(){
+  for(const card of feed.querySelectorAll('car-card[data-c3-car]')){
+   const car=lookup(card.dataset.c3Car);
+   if(!car)continue;
+   const data=cardData(car,bridge.saved.has(car.id),true,{showDemoComparisonPrice:true});
+   card.data={...data,layout:'slider',family:getCardFamily('contextual')};
+  }
+ }
 
  function hydrateComparisons(){
-  feed.querySelectorAll('[data-c3-comparison]').forEach(node=>{const turn=snapshot.messages.find(message=>String(message.id)===node.dataset.c3Comparison);if(turn?.comparison){const id=String(turn.id),animateReveal=!revealedComparisons.has(id)&&comparisonInput!=='keyboard';revealedComparisons.add(id);comparisonDisposers.push(mountComparisonWidget(node,{value:turn.comparison,animateReveal,onOpen:slot=>openComparison(turn.comparison,slot,node.querySelector('button'))}));}});
+  for(const node of feed.querySelectorAll('[data-c3-comparison]')){
+   const id=node.dataset.c3Comparison;
+   const turn=snapshot.messages.find(message=>String(message.id)===id);
+   if(!turn?.comparison)continue;
+   const existing=comparisonWidgets.get(id);
+   if(existing){
+    if(existing.node.parentElement!==node)node.append(existing.node);
+    continue;
+   }
+   const animateReveal=!revealedComparisons.has(id)&&comparisonInput!=='keyboard';
+   revealedComparisons.add(id);
+   const container=document.createElement('div');
+   node.append(container);
+   const dispose=mountComparisonWidget(container,{value:turn.comparison,animateReveal,
+    onOpen:slot=>openComparison(turn.comparison,slot,container.querySelector('button'))});
+   comparisonWidgets.set(id,{node:container,dispose});
+  }
   feed.querySelectorAll('[data-c3-comparison-picker]').forEach(node=>{const turn=snapshot.messages.find(message=>String(message.id)===node.dataset.c3ComparisonPicker);if(turn)comparisonDisposers.push(mountComparisonChoices(node,{cars:session.comparisonCars(),anchor:turn.comparisonAnchor,onSelect:id=>session.chooseComparisonCar(id,turn.comparisonAnchor?.id)}));});
  }
  function openComparison(initial,initialSlot,trigger){
@@ -86,80 +188,142 @@ export function mountCarGPT(root,{session,bridge}) {
   }
   return renderChatSlotPicker({dates:s.dates,slots:BOOKING_SLOTS,unavailable:BOOKING_UNAVAILABLE,date:booking.date||s.dates?.[0]||'',slot:booking.slot||'',kind:inspection?'inspection':'test-drive',vehicle:inspection?[vehicle.year,vehicle.make&&!String(vehicle.model||'').startsWith(vehicle.make)?vehicle.make:'',vehicle.model].filter(Boolean).join(' ')||vehicle.registration:[car?.year,car?.model].filter(Boolean).join(' '),location:inspection?booking.location:car?.location||car?.city,error:s.error});
  }
- function detail(s){const car=selected(s);if(!car)return '';return `${identity()}<div class="cargpt-detail"><h2>${e(car.year+' '+car.model)}</h2><p>${e(car.variant)}</p><div class="cargpt-detail-badges"><span>${e(car.seller)}</span></div><button type="button" class="cargpt-detail-photo" data-c3-action="source" data-id="${e(car.id)}" aria-label="Open original vehicle listing"><img src="${e(carImage(car))}" alt="${e(car.year+' '+car.model)}"></button><p>${car.km.toLocaleString('en-IN')} km · ${e(car.fuel)} · ${e(car.transmission)}</p><strong class="cargpt-detail-price">₹${car.price.toFixed(2)} lakh${car.originalPriceRupees>car.priceRupees?` <del>₹${(car.originalPriceRupees/100000).toFixed(2)} lakh</del>`:''}</strong>${car.emiMonthlyRupees?`<p class="cargpt-detail-emi">Easy EMI from ₹${car.emiMonthlyRupees.toLocaleString('en-IN')}/month</p>`:''}<div class="cargpt-detail-summary"><strong>Listed in ${e(car.city)}</strong><p>Listed at ${e(car.location||car.city)}. Ask for the final on-road quote.</p></div><h3>In short</h3><p>${e(car.year+' '+car.model+' '+car.variant)}. ${e(car.fuel)} ${e(car.transmission.toLowerCase())}, ${car.km.toLocaleString('en-IN')} km.</p><a href="${e(car.listingUrl)}" target="_blank" rel="noopener noreferrer">View original Cars24 listing ↗</a><hr><div class="cargpt-detail-prompts">${button('More images','gallery',`data-id="${e(car.id)}"`)}${button('EMI Options','emi',`data-id="${e(car.id)}"`)}${button('Book Test drive','book',`data-id="${e(car.id)}"`)}${button('Show me similar cars','similar')}</div></div>`;}
- function userMessage(message){if(!messageTimes.has(message.id))messageTimes.set(message.id,new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}));return `<div class="cargpt-user-message" data-c3-message="${e(message.id)}">${message.attachments?.length?`<div class="cargpt-sent-attachments">${message.attachments.map(file=>file.previewUrl?`<img src="${e(file.previewUrl)}" alt="${e(file.name)}">`:`<span>${e(file.name)}</span>`).join('')}</div>`:''}<p>${e(message.text)}</p><small>${e(messageTimes.get(message.id))} ✓✓</small></div>`;}
- function retainedMessages(s){
+ function detail(s){const car=selected(s);if(!car)return '';return `${identity()}<div class="cargpt-detail"><h2>${e(car.year+' '+car.model)}</h2><p>${e(car.variant)}</p><div class="cargpt-detail-badges"><span>${e(car.seller)}</span></div><button type="button" class="cargpt-detail-photo" data-c3-action="source" data-id="${e(car.id)}" aria-label="Open original vehicle listing"><img src="${e(carImage(car))}" alt="${e(car.year+' '+car.model)}"></button><p>${car.km.toLocaleString('en-IN')} km · ${e(car.fuel)} · ${e(car.transmission)}</p><strong class="cargpt-detail-price">₹${car.price.toFixed(2)} lakh${car.originalPriceRupees>car.priceRupees?` <del>₹${(car.originalPriceRupees/100000).toFixed(2)} lakh</del>`:''}</strong>${car.emiMonthlyRupees?`<p class="cargpt-detail-emi">Easy EMI from ₹${car.emiMonthlyRupees.toLocaleString('en-IN')}/month</p>`:''}<div class="cargpt-detail-summary"><strong>Listed in ${e(car.city)}</strong><p>Listed at ${e(car.location||car.city)}. Ask for the final on-road quote.</p></div><h3>In short</h3><p class="cargpt-detail-description">${e(car.year+' '+car.model+' '+car.variant)}. ${e(car.fuel)} ${e(car.transmission.toLowerCase())}, ${car.km.toLocaleString('en-IN')} km.</p><a href="${e(car.listingUrl)}" target="_blank" rel="noopener noreferrer">View original Cars24 listing ↗</a><hr><div class="cargpt-detail-prompts">${button('More images','gallery',`data-id="${e(car.id)}"`)}${button('EMI Options','emi',`data-id="${e(car.id)}"`)}${button('Book Test drive','book',`data-id="${e(car.id)}"`)}${button('Show me similar cars','similar')}</div></div>`;}
+ function userMessage(message){if(!messageTimes.has(message.id))messageTimes.set(message.id,new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}));return `<div class="cargpt-user-message" data-c3-message="${e(message.id)}">${message.attachments?.length?`<div class="cargpt-sent-attachments">${message.attachments.map(file=>file.previewUrl?`<img src="${e(file.previewUrl)}" alt="${e(file.name)}">`:`<span>${e(file.name)}</span>`).join('')}</div>`:''}<p>${e(message.text)}</p><small class="cargpt-message-meta">${e(messageTimes.get(message.id))}<span class="cargpt-message-receipt" role="img" aria-label="Sent">${icon('check-outline')}${icon('check-outline')}</span></small></div>`;}
+ function retainedMessages(s,pending,options){
   const messages=(s.messages||[]).filter(m=>m.role!=='assistant'||m.text!==introduction),latest=messages.filter(m=>m.role!=='user').at(-1)?.id;
   return messages.map(message=>{
    if(message.role==='user')return userMessage(message);
    const current=message.id===latest,paintState=current?s:{};
+   const reveal=pending?.id===message.id;
+   const bookingTurn=['booking','booking-update'].includes(message.kind)&&message.booking&&message.booking.status!=='draft';
    let content='';
    if(message.kind==='service-picker'){if(!current||s.entryContext?.journey!=='all')return '';content=renderCarGPTServicePicker(JOURNEY_SERVICES);}
-   else if(['results','alternatives'].includes(message.kind)){const cars=(message.carIds||[]).map(id=>lookup(id)).filter(Boolean);content=`${identity()}<p class="cargpt-response">${stream(message.text,paintState)}</p>${message.contextNote?`<p class="cargpt-context-note">${e(message.contextNote)}</p>`:''}${message.kind==='alternatives'?'<p class="cargpt-response small">Nearby alternatives · differ from your request</p>':''}<div class="cargpt-recommendations" role="region" tabindex="0" aria-label="Recommended cars">${cars.map(card).join('')}</div><p class="cargpt-response">Open a car for photos, EMI options or a test drive.</p>`;}
-   else if(message.kind==='comparison'&&message.comparison){content=`${identity()}<p class="cargpt-response small">Here’s how these two listings compare.</p><div data-c3-comparison="${e(message.id)}"></div>`;}
+   else if(bookingTurn){content=bookingPanel({...s,stage:'confirmation',booking:message.booking,selectedCar:message.booking.car,historyMessage:message.booking.id!==s.booking?.id||message.booking.status!==s.booking?.status,messages:[message],narration:current?s.narration:null});}
+   else if(reveal){content=`${identity()}<p class="cargpt-response">${stream(pending.text,s,{paced:true})}</p>`;}
+   else if(isCarResult(message)){
+    const groups=resultGroups(message);
+    content=`${identity()}<p class="cargpt-response">${stream(resultText(message),{})}</p>${groups.map((group,index)=>resultCards(group,`${message.id}-${index}`,groups.length>1)).join('')}<p class="cargpt-response">Open a car for photos, EMI options or a test drive.</p>`;
+   }
+   else if(message.kind==='comparison'&&message.comparison){content=`${identity()}<p class="cargpt-response">${stream(message.text,paintState)}</p><div data-c3-comparison="${e(message.id)}"></div>`;}
    else if(message.kind==='comparison-picker'){content=`${identity()}<p class="cargpt-response">${stream(message.text,paintState)}</p><div data-c3-comparison-picker="${e(message.id)}"></div>`;}
-   else if(message.kind==='detail'&&message.car){content=`${identity()}<p class="cargpt-response small">${stream(message.text,paintState)}</p>${detail({...s,selectedCar:message.car}).replace(identity(),'')}`;}
-   else if(message.kind==='sell-estimate'&&message.sellPreview){content=identity()+renderSellEstimate(message.sellPreview);}
+   else if(message.kind==='detail'&&message.car){content=`${identity()}<p class="cargpt-response">${stream(message.text,paintState)}</p>${detail({...s,selectedCar:message.car}).replace(identity(),'')}`;}
+   else if(message.kind==='sell-estimate'&&message.sellPreview){content=identity()+renderSellEstimate({...message.sellPreview,text:[message.sellPreview.text,message.vehicleNotice].filter(Boolean).join(' ')});}
    else if(message.kind==='challans'&&message.challans){content=`${identity()}<p class="cargpt-response">${stream(message.text,paintState)}</p>${renderDemoChallans(message.challans)}`;}
    else if(message.kind==='booking-prompt'&&(message.car||message.vehicle)){if(s.provider==='gemini-live'&&!message.liveResponse)return ''; content=`${identity()}<p class="cargpt-response small">${stream(message.text,paintState)}</p>`;}
    else if(message.kind==='gallery'&&message.car){const key='gallery-'+message.id;content=`${identity()}<p class="cargpt-response small">${stream(message.text,paintState)}</p>${galleryMarkup(message.car,galleryStates.get(key),key)}`;}
-   else if(['booking','booking-update'].includes(message.kind)&&message.booking?.status!=='draft'){content=bookingPanel({...s,stage:'confirmation',booking:message.booking,selectedCar:message.booking.car,historyMessage:message.booking.id!==s.booking?.id||message.booking.status!==s.booking?.status,messages:[message],narration:current?s.narration:null});}
-   else content=`${identity()}<p class="cargpt-response">${stream(message.text,paintState)}</p>`;
-   return `<div class="cargpt-turn" data-c3-message="${e(message.id)}" ${current?'data-c3-latest-agent="true"':''} ${current&&['gallery','detail','booking-prompt'].includes(message.kind)?`data-c3-current-widget="${message.kind==='booking-prompt'?'slots':message.kind}"`:''}>${content}</div>`;
+   else if(message.text)content=`${identity()}<p class="cargpt-response">${stream(message.text,paintState)}</p>`;
+   if(!reveal&&message.text&&!paintState.narration?.active){
+    if(message.liveResponse&&message.finance&&!message.financeTopic){
+     const {downRupees,months,ratePct}=message.finance;
+     content+=`<p class="cargpt-response">Estimate assumes ₹${downRupees.toLocaleString('en-IN')} down, ${months} months and ${ratePct}% annual interest.</p>`;
+    }
+    if(message.kind!=='comparison'&&message.comparison)content+=`<div data-c3-comparison="${e(message.id)}"></div>`;
+    if(message.kind!=='sell-estimate'&&message.sellPreview)content+=renderSellEstimate(message.sellPreview);
+    if(message.kind!=='challans'&&message.challans)content+=renderDemoChallans(message.challans);
+    content+=serviceActions(message.serviceActions);
+   }
+   if(!content)return '';
+   if(current&&!reveal&&(s.stage!=='services'||!message.serviceActions?.length))content+=options;
+   return `<div class="cargpt-turn" data-c3-message="${e(message.id)}" ${current?'data-c3-latest-agent="true"':''} ${reveal?`data-c3-pending-results${pending.text||bookingTurn?'':' hidden'}`:''} ${current&&['gallery','detail','booking-prompt'].includes(message.kind)?`data-c3-current-widget="${message.kind==='booking-prompt'?'slots':message.kind}"`:''}>${content}</div>`;
   }).join('');
  }
  function journeyOptions(question){
   return `<div class="cargpt-journey-options" role="group" aria-label="${e(question.text||'Next steps')}">${question.options.map(option=>button(e(option.label),option.value==='edit-vehicle'?'manual-vehicle':question.key==='continue'?'journey-continue':question.key==='loan'?'loan-type':question.key==='registration'?'manual-vehicle':question.key.startsWith('vehicle-')?'vehicle-answer':'preference',`data-field="${e(question.key)}" data-value="${e(option.value)}"`)).join('')}</div>`;
  }
- function markup(s){
+ function markup(s,pending){
 
   if(s.stage==='intro')return welcome();
 
-  const history=(s.messages||[]).some(m=>m.text!==introduction)?retainedMessages(s):welcome(),ready=!s.narration?.active&&s.phase!=='speaking';
-  if(s.stage==='gallery'){const car=selected(s);return s.messages.some(m=>m.kind==='gallery'&&m.car?.id===car?.id)?history:`${history}<div class="cargpt-turn" data-c3-current-widget="gallery">${identity()}${galleryMarkup(car,galleryStates.get(car.id),car.id)}</div>`;}
-  if(s.stage==='detail'||s.stage==='comparison')return history;
+  const ready=!s.narration?.active&&!['speaking','streaming','thinking'].includes(s.phase)&&!pending&&!s.activity&&!s.error;
+  const options=ready?(s.stage==='services'?serviceActions(s.services):s.journeyQuestion?journeyOptions(s.journeyQuestion):s.searchContext?.engineFilters?prompts():actionable(nextActions(s))):'';
+  const hasReply=s.messages.some(m=>m.role==='assistant'&&m.text&&m.text!==introduction);
+  const history=s.messages.some(m=>m.text!==introduction)?retainedMessages(s,pending,options):welcome();
+  if(s.stage==='gallery'&&selected(s)&&!s.messages.some(m=>m.kind==='gallery'&&m.car?.id===selected(s)?.id)){
+   const car=selected(s);
+   return `${history}<div class="cargpt-turn" data-c3-current-widget="gallery">${identity()}${galleryMarkup(car,galleryStates.get(car.id),car.id)}</div>`;
+  }
   if(s.stage==='slots')return `${history}<div class="cargpt-turn" data-c3-current-widget="slots">${bookingPanel(s)}</div>`;
   if(s.stage==='booking-pending')return `${history}<div class="cargpt-turn" data-c3-current-widget="booking-pending">${bookingPanel(s)}</div>`;
   if(s.stage==='confirmation'){const retained=(s.messages||[]).some(m=>['booking','booking-update'].includes(m.kind)&&m.booking?.id===s.booking?.id);return history+(retained?'':bookingPanel(s));}
-  if(s.stage==='services')return `${history}<div class="cargpt-prompts">${(s.services||[]).map(service=>button(e(service.label),'service',`data-route="${e(service.route)}" data-family="${e(service.family)}"`)).join('')}</div>`;
-  if(s.phase==='thinking')return `${history}<div class="cargpt-loading" role="status"><span></span>${s.provider==='gemini-live'?'Thinking…':'Finding cars that fit your request…'}</div>`;
-  if(s.error)return history;
-  const latest=(s.messages||[]).filter(m=>m.role!=='user').at(-1);
-  if(s.journeyQuestion)return history+journeyOptions(s.journeyQuestion);
-  return history+((s.messages||[]).some(m=>m.role==='user')&&ready?(latest?.kind==='results'?`<div class="cargpt-prompts">${button('Automatic only','example','data-query="Automatic only"')}${button('Show cheaper cars','example','data-query="Show cheaper cars"')}</div>`:prompts()):'');
+  return history+(hasReply?'':options);
  }
  function paint(s){
   if(destroyed)return;const previous=snapshot;snapshot=s;view.dataset.stage=s.stage==='intro'?'composer':s.stage;view.dataset.mode=voiceMode?'voice':'text';view.dataset.phase=s.phase;view.dataset.servicePicker=String(choosingService(s));
-  const next=markup(s)+(s.provider==='gemini-live'&&s.error&&!voiceMode?`<p class="cargpt-response small" role="status">${e(s.error)}</p>`:'');if(next!==lastMarkup){
+  const openedPicker=s.stage==='slots'&&(firstPaint||previous.stage!=='slots');
+  const pending=pendingResult(s);
+  const next=markup(s,pending)+(s.provider==='gemini-live'&&s.error&&!voiceMode?`<p class="cargpt-response small" role="status">${e(s.error)}</p>`:'');if(next!==lastMarkup){
    const opening=firstPaint;firstPaint=false;
    const scroll=feed.scrollTop,focused=feed.contains(document.activeElement)?document.activeElement:null;
-   const railPositions=new Map([...feed.querySelectorAll('.cargpt-recommendations')].map(rail=>[rail.closest('[data-c3-message]')?.dataset.c3Message,rail.scrollLeft]));
-   const focusedRail=focused?.matches('.cargpt-recommendations')?focused.closest('[data-c3-message]')?.dataset.c3Message:null;
+   const dateRailScroll=openedPicker?0:feed.querySelector('.cargpt-date-rail')?.scrollLeft??0;
+   const followActions=!feed.querySelector('.cargpt-follow-ups,[data-c3-pending-results]')&&feed.scrollHeight-feed.clientHeight-scroll<24;
+   const oldReply=feed.querySelector('[data-c3-live]');
+   const replyId=oldReply?.closest('[data-c3-message]')?.dataset.c3Message;
+   const railPositions=new Map([...feed.querySelectorAll('.cargpt-recommendations')].map(rail=>[rail.dataset.c3Rail,rail.scrollLeft]));
+   const focusedRail=focused?.dataset.c3Rail;
    const shadowAction=focused?.shadowRoot?.activeElement?.dataset.action;
    const cardFocus=shadowAction&&focused.matches('car-card[data-c3-car]')?{id:focused.dataset.c3Car,message:focused.closest('[data-c3-message]')?.dataset.c3Message,action:shadowAction}:null;
    const focusKey=focused?.dataset?{action:focused.dataset.c3Action,id:focused.dataset.id,slot:focused.dataset.slot,date:focused.dataset.date}:null;
    const oldWidget=['detail','gallery','slots','booking-pending'].includes(previous.stage),newWidget=['detail','gallery','slots','booking-pending'].includes(s.stage);
    if(!oldWidget&&newWidget)conversationScroll=scroll;
-   clearComparisons();if(bridge.renderMarkup)bridge.renderMarkup(feed,next);else feed.innerHTML=next;hydrateCards();hydrateComparisons();lastMarkup=next;feed.scrollTop=oldWidget&&!newWidget?conversationScroll:scroll;
-   feed.querySelectorAll('.cargpt-recommendations').forEach(rail=>{rail.scrollLeft=railPositions.get(rail.closest('[data-c3-message]')?.dataset.c3Message)||0;});
+   // A status repaint within the same turn must preserve the mounted reveal.
+   const lastTurn=s.messages.at(-1);
+   const retainComparison=lastTurn?.comparison&&lastTurn.id===previous.messages.at(-1)?.id;
+   clearComparisons(retainComparison?String(lastTurn.id):undefined);
+   if(bridge.renderMarkup){
+    bridge.renderMarkup(feed,next,operationMarkup);
+    operationHost=feed.querySelector('.cargpt-operation');
+   }else{
+    if(!operationHost){const template=document.createElement('template');template.innerHTML=operationMarkup;operationHost=template.content.firstElementChild;}
+    feed.innerHTML=next;feed.append(operationHost);
+   }
+   const newReply=feed.querySelector('[data-c3-live]');
+   if(replyId&&newReply?.closest('[data-c3-message]')?.dataset.c3Message===replyId)newReply.replaceWith(oldReply);
+   hydrateCards();hydrateComparisons();lastMarkup=next;feed.scrollTop=oldWidget&&!newWidget?conversationScroll:scroll;
+   const dateRail=feed.querySelector('.cargpt-date-rail');
+   if(dateRail)dateRail.scrollLeft=dateRailScroll;
+   feed.querySelectorAll('.cargpt-recommendations').forEach(rail=>{rail.scrollLeft=railPositions.get(rail.dataset.c3Rail)||0;});
    feed.querySelectorAll('.cargpt-gallery').forEach(gallery=>{const rail=gallery.querySelector('.cargpt-photo-gallery');rail.scrollLeft=(galleryStates.get(gallery.dataset.galleryKey)?.index||0)*rail.clientWidth;});
-   if(focusedRail)[...feed.querySelectorAll('.cargpt-recommendations')].find(rail=>rail.closest('[data-c3-message]')?.dataset.c3Message===focusedRail)?.focus({preventScroll:true});
+   if(focusedRail)[...feed.querySelectorAll('.cargpt-recommendations')].find(rail=>rail.dataset.c3Rail===focusedRail)?.focus({preventScroll:true});
    const priorUser=previous.messages?.filter(m=>m.role==='user').at(-1)?.id,currentUser=s.messages?.filter(m=>m.role==='user').at(-1)?.id;
    const priorAgent=previous.messages?.filter(m=>m.role==='assistant').at(-1)?.id,currentAgent=s.messages?.filter(m=>m.role==='assistant').at(-1)?.id;
    const anchor=opening?(s.messages?.length>1?feed.querySelector('[data-c3-latest-agent]')||feed.lastElementChild:null):currentUser!==priorUser?[...feed.querySelectorAll('[data-c3-message]')].find(n=>n.dataset.c3Message===String(currentUser)):currentAgent!==priorAgent?(s.stage==='slots'?feed.querySelector('[data-c3-current-widget="slots"]'):feed.querySelector('[data-c3-latest-agent]')):previous.stage!==s.stage?(newWidget?feed.querySelector('[data-c3-current-widget]'):s.stage==='confirmation'?feed.querySelector('[data-c3-latest-agent]'):null):null;
-   if(anchor)feed.scrollTop=anchor.offsetTop-feed.offsetTop;
+   if(anchor&&!anchor.hidden)feed.scrollTop=anchor.offsetTop-feed.offsetTop;
+   else if(followActions&&feed.querySelector('.cargpt-follow-ups'))feed.scrollTop=feed.scrollHeight;
    if(cardFocus){const card=[...feed.querySelectorAll('car-card[data-c3-car]')].find(node=>node.dataset.c3Car===cardFocus.id&&node.closest('[data-c3-message]')?.dataset.c3Message===cardFocus.message);[...card?.shadowRoot?.querySelectorAll('[data-action]')||[]].find(node=>node.dataset.action===cardFocus.action)?.focus({preventScroll:true});}
    if(focusKey?.action){const target=[...feed.querySelectorAll('[data-c3-action]')].find(n=>n.dataset.c3Action===focusKey.action&&n.dataset.id===focusKey.id&&n.dataset.slot===focusKey.slot&&n.dataset.date===focusKey.date&&n.closest('[data-c3-message]')?.dataset.c3Message===focused?.closest('[data-c3-message]')?.dataset.c3Message);target?.focus({preventScroll:true});}
   }
-  if(s.stage==='slots'&&s.booking?.slot&&s.booking.slot!==previous.booking?.slot)feed.querySelector('[data-c3-action=confirm-booking]')?.scrollIntoView({block:'nearest',behavior:'instant'});
+  let operationLabel=s.phase==='connecting'||s.activity?.kind==='connect'?'':s.activity?.label||'';
+  if(!operationLabel&&s.stage==='booking-pending'){
+   const kind=s.booking?.kind||s.appointmentKind;
+   operationLabel=kind==='inspection'?'Confirming your inspection…':'Confirming your test drive…';
+  }else if(!s.activityEnabled&&s.phase==='thinking'&&s.stage!=='intro'){
+   operationLabel=s.provider==='gemini-live'?'Thinking…':'Finding cars that fit your request…';
+  }
+  paintOperation(operationLabel);
   const handoff=bridge.matches&&session.takeSearchResults?.();if(handoff)queueMicrotask(()=>{if(!destroyed)bridge.matches(handoff);});
-  feed.querySelectorAll('.cargpt-stream').forEach(node=>{
-   const full=node.dataset.c3Full,bound=node.dataset.c3Current==='true'&&s.narration?.active&&s.narration.text===full;
+  const followReply=feed.scrollHeight-feed.scrollTop-feed.clientHeight<24;
+  let grew=false;
+  const liveReply=feed.querySelector('[data-c3-live] .cargpt-stream-visible');
+  replyReveal.update(liveReply,pending?.text??s.narration?.text??'',Boolean(pending||s.narration?.active));
+  if(pending&&!pending.waiting&&!replyReveal.pending)queueMicrotask(finishResult);
+  feed.querySelectorAll('.cargpt-stream:not([data-c3-live])').forEach(node=>{
+   const full=node.dataset.c3Full;
+   const bound=node.dataset.c3Current==='true'&&s.narration?.active&&s.narration.text===full;
    const count=bound?Math.max(0,Math.min(full.length,s.narration.revealed||0)):full.length;
    const shown=full.slice(0,count),hidden=full.slice(count),visible=node.querySelector('.cargpt-stream-visible'),pending=node.querySelector('.cargpt-stream-pending');
-   if(visible.textContent!==shown)visible.textContent=shown;if(pending.textContent!==hidden)pending.textContent=hidden;
+   const previousText=visible.textContent;
+   if(previousText!==shown){
+    if(bound&&shown.startsWith(previousText)){
+     const chunk=document.createElement('span');chunk.className='cargpt-stream-chunk';chunk.textContent=shown.slice(previousText.length);visible.append(chunk);grew=true;
+    }else visible.textContent=shown;
+   }else if(!bound&&visible.firstElementChild)visible.textContent=shown;
+   if(pending.textContent!==hidden)pending.textContent=hidden;
   });
-  transcript.textContent=s.phase==='listening'?s.transcript||'':'';status.textContent=s.provider==='gemini-live'&&s.error?s.error:s.phase==='idle'&&s.error&&['network','unsupported','audio-capture','recognition-error'].includes(s.errorCode)?'Voice unavailable':labels[s.phase]||'Ready';
+  if(grew&&followReply)feed.scrollTop=feed.scrollHeight;
+  const liveCaption=voiceMode&&s.phase==='listening'?s.transcript||'':'';
+  if(transcript.textContent!==liveCaption)transcript.textContent=liveCaption;
+  status.textContent=s.activity?'':s.provider==='gemini-live'&&s.error?s.error:s.phase==='connecting'?'':s.phase==='idle'&&s.error&&['network','unsupported','audio-capture','recognition-error'].includes(s.errorCode)?'Voice unavailable':labels[s.phase]||'Ready';
   const listening=s.phase==='listening',speaking=s.phase==='speaking';const control=view.querySelector('[data-c3-action="microphone"]');control.setAttribute('aria-label',listening?'Pause microphone':speaking?'Interrupt and speak':'Start microphone');control.setAttribute('aria-pressed',String(listening));control.disabled=s.phase==='permission-required';view.querySelector('.cargpt-controls [data-c3-action=close]').disabled=false;control.querySelector('img').src=asset(['voice-paused','mic-off','permission-denied'].includes(s.phase)?'mic-off':'mic-on');
   const picker=choosingService(s),waiting=picker&&view.dataset.serviceHandoff!=='controls';
   view.querySelector('.cargpt-controls').hidden=waiting;view.querySelector('.cargpt-controls').inert=waiting;status.hidden=waiting;transcript.hidden=waiting;
@@ -175,8 +339,9 @@ export function mountCarGPT(root,{session,bridge}) {
  const headerMenu=mountCarGPTMenu(view.querySelector('.cargpt-menu-controls'),{container:view,onNewConversation:bridge.restart,onAbout:bridge.about,onVoiceSettings:()=>{
   if(voiceSettingsPanel)return;const trigger=view.querySelector('[aria-label="CarGPT menu"]');
   voiceSettingsPanel=mountVoiceSettings(view,{session,trigger,onClose:()=>{voiceSettingsPanel=null;},onApply:value=>{
+   const switchingToVoice=value.mode==='voice'&&!voiceMode;
    session.setVoiceSettings(value);voiceMode=value.mode==='voice';session.setOutputMode(voiceMode?'voice':'text');paint(session.snapshot());
-   if(voiceMode){session.setContinuousVoice(true);session.startVoice({requestPermission:false});}
+   if(voiceMode){session.setContinuousVoice(true);session.startVoice({requestPermission:false,recap:switchingToVoice});}
   }});
  }});
  const attachments=mountAttachments(composer.querySelector('.cargpt-attachment-controls'),{tray:composer.querySelector('.cargpt-draft-attachments'),container:view,onChange:()=>onInput()});
@@ -201,13 +366,13 @@ export function mountCarGPT(root,{session,bridge}) {
   else if(a==='vehicle-answer')session.answerVehicle(hit.dataset.field.slice(8),hit.dataset.value);
   else if(a==='loan-type')session.selectLoanType(hit.dataset.value);
   else if(a==='journey-continue'){if(snapshot.entryContext?.journey==='sell')session.beginInspection();else if(snapshot.entryContext?.journey==='challan')session.showChallans();else bridge.continueJourney(snapshot.entryContext);}
-  else if(a==='example'){snapshot.entryContext?session.submit(hit.dataset.query):session.submitExample(hit.dataset.query);}
+  else if(a==='next-action')session.runNextAction(id);
+  else if(a==='example'){snapshot.entryContext||snapshot.searchContext?.engineFilters?session.submit(hit.dataset.query):session.submitExample(hit.dataset.query);}
   else if(a==='results')session.showResults();
   else if(a==='similar')session.submit('Show me similar cars');
   else if(a==='select-car')session.selectCar(id);
   else if(a==='book'){date='';slot='';session.beginBooking(id);}
   else if(a==='date'){session.selectDate(hit.dataset.date);}
-  else if(a==='more-slots'){expanded=!expanded;lastMarkup='';paint(snapshot);}
   else if(a==='slot'){session.selectSlot(snapshot.booking?.date||snapshot.dates[0],hit.dataset.slot);}
   else if(a==='confirm-booking'){session.confirmBooking();}
   else if(a==='cancel-booking')session.cancelBooking();
@@ -235,5 +400,5 @@ export function mountCarGPT(root,{session,bridge}) {
  const onKey=event=>{if(event.key==='Escape'&&(viewerOpening||view.querySelector('.cargpt-photo-viewer'))){event.preventDefault();event.stopPropagation();viewerRevision++;viewerOpening=false;photoViewer?.destroy();photoViewer=null;return;}const rail=event.target.closest('.cargpt-recommendations,.cargpt-challan-rail');if(rail&&['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){event.preventDefault();rail.scrollTo({left:event.key==='Home'?0:event.key==='End'?rail.scrollWidth:rail.scrollLeft+(event.key==='ArrowRight'?1:-1)*261,behavior:'instant'});return;}const tabs=event.target.closest('.cargpt-gallery-tabs');if(tabs&&['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){event.preventDefault();const buttons=[...tabs.querySelectorAll('button:not(:disabled)')],index=buttons.indexOf(event.target),next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(index+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;buttons[next].click();return;}if(event.key!=='Escape'||event.defaultPrevented||view.querySelector('.cargpt-menu-popup,.cargpt-photo-viewer'))return;event.preventDefault();if(voiceMode)closeVoice(true);else exit(true);};
  input.addEventListener('input',onInput);composer.addEventListener('submit',onSubmit);view.addEventListener('keydown',onKey);
  if(voiceMode&&!choosingService(snapshot)&&snapshot.permission!=='denied'&&snapshot.supported){session.setContinuousVoice(true);session.startVoice({requestPermission:true});}
- return ()=>{cancelServiceSelection();view.removeEventListener('keydown',markComparisonInput,true);view.removeEventListener('click',markComparisonInput,true);voiceSettingsPanel?.destroy();comparisonPage?.destroy();clearComparisons();view.removeEventListener('keydown',onKey);document.removeEventListener('keydown',onPhotoKey,true);view.removeEventListener('scroll',onGalleryScroll,true);input.removeEventListener('input',onInput);composer.removeEventListener('submit',onSubmit);destroyed=true;viewerRevision++;photoViewer?.destroy();unsubscribe();headerMenu.destroy();attachments.destroy();session.suspend();visuals.destroy();view.removeEventListener('click',onClick);view.removeEventListener('test-drive',onCardTestDrive);view.removeEventListener('assurance-details',onCardAssurance);view.removeEventListener('wishlist-toggle',onCardSave);view.removeEventListener('view-details',onCardDetails);document.removeEventListener('visibilitychange',onVisibility);};
+ return ()=>{replyReveal.destroy();paintOperation('');cancelServiceSelection();view.removeEventListener('keydown',markComparisonInput,true);view.removeEventListener('click',markComparisonInput,true);voiceSettingsPanel?.destroy();comparisonPage?.destroy();clearComparisons();view.removeEventListener('keydown',onKey);document.removeEventListener('keydown',onPhotoKey,true);view.removeEventListener('scroll',onGalleryScroll,true);input.removeEventListener('input',onInput);composer.removeEventListener('submit',onSubmit);destroyed=true;viewerRevision++;photoViewer?.destroy();unsubscribe();headerMenu.destroy();attachments.destroy();session.suspend();visuals.destroy();view.removeEventListener('click',onClick);view.removeEventListener('test-drive',onCardTestDrive);view.removeEventListener('assurance-details',onCardAssurance);view.removeEventListener('wishlist-toggle',onCardSave);view.removeEventListener('view-details',onCardDetails);document.removeEventListener('visibilitychange',onVisibility);};
 }

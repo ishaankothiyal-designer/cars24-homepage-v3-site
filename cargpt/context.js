@@ -1,3 +1,4 @@
+import {gptBrainEnabled} from './brain-flag.js';
 import {ALL_DEMO_CARS,CARS,BUDGETS,homePriceBand,matches,makeLabel,bodyLabel,normalizeRegistration,validRegistration} from '../model.js';
 import {openFilters} from '../search-model.js';
 
@@ -7,6 +8,7 @@ export const JOURNEY_SERVICES=[
  {id:'loans',label:'Get loans',description:'Get car or personal loans',icon:'loans'},
  {id:'challan',label:'Pay challan',description:'Check and resolve fines',icon:'challan'}
 ];
+export const BUSINESS_JOURNEYS=[...JOURNEY_SERVICES,{id:'checks',label:'Car checks'},{id:'insurance',label:'Insurance'},{id:'ownership',label:'Vehicle ownership'}];
 const choices=value=>Array.isArray(value)?value.length>0:!!value&&!['Any','any','all'].includes(value);
 export const BUY_FIELDS=['budget','body','transmission','fuel','make'];
 export function profileFilters(profile={}){
@@ -33,7 +35,7 @@ export function vehicleForEntry(vehicle={},draft){
  return {registration:draft,city:vehicle.city};
 }
 
-export function resolveEntryContext({route,homeTab='all',profile={},vehicle={},onboarding={},onboardingTask='',loanApproval=null,listing=null,selectedCar=null,lastServiceTab=null,fallbackJourney='all'}={}){
+export function resolveEntryContext({route,homeTab='all',profile={},vehicle={},onboarding={},onboardingTask='',loanApproval=null,listing=null,selectedCar=null,lastServiceTab=null,fallbackJourney='all',brain=gptBrainEnabled()}={}){
  const serviceTab=route==='l1'?homeTab:['home','garage'].includes(route)?homeTab:null;
  const lastTab=['buy','sell','loans','checks','challan','insurance','ownership'].includes(lastServiceTab)?lastServiceTab:null;
  let journey=listing||selectedCar?'buy':serviceTab&&serviceTab!=='all'?serviceTab:lastTab||(profile.intent&&profile.intent!=='all'?profile.intent:fallbackJourney);
@@ -45,10 +47,15 @@ export function resolveEntryContext({route,homeTab='all',profile={},vehicle={},o
  const answered=BUY_FIELDS.filter(key=>choices(profile[key])||(profile.intent==='buy'&&onboarding.answered?.includes(key)));
  let cars=[];
  if(listing)cars=leadWithCar(listing.cars,listing.visibleId);
- else if(journey==='buy'&&!buyQuestion(answered)){const original=matches({...profile,budget:`search:${filters.min}:${filters.max}`},CARS);cars=original.length?original:matches({...profile,budget:`search:${filters.min}:${filters.max}`},ALL_DEMO_CARS);}
+ else if(!brain&&journey==='buy'&&(preferenceSummary(filters)||!buyQuestion(answered))){const original=matches({...profile,budget:`search:${filters.min}:${filters.max}`},CARS);cars=original.length?original:matches({...profile,budget:`search:${filters.min}:${filters.max}`},ALL_DEMO_CARS);}
  const registration=validRegistration(vehicle.registration||'')?normalizeRegistration(vehicle.registration):'';
- const context={journey:journey||'all',surface,filters:journey==='buy'?filters:openFilters(profile.city||'Gurugram'),answered,cars,buyFilters:profileFilters(profile),vehicle:{...vehicle,registration},loanApproval:loanApproval?{...loanApproval}:null,selectedId:selectedCar?.id||null};
- context.key=JSON.stringify([context.journey,surface,context.filters,answered,registration,vehicle.make,vehicle.model,vehicle.year,vehicle.km,vehicle.variant,loanApproval?.cap,context.selectedId,cars.map(car=>car.id)]);
+ const engineFilters=listing?.engineFilters?structuredClone(listing.engineFilters):null;
+ const context={engineFilters,journey:journey||'all',surface,filters:journey==='buy'?filters:openFilters(profile.city||'Gurugram'),answered,cars,buyFilters:profileFilters(profile),vehicle:{...vehicle,registration},loanApproval:loanApproval?{...loanApproval}:null,selectedId:selectedCar?.id||null};
+ if(brain){
+  context.brainProfile=Object.fromEntries(Object.entries(profile).filter(([key,entry])=>choices(entry)||answered.includes(key)));
+  context.screen={route,filters:listing?.engineFilters??filters,visibleIds:cars.slice(0,10).map(car=>car.id),inView:listing?.visibleId,openCar:selectedCar?.id};
+ }
+ context.key=JSON.stringify([context.journey,surface,context.filters,engineFilters,answered,registration,vehicle.make,vehicle.model,vehicle.year,vehicle.km,vehicle.variant,loanApproval?.cap,context.selectedId,cars.map(car=>car.id)]);
  return context;
 }
 export function preferenceSummary(filters){
@@ -71,5 +78,8 @@ export function serviceFromQuery(query){
  if(/^(?:(?:i (?:want|need|would like) to|help me) )?(?:sell|selling)(?: (?:a |my )?cars?)?$/.test(value))return 'sell';
  if(/^(?:get |i need (?:a )?)?(?:loans?|car loans?|personal loans?)$/.test(value))return 'loans';
  if(/^(?:(?:pay|check|resolve) )?(?:my )?challans?$/.test(value))return 'challan';
+ if(/^(?:get |show me |i need )?(?:car |vehicle )?insurance$/.test(value))return 'insurance';
+ if(/^(?:car checks?|vehicle checks?|car inspection|vehicle inspection)$/.test(value))return 'checks';
+ if(/^(?:vehicle ownership|ownership services?|my garage|garage)$/.test(value))return 'ownership';
  return null;
 }

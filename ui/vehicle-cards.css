@@ -132,3 +132,4 @@
 .vc-card[data-balanced-photo] .vc-photo>.vc-balanced-photo{position:absolute;max-width:none;object-fit:contain}
 
 .vc-card .vc-wishlist:focus-visible{outline:2px solid var(--vc-brand);outline-offset:-3px}
+.vc-result-note{grid-column:1/-1;margin:0;color:var(--text-secondary);overflow-wrap:anywhere}

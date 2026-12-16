@@ -1,0 +1,118 @@
+/* The top of every service page, from All to Insurance, and what stays of it while the page scrolls
+   (USER-SERVICE-TOP-ALL-TABS-2026-12-16). Sizes in px are from the 360-wide design and grow with the screen, as
+   everything in #app does. `--bh-pt` is one iOS point, which does not. The Buy home (buy-home.css) builds on this. */
+.bh-root{
+ --bh-margin:calc(16*var(--bh-pt,1px));
+ --bh-ink:var(--prototype-color-0f172b);
+ --bh-ink-soft:var(--prototype-color-62748e);
+ --bh-grey:var(--color-slate-500);
+ --bh-ribbon:var(--color-slate-100);
+ --bh-hairline:var(--color-slate-200);
+ --bh-line:var(--color-slate-300);
+ --bh-line-picked:#90a1b9;
+ --bh-label:var(--color-slate-950);
+ --bh-violet:#b4acff;
+ --bh-page:cubic-bezier(.35,0,.1,1);
+ --bh-wave:url("../assets/buy-home/wave.svg");
+ --bh-wave-up:url("../assets/buy-home/wave-bottom.svg");
+ background:var(--bg-primary);color:var(--bh-ink);font-family:var(--font-family-primary);
+}
+.bh-root :is(h1,h2,p,ul,li){margin:0;padding:0;list-style:none}
+.bh-root button:where(*,:hover){min-width:0;min-height:0;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;white-space:inherit;overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bh-root :is(button,[tabindex]):focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.bh-root img{max-width:none;user-select:none;-webkit-user-drag:none}
+.bh-press{transition:transform var(--bh-time-touch,280ms);transition-timing-function:var(--bh-ease-touch)}
+.bh-press:active{transform:scale(.975)}
+
+/* ── The header (`sticky-top.js` sets how far all of it is) ──
+   Its parts are parts of the page itself, so each can stay where it stops for as long as the page goes on. */
+.l1-home:has(#service-top){grid-template-rows:minmax(0,1fr)}
+/* By class as well as by id: the copy that fades out behind the opening search has no id. */
+:is(#service-top,.bh-service-top){display:contents;--bh-blue:#5b4efa;--bh-light-blue:#f6f6ff;--bh-words:color-mix(in srgb,var(--bh-ink-soft) calc(var(--ink,0)*100%),#fff)}
+.bh-blue{position:relative;height:316.76px;margin-bottom:-316.76px;background:linear-gradient(#351ed8,#e1e3fd) 0 calc(-1*var(--bh-status-height,0px))/100% calc(100% + var(--bh-status-height,0px)) no-repeat}
+:is(#service-top,.bh-service-top) .bh-top-row{position:relative;z-index:1;display:flex;align-items:center;gap:8.64px;height:57.6px;padding:0 var(--bh-margin) 3.84px;opacity:calc(1 - var(--gone,0))}
+.bh-logo{display:block;width:94.2px;height:auto;margin-right:auto;filter:brightness(0) invert(1)}
+.bh-top-row>.home-header-actions{display:flex;align-items:center;gap:8.64px;min-width:0}
+/* A pane of clear glass, with light where its edge faces the upper left or looks straight away from it. Further down it is white. */
+:is(#service-top,.bh-service-top) :is(.bh-glass,.console-assistive){--glass:calc(1 - var(--glass-light,0));position:relative;flex:none;display:flex;align-items:center;height:30.72px;border:0;background:rgb(255 255 255/calc(.13*var(--glass)));box-shadow:inset .49px .7px 0 rgb(255 255 255/calc(.8*var(--glass))),inset -.49px -.7px 0 rgb(255 255 255/calc(.8*var(--glass)));color:#fff;font-family:var(--font-family-primary)}
+.bh-search-row .bh-glass{--glass-light:var(--light,0)}
+:is(#service-top,.bh-service-top) .bh-glass::before{content:"";position:absolute;inset:0;border-radius:inherit;background:#fff;box-shadow:inset 0 0 0 .5px var(--bh-line),0 2px 8px rgb(0 0 0/.05);opacity:var(--glass-light,0)}
+/* Easier to hit than it is large. */
+:is(#service-top,.bh-service-top) .bh-glass::after{content:"";position:absolute;inset:-7px}
+.bh-glass>*{position:relative}
+:is(#service-top,.bh-service-top) :is(.bh-round,.console-assistive){justify-content:center;width:30.72px;min-width:0;min-height:0;padding:0;border-radius:50%}
+:is(#service-top,.bh-service-top) .console-assistive i{color:#fff;font-size:16px}
+:is(#service-top,.bh-service-top) .bh-city{gap:4px;min-width:0;flex:0 1 auto;padding:0 10px 0 8px;border-radius:15.36px;font-size:13px;font-weight:var(--font-weight-semibold)}
+.bh-city>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bh-city>img:first-child{width:16px;height:16px;flex:none}.bh-city>img:last-child{width:13.44px;height:13.44px;flex:none}
+:is(#service-top,.bh-service-top) .bh-account{font-size:12px;font-weight:var(--font-weight-semibold)}.bh-account>img{width:18px;height:18px}
+.bh-icon{flex:none;width:19.2px;height:19.2px;background:var(--bh-words);-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
+.bh-search-row{position:sticky;top:4px;z-index:8;display:flex;align-items:center;gap:16px;height:38.4px;padding:0 var(--bh-margin);pointer-events:none}
+.bh-search-row>*{pointer-events:auto}
+:is(#service-top,.bh-service-top) .bh-search{flex:1;min-width:0;gap:7.68px;height:38.4px;padding:0 calc(11.52px + 4px*var(--pill,0));border-radius:calc(11.52px + 7.68px*var(--pill,0));font-size:14.4px;line-height:19px;color:var(--bh-words)}
+.bh-search>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bh-tabs{position:sticky;top:var(--pin,12.12px);z-index:7;height:70.28px;margin-top:17.48px;clip-path:inset(var(--cut,0px) 0 -2px)}
+:is(#service-top,.bh-service-top)[data-tabs-away] .bh-tab::after{pointer-events:none}
+:is(#service-top,.bh-service-top)[data-tabs-away] .bh-tab-line{visibility:hidden}
+.bh-tab-rail{position:relative;isolation:isolate;display:flex;height:71px;overflow:auto hidden;scrollbar-width:none;overscroll-behavior-x:contain}
+.bh-tab-rail::-webkit-scrollbar{display:none}
+/* Each one stands partly behind the one before it. */
+:is(#service-top,.bh-service-top) .bh-tab{position:relative;flex:none;width:117px;height:71px;margin-right:-28px;color:#fff;font-size:12.48px;line-height:16px;font-weight:var(--font-weight-medium);text-align:center;pointer-events:none}
+:is(#service-top,.bh-service-top) .bh-tab:first-child{width:97px;font-size:13.44px;--slope:20px}
+:is(#service-top,.bh-service-top) .bh-tab:last-of-type{margin-right:0}
+:is(#service-top,.bh-service-top) .bh-tab[aria-current]{left:1px;font-weight:var(--font-weight-semibold)}
+:is(#service-top,.bh-service-top) .bh-tab:focus-visible{outline-offset:-4px;border-radius:14px}
+.bh-folder{position:absolute;inset:.72px 0 0;width:100%;height:70.28px;opacity:calc(1 - var(--fold,0));overflow:visible}
+.bh-folder--open{top:0;height:71px}
+.bh-folder-face{fill:var(--bh-blue)}
+/* The open folder of the page with everything goes along with the campaign under it. */
+.has-home-banner .bh-tab:first-child .bh-folder-face{fill:var(--home-banner-tint,var(--bh-blue))}
+.has-home-banner[data-home-banner-tone=dark] .bh-tab[aria-current]:first-child>span{color:var(--bh-ink)}
+.bh-tab::after{content:"";position:absolute;inset:0 14px;pointer-events:auto}
+.bh-tab>img{position:absolute;top:var(--picture-top);left:calc(50% - 24px - var(--slope,0px)/2 + var(--picture-shift));width:48px;height:48px;opacity:calc(1 - var(--fold,0))}
+.bh-tab>span{--from:48.8px;position:absolute;top:0;left:0;right:var(--slope,0);translate:0 calc(var(--from) + (44.8px - var(--from))*var(--fold,0));color:var(--bh-words)}
+.bh-tab:is([aria-current],:first-child)>span{--from:50px}
+.bh-tab[aria-current]>span{color:color-mix(in srgb,var(--bh-ink) calc(var(--ink,0)*100%),#fff)}
+.bh-tab-line{position:absolute;bottom:0;width:77px;height:2px;border-radius:1px;background:color-mix(in srgb,var(--brand) calc(var(--ink,0)*100%),#fff);opacity:var(--fold,0);z-index:2}
+.bh-top-back{position:sticky;top:0;z-index:6;height:0}
+.bh-top-back>div{height:var(--bar,82.4px);background:var(--bh-blue);opacity:var(--solid,0);pointer-events:none}
+.bh-top-back>div::after{content:"";position:absolute;inset:0;height:var(--bar,82.4px);box-sizing:border-box;border-bottom:1px solid var(--bh-line);background:var(--bh-light-blue);opacity:var(--light,0)}
+[data-covers]>.bh-top-back>div{pointer-events:auto}
+.bh-banner{position:relative;height:133px;background:linear-gradient(var(--bh-blue) 11.4%,#86b8ff 118.7%);overflow:hidden}
+.bh-banner-car{position:absolute;right:0;bottom:0;width:229.86px;height:119.99px}
+.bh-banner-words{position:absolute;top:20.1px;left:18.24px}
+.bh-banner-mark{display:block;width:68.08px;height:23.04px}
+.bh-banner-title{display:block;width:112px;height:33px;margin:7.8px 0 8.76px .6px}
+:is(#service-top,.bh-service-top) .bh-know-more{position:relative;display:flex;align-items:center;gap:3.5px;height:20.16px;padding:0 8.64px;border-radius:10.08px;background:#fff;box-shadow:0 .96px 3.84px #6d78fc;color:var(--bh-ink);font-size:7.92px;font-weight:var(--font-weight-semibold)}
+.bh-know-more::after{content:"";position:absolute;inset:-10px}
+.bh-know-more>img{width:10.08px;height:10.08px}
+.bh-banner-veil{position:absolute;inset:0;background:var(--bh-light-blue);opacity:var(--light,0);pointer-events:none}
+.bh-banner-curve{position:absolute;left:0;bottom:-.68px;width:100%;height:7.68px;fill:var(--bg-primary);pointer-events:none;overflow:visible}
+/* The campaigns of the page with everything, at the height of the other banner. */
+.bh-offers{position:relative;height:133px;overflow:hidden}
+:is(#service-top,.bh-service-top) .home-hero{height:133px;background:var(--bh-blue)}
+:is(#service-top,.bh-service-top) .home-hero-curve{display:none}
+/* Whatever lies on top of something else in the page stays under the bar. */
+:is(#service-top,.bh-service-top)~:is(.l1-source,.home-reference){isolation:isolate}
+/* The pages without cars. */
+:is(#service-top,.bh-service-top)~.l1-source:nth-child(2){padding-top:12px}
+/* The page of another tab comes in under a header that looks as if it had stayed. */
+[data-bh-comes-in]>:not(#service-top){animation:bh-page-in .25s ease-out}
+@keyframes bh-page-in{from{opacity:0}}
+/* The page with everything starts under the clock like the others (`syncDeviceScale` in app.js). */
+.device .screen.is-flow-home>#app:has(#service-top){--location-app-top:var(--home-native-top-space,0px);clip-path:none}
+.screen.is-flow-home .flow-home-view:has(>#service-top)::before{content:none}
+/* The shared card of a booking comes after the curve, on white. */
+:is(#service-top,.bh-service-top)~.journey-context:not([data-contextual-page=all]){padding-top:var(--spacing-8);background:none}
+/* What is behind the clock goes along with the bar, unless something else covers the page. */
+.device .screen:has(#service-top):not(.is-clp-modal-restoring,:has(>.location-picker-host[data-location-phase="open"],.clp-filter-modal)){--page-canvas-surface:color-mix(in srgb,#f6f6ff calc(var(--bh-light,0)*100%),color-mix(in srgb,#5b4efa calc(var(--bh-solid,0)*100%),#351ed8));--native-status-ink:#fff;--native-status-art-filter:brightness(0) invert(1)}
+.device .screen:has(#service-top)[data-bh-light]:not(.is-clp-modal-restoring,:has(>.location-picker-host[data-location-phase="open"],.clp-filter-modal)){--native-status-ink:var(--android-chrome-ink,var(--text-primary));--native-status-art-filter:brightness(0)}
+.device .screen:has(#service-top):not(.is-clp-modal-restoring,:has(>.location-picker-host[data-location-phase="open"],.clp-filter-modal)) .status-bar{--bh-covers:color-mix(in srgb,#f6f6ff calc(var(--bh-light,0)*100%),#5b4efa);--bh-cover:color-mix(in srgb,var(--bh-covers) calc(var(--bh-solid,0)*100%),transparent);background:linear-gradient(var(--bh-cover),var(--bh-cover)),linear-gradient(#351ed8,#e1e3fd) 0 calc(-1*var(--bh-scrolled,0px))/100% var(--bh-blue-height,380px) no-repeat}
+/* The bar at the bottom goes out of sight, and springs back. There is nothing behind it but the page. */
+.device .screen:has(#service-top) .bottom-nav.bottom-nav-9177{transition:transform var(--bh-time-pop);transition-timing-function:var(--bh-ease-pop)}
+.device .screen:has(#service-top) .bottom-nav.bottom-nav-9177[data-bottom-nav-scroll-hidden]{transition:transform var(--bh-time-step-aside);transition-timing-function:var(--bh-ease-step-aside)}
+#app.has-bottom-nav:has(#service-top)::after,.screen.is-flow-home #app:has(#service-top)::after{content:none}
+@media(prefers-reduced-motion:reduce){
+ [data-bh-comes-in]>:not(#service-top){animation:none}
+ .device .screen:has(#service-top) .bottom-nav.bottom-nav-9177[class]{transition:none}
+}

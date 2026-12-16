@@ -1,5 +1,5 @@
 /* Shared 360px header geometry; route surfaces and artwork retain their existing variants. */
-:root,.screen.is-flow-home,.has-service-chrome:has(.has-home-masthead){
+:root,.screen.is-flow-home{
  --header-unit:1px;
  --shared-header-brand-surface:#5b4dfa;
  --shared-header-light-surface:#f6f6ff;
@@ -26,7 +26,7 @@
  --shared-header-tab-label-gap:calc(2 * var(--header-unit));
 }
 @media (width > 56.25rem){
- .screen.is-flow-home,.has-service-chrome:has(.has-home-masthead){--header-unit:var(--desktop-preview-unit,1px)}
+ .screen.is-flow-home{--header-unit:var(--desktop-preview-unit,1px)}
 }
 /* Approved Home service strip, reused by personalised Home and L1 headers. */
 .service-tabs{
@@ -114,35 +114,11 @@
 .l1-view>.service-header{border-bottom:0}
 
 .l1-home .service-tabs [data-value=all] img,.l1-view .service-tabs [data-value=all] img{filter:brightness(0) saturate(100%);opacity:.8}
-.has-service-chrome{position:relative}
-.has-service-chrome>.l1-scroll{position:absolute;inset:0;height:100%;overflow-anchor:none}
-.has-service-chrome .service-header{display:contents}
 /* Source artwork layers must stay below the sticky controls, including their hit targets. */
-.has-service-chrome .l1-source,.has-service-chrome .l1-context{position:relative;z-index:0;isolation:isolate}
-.has-service-chrome .service-masthead{height:var(--service-masthead-height);padding-top:var(--service-row-top);background:var(--bg-primary)}
-.has-service-chrome .service-search-rail{position:sticky;top:0;height:var(--service-search-flow);z-index:7}
-.has-service-chrome .service-search-inner{height:var(--service-search-flow);padding:var(--shared-header-search-top) 0 0;background:var(--bg-primary)}
-.has-service-chrome .header-search{width:calc(100% - 2 * var(--shared-header-inline));margin:0 var(--shared-header-inline)}
-.has-service-chrome .service-tabs-rail{position:sticky;top:var(--service-search-flow);height:var(--service-tabs-flow);z-index:6;pointer-events:none}
-.has-service-chrome .service-tabs{pointer-events:auto}
-.has-service-chrome.is-service-collapsed .service-search-inner{height:var(--shared-header-search-compact-flow);padding:var(--shared-header-search-compact-top) 0 0}
-.has-service-chrome.is-service-collapsed .service-tabs-rail{top:var(--shared-header-search-compact-flow)}
-.has-service-chrome.is-service-collapsed .service-tabs{height:var(--shared-header-tabs-compact-height);min-height:var(--shared-header-tabs-compact-height);max-height:var(--shared-header-tabs-compact-height)}
-.has-service-chrome.is-service-collapsed .service-tabs .nav-tab{height:var(--shared-header-tabs-compact-height);min-height:var(--shared-header-tabs-compact-height);padding:var(--shared-header-search-top) 0 0;gap:0}
-.has-service-chrome.is-service-collapsed .service-tabs .nav-img{height:0;opacity:0;transform:translateY(-8px);overflow:hidden}
-.has-service-chrome.is-service-chrome-ready{--service-chrome-duration:220ms;--service-chrome-ease:cubic-bezier(.2,0,0,1)}
-.is-service-chrome-ready .service-search-inner{transition:height var(--service-chrome-duration) var(--service-chrome-ease),padding var(--service-chrome-duration) var(--service-chrome-ease)}
-.is-service-chrome-ready .header-search{transition:height var(--service-chrome-duration) var(--service-chrome-ease),min-height var(--service-chrome-duration) var(--service-chrome-ease)}
-.is-service-chrome-ready .service-tabs-rail{transition:top var(--service-chrome-duration) var(--service-chrome-ease)}
-.is-service-chrome-ready .service-tabs{transition:height var(--service-chrome-duration) var(--service-chrome-ease),min-height var(--service-chrome-duration) var(--service-chrome-ease),max-height var(--service-chrome-duration) var(--service-chrome-ease)}
-.is-service-chrome-ready .service-tabs .nav-tab{transition:height var(--service-chrome-duration) var(--service-chrome-ease),min-height var(--service-chrome-duration) var(--service-chrome-ease),gap var(--service-chrome-duration) var(--service-chrome-ease)}
-.is-service-chrome-ready .service-tabs .nav-img{transition:height var(--service-chrome-duration) var(--service-chrome-ease),opacity var(--service-chrome-duration) var(--service-chrome-ease),transform var(--service-chrome-duration) var(--service-chrome-ease)}
-@media(prefers-reduced-motion:reduce){.has-service-chrome.is-service-chrome-ready{--service-chrome-duration:0ms}}
+
 
 .service-tabs.has-moving-indicator{position:relative;overflow-anchor:none}
 .service-tabs.has-moving-indicator .nav-tab.active::after{display:none}
 .service-tabs>.service-tab-indicator{position:absolute;left:0;bottom:0;height:2px;background:var(--service-tabs-indicator);pointer-events:none;flex:none}
 .service-tabs[data-service-tabs-variant=standard] .nav-tab.active::after,.service-tabs>.service-tab-indicator{bottom:0}
 .service-tabs{user-select:none}
-.service-tab-motion-outgoing{position:absolute;inset:0;overflow:hidden;isolation:isolate;z-index:18;pointer-events:none}
-.screen.service-tab-motion-source{position:absolute;display:block;border-radius:0;pointer-events:none}

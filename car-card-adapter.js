@@ -3,6 +3,7 @@ export function carImage(car) {
  return car.imageUrl || (/^https?:/.test(car.image) ? car.image : `./assets/${car.image}`);
 }
 const lakh=rupees=>`${(rupees/100000).toFixed(2)} lakh`;
+export const searchCardFamily=count=>count>1?'india-mobile-v2':'india-mobile';
 export function cardData(car, saved=false, recommended=false, {allowPriceDrop=false}={}) {
  const photos=car.photos?.length?car.photos:[carImage(car)];
  const mockProfile=getMockVehicleProfile(car);
@@ -32,5 +33,6 @@ export function toVehicleCardData(d,{family=d.family,oneFooter=true}={}){
   price:d.emiFirst&&d.emi?d.emi:d.price,emi:compact?undefined:d.emiFirst?`Full price ${d.price}`:d.emi,previousPrice:d.priceWas,
   seller:d.seller,categoryLabel:d.elite?'Elite':d.categoryLabel==='PRIME'?'Mid-range':d.categoryLabel,
   usp:d.usp==='As good as new'?'Good as new':d.usp,ribbon:d.ribbon==='Price Drop'?d.ribbon:d.mockRibbon!==undefined?(d.mockRibbon||undefined):d.ribbon||(d.recommended?'Recommended':undefined),
-  assurance:assurance||undefined,location:oneFooter&&assurance?undefined:d.location||d.city,wishlisted:d.wishlisted};
+  assurance:assurance||undefined,location:d.resultNote!==undefined||(oneFooter&&assurance)?undefined:d.location||d.city,
+  resultNote:d.resultNote,wishlisted:d.wishlisted};
 }

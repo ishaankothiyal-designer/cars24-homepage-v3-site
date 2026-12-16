@@ -198,18 +198,26 @@
 .ob-grid{display:grid;grid-template-columns:repeat(var(--ob-columns),minmax(0,1fr));gap:calc(var(--ob-gap)*var(--ob-pt))}
 .ob-brands{--ob-columns:4;--ob-gap:14}
 .ob-option{border-radius:16px!important;box-shadow:var(--ob-shadow)}
-.ob-option:disabled{opacity:.4}
-.ob-option{transition-property:transform,opacity;transition-duration:var(--ob-time-spring-out,420ms),180ms}
 .ob-option-face{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background:var(--bg-primary)}
 .ob-option-face>img{position:absolute}
 .ob-option::after{content:"";position:absolute;inset:0;border:1px solid var(--bg-primary);border-radius:inherit;pointer-events:none;transition:border-color .12s ease-out}
-.ob-option[aria-pressed=true]::after{border-color:var(--ob-line-picked)}
+.ob-option[aria-pressed=true]::after{border:1.5px solid var(--brand)}
+/* A little past the corner of the card, with white around it. It springs out and is gone at once. */
+.ob-option>.ob-pick{position:absolute;z-index:2;top:-5.25px;right:-5.25px;width:20px;height:20px;padding:2px;box-sizing:border-box;border-radius:50%;background:var(--bg-primary);pointer-events:none}
+.ob-option>.ob-pick:not([data-shown]){transition:opacity .1s ease-out,transform 0s .1s}
 .ob-option-title{position:absolute;font-size:15px;line-height:22px;font-weight:var(--font-weight-medium);white-space:pre;margin-top:-2px}
 .ob-ribbon{position:absolute;z-index:1;left:-4px;top:36px;height:22px;display:flex;align-items:center;padding:0 8px 0 7px;border-radius:0 11px 11px 0;background:var(--color-slate-100);color:var(--ob-ink-soft);font-size:11px;line-height:14px;white-space:pre}
 .ob-ribbon::before{content:"";position:absolute;left:0;bottom:100%;width:4px;height:4px;background:var(--ob-line-picked);clip-path:polygon(100% 0,0 100%,100% 100%)}
 .ob-ribbon>b{color:var(--ob-ink);font-weight:var(--font-weight-semibold)}
 .ob-or{display:flex;align-items:center;gap:calc(16*var(--ob-pt));margin-block:calc(16*var(--ob-pt));height:17px;color:var(--color-slate-400);font-size:13px;line-height:17px;font-weight:var(--font-weight-semibold)}
 .ob-or>i{flex:1;height:calc(1*var(--ob-pt));background:repeating-linear-gradient(90deg,var(--color-slate-200) 0 calc(3*var(--ob-pt)),transparent 0 calc(7*var(--ob-pt)))}
+/* Body types and kilometres */
+.ob-small{text-align:center!important}
+.ob-small .ob-option-face>img{top:0;left:50%;translate:-50%}
+.ob-small-title{position:absolute;inset:65px 0 auto;font-size:13px;line-height:18px;white-space:nowrap}
+.ob-distance{display:block;padding-top:9.5px;font-size:13px;line-height:17px;font-weight:var(--font-weight-medium);color:var(--ob-ink-soft)}
+.ob-distance>:is(span,b){display:block}
+.ob-distance>b{margin-top:8px;font-size:21px;line-height:24px;font-weight:var(--font-weight-semibold);color:var(--text-primary)}
 .ob-brand{height:84px;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg-primary)!important}
 .ob-brand>img{width:40px;height:40px}
 .ob-brand>span{font-size:12px;line-height:18px;white-space:nowrap}
@@ -329,7 +337,7 @@
 /* The picked picture makes room for the tick in its corner. */
 .ob-city-art::after{content:"";position:absolute;right:-.5px;bottom:-.5px;width:23.5px;height:23.5px;background:var(--bg-primary);clip-path:path('M23.5 0A5 5 0 0 1 18 5H14.5A9.5 9.5 0 0 0 5 14.5V18A5 5 0 0 1 0 23.5H23.5Z');transform:scale(0);transform-origin:100% 100%;transition:transform var(--ob-time-pop,460ms);transition-timing-function:var(--ob-ease-pop)}
 [aria-pressed=true]>.ob-city-art::after{transform:none}
-.ob-tick{fill:var(--brand);opacity:0;transform:scale(.2);transition:transform var(--ob-time-pop,460ms),opacity .2s;transition-timing-function:var(--ob-ease-pop)}
+.ob-tick{overflow:visible;fill:var(--brand);opacity:0;transform:scale(.2);transition:transform var(--ob-time-pop,460ms),opacity .2s;transition-timing-function:var(--ob-ease-pop)}
 .ob-tick[data-shown]{opacity:1;transform:none}
 .ob-tick>path{fill:none;stroke:var(--bg-primary);stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
 .ob-city-art>.ob-tick{position:absolute;z-index:1;right:.5px;bottom:.5px;width:16px;height:16px}

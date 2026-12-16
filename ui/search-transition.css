@@ -51,18 +51,24 @@ html[data-search-page-transition=leave] .device .screen:has(>.search-motion-laye
 html[data-search-page-transition] .device > .screen::view-transition-group(c24-search-header-0),
 html[data-search-page-transition] .device > .screen::view-transition-group(c24-search-header-1),
 html[data-search-page-transition] .device > .screen::view-transition-group(c24-search-header-2),
-html[data-search-page-transition] .device > .screen::view-transition-group(c24-search-header-3){z-index:2;animation-duration:var(--search-motion-duration);animation-timing-function:var(--search-motion-easing)}
+html[data-search-page-transition] .device > .screen::view-transition-group(c24-search-header-3),
+html[data-search-page-transition] .device > .screen::view-transition-group(c24-search-header-4),
+html[data-search-page-transition] .device > .screen::view-transition-group(c24-search-header-5){z-index:2;animation-duration:var(--search-motion-duration);animation-timing-function:var(--search-motion-easing)}
 html[data-search-page-transition] .device > .screen::view-transition-group(c24-search-bar){z-index:3}
 html[data-search-page-transition] .device > .screen::view-transition-group(c24-search-status),
 html[data-search-page-transition] .device > .screen::view-transition-group(c24-search-island){z-index:4}
 html[data-search-page-transition=enter] .device > .screen::view-transition-old(c24-search-header-0),
 html[data-search-page-transition=enter] .device > .screen::view-transition-old(c24-search-header-1),
 html[data-search-page-transition=enter] .device > .screen::view-transition-old(c24-search-header-2),
-html[data-search-page-transition=enter] .device > .screen::view-transition-old(c24-search-header-3){animation:search-header-up var(--search-motion-duration) var(--search-source-out) both;mix-blend-mode:normal}
+html[data-search-page-transition=enter] .device > .screen::view-transition-old(c24-search-header-3),
+html[data-search-page-transition=enter] .device > .screen::view-transition-old(c24-search-header-4),
+html[data-search-page-transition=enter] .device > .screen::view-transition-old(c24-search-header-5){animation:search-header-up var(--search-motion-duration) var(--search-source-out) both;mix-blend-mode:normal}
 html[data-search-page-transition=leave] .device > .screen::view-transition-new(c24-search-header-0),
 html[data-search-page-transition=leave] .device > .screen::view-transition-new(c24-search-header-1),
 html[data-search-page-transition=leave] .device > .screen::view-transition-new(c24-search-header-2),
-html[data-search-page-transition=leave] .device > .screen::view-transition-new(c24-search-header-3){animation:search-header-down var(--search-motion-duration) var(--search-source-in) both;mix-blend-mode:normal}
+html[data-search-page-transition=leave] .device > .screen::view-transition-new(c24-search-header-3),
+html[data-search-page-transition=leave] .device > .screen::view-transition-new(c24-search-header-4),
+html[data-search-page-transition=leave] .device > .screen::view-transition-new(c24-search-header-5){animation:search-header-down var(--search-motion-duration) var(--search-source-in) both;mix-blend-mode:normal}
 @keyframes search-header-up{to{opacity:0;transform:translateY(-24px);filter:blur(4px)}}
 @keyframes search-header-down{from{opacity:0;transform:translateY(-24px);filter:blur(4px)}}
 

@@ -20,18 +20,6 @@
 .screen.is-flow-home .home-search-sticky{top:var(--home-native-top-space);height:var(--home-source-search-block);padding:0;background:var(--home-header-purple)}
 .screen.is-flow-home .home-header360 .home-search{margin:0 var(--shared-header-inline);width:calc(100% - 2 * var(--shared-header-inline));border:1px solid transparent;background:var(--home-white);color:var(--home-source-search-ink);box-shadow:var(--home-source-search-shadow)}
 .screen.is-flow-home .home-search-sticky .home-search i{font-size:20px;color:var(--home-source-search-ink)}
-.screen.is-flow-home .home-service-tabs{height:var(--home-source-tabs-height);top:calc(var(--home-native-top-space) + var(--home-source-search-block));background:var(--home-header-purple)}
-.screen.is-flow-home .home-service-tabs .nav-tabs{height:var(--shared-header-tabs-height);min-height:var(--shared-header-tabs-height);max-height:var(--shared-header-tabs-height);padding:0 var(--shared-header-tab-inline);gap:var(--shared-header-tab-gap);border-bottom:0;background:var(--home-header-purple);overflow-x:auto;overflow-y:hidden}
-.screen.is-flow-home .home-service-tabs .nav-tab{width:var(--shared-header-tab-width);min-width:var(--shared-header-tab-width);flex:0 0 var(--shared-header-tab-width);height:var(--shared-header-tabs-height);min-height:var(--shared-header-tabs-height);padding:var(--shared-header-search-top) 0 0;gap:var(--shared-header-tab-label-gap);font-family:var(--font-family-primary);font-size:13px;line-height:18px;font-weight:400;color:var(--home-white)}
-.screen.is-flow-home .home-service-tabs .nav-tab.active{font-weight:600}
-.screen.is-flow-home .home-service-tabs .nav-tab.active::after{bottom:0;height:2px;background:var(--home-white)}
-.screen.is-flow-home .home-service-tabs .nav-img{position:relative;display:grid;place-items:center;width:var(--shared-header-tab-width);height:var(--shared-header-tab-art-height);flex:none;padding:0 calc(10 * var(--header-unit));grid-template-columns:var(--shared-header-tab-art-height)}
-.screen.is-flow-home .home-service-tabs .nav-img img{width:50px;height:50px;max-width:none;object-fit:contain;position:relative}
-.screen.is-flow-home .home-service-tabs [data-value=all] img{width:44px;height:44px}
-.screen.is-flow-home .home-service-tabs [data-value=sell] img{width:42px;height:42px;transform:translate(2px,2px) rotate(-7.42deg)}
-.screen.is-flow-home .home-service-tabs [data-value=loans] img{width:46px;height:46px}
-.screen.is-flow-home .home-service-tabs [data-value=challan] img{width:50px;height:34px}
-.screen.is-flow-home .home-service-tabs .nav-img .home-insurance-layer{position:absolute;left:10px;top:0}
 .screen.is-flow-home .home-warranty-copy{left:19px}
 .screen.is-flow-home .home-warranty-action{gap:3px}
 .screen.is-flow-home .home-warranty-action i{font-size:9px;line-height:9px}
@@ -52,12 +40,6 @@
 .screen.is-flow-home{--home-source-search-outline:#cbd5e1;--home-source-compact-text:#0f172b;--home-source-compact-secondary:#62748e;--home-source-compact-surface:#f6f6ff}
 .screen.is-flow-home.is-home-scrolled .home-search-sticky{top:var(--home-native-top-space);padding:0;background:var(--home-source-compact-surface)}
 .screen.is-flow-home.is-home-scrolled .home-header360 .home-search{background:var(--home-white);border:1px solid var(--home-source-search-outline);box-shadow:var(--home-source-search-shadow);color:var(--home-source-search-ink)}
-.screen.is-flow-home.is-home-scrolled .home-service-tabs{top:calc(var(--home-native-top-space) + var(--shared-header-search-compact-flow));background:transparent;pointer-events:none}
-.screen.is-flow-home.is-home-scrolled .home-service-tabs .nav-tabs{height:var(--shared-header-tabs-compact-height);min-height:var(--shared-header-tabs-compact-height);max-height:var(--shared-header-tabs-compact-height);padding:0 var(--shared-header-tab-inline);gap:var(--shared-header-tab-gap);background:var(--home-source-compact-surface);border-bottom:0;pointer-events:auto}
-.screen.is-flow-home.is-home-scrolled .home-service-tabs .nav-tab{height:var(--shared-header-tabs-compact-height);min-height:var(--shared-header-tabs-compact-height);padding:var(--shared-header-search-top) 0 0;gap:0;justify-content:flex-start;color:var(--home-source-compact-secondary)}
-.screen.is-flow-home.is-home-scrolled .home-service-tabs .nav-img{height:0;opacity:0;transform:translateY(-8px);overflow:hidden}
-.screen.is-flow-home.is-home-scrolled .home-service-tabs .nav-tab.active::after{bottom:0;background:var(--text-brand-base)}
-.screen.is-flow-home.is-home-scrolled:not(.is-home-hero-visible) .home-service-tabs .service-tabs{--service-tabs-indicator:var(--text-brand-base)}
 
 /* Opaque campaign backing prevents fractional sticky-layer edges exposing the white page. */
 .screen.is-flow-home .home-hero{background:var(--home-header-purple)}
@@ -74,13 +56,8 @@
 
 /* One control tree interpolates between the source endpoints; flow heights remain unchanged. */
 .screen.is-flow-home{--home-chrome-duration:220ms;--home-chrome-ease:cubic-bezier(.2,0,0,1)}
-.screen.is-flow-home .home-service-tabs .nav-img{opacity:1;transform:translateY(0);overflow:hidden}
 .screen.is-flow-home.is-home-scrolled .status-icons{filter:brightness(0) invert(0)}
 .screen.is-flow-home.is-home-chrome-ready .home-search-sticky{transition:top var(--home-chrome-duration) var(--home-chrome-ease),padding var(--home-chrome-duration) var(--home-chrome-ease),background-color var(--home-chrome-duration) var(--home-chrome-ease)}
-.screen.is-flow-home.is-home-chrome-ready .home-service-tabs{transition:top var(--home-chrome-duration) var(--home-chrome-ease)}
-.screen.is-flow-home.is-home-chrome-ready .home-service-tabs .nav-tabs{transition:height var(--home-chrome-duration) var(--home-chrome-ease),min-height var(--home-chrome-duration) var(--home-chrome-ease),max-height var(--home-chrome-duration) var(--home-chrome-ease),background-color var(--home-chrome-duration) var(--home-chrome-ease)}
-.screen.is-flow-home.is-home-chrome-ready .home-service-tabs .nav-tab{transition:height var(--home-chrome-duration) var(--home-chrome-ease),min-height var(--home-chrome-duration) var(--home-chrome-ease),gap var(--home-chrome-duration) var(--home-chrome-ease),color var(--home-chrome-duration) var(--home-chrome-ease)}
-.screen.is-flow-home.is-home-chrome-ready .home-service-tabs .nav-img{transition:height var(--home-chrome-duration) var(--home-chrome-ease),opacity var(--home-chrome-duration) var(--home-chrome-ease),transform var(--home-chrome-duration) var(--home-chrome-ease)}
 .screen.is-flow-home.is-home-chrome-ready .status-bar,.screen.is-flow-home.is-home-chrome-ready .signal i{transition:color var(--home-chrome-duration) var(--home-chrome-ease),background-color var(--home-chrome-duration) var(--home-chrome-ease)}
 .screen.is-flow-home.is-home-chrome-ready .status-icons{transition:filter var(--home-chrome-duration) var(--home-chrome-ease)}
 @media(prefers-reduced-motion:reduce){.screen.is-flow-home{--home-chrome-duration:0ms}}
@@ -96,11 +73,6 @@
 .screen.is-flow-home .home-header-icon .home-masthead-glyph{width:auto;height:auto}
 .screen.is-flow-home .home-location-pin .home-masthead-glyph{display:block}
 .screen.is-flow-home.is-home-scrolled .home-search-sticky{padding-bottom:0}
-.screen.is-flow-home.is-home-scrolled .home-service-tabs .nav-tab.active{color:var(--home-source-compact-text)}
-.screen.is-flow-home .home-service-tabs [data-value=buy] [data-tab-art=active] img{width:48px;height:48px}
-.screen.is-flow-home .home-service-tabs [data-value=sell] [data-tab-art=active] img{transform:translateY(2px)}
-.screen.is-flow-home .home-service-tabs [data-value=checks] img{transform:translateY(3px)}
-.screen.is-flow-home .home-service-tabs [data-value=checks] [data-tab-art=active] img{width:44px;height:44px;transform:none}
 
 /* Shared header and campaign use360px; the body below the campaign keeps its375px canvas. */
 .screen.is-flow-home .home-header360{display:contents;font-family:var(--font-family-primary);font-size:13px;line-height:16px;color:var(--home-white)}
@@ -125,11 +97,7 @@
 .screen.is-flow-home .home-header360 .home-hero-curve{width:100%;height:auto}
 
 /* Keep the search and tabs on the campaign colour until its final edge leaves view. */
-.screen.is-flow-home.is-home-scrolled.is-home-hero-visible .home-search-sticky,
-.screen.is-flow-home.is-home-scrolled.is-home-hero-visible .home-service-tabs .nav-tabs{background:var(--home-header-purple);box-shadow:none}
-.screen.is-flow-home.is-home-scrolled.is-home-hero-visible .home-service-tabs .nav-tab,
-.screen.is-flow-home.is-home-scrolled.is-home-hero-visible .home-service-tabs .nav-tab.active{color:var(--home-white)}
-.screen.is-flow-home.is-home-scrolled.is-home-hero-visible .home-service-tabs .nav-tab.active::after{background:var(--home-white)}
+.screen.is-flow-home.is-home-scrolled.is-home-hero-visible .home-search-sticky{background:var(--home-header-purple);box-shadow:none}
 .device .screen.is-flow-home.is-home-scrolled.is-home-hero-visible{--page-canvas-surface:var(--home-header-purple);--native-status-ink:#fff;--native-status-art-filter:brightness(0) invert(1)}
 .device .screen.is-flow-home.is-home-scrolled.is-home-hero-visible .status-bar{background:var(--home-header-purple);color:#fff}
 .device .screen.is-flow-home.is-home-scrolled.is-home-hero-visible .status-icons,
@@ -206,7 +174,6 @@
 .home-wireframe .home-showroom-photo[src$="experience-hub.jpg"]{transform:scale(1.18)}
 .home-wireframe .home-trust-subtitle{position:relative;margin:8px 16px 0;font:400 12px/18px var(--font-family-primary);color:var(--home-muted)}
 .screen.is-flow-home .home-header360 button.home-location{background:var(--masthead-action-surface);padding:0 var(--spacing-8)}
-.screen.is-flow-home:not(.is-home-scrolled) .home-service-tabs .nav-tab{padding-top:var(--shared-header-tab-top)}
 
 /* CMS parallax banner in the home hero: bottom-aligned 360x270 canvas, clipped by the hero; arch stays on top. */
 .home-hero .home-banner-art{position:absolute;inset:0;overflow:hidden;z-index:0}
@@ -229,7 +196,7 @@
 .device .screen.is-flow-home.has-home-banner:is(:not(.is-home-scrolled),.is-home-hero-visible){--page-canvas-surface:var(--home-banner-canvas,var(--home-header-purple));transition:none}
 .device .screen.is-flow-home.has-home-banner:is(:not(.is-home-scrolled),.is-home-hero-visible) :is(.home-masthead-group,.home-search-sticky,.home-service-tabs){background:var(--home-banner-canvas,var(--home-header-purple))}
 /* The tab bar only drops its flat fill; its background-image is the 1px divider under the indicator (contextual-cards.css). */
-.device .screen.is-flow-home.has-home-banner:is(:not(.is-home-scrolled),.is-home-hero-visible) .home-service-tabs .nav-tabs{background-color:transparent}
+
 /* Light slides (header tone "dark"): dark ink on header text, glyphs, status bar and the tab indicator. */
 .device .screen.is-flow-home.has-home-banner[data-home-banner-tone=dark]:is(:not(.is-home-scrolled),.is-home-hero-visible){--native-status-ink:var(--text-primary);--native-status-art-filter:brightness(0)}
 .device .screen.is-flow-home.has-home-banner[data-home-banner-tone=dark]:is(:not(.is-home-scrolled),.is-home-hero-visible) :is(.home-masthead-group,.home-masthead,.home-location,.home-service-tabs .nav-tab){color:var(--text-primary)}

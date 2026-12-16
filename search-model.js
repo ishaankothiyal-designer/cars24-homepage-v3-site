@@ -1,3 +1,4 @@
+import {colourWordPattern} from './inventory-colour.js';
 import {SERVICE_CATALOGS} from './service-catalog.js';
 import {matchesInventoryFacts} from './inventory-query.js';
 import {CARS,CITIES,ALL_DEMO_CARS,searchMatches} from './model.js';
@@ -81,7 +82,7 @@ export function interpretQuery(query,city='Gurugram'){
  if(queryCity){filters.city=queryCity;explicit.push('city');}
  const parents=/\bparents?\b|\bfamily\b/.test(q),commute=/\bcommute\b|\boffice\b|\bdaily\b/.test(q);
  const unsupported=[];
- if(/\b(blue|red|white|black|silver|grey|gray)\b/.test(q))unsupported.push('colour');
+ if(new RegExp(colourWordPattern).test(q))unsupported.push('colour');
  if(/\b(safe|safest|safety|rating|ratings|maintenance|mileage)\b/.test(q))unsupported.push('verified safety or running-cost information');
  const isCar=explicit.some(k=>k!=='city')||parents||commute||/\bcars?\b|\bsuvs?\b/.test(q);
  const serviceWords=/\b(loan|loans|emi|insurance|challans?|fine|sell|selling|pdi|inspection|history|rto|fastag|roadside|valuation|gold|credit)\b/.test(q);
