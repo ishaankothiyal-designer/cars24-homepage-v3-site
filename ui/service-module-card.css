@@ -10,3 +10,10 @@
 .service-module-card:not(.home-section) .service-module-card-action{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:var(--spacing-32);padding:0 var(--spacing-8);border:0;border-radius:var(--radius-sm);background:var(--subtle);color:inherit;font-family:inherit;font-size:var(--service-module-action-size);line-height:var(--service-module-action-line);font-weight:var(--font-weight-semibold);cursor:pointer}
 .service-module-card:not(.home-section) .service-module-card-action::after{content:'';position:absolute;inset:calc(-1 * var(--spacing-6)) 0}
 .service-module-card .service-module-card-action:disabled{opacity:var(--service-module-disabled-opacity);cursor:not-allowed}
+.service-module-card-grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Optional slots from the Figma "section module" component (398:48388): chevron replaces the
+ * old per-call .replace('</section>',...) hack; banners mirror its "banner shell top/bottom". */
+.service-module-card-chevron{position:absolute;top:var(--spacing-12);right:var(--spacing-12);width:32px;height:32px;border:0;border-radius:50%;background:var(--subtle);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.service-module-card-chevron::before{content:'';width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg) translateX(-1px)}
+.service-module-card-banner-top{padding:var(--spacing-12) var(--spacing-12) 0}
+.service-module-card-banner-bottom{padding:0 var(--spacing-12) var(--spacing-12)}

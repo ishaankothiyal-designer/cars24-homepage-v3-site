@@ -207,3 +207,33 @@
 .home-wireframe .home-trust-subtitle{position:relative;margin:8px 16px 0;font:400 12px/18px var(--font-family-primary);color:var(--home-muted)}
 .screen.is-flow-home .home-header360 button.home-location{background:var(--masthead-action-surface);padding:0 var(--spacing-8)}
 .screen.is-flow-home:not(.is-home-scrolled) .home-service-tabs .nav-tab{padding-top:var(--shared-header-tab-top)}
+
+/* CMS parallax banner in the home hero: bottom-aligned 360x270 canvas, clipped by the hero; arch stays on top. */
+.home-hero .home-banner-art{position:absolute;inset:0;overflow:hidden;z-index:0}
+/* The CMS art sits low in its 360x270 canvas; the tightest slide (zero down payment) has 32px of flat colour
+   above its content at 144px. 124px starts the art just under the tabs with ~12px of air. */
+.screen.is-flow-home .home-hero.has-parallax-banner{height:124px}
+.home-hero.has-parallax-banner>.home-warranty{visibility:hidden}
+.home-hero.has-parallax-banner .home-warranty-action{visibility:hidden}
+.home-hero.has-parallax-banner .home-hero-curve{z-index:2}
+/* Same V2 car card dots as the CLP banner (clp.css); this sheet loads on home only. */
+.home-banner-art .cca-pagination{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:4px;pointer-events:none}
+.home-banner-art .cca-dot{width:4px;height:4px;padding:0;border:0;border-radius:999px;transition:width .15s ease}
+.home-banner-art .cca-pagination--on-photo .cca-dot{background:#fff}
+.home-banner-art .cca-dot.is-active{width:12px}
+@media (prefers-reduced-motion:reduce){.home-banner-art .cca-dot{transition:none}}
+
+/* The header above the home banner (status bar, masthead, search, tabs) follows the swipe while the hero is
+   in view: --home-banner-canvas is each slide's colour, split at the moving slide edge (clp-banner.tsx).
+   transition:none: a gradient through the background shorthand would otherwise fade via transparent. */
+.device .screen.is-flow-home.has-home-banner:is(:not(.is-home-scrolled),.is-home-hero-visible){--page-canvas-surface:var(--home-banner-canvas,var(--home-header-purple));transition:none}
+.device .screen.is-flow-home.has-home-banner:is(:not(.is-home-scrolled),.is-home-hero-visible) :is(.home-masthead-group,.home-search-sticky,.home-service-tabs){background:var(--home-banner-canvas,var(--home-header-purple))}
+/* The tab bar only drops its flat fill; its background-image is the 1px divider under the indicator (contextual-cards.css). */
+.device .screen.is-flow-home.has-home-banner:is(:not(.is-home-scrolled),.is-home-hero-visible) .home-service-tabs .nav-tabs{background-color:transparent}
+/* Light slides (header tone "dark"): dark ink on header text, glyphs, status bar and the tab indicator. */
+.device .screen.is-flow-home.has-home-banner[data-home-banner-tone=dark]:is(:not(.is-home-scrolled),.is-home-hero-visible){--native-status-ink:var(--text-primary);--native-status-art-filter:brightness(0)}
+.device .screen.is-flow-home.has-home-banner[data-home-banner-tone=dark]:is(:not(.is-home-scrolled),.is-home-hero-visible) :is(.home-masthead-group,.home-masthead,.home-location,.home-service-tabs .nav-tab){color:var(--text-primary)}
+.device .screen.is-flow-home.has-home-banner[data-home-banner-tone=dark]:is(:not(.is-home-scrolled),.is-home-hero-visible) :is(.home-brand-logo,.home-masthead-glyph){filter:brightness(0)}
+.device .screen.is-flow-home.has-home-banner[data-home-banner-tone=dark]:is(:not(.is-home-scrolled),.is-home-hero-visible) .service-tab-indicator{background:var(--text-primary)}
+/* Masthead only: the tabs and their moving indicator keep their own transitions. */
+.device .screen.is-flow-home.has-home-banner :is(.home-masthead,.home-location,.home-brand-logo,.home-masthead-glyph){transition:color var(--home-chrome-duration) var(--home-chrome-ease),filter var(--home-chrome-duration) var(--home-chrome-ease),background-color var(--home-chrome-duration) var(--home-chrome-ease)}

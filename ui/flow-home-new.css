@@ -1,0 +1,116 @@
+/* "Homepage - New" (Figma Experiments 322:20384) section-module-card variants.
+   Reuses .service-module-card chrome (service-module-card.css) with Figma's
+   28px radius / sentence-case titles / circular chevron action instead of the
+   uppercase wireframe heading used elsewhere on Home. */
+.hn-content{display:flex;flex-direction:column;gap:var(--spacing-16);padding:var(--spacing-16) var(--spacing-16) 0}
+/* .flow-home-view[data-homepage-version] alone ties on specificity with flow-shell.css's
+   plain .flow-home-view rule, which loads later and would otherwise win; add the class to
+   this selector too so this shell's background wins regardless of load order. */
+.flow-home-view[data-homepage-version="new"],[data-home-version="new"]{background:#FBFCFD}
+/* Smooth corners wherever this shell rounds one, instead of plain circular arcs — radii
+   themselves are untouched. corner-shape takes a superellipse exponent, not a percentage;
+   1 = round, 2 = the "squircle" keyword, so 72% smoothing is 1 + 0.72 = 1.72. Progressive
+   enhancement, ignored by browsers that don't support corner-shape yet. */
+[data-homepage-version="new"] *,[data-home-version="new"] *{corner-shape:superellipse(1.72)}
+/* Fully round chrome (pills, circular icon buttons) stays a true circle/pill, same as the
+   masthead on L1 pages — a non-round corner-shape warps an already-maxed 50%/999px radius
+   into a visibly flattened shape instead of a clean arc, so these opt back out. */
+[data-homepage-version="new"] .home-location,[data-homepage-version="new"] .home-header-icon,
+[data-homepage-version="new"] .search-bar,[data-homepage-version="new"] .home-warranty-action,
+[data-homepage-version="new"] .service-module-card-chevron,[data-homepage-version="new"] .carousel-indicator,
+[data-home-version="new"] .home-location,[data-home-version="new"] .home-header-icon,
+[data-home-version="new"] .search-bar,[data-home-version="new"] .home-warranty-action,
+[data-home-version="new"] .service-module-card-chevron,[data-home-version="new"] .carousel-indicator{corner-shape:round}
+/* Reused sections (trending cars, showrooms, trust, footer) rely on ancestor
+   .home-wireframe for some positioning rules (e.g. .home-showroom-image).
+   The new variant's wrapper intentionally omits .home-wireframe, so restore
+   those rules scoped to this variant only via its own data attribute. */
+[data-home-version="new"] .home-showroom-image{position:relative;overflow:hidden}
+/* Same missing-ancestor issue as above, for the reused Trending Cars tiles:
+   .home-trending-car is position:absolute, left/top:50%+offset, meant to center
+   within .home-trending-art — which only gets position:relative under
+   .home-wireframe. Without it, the car photo resolves against the much larger
+   .screen ancestor and appears pinned near mid-viewport regardless of scroll. */
+[data-home-version="new"] .home-trending-art{position:relative;background:var(--home-light)}
+[data-home-version="new"] .home-trending .home-sierra-art{isolation:isolate}
+[data-home-version="new"] .screen.is-flow-home .home-trending{border:0;box-shadow:inset 0 0 0 1px var(--home-line)}
+/* Trust marker (renderHomeTrust, reused as-is): .home-trust-stats is
+   position:absolute with a tall fixed box by default; only .home-wireframe
+   switches it to a normal flex row. Without that, the three stat tiles
+   (1 Cr+ / 10+ / 200+) collapse into one oversized absolute block. */
+[data-home-version="new"] .home-trust{height:auto;padding-bottom:2.5625rem}
+[data-home-version="new"] .home-trust::after{display:none}
+[data-home-version="new"] .home-trust-stats{position:relative;inset:auto;width:auto;height:auto;min-height:3.75rem;margin:0;padding:0 .5rem;display:flex;gap:.375rem;align-items:center;border:0;border-radius:0;background:none;box-shadow:none}
+[data-home-version="new"] .home-trust-stats>div{flex:1;min-width:0;border:0}
+[data-home-version="new"] .home-trust-subtitle{position:relative;margin:8px 16px 0;font:400 12px/18px var(--font-family-primary);color:var(--home-muted)}
+/* Offers carousel (offers(), reused as-is): without .home-wireframe the
+   section keeps a fixed height, clipping/blanking the carousel. */
+[data-home-version="new"] .home-offer-section{height:auto;padding-top:0;margin-top:16px}
+[data-home-version="new"] .home-offer-section .home-section-heading{padding:20px 28px 12px}
+/* Shared section heading/subtitle + showroom copy, reused by Trending Cars,
+   Nearby Showrooms and Offers headings. */
+[data-home-version="new"] .home-section-heading{padding:20px 16px 4px}
+[data-home-version="new"] .home-section-heading p{margin-top:2px;font-size:14px;line-height:20px;color:var(--home-muted)}
+[data-home-version="new"] .screen.is-flow-home .home-section:has(#home-trending-title),
+[data-home-version="new"] .screen.is-flow-home .home-section:has(#home-showrooms-title){height:auto}
+[data-home-version="new"] .home-showroom-copy strong{overflow:hidden;text-overflow:ellipsis}
+[data-home-version="new"] .home-showroom-image{border-radius:var(--home-art-radius) var(--home-art-radius) 0 0}
+[data-home-version="new"] .home-showroom-photo[src$="experience-hub.jpg"]{transform:scale(1.18)}
+.hn-section{--service-module-radius:28px;position:relative}
+/* .service-module-card beats these on specificity alone (its own rules are qualified by
+   :not(.home-section), which counts as a class) — match that by also qualifying on
+   .service-module-card here, so these win on source order (this file loads after
+   service-module-card.css, which flow-home.css @imports) instead of losing silently. */
+.service-module-card.hn-section .service-module-card-heading{padding:var(--spacing-16) var(--spacing-48) var(--spacing-4) var(--spacing-16)}
+.service-module-card.hn-section .service-module-card-heading h2{text-transform:none;font-family:var(--font-family-primary);font-size:19px;line-height:var(--line-height-heading-h3);letter-spacing:var(--letter-spacing-heading-h3);color:var(--ink)}
+/* Tile grid itself comes from the shared .service-module-card-grid (service-module-card.css,
+   a real 3-column CSS grid matching Figma's grid-box layout — a flex row here previously
+   fought that rule at equal specificity and, once item count didn't divide evenly across
+   columns (Quick services' 5 tiles), stretched the leftover row instead of leaving Figma's
+   gap empty). Only the tile/media/label chrome below is this shell's own. */
+.hn-tile{display:flex;flex-direction:column;align-items:center;gap:var(--spacing-8);border:0;background:none;padding:0;cursor:pointer;color:inherit;font:inherit}
+/* Media-slot height per Figma (375:21210): measured ~74px for Sell/Loan/Quick tiles,
+   with Buy used car and Quick services overridden below to their own measured values —
+   these are fixed heights, not an aspect-ratio, since width varies by column count while
+   height stays constant per section. */
+.hn-tile-media{display:block;width:100%;height:74px;border-radius:var(--radius-lg,16px);overflow:hidden;background:var(--subtle);box-shadow:inset 0 0 0 1px var(--line)}
+.hn-tile-media img{width:100%;height:100%;object-fit:cover}
+.hn-section-buy .hn-tile-media{height:78px}
+.hn-section-quick .hn-tile-media{height:73px}
+.hn-tile-label{font-size:var(--font-size-sm);font-weight:var(--font-weight-medium);color:var(--ink);text-align:center}
+/* Single pre-composed banner image (copy + art together, supplied for this shell) fills the slot. */
+.hn-loan-banner{display:block;width:100%;height:80px;padding:0;border:0;border-radius:var(--radius-lg,16px);cursor:pointer;overflow:hidden}
+.hn-loan-banner img{width:100%;height:100%;object-fit:cover}
+.service-module-card.hn-section-explore .service-module-card-heading,
+.service-module-card.hn-section-quick .service-module-card-heading{padding:var(--spacing-16) var(--spacing-16) var(--spacing-4)}
+.hn-explore-grid{display:flex;gap:var(--spacing-12);padding:var(--spacing-12);overflow-x:auto;scrollbar-width:none}
+.hn-explore-grid::-webkit-scrollbar{display:none}
+/* Icon tiles (339:27478): 92x110, each image is full-bleed art with its own caption/badge
+   baked in (Assets session, 2026-12-15) — no separate HTML label or badge overlay. */
+.hn-explore-tile{position:relative;flex:none;width:92px;height:110px;display:flex;padding:0;cursor:pointer;box-shadow:0 2px 8px rgba(31,41,55,.02),0 6px 16px rgba(31,41,55,.04);border-radius:var(--radius-lg,16px);background:var(--surface);overflow:hidden}
+/* Beats the shared ".home-reference button{border:0}" reset (339:27495 etc. each have their
+   own stroke around the card; only the full-bleed Black Friday tile, below, has none). */
+[data-home-version="new"] .hn-explore-tile{border:1px solid var(--line)}
+[data-home-version="new"] .hn-explore-sale{border:0}
+.hn-explore-tile img{width:100%;height:110px;object-fit:cover;object-position:center}
+/* New Trending cars (375:21490) — its own strip/tile chrome, separate from the shared
+ * home-trending and home-sierra rules the current homepage still uses. */
+.hn-trending-sierra{display:block;width:100%;height:80px;border:0;padding:0;border-radius:var(--radius-lg,16px);cursor:pointer;overflow:hidden}
+.hn-trending-sierra img{width:100%;height:100%;object-fit:cover}
+.hn-trending-strip{display:flex;gap:var(--spacing-12);padding:var(--spacing-12)}
+.hn-trending-tile{flex:none;width:120px;display:flex;flex-direction:column;align-items:flex-start;gap:var(--spacing-8);border:0;background:none;padding:0;cursor:pointer;color:inherit;font:inherit}
+.hn-trending-tile .hn-tile-label{text-align:left}
+.hn-trending-tile .hn-tile-media{width:120px;height:120px}
+/* Nearby Showrooms (375:21579) — ".atom Dynamic Card": bordered white card, rounded-top photo,
+ * store/area/open-hours copy below; its own chrome, separate from the shared .home-showroom-*
+ * rules the current homepage still uses. */
+.hn-showroom-strip{display:flex;gap:var(--spacing-12);padding:var(--spacing-12)}
+.hn-showroom-card{flex:none;width:217px;display:flex;flex-direction:column;align-items:stretch;border:2px solid #fff;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 1px 16px rgba(0,0,0,.08);padding:0;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.hn-showroom-image{display:block;width:100%;height:140px;overflow:hidden}
+.hn-showroom-image img{display:block;width:100%;height:100%;object-fit:cover}
+.hn-showroom-copy{display:flex;flex-direction:column;gap:var(--spacing-4);padding:var(--spacing-8) var(--spacing-12) var(--spacing-12)}
+.hn-showroom-copy strong{font-size:15px;line-height:18px;font-weight:var(--font-weight-semibold);color:#0f0f10}
+.hn-showroom-copy>span{font-size:13px;line-height:18px;color:#717272;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hn-showroom-copy small{display:flex;align-items:center;gap:var(--spacing-6);font-size:13px;line-height:18px;font-style:normal}
+.hn-showroom-copy small b{font-weight:var(--font-weight-semibold);color:#009e4e}
+.hn-showroom-dot{width:4px;height:4px;flex:none}

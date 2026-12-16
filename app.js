@@ -587,8 +587,8 @@ const homepageVersionParam=new URLSearchParams(location.search).get('homeVersion
 // A fresh demo always starts with Current. An explicit URL keeps a presenter's choice on refresh.
 let homepageVersion=normalizeHomepageVersion(homepageVersionParam);
 const isIntentHomepage=()=>homepageVersion==='intent';
-// Mayank’s reviewed personalisation is canonical; migrate the retired Main viewing setting.
 let buyHomeVersion='personalized';
+// Mayank’s reviewed personalisation is canonical; migrate the retired Main viewing setting.
 localStorage.setItem('cars24-buy-home-version',buyHomeVersion);
 const currentInventory=()=>ALL_DEMO_CARS;
 const selectedDiscovery=()=>buyHomeVersion==='personalized'?personalizedDiscovery:mainDiscovery;
@@ -679,7 +679,7 @@ function openOwnershipFamily(family){
 function showOwnershipFamily(family){if(family==='garage'){state.profile.intent='ownership';state.onboardingTask='Manage my car in Garage';state.homeTab='ownership';return completeOnboarding();}state.serviceFamily=family;state.onboardingTask='';state.homeTab='ownership';if(family==='challan'){state.onboardingTask='Check challans';return go('challan-entry');}go('category',{family});}
 function header(selected,tabAction='nav'){if(selected==='ownership')selected='all';const shared=selected!=='all'||tabAction==='l1-page';const branded=shared&&state.persona==='returning';return `<header class="app-header service-header${shared?' has-home-masthead':''}${branded?' service-header--brand':''}">${shared?renderHomeMasthead({profile:state.profile,variant:branded?'brand':'light',authenticated:state.buyerAuthenticated}):`<div class="brand-row"><button class="brand-location" data-action="city"><img src="./assets/home-imgLight.svg" alt="Cars24"><span>${e(state.profile.city||'Choose city')}${icon('chevron-down-small-outline')}</span></button>${renderAccountButton({profile:state.profile,authenticated:state.buyerAuthenticated,className:'icon-btn account',glyph:icon('ownership-line')})}</div>`}${renderSearchBarEntry({className:'header-search',placeholder:SERVICE_SEARCH_PLACEHOLDER,ariaLabel:(selected!=='all'||tabAction==='l1-page')?'Search':'Search cars or services'})}${renderServiceTabs({selected,action:tabAction})}</header>`;}
 function bottomNav(){
- const selected=['activity','garage'].includes(state.route)?state.route:'home';
+ const selected=['activity','garage','showrooms'].includes(state.route)?state.route:'home';
  return renderBottomNav({selected,variant:homepageVersion});
 }
 function bottomDestination(){return `<garage-3d${isIntentHomepage()?' footer-layout="intent"':''} aria-label="My garage — 3D prototype"></garage-3d>`;}

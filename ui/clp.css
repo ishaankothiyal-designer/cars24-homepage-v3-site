@@ -535,3 +535,32 @@ body:has(.screen.is-clp) .clp-source-note{display:block;}
 .clp-source .clp-search-wishlist i{font-size:20px}
 .clp-source .clp-search-wishlist::after{content:'';position:absolute;inset:-2px}
 .clp-source.is-clp-collapsed .clp-search-wishlist{background:var(--clp-source-white);box-shadow:inset 0 0 0 1px var(--clp-source-search-outline),var(--clp-source-search-shadow);color:var(--ink)}
+
+/* CMS parallax banner (clp-banner.tsx): replaces the static campaign art and fake dots once mounted. */
+.clp-source .clp-banner-art{position:absolute;inset:0 0 auto;height:226px;overflow:hidden;z-index:0}
+.clp-source.has-parallax-banner .clp-header::before,.clp-source.has-parallax-banner .clp-banner-dots{display:none}
+.clp-source.has-parallax-banner .clp-header-row,.clp-source.has-parallax-banner .clp-search-rail,.clp-source.has-parallax-banner .clp-banner-space{pointer-events:none}
+.clp-source.has-parallax-banner :is(.clp-header-row,.clp-search-rail) :is(button,a){pointer-events:auto}
+.clp-source.has-parallax-banner .clp-banner-action{display:none}
+.clp-source.has-parallax-banner:not(.is-clp-collapsed) .clp-search-inner{background:transparent}
+/* Header tone follows the visible slide; once collapsed the white backdrop keeps everything dark. */
+.clp-source.has-parallax-banner[data-app-bar-tone=dark]:not(.is-clp-collapsed) .clp-header{color:var(--clp-source-ink)}
+.clp-source.has-parallax-banner[data-app-bar-tone=dark]:not(.is-clp-collapsed) .clp-header-row img{filter:brightness(0)}
+.clp-source.has-parallax-banner[data-app-bar-tone=dark]:not(.is-clp-collapsed) .clp-search-wishlist{background:rgb(255 255 255/.42);color:var(--clp-source-ink)}
+.clp-source.has-parallax-banner .clp-header,.clp-source.has-parallax-banner .clp-header-row img,.clp-source.has-parallax-banner .clp-search-wishlist,.clp-source.has-parallax-banner .clp-search{transition:color var(--clp-chrome-duration) var(--clp-chrome-ease),filter var(--clp-chrome-duration) var(--clp-chrome-ease),background-color var(--clp-chrome-duration) var(--clp-chrome-ease),box-shadow var(--clp-chrome-duration) var(--clp-chrome-ease),text-shadow var(--clp-chrome-duration) var(--clp-chrome-ease)}
+
+/* Banner page control = the V2 car card dots (car-card-anatomy.css .cca-pagination/.cca-dot, on-photo variant).
+   That stylesheet only ships inside the card's shadow root, so the same rules are mirrored here. */
+.clp-banner-art .cca-pagination{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:4px;pointer-events:none}
+.clp-banner-art .cca-dot{width:4px;height:4px;padding:0;border:0;border-radius:999px;transition:width .15s ease}
+.clp-banner-art .cca-pagination--on-photo .cca-dot{background:#fff}
+.clp-banner-art .cca-dot.is-active{width:12px}
+@media (prefers-reduced-motion:reduce){.clp-banner-art .cca-dot{transition:none}}
+
+/* Header controls over the banner blend with the slide behind them. --clp-banner-tint is the slide
+   mostly under the header (clp-banner.tsx); collapsed chrome keeps its solid white treatment. */
+.clp-source.has-parallax-banner:not(.is-clp-collapsed) .clp-search-wishlist{background:rgb(255 255 255/.18);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);box-shadow:inset 0 0 0 .5px rgb(255 255 255/.4),0 4px 12px color-mix(in srgb,var(--clp-banner-tint,var(--clp-source-brand)) 35%,transparent)}
+.clp-source.has-parallax-banner:not(.is-clp-collapsed) .clp-search{box-shadow:0 2px 8px #1f293705,0 8px 20px color-mix(in srgb,var(--clp-banner-tint,var(--clp-source-brand)) 30%,transparent)}
+.clp-source.has-parallax-banner[data-app-bar-tone=light]:not(.is-clp-collapsed) .clp-header-row{text-shadow:0 1px 2px rgb(2 6 23/.22)}
+.clp-source.has-parallax-banner[data-app-bar-tone=light]:not(.is-clp-collapsed) .clp-header-row img{filter:drop-shadow(0 1px 1.5px rgb(2 6 23/.22))}
+

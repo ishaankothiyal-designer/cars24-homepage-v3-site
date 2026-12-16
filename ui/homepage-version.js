@@ -10,7 +10,7 @@ var PREFERENCE_SECTIONS = Object.freeze([
 ]);
 
 // packages/prototype-ui/src/homepage-version.js
-var normalizeHomepageVersion = (value) => value === "intent" ? "intent" : "current";
+var normalizeHomepageVersion = (value) => value === "intent" ? "intent" : value === "new" ? "new" : "current";
 function homepageProductOrder(intent = "all", task = "") {
   const order = ["buy", "sell", "loans", "checks", "other"];
   const service = intent === "ownership" ? ownershipLandingTab(task) : intent;

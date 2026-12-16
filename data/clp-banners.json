@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "id": "clp-hero",
+  "name": "Car listing offers",
+  "loop": true,
+  "autoplay": {
+    "enabled": true,
+    "intervalMs": 2500,
+    "transitionMs": 600,
+    "resumeDelayMs": 4000
+  },
+  "pagination": {
+    "visible": false,
+    "bottomOffset": 10
+  },
+  "canvas": {
+    "width": 360,
+    "height": 270
+  },
+  "slides": [
+    {
+      "id": "return-policy",
+      "name": "30 day return policy",
+      "accessibilityLabel": "30 day return policy. We take it back as easily as we delivered it.",
+      "action": {
+        "type": "deeplink",
+        "value": "retail-clp-benefits"
+      },
+      "headerLuminance": 0.146,
+      "layers": [
+        {
+          "id": "return-policy-back",
+          "name": "back",
+          "type": "image",
+          "source": {
+            "uri": "/assets/clp/parallax/banners/1/back.png"
+          },
+          "parallaxFactor": 0
+        },
+        {
+          "id": "return-policy-front",
+          "name": "front",
+          "type": "image",
+          "source": {
+            "uri": "/assets/clp/parallax/banners/1/front.png"
+          },
+          "parallaxFactor": 0.25,
+          "zIndex": 1
+        },
+        {
+          "id": "return-policy-middle",
+          "name": "middle",
+          "type": "image",
+          "source": {
+            "uri": "/assets/clp/parallax/banners/1/middle.png"
+          },
+          "parallaxFactor": 0.5,
+          "zIndex": 2
+        }
+      ],
+      "backgroundColor": "#5b4efa"
+    },
+    {
+      "id": "zero-down-payment",
+      "name": "Zero down payment",
+      "accessibilityLabel": "Zero down payment. Bring home your dream car with no upfront payment. Check eligibility",
+      "action": {
+        "type": "none"
+      },
+      "headerLuminance": 0.464,
+      "layers": [
+        {
+          "id": "zero-down-payment-back",
+          "name": "back",
+          "type": "image",
+          "source": {
+            "uri": "/assets/clp/parallax/banners/2/back.png"
+          },
+          "parallaxFactor": 0
+        },
+        {
+          "id": "zero-down-payment-front",
+          "name": "front",
+          "type": "image",
+          "source": {
+            "uri": "/assets/clp/parallax/banners/2/front.png"
+          },
+          "parallaxFactor": 0.25,
+          "zIndex": 1
+        },
+        {
+          "id": "zero-down-payment-middle",
+          "name": "middle",
+          "type": "image",
+          "source": {
+            "uri": "/assets/clp/parallax/banners/2/middle.png"
+          },
+          "parallaxFactor": 0.5,
+          "zIndex": 2
+        }
+      ],
+      "backgroundColor": "#6dca62"
+    },
+    {
+      "id": "one-price",
+      "name": "One price, all covered",
+      "accessibilityLabel": "One price, all covered. Your car price now includes warranty, service, insurance and RC transfer.",
+      "action": {
+        "type": "none"
+      },
+      "headerLuminance": 0.18,
+      "layers": [
+        {
+          "id": "one-price-back",
+          "name": "back",
+          "type": "image",
+          "source": {
+            "uri": "/assets/clp/parallax/banners/3/back.png"
+          },
+          "parallaxFactor": 0
+        },
+        {
+          "id": "one-price-front",
+          "name": "front",
+          "type": "image",
+          "source": {
+            "uri": "/assets/clp/parallax/banners/3/front.png"
+          },
+          "parallaxFactor": 0.25,
+          "zIndex": 1
+        },
+        {
+          "id": "one-price-middle",
+          "name": "middle",
+          "type": "image",
+          "source": {
+            "uri": "/assets/clp/parallax/banners/3/middle.png"
+          },
+          "parallaxFactor": 0.5,
+          "zIndex": 2
+        }
+      ],
+      "backgroundColor": "#927fff"
+    }
+  ]
+}

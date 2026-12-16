@@ -117,3 +117,9 @@
 /* Keep native spacing and fixed chrome geometry while omitting the visual handle. */
 .device .screen[class]>.home-indicator::after,
 .device .screen[class]>.home-indicator>span{visibility:hidden}
+.device .screen #app .onboarding-cta.onboard-intent-footer{padding-bottom:var(--spacing-4)}
+
+/* CLP banner tone (clp-banner.tsx): dark status bar over light slides until the page collapses. */
+.device .screen[data-clp-tone=dark]:not(.is-clp-scrolled){--native-status-ink:#020617;--native-status-art-filter:brightness(0)}
+/* CLP banner: the status strip is each slide's flat top edge, split at the live slide edge (clp-banner.tsx), so no transition here. */
+.device .screen.is-clp[data-clp-tone]:not(.is-clp-scrolled){--page-canvas-surface:var(--clp-banner-canvas,var(--home-header-purple,#5b4dfa));transition:none}
