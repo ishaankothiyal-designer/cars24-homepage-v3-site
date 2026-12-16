@@ -2,14 +2,22 @@ import {carGPTOrbMarkup} from './cargpt-discovery.js';
 import {mountLiquidIndicator} from './liquid-indicator.js';
 const asset=name=>`./assets/bottom-bar-9177/${name}.svg`;
 const tabs=[['home','Home','Home'],['activity','Activity','Activity'],['garage','Garage','My Garage']];
+// "Home - New" (Figma 375:21915) adds a Showroom tab, ordered Home/Activity/Showroom/Garage
+// per later user direction; the `showrooms` destination and its bottom nav already exist for
+// every shell, so the "new" shell is the only one that gains a way to reach it from the tab bar.
+const newShellTabs=[tabs[0],tabs[1],['showrooms','Showroom','Showroom'],tabs[2]];
 export function renderBottomNav({selected='home',assistantAction='cargpt',className='',variant='current'}={}){
- const active=tabs.some(([id])=>id===selected)?selected:'home';
+ const activeTabs=variant==='new'?newShellTabs:tabs;
+ const active=activeTabs.some(([id])=>id===selected)?selected:'home';
  if(variant==='intent'&&active==='garage')return `<nav class="bottom-nav bottom-nav-9177 bottom-nav-intent bottom-nav-intent-garage ${className}" aria-label="Main navigation" data-theme="cars24"><div class="bottom-nav-pill bottom-nav-home-return"><button type="button" class="bottom-nav-tab" data-action="bottom-nav" data-value="home" aria-label="Home"><img src="${asset('home-rest')}" alt=""><span>Home</span></button></div></nav>`;
  if(variant==='intent'){
   const tab=([id,label,accessible])=>`<button type="button" class="bottom-nav-tab" data-action="bottom-nav" data-value="${id}" aria-label="${accessible}"${id===active?' aria-current="page"':''}><img src="${asset(id+'-'+(id===active?'active':'rest'))}" alt=""><span>${label}</span></button>`;
   return `<nav class="bottom-nav bottom-nav-9177 bottom-nav-intent ${className}" aria-label="Main navigation" data-theme="cars24"><button type="button" class="bottom-nav-search" data-action="${assistantAction}" aria-label="Open CarGPT">${carGPTOrbMarkup()}</button><div class="bottom-nav-pill bottom-nav-main" data-selected="${active}"><span class="bottom-nav-selection" aria-hidden="true"></span>${tabs.slice(0,2).map(tab).join('')}</div><div class="bottom-nav-pill bottom-nav-garage">${tab(tabs[2])}</div></nav>`;
  }
- return `<nav class="bottom-nav bottom-nav-9177 ${className}" aria-label="Main navigation" data-theme="cars24"><div class="bottom-nav-pill" data-selected="${active}"><span class="bottom-nav-selection" aria-hidden="true"></span>${tabs.map(([id,label,accessible])=>`<button type="button" class="bottom-nav-tab" data-action="bottom-nav" data-value="${id}" aria-label="${accessible}"${id===active?' aria-current="page"':''}><span class="bottom-nav-icon" aria-hidden="true"><img data-icon-state="rest" src="${asset(id+'-rest')}" alt=""><img data-icon-state="active" src="${asset(id+'-active')}" alt=""></span><span class="bottom-nav-label">${label}</span></button>`).join('')}</div><button type="button" class="bottom-nav-search" data-action="${assistantAction}" aria-label="Open CarGPT">${carGPTOrbMarkup()}</button></nav>`;
+ // The "showrooms" route id doesn't match its icon asset filenames (showroom-rest.svg,
+ // not showrooms-rest.svg), so the icon stem is looked up separately from the tab id.
+ const iconStem={showrooms:'showroom'};
+ return `<nav class="bottom-nav bottom-nav-9177${variant==='new'?' bottom-nav-new':''} ${className}" aria-label="Main navigation" data-theme="cars24"><div class="bottom-nav-pill" data-selected="${active}"><span class="bottom-nav-selection" aria-hidden="true"></span>${activeTabs.map(([id,label,accessible])=>{const stem=iconStem[id]||id;return `<button type="button" class="bottom-nav-tab" data-action="bottom-nav" data-value="${id}" aria-label="${accessible}"${id===active?' aria-current="page"':''}><span class="bottom-nav-icon" aria-hidden="true"><img data-icon-state="rest" src="${asset(stem+'-rest')}" alt=""><img data-icon-state="active" src="${asset(stem+'-active')}" alt=""></span><span class="bottom-nav-label">${label}</span></button>`;}).join('')}</div><button type="button" class="bottom-nav-search" data-action="${assistantAction}" aria-label="Open CarGPT">${carGPTOrbMarkup()}</button></nav>`;
 }
 
 export function mountBottomNav(root){

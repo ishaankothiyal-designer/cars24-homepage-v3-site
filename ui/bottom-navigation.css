@@ -28,6 +28,9 @@
 .device .screen .bottom-nav-9177 .bottom-nav-pill{
  position:relative;isolation:isolate;display:flex;align-items:flex-start;flex:1;min-width:0;height:var(--bottom-nav-9177-slot);padding:4px;border:0;border-radius:999px;background:var(--bottom-nav-glass);box-shadow:var(--bottom-nav-glass-shadow);backdrop-filter:var(--bottom-nav-glass-filter);-webkit-backdrop-filter:var(--bottom-nav-glass-filter);overflow:hidden;
 }
+/* Pill background at 80% opacity (user request, 2026-12-15) — more solid than the shared
+ * 24% glass tint; the CarGPT orb (.bottom-nav-search) keeps that shared tint. */
+.device .screen .bottom-nav-9177 .bottom-nav-pill{background:color-mix(in srgb,var(--bg-primary) 80%,transparent)}
 .device .screen .bottom-nav-9177 .bottom-nav-pill::before,.device .screen .bottom-nav-9177 .bottom-nav-search::before{content:none}
 .device .screen .bottom-nav-9177 .bottom-nav-tab{
  position:relative;isolation:isolate;display:flex;flex:1 0 0;flex-direction:column;align-items:center;justify-content:center;min-width:0;height:var(--bottom-nav-9177-tab);margin:0 -8px 0 0;padding:6px 0;gap:4px;border:0;border-radius:999px;background:transparent;box-shadow:none;color:var(--bottom-nav-9177-ink);font-family:var(--font-family-primary);font-size:11px;font-weight:500;line-height:16px;letter-spacing:0;white-space:nowrap;overflow:hidden;
@@ -36,6 +39,12 @@
 .device .screen .bottom-nav-9177 .bottom-nav-selection{position:absolute;left:4px;top:4px;width:88px;height:56px;border-radius:999px;background:var(--bottom-nav-selected);box-shadow:inset 0 1px 0 var(--bottom-nav-glass-edge),var(--bottom-nav-9177-selection-shadow);pointer-events:none}
 .device .screen .bottom-nav-9177 .bottom-nav-pill[data-selected=activity] .bottom-nav-selection{left:84px}
 .device .screen .bottom-nav-9177 .bottom-nav-pill[data-selected=garage] .bottom-nav-selection{left:164px}
+/* "Home - New" (375:21915) inserts a Showroom tab, so its pill holds 4 equal tabs (68px
+ * each, 60px apart) instead of 3 (88px each, 80px apart) — the indicator must match. */
+.device .screen .bottom-nav-9177.bottom-nav-new .bottom-nav-selection{width:68px}
+.device .screen .bottom-nav-9177.bottom-nav-new .bottom-nav-pill[data-selected=activity] .bottom-nav-selection{left:64px}
+.device .screen .bottom-nav-9177.bottom-nav-new .bottom-nav-pill[data-selected=showrooms] .bottom-nav-selection{left:124px}
+.device .screen .bottom-nav-9177.bottom-nav-new .bottom-nav-pill[data-selected=garage] .bottom-nav-selection{left:184px}
 .device .screen .bottom-nav-9177 .bottom-nav-tab[aria-current=page]::after{content:none}
 .device .screen .bottom-nav-9177 .bottom-nav-icon{display:grid;flex:none;width:24px;height:24px;isolation:isolate}
 .device .screen .bottom-nav-9177 .bottom-nav-icon>img{grid-area:1/1;display:block;width:100%;height:100%;transition:opacity 160ms ease-in-out}
