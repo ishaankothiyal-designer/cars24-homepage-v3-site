@@ -5,21 +5,6 @@
   "usage": "Source illustration assets; contained media deliberately preserves the full car per user correction. Actual selected model and inventory remain data-backed.",
   "assets": [
     {
-      "file": "used-car.png",
-      "nodeId": "8672:85905",
-      "sha256": "a895970f4126d5c1919b0df854dfb7908c1c6bea7742690a38457c2ebb2ad62f"
-    },
-    {
-      "file": "new-car.png",
-      "nodeId": "8672:85907",
-      "sha256": "7bc573d87ebcf683a670e55561d68629f0a06c1a0a5b7d26d03856ae4d620a31"
-    },
-    {
-      "file": "new-car-search.png",
-      "nodeId": "8672:85913",
-      "sha256": "5d3f2e2d3b464232d0985ff5aa75e28603c0d31c3c2853aed8a7e5c75a5f2f0b"
-    },
-    {
       "file": "budget.png",
       "nodeId": "8672:85918",
       "sha256": "3cf414251d76d1df5a61f08e3574f1280323a061fbf0c78e8a9fb3d481beec74"
@@ -48,11 +33,6 @@
       "file": "sedan.png",
       "nodeId": "8672:85979",
       "sha256": "00e58a943ace36b298c109398c8c9f04b03e8db8b7c3f805350a4bda7bf484aa"
-    },
-    {
-      "file": "brand-symbol.svg",
-      "nodeId": "8672:86003",
-      "sha256": "6f876c7c9700241809df8ecbf2f9ec9db0e8e0bebb877f2b23de0da704af28fc"
     }
   ]
 }

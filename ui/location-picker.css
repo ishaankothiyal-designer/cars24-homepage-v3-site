@@ -12,11 +12,9 @@
  --native-status-art-filter:brightness(0);
  background:transparent;
 }
-#app[data-onboarding-location] {--location-app-top:var(--home-native-top-space,0px);overflow:visible;}
-.screen:is(.is-flow-home,.is-flow-listing)>#app[data-onboarding-location] {--location-app-top:0px;}
-[data-onboarding-location]>[hidden] {display:none;}
-.location-picker-host.onboard-location {inset:calc(-1 * var(--location-app-top)) 0 0;height:auto;animation:none;}
-.onboard-location .location-picker-frame {padding-top:var(--home-native-top-space,0px);}
+#app {--location-app-top:var(--home-native-top-space,0px);}
+#app:has(>.location-picker-host) {overflow:visible;}
+.screen:is(.is-flow-home,.is-flow-listing,.is-onboarding)>#app {--location-app-top:0px;}
 .location-picker-page {
  --location-point:calc(100cqw / 375);
  --location-label-size:clamp(12px,calc(14 * var(--location-point)),16px);
@@ -147,26 +145,11 @@
  min-height:56px;
  padding-inline:16px 10px;
 }
-.location-picker-onboarding-chrome:has(.location-picker-back) {justify-content:flex-start;gap:var(--spacing-4);padding-inline:10px 16px;}
 .location-picker-onboarding-chrome h2 {
  margin:0;
  font-size:var(--location-action-size);
  line-height:var(--location-action-leading);
  font-weight:var(--font-weight-semibold);
-}
-/* Onboarding's embedded location step shares the same header chrome
-   (icon-btn back button, h2 sizing) as every other onboarding screen. */
-.location-picker-onboarding-chrome.onboarding-header {
- justify-content:flex-start;
- gap:var(--spacing-4);
- min-height:var(--size-56);
- padding:var(--spacing-4) var(--spacing-8);
-}
-.location-picker-onboarding-chrome.onboarding-header h2 {
- flex:1;
- min-width:0;
- font-size:var(--font-size-base);
- line-height:var(--spacing-20);
 }
 .location-picker-onboarding-body {
  flex:1;

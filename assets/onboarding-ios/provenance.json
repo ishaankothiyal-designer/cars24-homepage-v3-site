@@ -1,0 +1,613 @@
+{
+  "source": "Native iOS onboarding prototype (Onboarding-Trial-iOS), commit 8f0debbc907c0e87d6835329b971bf6801f89878",
+  "origin": "Pictures the Cars24 design team made in Figma, exported for the iOS asset catalogue. No Figma links are stored.",
+  "note": "Bitmaps are re-encoded as WebP at their source pixel size through Chrome canvas (quality 0.86, logos 0.92). SVG files are copied unchanged. No artwork was generated or retouched.",
+  "assets": [
+    {
+      "file": "intent/buy-car.webp",
+      "pixels": [
+        644,
+        550
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Intent/buyCar.imageset/buyCar@3x.png",
+      "sourceSha256": "951f6a2ece1495eb1ec299a41c1c590619c2be375fcfc42513f6b2b22821265b",
+      "sha256": "14ee682b8f1cbbc31d7a0997b3489f79984af6bf12546cc9d5783db14fcb12fe"
+    },
+    {
+      "file": "intent/sell-car.webp",
+      "pixels": [
+        797,
+        635
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Intent/sellCar.imageset/sellCar@3x.png",
+      "sourceSha256": "2445df1cb0775b08b2015c03388753cf3cf595d292688ee4b7cb9686a2ec0838",
+      "sha256": "79198cfc25abd5493923b69c8562235dd725ef98538307b48b0d6dc0b1742c13"
+    },
+    {
+      "file": "intent/car-loan.webp",
+      "pixels": [
+        626,
+        635
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Intent/carLoan.imageset/carLoan@3x.png",
+      "sourceSha256": "79edf8ef1807f1c1c8635933ce96bcd0d744b9c2bb95b2e11a8be5b4430fab52",
+      "sha256": "23efd41fb4b97a41c9d6203a27bb1097386d5a78f6a07ddc1cbf2558eb702ec8"
+    },
+    {
+      "file": "intent/manage-vehicle.webp",
+      "pixels": [
+        670,
+        568
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Intent/manageVehicle.imageset/manageVehicle@3x.png",
+      "sourceSha256": "0734e24e5cef952cfdf6605768d538dbd2d607d40311d06f3f2dc56fa5d58744",
+      "sha256": "d14c375578bb6c399762b741499be07d9785936342fdb6d38bfc237d21988ec8"
+    },
+    {
+      "file": "buy/under-5.webp",
+      "pixels": [
+        473,
+        339
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/under5.imageset/under5@3x.png",
+      "sourceSha256": "38b19b339dec4cebe31e7989d4cea9e25c7da850a18278acd724fb329f4dda8b",
+      "sha256": "7748f38d97ca46f1aa56ad9803c598f6f076cc0863d4c7e1f784c67ceba50d4b"
+    },
+    {
+      "file": "buy/from-5-to-8.webp",
+      "pixels": [
+        439,
+        344
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/from5to8.imageset/from5to8@3x.png",
+      "sourceSha256": "08204640bbd28187c6078e2a129e5a27e235c758457e02038f9fa6591e381f07",
+      "sha256": "f9255baa919cd17d98f334d183ceeed0bba9ef254d61ae7d392631de8fe5fed9"
+    },
+    {
+      "file": "buy/from-8-to-12.webp",
+      "pixels": [
+        464,
+        372
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/from8to12.imageset/from8to12@3x.png",
+      "sourceSha256": "16d2744cef75befd1dc6cf3d01ec510c836bd5070c6411c7b9aa5481306e1c1c",
+      "sha256": "2851603ecee89b1d2bdb707676937b4460f8135519b3e21611b9d0c583b1a838"
+    },
+    {
+      "file": "buy/above-12.webp",
+      "pixels": [
+        464,
+        344
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/above12.imageset/above12@3x.png",
+      "sourceSha256": "6c70147adafefbb19e442bf92c23f3da35b0d0b1c673161f347460aa1e969f4d",
+      "sha256": "50b75e25553f75d2fee4953106dd1ae8e59ed1f13a6f18ceb3251b5cb82fdf6f"
+    },
+    {
+      "file": "buy/flexible.webp",
+      "pixels": [
+        728,
+        356
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/flexible.imageset/flexible@3x.png",
+      "sourceSha256": "b426156006c56fbd17d7b9812ac127cafc7a03b21ee9c42df4baa4da90e80c8f",
+      "sha256": "a52e879ca1cd688bb9a7880b2c3de7fd3baf2537d19d872537bc8e79c298d0eb"
+    },
+    {
+      "file": "buy/hatchback.webp",
+      "pixels": [
+        305,
+        212
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/hatchback.imageset/hatchback@3x.png",
+      "sourceSha256": "68ac8ad67bcfbe90fe54434db9d6a576f2b561ca43bd272c18078299513930ca",
+      "sha256": "c54d4079fe20544b3d227e7f0a4a3e4e5deb134e36407b4bc5fb8b85ff36b80d"
+    },
+    {
+      "file": "buy/suv.webp",
+      "pixels": [
+        343,
+        300
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/suv.imageset/suv@3x.png",
+      "sourceSha256": "d8064be9b58c38f6c001e0d27bf51fac818288f6132fb7681113da4c852b45cf",
+      "sha256": "37c51bcd486572a916a86642150e3b0b6988631693cc478213591e94aef18c6e"
+    },
+    {
+      "file": "buy/sedan.webp",
+      "pixels": [
+        388,
+        236
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/sedan.imageset/sedan@3x.png",
+      "sourceSha256": "57e14bc72006f0b1f80c1dd5d9f09e34e3f0b6b7f6e1d439bd5deb6f310c0768",
+      "sha256": "1b7635a2727ac0b5f6575c0ba61dc157367d1f15ba05130606d930aeebfa6799"
+    },
+    {
+      "file": "buy/petrol.webp",
+      "pixels": [
+        491,
+        387
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/petrol.imageset/petrol@3x.png",
+      "sourceSha256": "eb3e6f93df0dafb91a54490090c4278c85bb6d99680f15e57264e1eabfd9f832",
+      "sha256": "567b0dee0e4a1956f708ec23169a42e6f076372d74cac18eaa971bb9b6de677b"
+    },
+    {
+      "file": "buy/diesel.webp",
+      "pixels": [
+        491,
+        367
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/diesel.imageset/diesel@3x.png",
+      "sourceSha256": "61a16679d42bff891c061e977afb2085bcd5b70be7540883076c516d630c713b",
+      "sha256": "893ed151d0d64dc4d7c47099e12453dc5d85f6939d5247d888496ca7d3af9242"
+    },
+    {
+      "file": "buy/cng.webp",
+      "pixels": [
+        552,
+        428
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/cng.imageset/cng@3x.png",
+      "sourceSha256": "8635803968aa2c28b6fb8818de95f7c9f86665b44fa7b8d37e753f0a48cb0278",
+      "sha256": "cee32817fcbfc366f66cce6eb19067afa5e381ade8fb4355efe63eb903ed47fc"
+    },
+    {
+      "file": "buy/electric.webp",
+      "pixels": [
+        528,
+        408
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/electric.imageset/electric@3x.png",
+      "sourceSha256": "842167dcb25ea1fbea81aea1afc3b9ff6141449ed28a60bb49faf5ff4d59c5fd",
+      "sha256": "6cf9ea51be4650dbbd8fd2cd921631c5f255521902def13f2e23b02417279b11"
+    },
+    {
+      "file": "buy/manual.webp",
+      "pixels": [
+        388,
+        396
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/manual.imageset/manual@3x.png",
+      "sourceSha256": "ffcf226f0b94d486d05ca33a2aa5cbd829c3e747a8f5156648c61c909f29f47e",
+      "sha256": "1926987e2eac2b77ec70967d81e401d2f89bdf6e22250c9307d87df1e0bee963"
+    },
+    {
+      "file": "buy/automatic.webp",
+      "pixels": [
+        364,
+        392
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/automatic.imageset/automatic@3x.png",
+      "sourceSha256": "68128711e645f25461b77e20c40d1ad0a442bb75535a877a8ea7e33f15da42f4",
+      "sha256": "5e62597ce56714e1abef830768dc187c1d98ebed93a0e2961706f181fb0f8fdf"
+    },
+    {
+      "file": "brands/maruti.webp",
+      "pixels": [
+        160,
+        160
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/maruti.imageset/maruti@3x.png",
+      "sourceSha256": "3896916a242b34f4167b60b9055bbbee55c2d814d86dc744301701a78171691e",
+      "sha256": "837e0aa468cb791250cbc4c8bc21a3984f13ae5d0395cd5722379eb38b661e97"
+    },
+    {
+      "file": "brands/hyundai.webp",
+      "pixels": [
+        160,
+        160
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/hyundai.imageset/hyundai@3x.png",
+      "sourceSha256": "4ce772cf4740180835dd04275ed347176f3ac558f55b96346fa497b7bb17626d",
+      "sha256": "78bd0ec5ab43f3ece0ad9cdd266c33b881427acd376ab6d1a6ab42ef612f1427"
+    },
+    {
+      "file": "brands/honda.webp",
+      "pixels": [
+        160,
+        160
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/honda.imageset/honda@3x.png",
+      "sourceSha256": "aa719b2cc71fb135623b4fa700fb35896f0e6be20e4e3fcf2c598ed80a9be022",
+      "sha256": "d03d1e2631b148492f3c7dc92d2f556222258b4a22fb5acc81a9f727d1ceb2e2"
+    },
+    {
+      "file": "brands/mahindra.webp",
+      "pixels": [
+        160,
+        160
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/mahindra.imageset/mahindra@3x.png",
+      "sourceSha256": "1d55d603e850abd9ea00871ea11646b7d5a45a52c15f966c245e2d489d36c16f",
+      "sha256": "172b1c887019998bf6c31ddaf0a719465b23b54f84420eb52e566838aded4b99"
+    },
+    {
+      "file": "brands/renault.webp",
+      "pixels": [
+        160,
+        160
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/renault.imageset/renault@3x.png",
+      "sourceSha256": "14363850e17b791fe5411f6a67758bcfbe97850d687177e3ece68d82ff019d8f",
+      "sha256": "ed6b1591015f9b683ada5775997f74ae8786eb0e12f5700bb41c548e4bd4f857"
+    },
+    {
+      "file": "brands/tata.webp",
+      "pixels": [
+        160,
+        160
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/tata.imageset/tata@3x.png",
+      "sourceSha256": "7abb5a135f126df600362860fe2fe2def00a40dae70249dc3868db7a31c4e2b7",
+      "sha256": "41a0040098bdfed48ce4ad15a51719e7f890a9b8be582e84da9ba6781edf05e5"
+    },
+    {
+      "file": "brands/kia.svg",
+      "source": "OnboardingTrial/Assets.xcassets/Buy/kia.imageset/kia.svg",
+      "sourceSha256": "7e7efdab6f923540a1f00f9ea22f28172a898a2a76e27f353d421b68cb47e6ec",
+      "sha256": "7e7efdab6f923540a1f00f9ea22f28172a898a2a76e27f353d421b68cb47e6ec"
+    },
+    {
+      "file": "brands/ford.webp",
+      "pixels": [
+        160,
+        160
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/ford.imageset/ford@3x.png",
+      "sourceSha256": "f1047a8247b90f7506e66cb752ace74615bf5ee2244350a827473a196c96dbca",
+      "sha256": "6144fef7281d24a313006b624a9bf07030a80a10e9bfd43a0d337cc6bfb2e27f"
+    },
+    {
+      "file": "brands/toyota.svg",
+      "source": "OnboardingTrial/Assets.xcassets/Buy/toyota.imageset/toyota.svg",
+      "sourceSha256": "718f2a902194a49f210b165107b163f262fea7492e001ee39ad98116a9e7cb91",
+      "sha256": "718f2a902194a49f210b165107b163f262fea7492e001ee39ad98116a9e7cb91"
+    },
+    {
+      "file": "brands/volkswagen.svg",
+      "source": "OnboardingTrial/Assets.xcassets/Buy/volkswagen.imageset/volkswagen.svg",
+      "sourceSha256": "87f088ee906e48e86ad9a64d4a0166e1186db6168ce5ce1b0c40dbf3e08cc280",
+      "sha256": "87f088ee906e48e86ad9a64d4a0166e1186db6168ce5ce1b0c40dbf3e08cc280"
+    },
+    {
+      "file": "brands/skoda.svg",
+      "source": "OnboardingTrial/Assets.xcassets/Buy/skoda.imageset/skoda.svg",
+      "sourceSha256": "de9290f3a33c101ee6bcf68e8a7c269d34cf29aab6e0727ca723a71fb30b2651",
+      "sha256": "de9290f3a33c101ee6bcf68e8a7c269d34cf29aab6e0727ca723a71fb30b2651"
+    },
+    {
+      "file": "brands/mg.svg",
+      "source": "OnboardingTrial/Assets.xcassets/Buy/mg.imageset/mg.svg",
+      "sourceSha256": "b65a79edbfea47914d1d13f6518bbf6144cbff19a4d23a0834b8e547008c4b85",
+      "sha256": "b65a79edbfea47914d1d13f6518bbf6144cbff19a4d23a0834b8e547008c4b85"
+    },
+    {
+      "file": "brands/nissan.webp",
+      "pixels": [
+        120,
+        120
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/nissan.imageset/nissan@3x.png",
+      "sourceSha256": "7f3d67a76acd3b607b7fd2fb657af8f1883e28f5340d0ba81d9cc7860363559b",
+      "sha256": "383b502dc218d225beab83443e8554cd14e645a93bd7af0fbf392dd88227e0ba"
+    },
+    {
+      "file": "brands/jeep.webp",
+      "pixels": [
+        120,
+        120
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/jeep.imageset/jeep@3x.png",
+      "sourceSha256": "5b4f8cbb24059d1a110ddd83126174fbdfca24124c25562e1dfe1c683143d8b1",
+      "sha256": "3593e29a59d2e9f1248946224817f6c72d030a3fc066a68e441aaef518557744"
+    },
+    {
+      "file": "brands/bmw.webp",
+      "pixels": [
+        120,
+        120
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/bmw.imageset/bmw@3x.png",
+      "sourceSha256": "a49352690346f54da31a9d487dda315b02761e4b8a05ef861cc6c7582bba084c",
+      "sha256": "0408ac65fea92565f949ae169c591ef6a2082ff2c51c6eff610c8d6372e8578e"
+    },
+    {
+      "file": "brands/mercedes-benz.webp",
+      "pixels": [
+        120,
+        120
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/mercedes.imageset/mercedes@3x.png",
+      "sourceSha256": "e05971eaa120dc7dbe626f1c7173ca452ee9ae19ffc03fb1638b714d1948e7bb",
+      "sha256": "2a570c8edc0b40fb639d2d9ac20266a899b579f55371b752953b1a977128d607"
+    },
+    {
+      "file": "brands/audi.webp",
+      "pixels": [
+        120,
+        120
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/audi.imageset/audi@3x.png",
+      "sourceSha256": "ccf1418fd73ad3700c2d96df26fa350bfb7f36ef6308242ff58ef389007229ba",
+      "sha256": "72ccab113952bca9db5cf33b98b9864acfd7cf491b8eb2e26a26f5d0822c2fdd"
+    },
+    {
+      "file": "brands/datsun.webp",
+      "pixels": [
+        120,
+        120
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/datsun.imageset/datsun@3x.png",
+      "sourceSha256": "b458e9456940ca1156ac1f743765f2086016c9da80950e103044e0e4a95a0c63",
+      "sha256": "45d1bd70d3385c371a145dce3f5613477b75dab722a01b4ec51644e988acafeb"
+    },
+    {
+      "file": "brands/citroen.webp",
+      "pixels": [
+        120,
+        120
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/citroen.imageset/citroen@3x.png",
+      "sourceSha256": "5367aa525cad6b24f35ea3a8cf0f872964c4992fbbdc20f24eeced222e9680cd",
+      "sha256": "b60c60faa2ec007bfaa3f4fdd8f1f46e70e8427925931c06449ed9024be7bec6"
+    },
+    {
+      "file": "brands/chevrolet.webp",
+      "pixels": [
+        120,
+        120
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/chevrolet.imageset/chevrolet@3x.png",
+      "sourceSha256": "235ef940fb25862faa193c64d04a3379a818c236ba88a5f8003dd7c56ebbb7e8",
+      "sha256": "39b1c23e63c23e919b3e4ab9ae956dbbbe012c9e9b8cfb354a38ce7da85b764b"
+    },
+    {
+      "file": "brands/volvo.webp",
+      "pixels": [
+        120,
+        120
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/volvo.imageset/volvo@3x.png",
+      "sourceSha256": "3c13897a592d91a61501126ed7017f0001b98a76bbf62e14260dfd30a3ebf772",
+      "sha256": "90e89cd25ccddc3a022c240c6b295a7589eb820874f7a66f2c46817032ecef77"
+    },
+    {
+      "file": "brands/land-rover.webp",
+      "pixels": [
+        120,
+        120
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/landRover.imageset/landRover@3x.png",
+      "sourceSha256": "370f83ef26b61d79c1ac7abaae8431b0802fa17967e030922a68acbefa68ed22",
+      "sha256": "cfea3f535cffe6fa73b8adc21ecdef70142b85a29b5f28b48ce681c4a0398aa1"
+    },
+    {
+      "file": "brands/lexus.webp",
+      "pixels": [
+        120,
+        120
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/lexus.imageset/lexus@3x.png",
+      "sourceSha256": "b81408b675f95d62edcc7294613cb58328a2f49ef56ecddebe463d65d7496b9c",
+      "sha256": "fe6392dc942e2642866645b503cba170e0985fda9d3e09f0bb671e0d1deb5b58"
+    },
+    {
+      "file": "brands/porsche.webp",
+      "pixels": [
+        120,
+        120
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Buy/porsche.imageset/porsche@3x.png",
+      "sourceSha256": "e13471617c4dcf3dabf96b6dd3ad1777ca9727f574f68ba8b4b0a0a281b976e1",
+      "sha256": "445823e8d43080493297e9e09edf14f5801f43031908201b0d1ae1f4b1971d4c"
+    },
+    {
+      "file": "sell/car.webp",
+      "pixels": [
+        1274,
+        800
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Sell/car.imageset/car@3x.jpg",
+      "sourceSha256": "6f25554a16ac1af163f3b3f898b12b2d5c99f520259c8fa4a960b89835561a31",
+      "sha256": "dbc90e804a14500357e50133cbfaf0623b1c042105181752638c750c555d0e1b"
+    },
+    {
+      "file": "sell/ind.svg",
+      "source": "OnboardingTrial/Assets.xcassets/Sell/ind.imageset/ind.svg",
+      "sourceSha256": "c286fa9e1a0a5eca83e9ca4d30c1629766604a31eb5061d6c476595e3ec3904a",
+      "sha256": "c286fa9e1a0a5eca83e9ca4d30c1629766604a31eb5061d6c476595e3ec3904a"
+    },
+    {
+      "file": "city/new-delhi.webp",
+      "pixels": [
+        262,
+        262
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/City/newDelhi.imageset/newDelhi@3x.jpg",
+      "sourceSha256": "8429c93f265d9ba0705f0c03aa75442f89184fd5454e4144451453fab776a0fc",
+      "sha256": "d9ae03f3825da9f0cbb2f10a2b31ab8bb841576fe1c1751f90e049b7ab4b6b0c"
+    },
+    {
+      "file": "city/bangalore.webp",
+      "pixels": [
+        222,
+        222
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/City/bangalore.imageset/bangalore@3x.jpg",
+      "sourceSha256": "d8ca4c2de4a33296058a3db375010089345278dd97d992691df7cb3f180e5a66",
+      "sha256": "2b6d61e34906979af7eafee4b0438e5e4cac6a9a2fbebbc6f924bf9e4d26fdd0"
+    },
+    {
+      "file": "city/mumbai.webp",
+      "pixels": [
+        220,
+        220
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/City/mumbai.imageset/mumbai@3x.jpg",
+      "sourceSha256": "897d92f88e2bca1930fe9b14e145a9259fbc2270d2018485a7fea32cc624ebe3",
+      "sha256": "77751652841af2158ec5d7e8b3f2c504c0038a7b9177ec04932b6ca16e595603"
+    },
+    {
+      "file": "city/hyderabad.webp",
+      "pixels": [
+        236,
+        236
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/City/hyderabad.imageset/hyderabad@3x.jpg",
+      "sourceSha256": "63413a0d6720434a49904ae8ffe03965ea8396c3f2530b571c02f0a2668e3c9a",
+      "sha256": "0295b489dd893eb4b1784f513c7bcbbb0db0bb51db8b66d7d52bde5338ad819e"
+    },
+    {
+      "file": "city/ahmedabad.webp",
+      "pixels": [
+        262,
+        262
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/City/ahmedabad.imageset/ahmedabad@3x.jpg",
+      "sourceSha256": "381fef8964297007f812d56d82f0bc633d4dea16a9aaec0c9ae8fe7f70dd0064",
+      "sha256": "7201ee8442ee6007fa772d4b645b66d5cf477a5ba9dc4ca4280f2e250ad2e68e"
+    },
+    {
+      "file": "city/gurgaon.webp",
+      "pixels": [
+        220,
+        220
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/City/gurgaon.imageset/gurgaon@3x.jpg",
+      "sourceSha256": "aaaf2be6213c714c7b14176e0d228c8055507565f57ede8e8477a6fc62394a40",
+      "sha256": "03ed1afee3f997a819c15fe3dd33b04c104a99c0319a9cae96ed165687caceaa"
+    },
+    {
+      "file": "city/delhi-ncr.webp",
+      "pixels": [
+        220,
+        220
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/City/delhiNCR.imageset/delhiNCR@3x.jpg",
+      "sourceSha256": "cfee0763571467bb8fb68931872b84dbe662e5c2cf232bb43e18e7cc065d6a51",
+      "sha256": "7610ec9a619a62613f124b5359f2ac59adfaf3f72745ae0f5c6908d7d97ae21c"
+    },
+    {
+      "file": "city/chennai.webp",
+      "pixels": [
+        236,
+        236
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/City/chennai.imageset/chennai@3x.jpg",
+      "sourceSha256": "64d0eed3cbea8b9d8ba540dae614a650f94f958a78d000521732dc7e36382a4e",
+      "sha256": "fbf516d3aa9c958e6f572b675ae83ce153575d243ee23ac03daef705523dddad"
+    },
+    {
+      "file": "loan/buy-car.webp",
+      "pixels": [
+        544,
+        376
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Loan/buyCar.imageset/buyCar@3x.png",
+      "sourceSha256": "7551471ec87db6f0f63df865ee1d62a5ff096186d324d2da405a0e00f76c1b2a",
+      "sha256": "4da8c5445663cb272f9e75c1045c92827f51cfd550de22498e11a4f297ae9bfb"
+    },
+    {
+      "file": "loan/against-car.webp",
+      "pixels": [
+        544,
+        376
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Loan/againstCar.imageset/againstCar@3x.png",
+      "sourceSha256": "d0a7c9bb7eeb9115c7762343135b6e17f6c4c5075de84fb6ed7405d5e46806f9",
+      "sha256": "9911b909a21aea9ccadf2734708078094169566d66b1054e2bd94fed0e37e4f5"
+    },
+    {
+      "file": "loan/personal.webp",
+      "pixels": [
+        544,
+        376
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Loan/personal.imageset/personal@3x.png",
+      "sourceSha256": "44daed94ac9539450c36322eaca75360a00b0d294954ac9e3ad66b4c11af7cf0",
+      "sha256": "75733adc817cf68c132bcfa763a1b7499e7e2b3ff7d6216f6d4355b3c980247b"
+    },
+    {
+      "file": "loan/gold.webp",
+      "pixels": [
+        544,
+        376
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Loan/gold.imageset/gold@3x.png",
+      "sourceSha256": "2b319428c4e086b2687b09db20b0ffdc2e078a892397b975d1587b2c1abf9980",
+      "sha256": "b4ddae6c3f96dea0431a31ce6b51154d46f0ef2351a066296423998440d642ce"
+    },
+    {
+      "file": "loan/emi.webp",
+      "pixels": [
+        544,
+        376
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Loan/emi.imageset/emi@3x.png",
+      "sourceSha256": "8ca70bdd2c365bdecc35d591d275328a2ef6a93fab1e271455b409ef582916e1",
+      "sha256": "6687a4906420d448f98b36dd75d3ddcd40ac9ed52e75f51ccb7fbcf95ca11455"
+    },
+    {
+      "file": "loan/credit-score.webp",
+      "pixels": [
+        544,
+        376
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Loan/creditScore.imageset/creditScore@3x.png",
+      "sourceSha256": "865e0a3748e7be50836093ae71f3a9b316535c4ca5c8815deb00973ae7a6f78b",
+      "sha256": "e5a530eb48fbae1538d96bde308decfa91e637afbfc316f4d6a04edb3f0b7181"
+    },
+    {
+      "file": "manage/garage.webp",
+      "pixels": [
+        544,
+        376
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Manage/garage.imageset/garage@3x.png",
+      "sourceSha256": "afda752e4517e91bc867336ed0fa4f23320fa61d15ccf15a2c820c576b49ab92",
+      "sha256": "c0b984e9857ba7830f7c3c4ff209ef0719e62afbdff5f3ed6817e785d2f4bc59"
+    },
+    {
+      "file": "manage/challan.webp",
+      "pixels": [
+        544,
+        376
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Manage/challan.imageset/challan@3x.png",
+      "sourceSha256": "3ba61a0823c35bfa14b9bfb43690a2a1773004208857c76f014be95b16d68687",
+      "sha256": "eb282d923be88e08cec5557ba2a0173472ba92b955578877b82769238120973b"
+    },
+    {
+      "file": "manage/checks.webp",
+      "pixels": [
+        544,
+        376
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Manage/checks.imageset/checks@3x.png",
+      "sourceSha256": "265568a8d6315682d7f00cf5c6f6ade2a60f0645422fa35a326f88e00b5889ce",
+      "sha256": "e1c31ec07de2ee494c9bed4b965858df03a87a83b137b73f1c859c1cdcb94732"
+    },
+    {
+      "file": "manage/insurance.webp",
+      "pixels": [
+        544,
+        376
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Manage/insurance.imageset/insurance@3x.png",
+      "sourceSha256": "dd7e86d2e24bb39ecce5947c5f40c0a13bc28c2a0c15cd2c0262669f75ade624",
+      "sha256": "4ed552b2586f150479464bca0ce8c26c375f804e62a38f0f628b2c6f624ce043"
+    },
+    {
+      "file": "manage/services.webp",
+      "pixels": [
+        544,
+        376
+      ],
+      "source": "OnboardingTrial/Assets.xcassets/Manage/services.imageset/services@3x.png",
+      "sourceSha256": "af2ebd274b584d5fa4ba5a6d20a4d560673da730042a711044ab928aa7dc4437",
+      "sha256": "b3448654f24dfc3ab09176311892bd11e6f04cdd5bf59a9959e1a73df9ca6147"
+    }
+  ]
+}

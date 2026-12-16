@@ -6,7 +6,7 @@ var PREFERENCE_SECTIONS = Object.freeze([
   { key: "fuel", title: "Fuel type", label: "Fuel types", options: [["Petrol", "Petrol"], ["Diesel", "Diesel"], ["CNG", "CNG"], ["Electric", "Electric"]] },
   { key: "km", title: "Kilometres driven", label: "Kilometres driven", options: [["10000", "Under 10K"], ["20000", "Under 20K"], ["30000", "Under 30K"], ["50000", "Under 50K"]] },
   { key: "transmission", title: "Transmission", label: "Transmission", options: [["Manual", "Manual"], ["Automatic", "Automatic"]] },
-  { key: "make", title: "Preferred brands", label: "Car brands", options: [["Maruti Suzuki", "Maruti"], ["Hyundai", "Hyundai"], ["Honda", "Honda"], ["Mahindra", "Mahindra"], ["Renault", "Renault"], ["Tata", "Tata"], ["Kia", "Kia"], ["Toyota", "Toyota"], ["Audi", "Audi"], ["Datsun", "Datsun"], ["Ford", "Ford"], ["Jeep", "Jeep"], ["Lexus", "Lexus"], ["MG", "MG"], ["Mercedes Benz", "Mercedes"], ["Nissan", "Nissan"], ["Skoda", "Skoda"], ["Vinfast", "Vinfast"], ["Volkswagen", "Volkswagen"]] }
+  { key: "make", title: "Preferred brands", label: "Car brands", options: [["Maruti Suzuki", "Maruti"], ["Hyundai", "Hyundai"], ["Honda", "Honda"], ["Mahindra", "Mahindra"], ["Renault", "Renault"], ["Tata", "Tata"], ["Kia", "Kia"], ["Toyota", "Toyota"], ["Audi", "Audi"], ["Datsun", "Datsun"], ["Ford", "Ford"], ["Jeep", "Jeep"], ["Lexus", "Lexus"], ["MG", "MG"], ["Mercedes Benz", "Mercedes"], ["Nissan", "Nissan"], ["Skoda", "Skoda"], ["Vinfast", "Vinfast"], ["Volkswagen", "Volkswagen"], ["BMW", "BMW"], ["Citroen", "Citroen"], ["Chevrolet", "Chevrolet"], ["Volvo", "Volvo"], ["Land Rover", "Land Rover"], ["Porsche", "Porsche"]] }
 ]);
 
 // packages/prototype-ui/src/homepage-version.js

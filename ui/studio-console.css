@@ -1405,7 +1405,7 @@
 
   .studio[data-console-version][data-console-menu="drawer"] .console-assistive,
   .studio[data-console-version] .console-assistive[data-console-masthead-hidden],
-  .studio[data-console-version]:has(.location-picker-permission) .console-assistive {
+  .studio[data-console-version]:has(.location-picker-permission,.ob-alert) .console-assistive {
     visibility: hidden;
     pointer-events: none;
   }
