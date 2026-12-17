@@ -370,7 +370,7 @@
 @media (prefers-reduced-motion: reduce) { .buy-loan-sheet { animation: none; } }
 
 /* Shared eligibility journey opened by either listing loan CTA. */
-.buy-loan-flow-overlay { position: fixed; inset: calc(var(--iphone-point,1px) * 59) 0 0; z-index: 70; display: flex; flex-direction: column; align-items: stretch; overflow: hidden; background: var(--bg-primary,#fff); color: var(--text-primary); }
+.buy-loan-flow-overlay { --ob-pt: var(--iphone-point,1px); --ob-keys: calc(302 * var(--ob-pt)); position: fixed; inset: calc(var(--iphone-point,1px) * 59) 0 0; z-index: 70; display: flex; flex-direction: column; align-items: stretch; overflow: hidden; background: var(--bg-primary,#fff); color: var(--text-primary); }
 .buy-loan-flow-header { flex: none; padding: var(--spacing-8) var(--spacing-20) 0; background: var(--bg-primary,#fff); }
 .buy-loan-flow-nav { display: flex; align-items: center; justify-content: space-between; min-height: var(--size-44); }
 .buy-loan-flow-back { display: grid; place-items: center; width: var(--size-40); height: var(--size-40); padding: 0; border: var(--border-width-thin) solid var(--border-primary); border-radius: var(--radius-full); background: var(--bg-primary); color: var(--text-primary); }
@@ -388,6 +388,8 @@
 .buy-loan-flow-input-wrap { display: flex; align-items: center; min-height: var(--size-48); border: var(--border-width-thin) solid var(--border-primary); border-radius: var(--radius-alt-sm); background: var(--bg-primary); }
 .buy-loan-flow-input-wrap:focus-within { border-color: var(--border-brand-base); box-shadow: 0 0 0 1px var(--border-brand-base); }
 .buy-loan-flow-input-wrap input { min-width: 0; width: 100%; min-height: var(--size-46); padding: 0 var(--spacing-12); border: 0; outline: 0; border-radius: inherit; background: transparent; color: var(--text-primary); font: inherit; font-size: var(--size-body-2); font-weight: var(--font-weight-regular); }
+/* Prevent iOS from magnifying the page when a text field gets focus. */
+.buy-loan-flow-overlay:not([data-preview-keyboard]) .buy-loan-flow-input-wrap input:not(:disabled) { font-size: max(16px, var(--size-body-2)); }
 .buy-loan-flow-input-wrap input::placeholder { color: var(--text-tertiary); opacity: 1; }
 .buy-loan-flow-input-wrap input:disabled { color: var(--text-secondary); opacity: 1; }
 .buy-loan-flow-prefix { flex: none; padding-left: var(--spacing-12); color: var(--text-secondary); font-size: var(--size-body-2); }
@@ -410,9 +412,30 @@
 .buy-loan-flow-address.is-selected > i { border: 5px solid var(--border-brand-base); }
 .buy-loan-flow-address-manual { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--spacing-4); margin-top: var(--spacing-16); color: var(--text-secondary); font-size: var(--size-label-2); }
 .buy-loan-flow-text-action { min-height: var(--size-36); padding: 0 var(--spacing-4); border: 0; background: transparent; color: var(--text-brand-bold); font: inherit; font-weight: var(--font-weight-semibold); text-decoration: underline; text-underline-offset: 3px; }
-.buy-loan-flow-footer { flex: none; padding: var(--spacing-12) var(--spacing-20) var(--spacing-16); background: var(--bg-primary); }
+.buy-loan-flow-footer { flex: none; margin-bottom: 0; padding: var(--spacing-12) var(--spacing-20) var(--spacing-16); background: var(--bg-primary); transition: margin-bottom 260ms cubic-bezier(.22,.75,.26,1); }
+.buy-loan-flow-overlay[data-preview-keyboard][data-keyboard-open] .buy-loan-flow-footer { margin-bottom: var(--ob-keys); }
+.buy-loan-flow-overlay:not([data-preview-keyboard]) .buy-loan-flow-footer { transition: none; }
+.buy-loan-flow-overlay:not([data-preview-keyboard])[data-keyboard-open] .buy-loan-flow-footer { margin-bottom: var(--buy-loan-keyboard-inset,0px); }
 .buy-loan-flow-footer > .turbo-action, .buy-loan-flow-footer > .turbo-action button { display: flex; width: 100%; }
 .buy-loan-flow-footer .turbo-action button { min-height: var(--size-48); justify-content: center; border-radius: var(--radius-alt-sm); }
+.buy-loan-flow-keyboard-host { position: absolute; inset: auto 0 0; z-index: 5; height: var(--ob-keys); pointer-events: none; transform: translateY(100%); visibility: hidden; transition: transform .38s,visibility 0s .38s; transition-timing-function: cubic-bezier(.32,.72,0,1); }
+.buy-loan-flow-keyboard-host[data-shown] { pointer-events: auto; transform: none; visibility: visible; transition-delay: 0s; }
+.buy-loan-flow-keyboard-host .ob-keyboard { height: 100%; padding-top: calc(25 * var(--ob-pt)); }
+.buy-loan-flow-overlay .ob-keys { display: flex; justify-content: center; gap: calc(6 * var(--ob-pt)); height: calc(43 * var(--ob-pt)); margin-bottom: calc(11 * var(--ob-pt)); }
+.buy-loan-flow-overlay .ob-key { flex: 0 0 calc((100% - 54 * var(--ob-pt))/10); display: grid; place-items: center; padding: 0; border: 0; border-radius: calc(8.5 * var(--ob-pt)); background: #fff; color: #000; font-family: -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif; font-size: round(nearest,calc(22 * var(--ob-pt)),1px); font-weight: 400; text-align: center; }
+.buy-loan-flow-overlay .ob-key:active { background: #c9cbd3; }
+.buy-loan-flow-overlay .ob-key--wide { flex-basis: calc(45 * var(--ob-pt)); }
+.buy-loan-flow-overlay .ob-key--small { font-size: round(nearest,calc(15 * var(--ob-pt)),1px); }
+.buy-loan-flow-overlay .ob-key--turn { flex-basis: calc(93 * var(--ob-pt)); font-size: round(nearest,calc(18 * var(--ob-pt)),1px); }
+.buy-loan-flow-overlay .ob-key--done { flex-basis: calc(93 * var(--ob-pt)); background: #007aff; color: #fff; }
+.buy-loan-flow-overlay .ob-keyboard-mic { position: absolute; right: calc(34 * var(--ob-pt)); bottom: calc(27 * var(--ob-pt)); height: calc(28 * var(--ob-pt)); fill: none; stroke: #6b6c72; stroke-width: 1.5; stroke-linecap: round; }
+.buy-loan-flow-overlay .ob-phone-keyboard { box-sizing: border-box; display: grid; height: 100%; grid-template-columns: repeat(3,1fr); grid-template-rows: repeat(4,minmax(24px,1fr)); gap: 6px; padding: 6px 6px min(22cqh,66px); color: #080a0d; }
+.buy-loan-flow-overlay .ob-phone-keyboard button { min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 5px; background: #fff; box-shadow: 0 1px 0 #8d929a; color: #080a0d; font: 400 25px/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif; }
+.buy-loan-flow-overlay .ob-phone-keyboard small { font-size: 10px; line-height: 12px; font-weight: 700; letter-spacing: 3px; }
+.buy-loan-flow-overlay .ob-phone-keyboard button:active { background: #a9b0bb; }
+.buy-loan-flow-overlay .ob-phone-keyboard .ob-phone-key-delete { background: transparent; box-shadow: none; }
+.buy-loan-flow-overlay .ob-phone-key-delete svg { width: 24px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.3; }
+@media (prefers-reduced-motion: reduce) { .buy-loan-flow-footer, .buy-loan-flow-keyboard-host { transition: none; } }
 .buy-loan-flow-help-note { margin-bottom: var(--spacing-16); padding: var(--spacing-12); border-radius: var(--radius-alt-sm); background: var(--bg-brand-subtler); color: var(--text-secondary); font-size: var(--size-label-3); line-height: var(--line-height-label-3); }
 .buy-loan-flow-loading { display: grid; justify-items: center; align-content: center; min-height: 100%; text-align: center; }
 .buy-loan-flow-loading h1 { margin-top: var(--spacing-20); }
