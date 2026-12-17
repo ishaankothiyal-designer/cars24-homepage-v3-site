@@ -18,7 +18,6 @@
 .cargpt-service-glyph[data-service="challan"]::before{content:var(--turbo-ui-icon-receipt-bill-purchase-invoice-outline)}
 .cargpt-journey-options{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 8px}
 .cargpt-journey-options .cargpt-chip{min-height:44px;padding:8px 12px}
-.cargpt-context-note{font-size:12px;line-height:18px;color:var(--c3-secondary)}
 @media(hover:hover) and (pointer:fine){.cargpt-service-list>button:hover{background:var(--c3-brand-fill)}}
 
 /* An infrequent service-to-voice handoff. The live canvas stays mounted. */

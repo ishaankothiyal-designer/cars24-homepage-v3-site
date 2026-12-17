@@ -3,6 +3,7 @@ import {createConsoleMenuMotion,mountConsoleSelects} from './studio-console-sele
 const KEY='cars24-console-login-v1';
 const VERSION_KEY='cars24-console-version-v1';
 const DEVICE_KEY='cars24-console-device-v1';
+const TOP_BANNER_KEY='cars24-console-top-banner-v1';
 const EDGE=8;
 const clamp=(value,min,max)=>Math.min(Math.max(value,min),max);
 
@@ -156,6 +157,16 @@ export function mountStudioConsole(root,{read,changeLogin,changePermission,enhan
  let version='v2',open=false,underlay,drag,position,skipClick=false,dockFrame=0;
  const drawerLocations=new Map();
  const selects=mountConsoleSelects(root,()=>version==='v2'||mobile(),()=>version==='v2');
+ function setTopBannerVariant(value,{persist=true}={}){
+  const variant=value==='lifetime'?'lifetime':'winter';
+  root.querySelectorAll('[data-console-shared="top-banner"]').forEach(select=>{select.value=variant;});
+  if(persist)try{localStorage.setItem(TOP_BANNER_KEY,variant);}catch{}
+  const view=root.ownerDocument.defaultView;
+  if(view?.CustomEvent)view.dispatchEvent(new view.CustomEvent('cars24:header-banner-change',{detail:{variant}}));
+ }
+ let initialTopBanner='winter';
+ try{if(localStorage.getItem(TOP_BANNER_KEY)==='lifetime')initialTopBanner='lifetime';}catch{}
+ setTopBannerVariant(initialTopBanner,{persist:false});
  const loginSwitch=mountControlSwitch(root.querySelector('[data-console-switch="console-login"]'),changeLogin);
  const permissionSwitch=mountControlSwitch(root.querySelector('[data-console-switch="console-location-permission"]'),allowed=>changePermission(allowed?'always-allow':'denied'));
  const sidebars=mountConsoleSidebars(root,phone,v2.panels,()=>version==='v2'&&!mobile(),()=>{
@@ -391,6 +402,7 @@ export function mountStudioConsole(root,{read,changeLogin,changePermission,enhan
  });
  root.addEventListener('change',event=>{
   if(event.target.id==='console-device')applyDevice(event.target.value);
+  else if(event.target.matches('[data-console-shared="top-banner"]'))setTopBannerVariant(event.target.value);
  });
  help?.addEventListener('click',event=>{
   if(event.target.closest('[data-console-version-trigger]'))showHelp(!helpOpen);

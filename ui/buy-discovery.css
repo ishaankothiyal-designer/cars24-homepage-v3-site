@@ -367,3 +367,282 @@
 .bd-figma-hero{width:98px;height:80px;right:-9px;top:-8px}
 .bd-figma-hero img:first-child{right:2px;top:-3px;width:50px;height:50px}
 .bd-figma-hero img:last-child{right:0;top:19px;width:90px;height:66px}
+
+/* Cars First preference fold (Experiments 525:50767 and 525:51029). */
+.bd-root.bd-cars-first{padding:0;overflow:clip}
+.bd-stack{min-width:0;-webkit-tap-highlight-color:transparent}
+.bd-stack-surface{padding-block:16px;background:linear-gradient(var(--bg-primary) 50%,var(--bg-brand-subtler))}
+.bd-stack-header{margin:0 12px 16px;text-align:center}
+.bd-stack-eyebrow{display:flex;align-items:center;justify-content:center;gap:8px;height:16px;overflow:clip;color:var(--brand);font-size:12px;line-height:16px;font-weight:var(--font-weight-semibold);letter-spacing:.8px;text-transform:uppercase;white-space:nowrap}
+.bd-stack-eyebrow img{display:block;max-width:none;flex:none}
+.bd-stack-eyebrow .bd-stack-rule{flex:1 1 0;min-width:1px;height:1px}
+.bd-root .bd-stack-header h2{margin:0;color:var(--color-slate-900);font:italic 600 21px/25px BuyPreferenceSerif,'IBM Plex Serif',Georgia,serif}
+.bd-stack-wave{display:grid;justify-content:center;height:8px;overflow:clip}
+.bd-stack-wave img{display:block;max-width:none;transform:scaleY(-1)}
+.bd-stack-viewport{
+ position:relative;
+ display:grid;
+ grid-template-columns:minmax(0,1fr);
+ height:303px;
+ isolation:isolate;
+ touch-action:pan-y pinch-zoom;
+ user-select:none;
+}
+.bd-stack-card{
+ grid-area:1 / 1;
+ position:relative;
+ width:min(312px,calc(100% - 48px));
+ height:289px;
+ margin-left:max(16px,calc((100% - 328px) / 2));
+ overflow:clip;
+ border-radius:17.493px;
+ background:var(--bg-brand-subtler);
+ box-shadow:0 4px 5px .87px rgb(0 0 0 / 10%);
+}
+.bd-stack-card[inert]:not([style]){visibility:hidden}
+.bd-stack-question{
+ height:40px;
+ padding:20px 12px 0;
+ background:linear-gradient(color-mix(in srgb,var(--bg-brand-subtle-alt-hover) 20%,transparent),color-mix(in srgb,var(--bg-primary) 20%,transparent));
+}
+.bd-root .bd-stack-question h3{margin:0;color:var(--color-slate-900);font-size:16px;line-height:20px;font-weight:var(--font-weight-semibold)}
+.bd-stack-options{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ grid-auto-rows:83.339px;
+ gap:6.997px;
+ height:197px;
+ padding:12px;
+ overflow:clip;
+ align-content:start;
+}
+.bd-root .bd-stack-choice{
+ --bd-stack-choice-radius:10.496px;
+ position:relative;
+ display:block;
+ min-width:0;
+ padding:0;
+ overflow:visible;
+ border:0;
+ border-radius:var(--bd-stack-choice-radius);
+ background:var(--bg-primary);
+ color:var(--text-primary);
+}
+.bd-stack-face{position:absolute;inset:0;overflow:clip;border-radius:inherit;isolation:isolate;pointer-events:none}
+.bd-stack-choice::after{
+ content:"";
+ position:absolute;
+ z-index:1;
+ inset:-2px;
+ border:2px solid transparent;
+ border-radius:calc(var(--bd-stack-choice-radius) + 2px);
+ pointer-events:none;
+ transition:border-color 120ms ease-out;
+}
+.bd-stack-choice[aria-pressed=true]::after{border-color:var(--brand)}
+.bd-root .bd-stack-choice{transition:transform var(--ob-time-spring-out) var(--ob-ease-spring-out)}
+.bd-root .bd-stack-choice[data-pressed]{
+ transform:scale(.95);
+ transition:transform var(--ob-time-press-in) var(--ob-ease-press-in);
+}
+.bd-root .bd-stack-choice:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.bd-stack-art,.bd-stack-label{position:absolute;pointer-events:none}
+.bd-stack-art{right:var(--art-right,0px);bottom:var(--art-bottom,0px);width:var(--art-width);height:var(--art-height);overflow:clip}
+.bd-stack-art img{position:absolute;top:var(--image-top,0%);left:var(--image-left,0%);width:var(--image-width,100%);height:var(--image-height,100%);max-width:none;object-fit:var(--image-fit,contain)}
+.bd-stack-label{z-index:2;inset:10px 8px auto 10.5px;text-align:left;font-size:12px;line-height:16px;font-weight:var(--font-weight-semibold);white-space:nowrap}
+.bd-stack-card[data-step=budget] :where(.bd-stack-choice){--art-width:75.129px;--art-height:62.976px;--art-right:-.07px}
+.bd-stack-card [data-stack-choice="budget:under-5"]{--art-width:74.841px}
+.bd-stack-card [data-stack-choice="budget:5-8"]{--art-right:-.13px;--art-bottom:-.14px}
+.bd-stack-card [data-stack-choice="budget:over-12"]{--art-right:-.51px}
+.bd-stack-choice[data-stack-choice="body:Sedan"]{--art-width:113.532px;--art-height:51.605px;--art-right:-.07px;--art-bottom:-.34px;--image-top:-103.72%;--image-left:.7%;--image-width:98.71%;--image-height:289.54%;--image-fit:fill}
+.bd-stack-choice[data-stack-choice="body:SUV"]{--art-width:104.87px;--art-height:53.355px;--art-right:-.13px;--art-bottom:-.14px;--image-top:-89.66%;--image-height:261.76%;--image-width:99.88%;--image-fit:fill}
+.bd-stack-choice[data-stack-choice="body:Hatchback"]{--art-width:109.403px;--art-height:46.357px;--art-right:-.07px;--art-bottom:-.34px;--image-top:-116%;--image-height:314.44%;--image-width:99.93%;--image-fit:fill}
+.bd-stack-card[data-step=fuel] .bd-stack-art,.bd-stack-card[data-step=transmission] .bd-stack-art{--art-bottom:.34px;--art-height:72px;--image-fit:cover}
+.bd-stack-card[data-step=fuel] .bd-stack-art{--art-width:87px}
+.bd-stack-choice[data-stack-choice="fuel:Petrol"]{--art-right:-.58px;--tile-side-mask:url('../assets/buy-preference-stack/petrol-side.png');--tile-side-length:57px;--tile-side-top:27px}
+.bd-stack-choice[data-stack-choice="fuel:Petrol"] .bd-stack-art{--art-width:87.084px}
+.bd-stack-choice[data-stack-choice="fuel:Diesel"]{--tile-side-mask:url('../assets/buy-preference-stack/diesel-side.png');--tile-side-length:73px;--tile-side-top:11px}
+.bd-stack-choice[data-stack-choice="fuel:CNG"]{--art-right:-.5px;--image-left:-.14%;--image-width:101.75%}
+.bd-stack-choice[data-stack-choice="fuel:Electric"]{--tile-side-mask:url('../assets/buy-preference-stack/electric-side.png');--tile-side-length:78px;--tile-side-top:5px}
+.bd-stack-card[data-step=transmission] .bd-stack-art{--art-width:70px}
+.bd-stack-choice[data-stack-choice="transmission:Manual"]{--art-right:-.58px}
+.bd-stack-choice[data-stack-choice="transmission:Automatic"] .bd-stack-art{--art-height:75px}
+.bd-stack-choice[data-stack-choice="transmission:Automatic"]{--tile-side-mask:url('../assets/buy-preference-stack/automatic-side.png');--tile-side-length:73px;--tile-side-top:11px}
+.bd-stack-face::before,.bd-stack-face::after{content:"";position:absolute;z-index:1;pointer-events:none}
+.bd-stack-face::before{inset:0;background:var(--tile-bottom-mask,none)}
+.bd-stack-face::after{top:var(--tile-side-top,0px);right:9px;width:var(--tile-side-length,0px);height:9px;transform:rotate(-90deg);transform-origin:top right;background:var(--tile-side-mask,none) center / cover}
+.bd-stack-choice[data-stack-choice="fuel:Petrol"]{--tile-bottom-mask:url('../assets/buy-preference-stack/petrol-bottom-inner.png') right 7px top 75px / 79px 9px no-repeat,url('../assets/buy-preference-stack/petrol-bottom.png') right top 75px / 86px 9px no-repeat}
+.bd-stack-choice[data-stack-choice="fuel:Diesel"]{--tile-bottom-mask:url('../assets/buy-preference-stack/diesel-bottom.png') right top 74px / 87px 9px no-repeat}
+.bd-stack-choice[data-stack-choice="fuel:Electric"]{--tile-bottom-mask:url('../assets/buy-preference-stack/electric-bottom.png') right -8px top 75px / 116px 11px no-repeat}
+.bd-stack-brand-rail{height:197px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;overflow-anchor:none;touch-action:pan-x pan-y pinch-zoom}
+.bd-stack-brand-track{display:flex;align-items:flex-start;width:max-content;padding:13px 12px 0;gap:12px}
+.bd-stack-brand-column{display:grid;flex:0 0 73px;grid-auto-rows:82px;gap:10px;width:73px}
+.bd-stack-brand-rail[data-dragging],.bd-stack-brand-rail[data-dragging] *{cursor:grabbing}
+.bd-stack-card[data-step=make] .bd-stack-choice{--bd-stack-choice-radius:16px}
+.bd-stack-card[data-step=make] .bd-stack-art{top:var(--logo-top,10px);left:50%;width:var(--art-width,40px);height:var(--art-height,40px);translate:-50% 0}
+.bd-stack-card[data-step=make] .bd-stack-label{inset:56px 1px auto;text-align:center}
+.bd-stack-choice[data-stack-choice="make:Maruti Suzuki"]{--art-width:26px;--art-height:26px;--logo-top:17.02px;--image-fit:cover}
+.bd-stack-choice[data-stack-choice="make:Hyundai"]{--art-width:52px;--art-height:20px;--logo-top:21.02px;--image-height:148.24%;--image-width:101.03%;--image-fit:fill}
+.bd-stack-choice[data-stack-choice="make:Honda"]{--art-width:29.839px;--art-height:25px;--logo-top:18.02px;--image-left:-.24%;--image-height:116.13%;--image-width:100.48%;--image-fit:fill}
+.bd-stack-choice[data-stack-choice="make:Mahindra"]{--art-width:40px;--art-height:23px;--logo-top:18.04px;--image-fit:cover}
+.bd-stack-continue{padding:12px}
+.bd-root .bd-stack-action{display:block;width:100%;height:27.989px;padding:0 10.496px;border:0;border-radius:6.997px;background:rgb(10 10 10 / 7%);color:var(--text-primary);font-size:12.245px;line-height:15.744px;font-weight:var(--font-weight-medium)}
+.bd-root .bd-stack-action{transition:transform var(--ob-time-touch) var(--ob-ease-touch)}
+.bd-root .bd-stack-action[data-pressed]{transform:scale(.975)}
+.bd-root .bd-stack-action:disabled{cursor:default;opacity:1}
+.bd-root .bd-stack-previous{position:absolute;z-index:7;inset:0 auto 14px 0;width:max(8px,calc((100% - 328px) / 2 - 8px));padding:0;border:0;background:transparent}
+.bd-root .bd-stack-previous[hidden]{display:none}
+@media (hover:hover) and (pointer:fine){
+ .bd-stack-viewport[data-dragging],.bd-stack-viewport[data-dragging] *{cursor:grabbing}
+ .bd-root .bd-stack-action:enabled:hover{background:var(--bg-secondary-alpha-hover)}
+}
+
+@media (prefers-reduced-motion:reduce){
+ .bd-root .bd-stack-choice,.bd-root .bd-stack-action,.bd-stack-choice::after{transition:none}
+ .bd-root .bd-stack-choice[data-pressed],.bd-root .bd-stack-action[data-pressed]{transform:none;transition:none}
+}
+
+#app.has-bottom-nav .l1-scroll:has(.bd-stack){scroll-padding-bottom:var(--bottom-nav-height)}
+
+/* Cars First Inline quiz (Experiments 538:58441). */
+.bd-inline-quiz .bd-stack-surface{
+ padding-bottom:21px;
+ background:linear-gradient(var(--bg-primary) 23.455%,var(--bg-brand-subtler) 46.909%);
+}
+.bd-inline-quiz .bd-stack-header{margin:0 16px 20px}
+.bd-inline-quiz .bd-stack-viewport{height:177px;touch-action:auto}
+.bd-inline-quiz .bd-stack-card{
+ width:100%;
+ height:177px;
+ margin:0;
+ overflow:visible;
+ border-radius:0;
+ background:none;
+ box-shadow:none;
+}
+.bd-inline-quiz .bd-stack-card:not([inert]){z-index:1}
+.bd-inline-quiz .bd-stack-card[data-leaving]{visibility:visible}
+.bd-inline-quiz .bd-stack-card[inert] .bd-stack-continue{visibility:hidden}
+.bd-inline-quiz .bd-stack-question{height:20px;padding:0 16px;background:none}
+.bd-root .bd-inline-quiz .bd-stack-question h3{color:var(--text-primary);font-size:17px;line-height:20px;letter-spacing:-.02px}
+.bd-inline-quiz .bd-quiz-question{height:133px}
+.bd-inline-quiz .bd-stack-options{
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ grid-auto-rows:101px;
+ height:101px;
+ gap:8px;
+ margin:12px 16px 0;
+ padding:0;
+ overflow:visible;
+}
+.bd-inline-quiz [data-step=body] .bd-stack-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bd-inline-quiz [data-step=transmission] .bd-stack-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bd-root .bd-inline-quiz .bd-stack-choice{--bd-stack-choice-radius:12px}
+.bd-root .bd-inline-quiz :is([data-step=fuel],[data-step=transmission],[data-step=make]) .bd-stack-choice{--bd-stack-choice-radius:16px}
+.bd-inline-quiz .bd-stack-face::before,.bd-inline-quiz .bd-stack-face::after{content:none}
+.bd-inline-quiz .bd-stack-label{inset:72px 0 auto;text-align:center}
+.bd-quiz-art{
+ position:absolute;
+ top:var(--quiz-art-top,0px);
+ left:var(--quiz-art-left,0px);
+ width:var(--quiz-art-width,100%);
+ height:var(--quiz-art-height,64px);
+ overflow:clip;
+}
+.bd-quiz-art img{
+ position:absolute;
+ top:var(--quiz-image-top,0%);
+ left:var(--quiz-image-left,0%);
+ width:var(--quiz-image-width,100%);
+ height:var(--quiz-image-height,100%);
+ max-width:none;
+ object-fit:var(--quiz-image-fit,cover);
+}
+.bd-inline-quiz [data-stack-choice="budget:under-5"]{
+ --quiz-art-left:-.56px;
+ --quiz-art-width:118px;
+ --quiz-art-height:64.3px;
+}
+.bd-inline-quiz [data-stack-choice="budget:under-5"] .bd-stack-face::before{
+ content:"";
+ inset:52px auto auto 15px;
+ width:66px;
+ height:7px;
+ z-index:0;
+ background:url('../assets/buy-preference-stack/inline/budget-under-5-shadow.svg') center / contain no-repeat;
+}
+.bd-inline-quiz [data-stack-choice="budget:5-8"]{--quiz-art-top:-1px;--quiz-image-fit:contain}
+.bd-inline-quiz [data-stack-choice="budget:8-12"]{--quiz-art-top:-2px;--quiz-art-width:77px;--quiz-art-height:62px}
+.bd-inline-quiz [data-stack-choice="budget:over-12"]{
+ --quiz-art-top:-2px;
+ --quiz-art-left:-1px;
+ --quiz-art-width:81px;
+ --quiz-art-height:68px;
+ --quiz-image-fit:contain;
+}
+.bd-inline-quiz [data-step=body] .bd-quiz-art{
+ left:50%;
+ translate:-50% 0;
+ --quiz-image-top:var(--image-top);
+ --quiz-image-left:var(--image-left,0%);
+ --quiz-image-width:var(--image-width);
+ --quiz-image-height:var(--image-height);
+ --quiz-image-fit:fill;
+}
+.bd-inline-quiz [data-stack-choice="body:Hatchback"]{--quiz-art-width:116px;--quiz-art-height:49px;--quiz-art-top:15px}
+.bd-inline-quiz [data-stack-choice="body:Sedan"]{--quiz-art-width:100px;--quiz-art-height:45px;--quiz-art-top:21px}
+.bd-inline-quiz [data-stack-choice="body:SUV"]{--quiz-art-width:102px;--quiz-art-height:52px;--quiz-art-top:14px}
+.bd-inline-quiz [data-step=fuel] .bd-quiz-art{
+ --quiz-art-left:-7px;
+ --quiz-art-width:83px;
+ --quiz-art-height:83px;
+}
+.bd-inline-quiz [data-step=fuel] .bd-stack-face::before{
+ content:"";
+ inset:0 0 auto;
+ height:87px;
+ background:linear-gradient(to right,var(--bg-primary),transparent) -11px 0/43px 87px no-repeat,
+            linear-gradient(var(--bg-primary),transparent) 0 2px/100% 44px no-repeat;
+}
+.bd-inline-quiz [data-step=fuel] .bd-stack-label{inset-block-start:75px}
+.bd-inline-quiz [data-stack-choice="fuel:CNG"] .bd-quiz-art{
+ --quiz-art-left:-5px;
+ --quiz-art-width:81px;
+ --quiz-art-height:81px;
+}
+.bd-inline-quiz [data-stack-choice="fuel:Electric"] .bd-quiz-art{
+ --quiz-art-left:-6.5px;
+ --quiz-art-width:74px;
+ --quiz-art-height:74px;
+}
+.bd-inline-quiz [data-step=transmission] .bd-quiz-art{
+ left:auto;
+ right:10px;
+ --quiz-art-width:73px;
+ --quiz-art-height:75px;
+ --quiz-art-top:25px;
+}
+.bd-inline-quiz [data-stack-choice="transmission:Automatic"] .bd-quiz-art{
+ right:9px;
+ --quiz-art-width:69px;
+ --quiz-art-top:26px;
+}
+.bd-inline-quiz [data-step=transmission] .bd-stack-label{
+ inset:16px auto auto 16px;
+ font-size:15px;
+ line-height:18px;
+ font-weight:var(--font-weight-medium);
+ text-align:left;
+}
+.bd-inline-quiz .bd-stack-brand-rail{height:105px;margin:8px 0 0 14px}
+.bd-inline-quiz .bd-stack-brand-track{gap:8px;padding:4px 2px 0}
+.bd-inline-quiz .bd-stack-brand-column{gap:0}
+.bd-inline-quiz .bd-stack-continue{display:flex;gap:16px;margin:16px 16px 0;padding:0}
+.bd-root .bd-inline-quiz .bd-quiz-back{
+ display:grid;
+ place-items:center;
+ flex:0 0 28px;
+ width:28px;
+ padding:0;
+}
+.bd-root .bd-inline-quiz .bd-quiz-back:focus-visible{outline:2px solid var(--brand);outline-offset:2px}

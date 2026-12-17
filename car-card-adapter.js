@@ -4,6 +4,10 @@ export function carImage(car) {
 }
 const lakh=rupees=>`${(rupees/100000).toFixed(2)} lakh`;
 export const searchCardFamily=count=>count>1?'india-mobile-v2':'india-mobile';
+export function listingCardContext(car,family,city){
+ if(family!=='v2.5'&&family!=='v3')return {};
+ return {listingCar:car,listingCity:city};
+}
 export function cardData(car, saved=false, recommended=false, {allowPriceDrop=false,showDemoComparisonPrice=false}={}) {
  const photos=car.photos?.length?car.photos:[carImage(car)];
  const mockProfile=getMockVehicleProfile(car);

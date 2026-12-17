@@ -10,7 +10,38 @@ var PREFERENCE_SECTIONS = Object.freeze([
 ]);
 
 // packages/prototype-ui/src/homepage-version.js
+var HOMEPAGE_VERSION_SESSION_KEY = "cars24-homepage-version-session-v1";
+var HOMEPAGE_VERSIONS = Object.freeze([
+  { value: "current", label: "Current version", description: "The current Cars24 homepage experience." },
+  { value: "intent", label: "Intent-led trays", description: "A homepage arranged around the user\u2019s current intent." },
+  { value: "new", label: "Homepage - New", description: "The separate Homepage - New exploration." }
+]);
 var normalizeHomepageVersion = (value) => value === "intent" ? "intent" : value === "new" ? "new" : "current";
+function readHomepageVersionSession() {
+  try {
+    const value = sessionStorage.getItem(HOMEPAGE_VERSION_SESSION_KEY);
+    return value ? normalizeHomepageVersion(value) : null;
+  } catch {
+    return null;
+  }
+}
+function rememberHomepageVersion(value) {
+  try {
+    sessionStorage.setItem(HOMEPAGE_VERSION_SESSION_KEY, normalizeHomepageVersion(value));
+  } catch {
+  }
+}
+function renderHomepageVersionPicker(root, { selected = null, showBack = false } = {}) {
+  const options = HOMEPAGE_VERSIONS.map(({ value, label, description }) => `<label class="homepage-version-choice"><input type="radio" name="homepage-version-choice" value="${value}"${selected === value ? " checked" : ""}><span class="homepage-version-choice-copy"><strong>${label}</strong><small>${description}</small></span><span class="homepage-version-choice-indicator" aria-hidden="true"></span></label>`).join("");
+  root.innerHTML = `<div class="homepage-version-gate__panel"><div class="homepage-version-gate__brand"><img src="./assets/home-imgLight.svg" alt="Cars24" width="132" height="28"></div><p class="homepage-version-gate__eyebrow">PROTOTYPE STARTING POINT</p><h1 id="homepage-version-gate-title">Which homepage would you like to explore?</h1><p class="homepage-version-gate__intro">Choose a version to open the prototype. Use Change in the control panel to return here.</p><form id="homepage-version-form"><fieldset class="homepage-version-options"><legend class="sr-only">Homepage version</legend>${options}</fieldset><div class="homepage-version-gate__actions"><button class="homepage-version-gate__back" type="button" data-action="homepage-version-back"${showBack ? "" : " hidden"}>Back to prototype</button><button class="homepage-version-gate__continue" type="submit" data-action="homepage-version-continue"${selected ? "" : " disabled"}>Open selected version</button></div></form></div>`;
+  root.hidden = false;
+  (root.querySelector(".homepage-version-choice input:checked") || root.querySelector(".homepage-version-choice input"))?.focus({ preventScroll: true });
+}
+function updateHomepageVersionLabel(selected) {
+  const value = normalizeHomepageVersion(selected);
+  const label = HOMEPAGE_VERSIONS.find((option) => option.value === value)?.label || HOMEPAGE_VERSIONS[0].label;
+  document.querySelectorAll("[data-homepage-version-label]").forEach((node) => node.textContent = label);
+}
 function homepageProductOrder(intent = "all", task = "") {
   const order = ["buy", "sell", "loans", "checks", "other"];
   const service = intent === "ownership" ? ownershipLandingTab(task) : intent;
@@ -18,6 +49,12 @@ function homepageProductOrder(intent = "all", task = "") {
   return order.includes(first) ? [first, ...order.filter((id) => id !== first)] : order;
 }
 export {
+  HOMEPAGE_VERSIONS,
+  HOMEPAGE_VERSION_SESSION_KEY,
   homepageProductOrder,
-  normalizeHomepageVersion
+  normalizeHomepageVersion,
+  readHomepageVersionSession,
+  rememberHomepageVersion,
+  renderHomepageVersionPicker,
+  updateHomepageVersionLabel
 };

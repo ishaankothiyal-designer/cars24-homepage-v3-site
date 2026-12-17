@@ -126,13 +126,7 @@ export function mountCarGPT(root,{session,bridge}) {
  function card(car){return `<car-card class="cargpt-result-card" data-card-surface="cargpt" data-c3-car="${e(car.id)}" data-car-id="${e(car.id)}"></car-card>`;}
  function resultCards(group,key,showLabel){
   const cars=(group.carIds||[]).map(lookup).filter(Boolean);
-  return `${showLabel&&group.resultLabel?`<p class="cargpt-response">${e(group.resultLabel)}</p>`:''}${group.kind==='alternatives'?'<p class="cargpt-response">Nearby alternatives · differ from your request</p>':''}<div class="cargpt-recommendations" data-c3-rail="${e(key)}" role="region" tabindex="0" aria-label="${e(showLabel&&group.resultLabel||'Recommended cars')}">${cars.map(car=>{
-   const redundantNotes=[car.make,car.model].filter(Boolean).map(name=>`${name} instead`);
-   const note=group.carDifferences?.[car.id]?.filter(text=>
-    !redundantNotes.some(label=>text===label||text.startsWith(`${label} of `))
-   ).join(' · ');
-   return note?`<div>${card(car)}<p class="cargpt-context-note">${e(note)}</p></div>`:card(car);
-  }).join('')}</div>`;
+  return `${showLabel&&group.resultLabel?`<p class="cargpt-response">${e(group.resultLabel)}</p>`:''}${group.kind==='alternatives'?'<p class="cargpt-response">Nearby alternatives · differ from your request</p>':''}<div class="cargpt-recommendations" data-c3-rail="${e(key)}" role="region" tabindex="0" aria-label="${e(showLabel&&group.resultLabel||'Recommended cars')}">${cars.map(card).join('')}</div>`;
  }
  const serviceActions=services=>services?.length?`<div class="cargpt-prompts">${services.map(service=>button(e(service.label),'service',`data-route="${e(service.route)}" data-family="${e(service.family)}"`)).join('')}</div>`:'';
  function hydrateCards(){

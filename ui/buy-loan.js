@@ -3,62 +3,55 @@ const SAMPLE_OFFER={amount:8,refined:false};
 export const buyLoanBudget=amount=>`search:0:${amount}`;
 export const buyLoanAmount=amount=>`₹${Number(amount).toLocaleString('en-IN')} lakh`;
 const slot='<div data-buy-loan-slot></div>';
-const bandLines='<span class="buy-loan-band-line" aria-hidden="true"></span><span class="buy-loan-band-line buy-loan-band-line-bottom" aria-hidden="true"></span>';
+const loanBenefits=`<div class="buy-loan-benefits" aria-label="Loan benefits">
+   <span><i class="buy-loan-benefit-media"><img src="./assets/buy-loan/banner-rate.png" alt=""></i><span>Starts at 10.99%</span></span>
+   <div class="buy-loan-benefits-divider" aria-hidden="true"><turbo-divider orientation="vertical"></turbo-divider></div>
+   <span><i class="buy-loan-benefit-media"><img src="./assets/buy-loan/banner-down-payment.png" alt=""></i><span>0 down payment</span></span>
+  </div>`;
 
-const loanBenefits=`<div class="buy-loan-benefits" aria-label="Illustrative sample loan terms">
-   <span><i class="buy-loan-benefit-media"><img src="./assets/buy-loan/eligibility-rate.png" alt=""></i>Sample interest rate from 10.99%*</span>
-   <span><i class="buy-loan-benefit-media"><img src="./assets/buy-loan/eligibility-down-payment.png" alt=""></i>₹0 down payment in this sample*</span>
-  </div><p class="buy-loan-note">*Illustrative sample only. Actual eligibility, interest rate, down payment and approval depend on lender review.</p>`;
-
-function imageBanner({label,action,button,description,image}){
- return `<section class="buy-loan-card buy-loan-band buy-loan-banner" aria-label="${label}">
-  <button class="buy-loan-banner-button" type="button" data-action="buy-loan-${action}" aria-label="${button}" aria-description="${description}">
-   <img src="./assets/buy-loan/${image}" alt="" width="360" height="140" loading="lazy">
-  </button>
-  ${bandLines}
- </section>`;
-}
+const offerArtwork=`<div class="buy-loan-offer-art" aria-hidden="true">
+  <img src="./assets/buy-loan/banner-coins.webp" alt="">
+ </div>`;
 
 function card(offer,budgetApplied){
- if(!offer)return `<section class="buy-loan-card buy-loan-eligibility" aria-label="Cars24 Finance">
+ if(!offer)return `<section class="buy-loan-card buy-loan-eligibility buy-loan-no-offer" aria-label="Cars24 Finance">
   <div class="buy-loan-offer-header">
-   <div><p class="buy-loan-offer-label">Used car loan</p>
-    <h2>Get an instant loan offer <span>for your dream car</span></h2>
+   <div>
+    <h2>Get a used car loan of <span>up to ₹20 lakh for your car</span></h2>
+    <p class="buy-loan-offer-description">Get approval in 10 minutes</p>
    </div>
-   <div class="buy-loan-offer-art" aria-hidden="true">
-    <img class="buy-loan-offer-documents" src="./assets/buy-loan/approved-loan-documents.png" alt="">
-    <img class="buy-loan-offer-shadow" src="./assets/buy-loan/approved-loan-shadow.svg" alt="">
-    <img class="buy-loan-offer-car" src="./assets/buy-loan/approved-loan-car.png" alt="">
-   </div>
+   ${offerArtwork}
   </div>
   ${loanBenefits}
   <div class="buy-loan-eligibility-actions">
    <turbo-action variant="black" size="small" data-action="buy-loan-open">Check eligibility</turbo-action>
-   <p>Sample estimate only; no lender decision is made</p>
   </div>
  </section>`;
- if(budgetApplied)return imageBanner({
-  label:'Your car loan offer',action:'details',button:'Add details',
-  description:'Add a few details for a more accurate loan offer',image:'better-offer-banner-2x.png',
- });
+ if(budgetApplied)return `<section class="buy-loan-card buy-loan-increase" aria-label="Your car loan offer">
+  <span class="bh-band-fill buy-loan-increase-art" aria-hidden="true">
+   <img class="buy-loan-increase-coins" src="./assets/buy-loan/refine-coins.webp" alt="" loading="lazy">
+   <img class="buy-loan-increase-car" src="./assets/buy-loan/refine-car.webp" alt="" loading="lazy">
+   <img class="buy-loan-increase-glow" src="./assets/buy-loan/refine-glow.svg" alt="" loading="lazy">
+  </span>
+  <span class="bh-thread" aria-hidden="true"></span>
+  <span class="bh-thread bh-thread--bottom" aria-hidden="true"></span>
+  <div class="buy-loan-increase-copy">
+   <p class="buy-loan-increase-label">Used car loan</p>
+   <h2>Add a few details for a <span>more accurate loan offer</span></h2>
+   <turbo-action variant="black" size="xsmall" trailing-icon="arrow-right-outline" data-action="buy-loan-details">Add details</turbo-action>
+  </div>
+ </section>`;
  return `<section class="buy-loan-card buy-loan-eligibility buy-loan-approved" aria-label="Your car loan offer">
-  <div class="buy-loan-offer-content">
-   <div class="buy-loan-offer-header">
-    <div>
-     <p class="buy-loan-offer-label">Used car loan</p>
-     <h2>${offer.refined?'Your updated sample offer is':'Your sample offer is'} <span>up to ${buyLoanAmount(offer.amount)}</span></h2>
-    </div>
-    <div class="buy-loan-offer-art" aria-hidden="true">
-     <img class="buy-loan-offer-documents" src="./assets/buy-loan/approved-loan-documents.png" alt="">
-     <img class="buy-loan-offer-shadow" src="./assets/buy-loan/approved-loan-shadow.svg" alt="">
-     <img class="buy-loan-offer-car" src="./assets/buy-loan/approved-loan-car.png" alt="">
-    </div>
+  <div class="buy-loan-offer-header">
+   <div>
+    <h2>${offer.refined?'Your updated offer is':'You are approved for a used'} <span>${offer.refined?'up to':'car loan of up to'} ${buyLoanAmount(offer.amount)}</span></h2>
    </div>
-   ${loanBenefits}
-   <div class="buy-loan-eligibility-actions buy-loan-approved-actions">
-    <turbo-action variant="black" size="small" data-action="buy-loan-cars">See cars under ${buyLoanAmount(offer.amount)}</turbo-action>
-    <p class="buy-loan-offer-prompt">Need a better offer? <turbo-action variant="ghost" size="xsmall" data-action="buy-loan-details">Add details</turbo-action></p>
-   </div>
+   ${offerArtwork}
+  </div>
+  ${loanBenefits}
+  <div class="buy-loan-eligibility-actions buy-loan-approved-actions">
+   <turbo-action variant="black" size="small" data-action="buy-loan-cars">See cars under ${buyLoanAmount(offer.amount)}</turbo-action>
+   <p class="buy-loan-offer-prompt">Need a better offer? <turbo-action variant="ghost" size="xsmall" data-action="buy-loan-details">Add details</turbo-action></p>
   </div>
  </section>`;
 }
@@ -69,21 +62,20 @@ function sheetContent(step,offer){
   <form data-buy-loan-form="details">
    <label>Employment type<select name="employment" required><option value="">Select an option</option><option>Salaried</option><option>Self-employed</option><option>Other</option></select></label>
    <label>Monthly take-home income (₹)<input name="income" type="number" inputmode="numeric" min="1" max="10000000" step="1" placeholder="Enter monthly income" required></label>
-   <p class="buy-loan-note">Use sample details to see an updated demo offer.</p>
    <turbo-action variant="primary" type="submit">Update my offer</turbo-action>
   </form>`;
  const rupees = '₹' + Math.round(offer.amount * 100000).toLocaleString('en-IN');
  return `<div class="buy-loan-success-content">
   <div class="buy-loan-success-hero">
-   <h2 id="buy-loan-title" tabindex="-1">${offer.refined?'Updated sample offer up to':'Sample loan offer up to'}</h2>
+   <h2 id="buy-loan-title" tabindex="-1">${offer.refined?'Updated loan offer up to':'Loan pre-approved'}</h2>
    <strong>${rupees}</strong>
   </div>
   <div class="buy-loan-success-benefits">
-   <h3>Sample loan details</h3><p class="buy-loan-note">Illustrative only; no lender decision is made. Terms depend on lender review.</p>
+   <h3>Cars24 loan benefits</h3>
    <ul>
-    <li><i class="buy-loan-success-media"><img src="./assets/buy-loan/eligibility-down-payment.png" alt=""></i><span>₹0 down payment<br>in this sample</span></li>
-    <li><i class="buy-loan-success-media"><img src="./assets/buy-loan/eligibility-rate.png" alt=""></i><span>Sample interest<br>rate</span></li>
-    <li><i class="buy-loan-success-media"><img src="./assets/buy-loan/offer-instant-approval.png" alt=""></i><span>No lender<br>approval made</span></li>
+    <li><i class="buy-loan-success-media"><img src="./assets/buy-loan/eligibility-down-payment.png" alt=""></i><span>Zero down<br>payment</span></li>
+    <li><i class="buy-loan-success-media"><img src="./assets/buy-loan/eligibility-rate.png" alt=""></i><span>Low interest<br>rates</span></li>
+    <li><i class="buy-loan-success-media"><img src="./assets/buy-loan/offer-instant-approval.png" alt=""></i><span>Instant<br>approval</span></li>
    </ul>
   </div>
  </div>
@@ -93,7 +85,7 @@ function sheetContent(step,offer){
  </div>`;
 }
 
-export function createBuyLoanFlow({app,renderMarkup,viewCars,isBudgetApplied,mountLogin,onVerified,onOnboardingOffer}){
+export function createBuyLoanFlow({app,renderMarkup,viewCars,isBudgetApplied,mountLogin,onVerified}){
  let mode='none',offer=null,overlay=null,step='',returnFocus=null,inertNodes=[];
  let disposeLogin=()=>{};
  try{
@@ -117,7 +109,7 @@ export function createBuyLoanFlow({app,renderMarkup,viewCars,isBudgetApplied,mou
   returnFocus=null;
   return true;
  }
- function show(next,trigger,{fromOnboarding=false}={}){
+ function show(next,trigger){
   if(!overlay){
    returnFocus=trigger?.closest('button')||trigger?.querySelector('button')||document.activeElement;
    inertNodes=[...app.children].map(node=>[node,node.inert]);
@@ -133,14 +125,8 @@ export function createBuyLoanFlow({app,renderMarkup,viewCars,isBudgetApplied,mou
     queueMicrotask(()=>{
      if(!overlay||step!=='eligibility')return;
      onVerified();offer={...SAMPLE_OFFER};save();
-     if(fromOnboarding){
-      close({focus:false});
-      onOnboardingOffer();
-      app.querySelector('[data-onboarding-loan-offer]')?.focus({preventScroll:true});
-     }else{
-      refresh();
-      show('success');
-     }
+     refresh();
+     show('success');
     });
    },true);
    return;
@@ -181,7 +167,6 @@ export function createBuyLoanFlow({app,renderMarkup,viewCars,isBudgetApplied,mou
   if(!action.startsWith('buy-loan-'))return false;
   if(action==='buy-loan-close')close();
   if(action==='buy-loan-open')show(offer?'success':'eligibility',trigger);
-  if(action==='buy-loan-onboarding-open'&&!offer)show('eligibility',trigger,{fromOnboarding:true});
   if(action==='buy-loan-details'&&offer)show('details',trigger);
   if(action==='buy-loan-cars'&&offer){close({focus:false});viewCars(offer.amount);}
   return true;

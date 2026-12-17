@@ -1,5 +1,5 @@
 /* Shared 360px header geometry; route surfaces and artwork retain their existing variants. */
-:root,.screen.is-flow-home{
+:root,.screen.is-flow-home,.bh-tabs--default{
  --header-unit:1px;
  --shared-header-brand-surface:#5b4dfa;
  --shared-header-light-surface:#f6f6ff;
@@ -25,6 +25,7 @@
  --shared-header-tab-top:calc(4 * var(--header-unit));
  --shared-header-tab-label-gap:calc(2 * var(--header-unit));
 }
+/* The shared service header resolves its tabs in the logical pixels of the phone canvas. */
 @media (width > 56.25rem){
  .screen.is-flow-home{--header-unit:var(--desktop-preview-unit,1px)}
 }

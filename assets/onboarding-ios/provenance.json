@@ -1,6 +1,6 @@
 {
   "source": "Native iOS onboarding prototype (Onboarding-Trial-iOS), commit 8f0debbc907c0e87d6835329b971bf6801f89878",
-  "origin": "Pictures the Cars24 design team made in Figma, exported for the iOS asset catalogue. No Figma links are stored.",
+  "origin": "Pictures the Cars24 design team made in Figma, exported for the iOS asset catalogue. The updated financing card artwork comes from the Experiments Figma file.",
   "note": "Bitmaps are re-encoded as WebP at their source pixel size through Chrome canvas (quality 0.86, logos 0.92). SVG files are copied unchanged. No artwork was generated or retouched.",
   "assets": [
     {
@@ -92,6 +92,15 @@
       "source": "OnboardingTrial/Assets.xcassets/Buy/flexible.imageset/flexible@3x.png",
       "sourceSha256": "b426156006c56fbd17d7b9812ac127cafc7a03b21ee9c42df4baa4da90e80c8f",
       "sha256": "a52e879ca1cd688bb9a7880b2c3de7fd3baf2537d19d872537bc8e79c298d0eb"
+    },
+    {
+      "file": "buy/pre-approved-financing.webp",
+      "pixels": [
+        408,
+        408
+      ],
+      "source": "Experiments Figma frame 558:2628, artwork layer 607:407",
+      "sha256": "aee8cb2a10d3ef6ffcd803b352a47115c29cf72c969daa05a9d00bb302eb448a"
     },
     {
       "file": "buy/body-hatchback.webp",

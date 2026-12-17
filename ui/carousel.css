@@ -77,3 +77,9 @@
 .home-reference .home-offer-section{overflow:visible}
 .home-reference .home-offers{box-sizing:border-box;width:calc(100% + 2 * var(--home-source-edge,16px));max-width:none;margin-inline:calc(-1 * var(--home-source-edge,16px));padding-inline:var(--home-source-edge,16px);scroll-padding-inline:var(--home-source-edge,16px)}
 .home-reference .home-offer-slide{max-width:100%}
+
+/* Photo-overlaid pagination for the homepage and listing campaign banners. */
+.campaign-pagination{position:absolute;left:50%;bottom:var(--campaign-pagination-bottom,8px);translate:-50% 0;z-index:2;display:flex;align-items:center;gap:6.4px;pointer-events:none}
+.campaign-pagination>span{width:5.6px;height:5.6px;border-radius:var(--radius-full);background:#fff;transition:width 150ms ease}
+.campaign-pagination>.is-active{width:16.8px}
+@media(prefers-reduced-motion:reduce){.campaign-pagination>span{transition:none}}

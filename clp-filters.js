@@ -32,6 +32,8 @@ function modelMatches(car,value,catalog){
 }
 const numberChoice=value=>{const n=Number(value);if(Number.isFinite(n))return n;const owner={'firstowner':1,'secondowner':2,'thirdowner':3,'fourthowner':4};return owner[norm(value)]??Number(String(value).match(/^\d+/)?.[0]);};
 
+export const listingSorts={'price-low':(a,b)=>a.price-b.price,'price-high':(a,b)=>b.price-a.price,'km-low':(a,b)=>a.km-b.km,'year-new':(a,b)=>b.year-a.year,'year-old':(a,b)=>a.year-b.year,'km-high':(a,b)=>b.km-a.km,'recently-added':(a,b)=>String(b.addedAt||'').localeCompare(String(a.addedAt||''))};
+
 export function clpFilterChips({profile={},extra={},seller='all',catalog=CLP_FILTER_OPTIONS}={}){
  return [['budget','Budget'],['makeModel','Make & Model'],['category','Car Category'],['year','Model Year'],['km','Kms Driven'],['fuel','Fuel'],['body','Body Type'],['transmission','Transmission'],['seats','Seats'],['owners','Owners'],['assurance','Return Assurance'],['color','Color'],['features','Features'],['rto','RTO'],['safety','Safety'],['airbags','Airbags'],['showrooms','Cars24 HUB'],['discount','Discount']].map(([key,label])=>({label:catalog.filters[key]?.label||label,action:key==='category'?'retail-clp-category':'retail-clp-filter',value:key,active:key==='category'?seller!=='all':key==='makeModel'?!!(list(extra.makes).length||list(extra.models).length||list(profile.make).length||list(profile.model).length):key==='budget'?!!(ranged(extra.budget)||profileRange(profile.budget)):['year','km'].includes(key)?!!(ranged(extra[key])||(key==='km'&&preferenceKmRange(profile.km))):!!(list(extra[key]).length||list(profile[key]).length)}));
 }

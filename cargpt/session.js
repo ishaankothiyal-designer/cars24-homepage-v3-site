@@ -459,7 +459,7 @@ export function createCarGPTSession({city='Gurugram',speech=createSpeechAdapter(
    const nextFilter=/^change my budget/i.test(text)?'budget':/^change colour/i.test(text)?'colour':null;
    const prior=state.messages.findLast(turn=>turn.carIds?.length);
    const reply=closest?'Here are the closest cars from your search.':questionFor(nextFilter)||'Tell me what matters most in your next car.';
-   message('assistant',reply,closest&&prior?{kind:prior.kind,carIds:prior.carIds,carDifferences:prior.carDifferences}:{nextFilter});
+   message('assistant',reply,closest&&prior?{kind:prior.kind,carIds:prior.carIds}:{nextFilter});
    patch({query:text,transcript:'',phase:'idle',stage:'conversation'});
    if(state.outputMode==='voice')say(reply);return;
   }
@@ -750,21 +750,20 @@ export function createCarGPTSession({city='Gurugram',speech=createSpeechAdapter(
   const isClosest=engine.route==='Car GPT';
   const ids=isService?[]:engine.results.slice(0,brain?6:isClosest?3:12).map(item=>item.id);
   const cars=ids.map(findCar).filter(Boolean);
-  const differences=Object.fromEntries(engine.results.slice(0,ids.length).map(item=>[item.id,item.differences]));
   const summary=engine.gptOpening?.text||(isService?'Choose a service to continue.':opening
    ?`I found ${engine.results.length} ${engine.results.length===1?'car':'cars'} for “${text}”.`
    :`I found ${engine.results.length} ${engine.results.length===1?'car':'cars'}.`);
   const reply=[acknowledgement,summary].filter(Boolean).join(' ');
   const filters=legacySearchFilters(engine.filters,state.filters.city||city);
   const replies=engine.gptOpening?.replies;
-  const metadata={kind:cars.length?(isClosest?'alternatives':'results'):'conversation',carIds:cars.map(car=>car.id),carDifferences:differences,resultCount:engine.results.length,
+  const metadata={kind:cars.length?(isClosest?'alternatives':'results'):'conversation',carIds:cars.map(car=>car.id),resultCount:engine.results.length,
    resultLabel:label,contextNote:!isClosest?engine.notice:undefined,...(narrate?{engineReply:true}:{}),...(replies?{replies}:{})};
   const existingReply=brain&&fromLiveTool&&liveAssistantId;
   if(existingReply){
    updateLiveReply(turn=>{
     if(!cars.length&&turn.carIds?.length)return turn;
     const previous=turn.carIds?.length&&turn.carIds.join()!==metadata.carIds.join()
-     ?[...(turn.previousResults||[]),{kind:turn.kind,carIds:turn.carIds,carDifferences:turn.carDifferences,resultLabel:turn.resultLabel,contextNote:turn.contextNote}]:turn.previousResults;
+     ?[...(turn.previousResults||[]),{kind:turn.kind,carIds:turn.carIds,resultLabel:turn.resultLabel,contextNote:turn.contextNote}]:turn.previousResults;
     return {...turn,...metadata,previousResults:previous,text:turn.liveResponse?turn.text:reply};
    });
   }else message('assistant',reply,metadata);

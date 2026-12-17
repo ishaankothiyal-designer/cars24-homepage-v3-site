@@ -1,8 +1,15 @@
-/* "Homepage - New" (Figma Experiments 322:20384) section-module-card variants.
-   Reuses .service-module-card chrome (service-module-card.css) with Figma's
-   28px radius / sentence-case titles / circular chevron action instead of the
-   uppercase wireframe heading used elsewhere on Home. */
-.hn-content{display:flex;flex-direction:column;gap:var(--spacing-16);padding:var(--spacing-16) var(--spacing-16) 0}
+/* "Homepage - New" (Figma Experiments 322:20384) shell and section-module variants.
+   The current Section Module has a transparent outer wrapper; cards inside the slots
+   own their own surface treatment. All rules remain scoped to the New homepage. */
+.hn-content{display:flex;flex-direction:column;gap:var(--spacing-16);padding:var(--spacing-16) 0 0}
+/* Quiet section separators: sit in the existing 16px module gap so the module's Figma
+   spacing stays intact. The same 1px / 5% black rule separates the later page sections. */
+[data-home-version="new"] .hn-content>.hn-section+.hn-section::before{content:"";position:absolute;top:-8px;left:0;right:0;height:1px;background:rgba(0,0,0,.05);pointer-events:none}
+.home-reference[data-home-version="new"]>.home-offer-section::before,
+.home-reference[data-home-version="new"]>.home-trust::before,
+.home-reference[data-home-version="new"]>.home-brand-footer::before{content:"";position:absolute;top:0;left:16px;right:16px;height:1px;background:rgba(0,0,0,.05);pointer-events:none}
+.home-reference[data-home-version="new"]>.home-trust,
+.home-reference[data-home-version="new"]>.home-brand-footer{box-sizing:border-box;padding-inline:16px}
 /* .flow-home-view[data-homepage-version] alone ties on specificity with flow-shell.css's
    plain .flow-home-view rule, which loads later and would otherwise win; add the class to
    this selector too so this shell's background wins regardless of load order. */
@@ -48,10 +55,11 @@
 [data-home-version="new"] .home-trust::after{display:none}
 [data-home-version="new"] .home-trust-stats{position:relative;inset:auto;width:auto;height:auto;min-height:3.75rem;margin:0;padding:0 .5rem;display:flex;gap:.375rem;align-items:center;border:0;border-radius:0;background:none;box-shadow:none}
 [data-home-version="new"] .home-trust-stats>div{flex:1;min-width:0;border:0}
-[data-home-version="new"] .home-trust-subtitle{position:relative;margin:8px 16px 0;font:400 12px/18px var(--font-family-primary);color:var(--home-muted)}
+[data-home-version="new"] .home-trust-subtitle{position:relative;margin:8px 0 0;font:400 12px/18px var(--font-family-primary);color:var(--home-muted)}
 /* Offers carousel (offers(), reused as-is): without .home-wireframe the
    section keeps a fixed height, clipping/blanking the carousel. */
-[data-home-version="new"] .home-offer-section{height:auto;padding-top:0}
+[data-home-version="new"] .home-offer-section{box-sizing:border-box;height:auto;padding:0 16px}
+.home-reference[data-home-version="new"] .home-offers.home-horizontal{box-sizing:border-box;width:100%;margin:0;padding:12px 0 0}
 [data-home-version="new"] .home-offer-section .home-section-heading{padding:20px 28px 12px}
 /* Shared section heading/subtitle + showroom copy, reused by Trending Cars,
    Nearby Showrooms and Offers headings. */
@@ -62,13 +70,25 @@
 [data-home-version="new"] .home-showroom-copy strong{overflow:hidden;text-overflow:ellipsis}
 [data-home-version="new"] .home-showroom-image{border-radius:var(--home-art-radius) var(--home-art-radius) 0 0}
 [data-home-version="new"] .home-showroom-photo[src$="experience-hub.jpg"]{transform:scale(1.18)}
-.hn-section{--service-module-radius:28px;position:relative}
-/* .service-module-card beats these on specificity alone (its own rules are qualified by
-   :not(.home-section), which counts as a class) — match that by also qualifying on
-   .service-module-card here, so these win on source order (this file loads after
-   service-module-card.css, which flow-home.css @imports) instead of losing silently. */
-.service-module-card.hn-section .service-module-card-heading{padding:var(--spacing-16) var(--spacing-48) var(--spacing-4) var(--spacing-16)}
-.service-module-card.hn-section .service-module-card-heading h2{text-transform:none;font-family:var(--font-family-primary);font-size:19px;line-height:var(--line-height-heading-h3);letter-spacing:var(--letter-spacing-heading-h3);color:var(--ink)}
+.service-module-card.hn-section{--service-module-radius:16px;box-sizing:border-box;position:relative;display:flex;flex-direction:column;overflow:visible;padding-inline:16px;border:0;border-radius:0;background:transparent;box-shadow:none;filter:none;color:var(--ink)}
+/* Figma Section Module: 16px top inset; 19/22 heading; 2px title/description gap;
+   optional link button stays in the header flow instead of overlaying the title. */
+.service-module-card.hn-section .service-module-card-heading{box-sizing:border-box;display:flex;align-items:center;gap:16px;min-height:48px;padding:16px 0 0}
+.service-module-card.hn-section .service-module-card-heading-copy{display:flex;flex:1 1 0;flex-direction:column;gap:2px;min-width:0}
+.service-module-card.hn-section .service-module-card-heading h2{margin:0;text-transform:none;font-family:var(--typography-font-family-heading,var(--font-family-primary));font-size:19px;line-height:22px;letter-spacing:-.02px;font-weight:700;color:var(--text-primary,var(--ink))}
+.service-module-card.hn-section .service-module-card-heading p{margin:0;font-family:var(--font-family-primary);font-size:14px;line-height:20px;font-weight:400;letter-spacing:0;color:var(--text-secondary,#64748b)}
+.service-module-card.hn-section .service-module-card-link{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;min-height:44px;margin:-13px -8px -13px 0;padding:0 8px;border:0;background:transparent;color:var(--text-primary,var(--ink));font-family:var(--font-family-primary);font-size:12px;line-height:18px;font-weight:500;white-space:nowrap;cursor:pointer}
+.service-module-card.hn-section .service-module-card-link::after{content:'';width:6px;height:6px;border-right:1.5px solid currentColor;border-top:1.5px solid currentColor;transform:rotate(45deg);margin-right:2px}
+.service-module-card.hn-section .service-module-card-chevron{position:relative;inset:auto;flex:none;width:32px;height:32px;border:0;border-radius:50%;background:var(--bg-secondary-alpha,rgba(10,10,10,.04));color:var(--text-primary,var(--ink));}
+.service-module-card.hn-section .service-module-card-chevron::before{width:7px;height:7px;border-width:1.5px;transform:rotate(-45deg) translateX(-1px)}
+.service-module-card.hn-section .service-module-card-slot-shetl,
+.service-module-card.hn-section .service-module-card-slot-shell{box-sizing:border-box;min-width:0;min-height:120px;width:100%;padding:12px 0;}
+/* Figma's slot owns vertical 12px spacing; child grids span the full section width. */
+.service-module-card.hn-section .service-module-card-grid{padding:0}
+.service-module-card.hn-section .service-module-card-banner-top{box-sizing:border-box;min-height:92px;padding:12px 12px 0;}
+.service-module-card.hn-section .service-module-card-banner-bottom{box-sizing:border-box;min-height:92px;padding:0 0 12px;}
+.service-module-card.hn-section .service-module-card-footer{box-sizing:border-box;width:100%;padding:0 0 12px;}
+.service-module-card.hn-section .service-module-card-action{display:flex;align-items:center;justify-content:center;width:100%;min-height:32px;padding:7px 12px;border:0;border-radius:999px;background:var(--bg-secondary-alpha,rgba(10,10,10,.07));color:var(--text-primary,var(--ink));font-family:var(--font-family-primary);font-size:14px;line-height:18px;font-weight:500;}
 /* Tile grid itself comes from the shared .service-module-card-grid (service-module-card.css,
    a real 3-column CSS grid matching Figma's grid-box layout — a flex row here previously
    fought that rule at equal specificity and, once item count didn't divide evenly across
@@ -79,9 +99,9 @@
    with Buy used car and Quick services overridden below to their own measured values —
    these are fixed heights, not an aspect-ratio, since width varies by column count while
    height stays constant per section. */
-.hn-tile-media{display:block;width:100%;height:74px;border-radius:var(--radius-lg,16px);overflow:hidden;background:var(--subtle);box-shadow:inset 0 0 0 1px var(--line)}
+.hn-tile-media{box-sizing:border-box;display:block;width:100%;height:74px;border:1px solid #EBF1F5;border-radius:var(--radius-lg,16px);overflow:hidden;background:var(--subtle)}
 .hn-tile-media img{width:100%;height:100%;object-fit:cover}
-.hn-section-buy .hn-tile-media{height:78px}
+.hn-section-buy .hn-tile-media{height:78px;border:0;box-shadow:none}
 .hn-section-quick .hn-tile-media{height:73px}
 .hn-tile-label{font-size:var(--font-size-sm);font-weight:var(--font-weight-medium);color:var(--ink);text-align:center}
 /* Single pre-composed banner image (copy + art together, supplied for this shell) fills the slot.
@@ -90,33 +110,31 @@
    qualified with the section's own class (not just `.hn-loan-banner`) to out-specificity the
    shared `.home-reference button` reset (flow-home.css), which otherwise wins on specificity
    alone and strips the padding/border/background straight back off. */
-.hn-section-loan .hn-loan-banner{display:block;box-sizing:border-box;width:100%;height:80px;padding:1px;border:1px solid transparent;border-radius:var(--radius-lg,16px);cursor:pointer;overflow:hidden;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(180deg,#E2FAFF,#B1D6FB) border-box}
-.hn-section-loan .hn-loan-banner img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
-.service-module-card.hn-section-explore .service-module-card-heading,
-.service-module-card.hn-section-quick .service-module-card-heading{padding:var(--spacing-16) var(--spacing-16) var(--spacing-4)}
-.hn-explore-grid{display:flex;gap:var(--spacing-12);padding:var(--spacing-12);overflow-x:auto;scrollbar-width:none}
+.hn-section-loan .hn-loan-banner{position:relative;display:flex;align-items:center;box-sizing:border-box;width:100%;height:80px;padding:0 0 0 15px;border:1px solid #ebf1f3;border-radius:var(--radius-lg,16px);cursor:pointer;overflow:hidden;text-align:left;background:linear-gradient(180deg,#fff 1.35%,#f3f9ff 99.44%)}
+.hn-section-loan .hn-loan-banner>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hn-section-loan .hn-credit-score .hn-tile-media img{box-sizing:border-box;object-fit:contain;padding:4px}
+.hn-explore-grid{display:flex;gap:var(--spacing-12);margin-block:-16px;padding:16px 0;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
 .hn-explore-grid::-webkit-scrollbar{display:none}
 /* Icon tiles (339:27478): 92x110, each image is full-bleed art with its own caption/badge
    baked in (Assets session, 2026-12-15) — no separate HTML label or badge overlay. */
-.hn-explore-tile{position:relative;flex:none;width:92px;height:110px;display:flex;padding:0;cursor:pointer;box-shadow:0 2px 8px rgba(31,41,55,.02),0 6px 16px rgba(31,41,55,.04);border-radius:var(--radius-lg,16px);background:var(--surface);overflow:hidden}
-/* Beats the shared ".home-reference button{border:0}" reset (339:27495 etc. each have their
-   own stroke around the card; only the full-bleed Black Friday tile, below, has none). */
-[data-home-version="new"] .hn-explore-tile{border:1px solid var(--line)}
-[data-home-version="new"] .hn-explore-sale{border:0}
+:is([data-homepage-version="new"],[data-home-version="new"]) .hn-explore-tile{position:relative;box-sizing:border-box;flex:none;width:92px;height:110px;display:flex;padding:0;cursor:pointer;box-shadow:0 2px 8px rgba(31,41,55,.02),0 6px 16px rgba(31,41,55,.04);border:1px solid #EBF1F5;border-radius:var(--radius-lg,16px);background:var(--surface);overflow:hidden}
 .hn-explore-tile img{width:100%;height:110px;object-fit:cover;object-position:center}
 /* New Trending cars (375:21490) — its own strip/tile chrome, separate from the shared
  * home-trending and home-sierra rules the current homepage still uses. */
 .hn-trending-sierra{display:block;width:100%;height:80px;border:0;padding:0;border-radius:var(--radius-lg,16px);cursor:pointer;overflow:hidden}
 .hn-trending-sierra img{width:100%;height:100%;object-fit:cover}
-.hn-trending-strip{display:flex;gap:var(--spacing-12);padding:var(--spacing-12)}
+/* The New Trending banner spans the full section width; retain its 12px top gap, with
+   no extra horizontal inset inside the module's banner slot. */
+.service-module-card.hn-section-trending .service-module-card-banner-top{padding:12px 0 0}
+.hn-trending-strip{display:flex;gap:var(--spacing-12);margin-block:-16px;padding:16px 0;overscroll-behavior-x:contain}
 .hn-trending-tile{flex:none;width:120px;display:flex;flex-direction:column;align-items:flex-start;gap:var(--spacing-8);border:0;background:none;padding:0;cursor:pointer;color:inherit;font:inherit}
 .hn-trending-tile .hn-tile-label{text-align:left}
 .hn-trending-tile .hn-tile-media{width:120px;height:120px}
 /* Nearby Showrooms (375:21579) — ".atom Dynamic Card": bordered white card, rounded-top photo,
  * store/area/open-hours copy below; its own chrome, separate from the shared .home-showroom-*
  * rules the current homepage still uses. */
-.hn-showroom-strip{display:flex;gap:var(--spacing-12);padding:var(--spacing-12)}
-.hn-showroom-card{flex:none;width:217px;display:flex;flex-direction:column;align-items:stretch;border:2px solid #fff;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 1px 16px rgba(0,0,0,.08);padding:0;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.hn-showroom-strip{display:flex;gap:var(--spacing-12);margin-block:-16px;padding:16px 0;overscroll-behavior-x:contain}
+:is([data-homepage-version="new"],[data-home-version="new"]) .hn-showroom-card{box-sizing:border-box;flex:none;width:217px;display:flex;flex-direction:column;align-items:stretch;border:1px solid #EBF1F5;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 1px 16px rgba(0,0,0,.08);padding:0;cursor:pointer;color:inherit;font:inherit;text-align:left}
 .hn-showroom-image{display:block;width:100%;height:140px;overflow:hidden}
 .hn-showroom-image img{display:block;width:100%;height:100%;object-fit:cover}
 .hn-showroom-copy{display:flex;flex-direction:column;gap:var(--spacing-4);padding:var(--spacing-8) var(--spacing-12) var(--spacing-12)}

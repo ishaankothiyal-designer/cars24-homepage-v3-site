@@ -211,7 +211,7 @@ body:has(.screen.is-clp) .clp-source-note{display:block;}
 .clp-approval p{margin-block:var(--spacing-8);}
 
 /* 8727:60954: source geometry around shared, inventory-backed card slots. */
-.screen.is-clp,.clp-source{
+.screen.is-clp,.clp-source,.bh-bar{
  --clp-source-brand:#5b4dfa;--clp-source-page:#f8fafc;--clp-source-ink:#020617;--clp-source-muted:#62748e;--clp-source-placeholder:#64748b;--clp-source-line:#e2e8f0;--clp-source-icon-fill:#f1f5f9;--clp-source-white:#fff;
  --clp-source-translucent:rgba(255,255,255,.13);--clp-source-search-shadow:0 2px 8px #1f293705,0 6px 16px #1f29370a;--clp-source-fab-shadow:0 0 24px #0003;--clp-source-fab-paint:linear-gradient(0deg,#fff0,#fff3),linear-gradient(90deg,#4736fe,#4736fe);
 }
@@ -232,13 +232,13 @@ body:has(.screen.is-clp) .clp-source-note{display:block;}
 .clp-source .clp-search i{font-size:20px;color:inherit}
 .clp-source .clp-banner-dots{display:block;position:absolute;bottom:10px;left:50%;transform:translateX(-50%)}
 .clp-source .clp-banner-action{position:absolute;left:12px;bottom:12px;width:120px;height:44px;min-height:44px;padding:0}
-.clp-source .clp-toolbar{position:sticky;top:0;z-index:3;display:block;height:auto;min-height:56px;padding:12px 0;border:0;background:transparent;overflow:hidden}
-.clp-source .clp-chip{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px;width:auto;min-height:32px;height:32px;flex:none;padding:0 8px;border:1px solid var(--clp-source-line);border-radius:999px;background:var(--clp-source-white);font-size:14px;line-height:18px;font-weight:500;white-space:nowrap;color:var(--clp-source-ink)}
-.clp-source .clp-chip.is-selected{border-color:var(--text-brand-base);color:var(--text-brand-base)}
-.clp-source .clp-chip::after{content:'';position:absolute;inset:-6px 0;pointer-events:none}
-.clp-source .clp-filter-icon{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:999px;background:var(--clp-source-icon-fill);color:var(--clp-source-ink)}
-.clp-source .clp-chip i{font-size:16px;flex:none}
-.clp-source .clp-sort{max-width:220px}
+:is(.clp-source,.bh-bar) .clp-toolbar{position:sticky;top:0;z-index:3;display:block;height:auto;min-height:56px;padding:12px 0;border:0;background:transparent;overflow:hidden}
+:is(.clp-source,.bh-bar) .clp-chip{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px;width:auto;min-height:32px;height:32px;flex:none;padding:0 8px;border:1px solid var(--clp-source-line);border-radius:999px;background:var(--clp-source-white);font-size:14px;line-height:18px;font-weight:500;white-space:nowrap;color:var(--clp-source-ink)}
+:is(.clp-source,.bh-bar) .clp-chip.is-selected{border-color:var(--text-brand-base);color:var(--text-brand-base)}
+:is(.clp-source,.bh-bar) .clp-chip::after{content:'';position:absolute;inset:-6px 0;pointer-events:none}
+:is(.clp-source,.bh-bar) .clp-filter-icon{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:999px;background:var(--clp-source-icon-fill);color:var(--clp-source-ink)}
+:is(.clp-source,.bh-bar) .clp-chip i{font-size:16px;flex:none}
+:is(.clp-source,.bh-bar) .clp-sort{max-width:220px}
 .clp-source .clp-sort select{font:inherit;width:auto;min-width:0;min-height:30px;appearance:none;background:transparent;padding:0;border:0;color:inherit}
 .clp-source .clp-sort>i{color:inherit}
 .clp-source .clp-results{padding:0}
@@ -395,33 +395,33 @@ body:has(.screen.is-clp) .clp-source-note{display:block;}
 .clp-modal-option input[type=radio]:checked{background:var(--filter-white);border:6px solid var(--filter-brand);box-shadow:none}
 
 /* Source 8727 keeps available and applied filters together as independent horizontal rails. */
-.clp-source .clp-toolbar{--clp-filter-ink:#020617;--clp-filter-border:#e2e8f0;--clp-filter-active-surface:#f6f6ff;--clp-filter-active-border:#c8ccfb}
-.clp-source .clp-available-filters,.clp-source .clp-active-filters{display:flex;align-items:center;gap:8px;width:100%;min-width:0;padding:0 16px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-padding-inline:16px}
-.clp-source .clp-available-filters{height:32px}
-.clp-source .clp-active-filters{height:32px;margin:12px 0 0}
-.clp-source .clp-toolbar .clp-chip{height:32px;min-height:32px;gap:0;padding:0;overflow:hidden;border-color:var(--clp-filter-border);color:var(--clp-filter-ink)}
-.clp-source .clp-toolbar .clp-chip.is-selected{border-color:var(--text-brand-base);color:var(--text-brand-base)}
-.clp-source .clp-chip-icon{display:flex;align-items:center;flex:none;padding:4px 6px 4px 4px;margin-right:-8px}
-.clp-source .clp-chip-icon--plain{padding-right:0}
-.clp-source .clp-chip-icon--plain .clp-filter-icon{background:transparent;color:inherit}
-.clp-source .clp-chip-icon .clp-filter-icon i{font-size:16px;width:16px;height:16px}
-.clp-source .clp-chip-label{display:flex;align-items:center;flex:none;height:32px;min-width:0;padding:0 8px;margin-right:-8px;line-height:18px}
-.clp-source .clp-chip-chevron{display:flex;align-items:center;flex:none;padding:4px 4px 4px 0}
-.clp-source .clp-chip-chevron i{width:24px;height:24px;font-size:24px;color:inherit}
-.clp-source .clp-active-filters .clp-chip{background:var(--clp-filter-active-surface);border-color:var(--clp-filter-active-border)}
-.clp-source .clp-chip-cross{display:flex;align-items:center;flex:none;padding:6px 4px 6px 0}
-.clp-source .clp-chip-cross i{width:20px;height:20px;font-size:20px;color:inherit}
-.clp-source .clp-toolbar .clp-reset{position:relative;display:flex;align-items:center;justify-content:center;flex:none;width:63px;height:16px;min-height:16px;padding:0;font-size:13px;line-height:16px;font-weight:500;color:var(--text-brand-base)}
-.clp-source .clp-filter-separator{position:relative;display:block;flex:none;width:0;height:20px}
-.clp-source .clp-filter-separator img{position:absolute;left:-.5px;display:block;max-width:none}
-.clp-source .clp-applied-more{position:relative;display:grid;place-items:center;flex:none;width:60px;height:16px;min-height:16px;padding:0;color:var(--text-brand-base)}
-.clp-source .clp-applied-more i{width:12px;height:12px;font-size:12px}
-.clp-source .clp-toolbar .clp-reset::after,.clp-source .clp-applied-more::after{content:'';position:absolute;inset:-14px 0}
+:is(.clp-source,.bh-bar) .clp-toolbar{--clp-filter-ink:#020617;--clp-filter-border:#e2e8f0;--clp-filter-active-surface:#f6f6ff;--clp-filter-active-border:#c8ccfb}
+:is(.clp-source,.bh-bar) .clp-available-filters,:is(.clp-source,.bh-bar) .clp-active-filters{display:flex;align-items:center;gap:8px;width:100%;min-width:0;padding:0 16px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-padding-inline:16px}
+:is(.clp-source,.bh-bar) .clp-available-filters{height:32px}
+:is(.clp-source,.bh-bar) .clp-active-filters{height:32px;margin:12px 0 0}
+:is(.clp-source,.bh-bar) .clp-toolbar .clp-chip{height:32px;min-height:32px;gap:0;padding:0;overflow:hidden;border-color:var(--clp-filter-border);color:var(--clp-filter-ink)}
+:is(.clp-source,.bh-bar) .clp-toolbar .clp-chip.is-selected{border-color:var(--text-brand-base);color:var(--text-brand-base)}
+:is(.clp-source,.bh-bar) .clp-chip-icon{display:flex;align-items:center;flex:none;padding:4px 6px 4px 4px;margin-right:-8px}
+:is(.clp-source,.bh-bar) .clp-chip-icon--plain{padding-right:0}
+:is(.clp-source,.bh-bar) .clp-chip-icon--plain .clp-filter-icon{background:transparent;color:inherit}
+:is(.clp-source,.bh-bar) .clp-chip-icon .clp-filter-icon i{font-size:16px;width:16px;height:16px}
+:is(.clp-source,.bh-bar) .clp-chip-label{display:flex;align-items:center;flex:none;height:32px;min-width:0;padding:0 8px;margin-right:-8px;line-height:18px}
+:is(.clp-source,.bh-bar) .clp-chip-chevron{display:flex;align-items:center;flex:none;padding:4px 4px 4px 0}
+:is(.clp-source,.bh-bar) .clp-chip-chevron i{width:24px;height:24px;font-size:24px;color:inherit}
+:is(.clp-source,.bh-bar) .clp-active-filters .clp-chip{background:var(--clp-filter-active-surface);border-color:var(--clp-filter-active-border)}
+:is(.clp-source,.bh-bar) .clp-chip-cross{display:flex;align-items:center;flex:none;padding:6px 4px 6px 0}
+:is(.clp-source,.bh-bar) .clp-chip-cross i{width:20px;height:20px;font-size:20px;color:inherit}
+:is(.clp-source,.bh-bar) .clp-toolbar .clp-reset{position:relative;display:flex;align-items:center;justify-content:center;flex:none;width:63px;height:16px;min-height:16px;padding:0;font-size:13px;line-height:16px;font-weight:500;color:var(--text-brand-base)}
+:is(.clp-source,.bh-bar) .clp-filter-separator{position:relative;display:block;flex:none;width:0;height:20px}
+:is(.clp-source,.bh-bar) .clp-filter-separator img{position:absolute;left:-.5px;display:block;max-width:none}
+:is(.clp-source,.bh-bar) .clp-applied-more{position:relative;display:grid;place-items:center;flex:none;width:60px;height:16px;min-height:16px;padding:0;color:var(--text-brand-base)}
+:is(.clp-source,.bh-bar) .clp-applied-more i{width:12px;height:12px;font-size:12px}
+:is(.clp-source,.bh-bar) .clp-toolbar .clp-reset::after,:is(.clp-source,.bh-bar) .clp-applied-more::after{content:'';position:absolute;inset:-14px 0}
 
-.clp-source .clp-available-filters>.clp-chip:first-child{width:103px}
-.clp-source .clp-available-filters>.clp-sort:not(.is-sorted){width:110px}
+:is(.clp-source,.bh-bar) .clp-available-filters>.clp-chip:first-child{width:103px}
+:is(.clp-source,.bh-bar) .clp-available-filters>.clp-sort:not(.is-sorted){width:110px}
 
-.clp-source .clp-chip-chevron img,.clp-source .clp-chip-cross img,.clp-source .clp-applied-more img{display:block;flex:none;width:auto;height:auto;max-width:none}
+:is(.clp-source,.bh-bar) .clp-chip-chevron img,:is(.clp-source,.bh-bar) .clp-chip-cross img,:is(.clp-source,.bh-bar) .clp-applied-more img{display:block;flex:none;width:auto;height:auto;max-width:none}
 .clp-inline-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:20px}
 .clp-inline-heading>div{min-width:0}
 .clp-inline-heading p{margin:4px 0 0;font-family:inherit;font-size:15px;font-weight:400;line-height:20px;color:#62748e}
@@ -487,7 +487,6 @@ body:has(.screen.is-clp) .clp-source-note{display:block;}
 .clp-brand-footer .l1-source{width:100%}
 .clp-source>.clp-scroll:has(>.clp-brand-footer){padding-bottom:0;scroll-padding-bottom:0}
 .clp-source>.clp-scroll:has(>.clp-brand-footer)::after{display:none}
-.clp-fallback-note{margin:0 0 var(--spacing-12);color:var(--text-secondary);font-size:var(--size-body-3);line-height:var(--line-height-body-3)}
 
 .clp-curated-heading,.clp-curated-other{padding:var(--spacing-16);color:var(--text-primary)}
 .clp-curated-heading h2,.clp-curated-other{font-size:var(--font-size-base);font-weight:var(--font-weight-semibold);margin:0}
@@ -527,7 +526,7 @@ body:has(.screen.is-clp) .clp-source-note{display:block;}
 .clp-inline-showroom-copy span{margin-top:4px;color:var(--text-brand-base);font-size:13px;line-height:18px;font-weight:600}
 .clp-inline-showroom:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .clp-inline-showrooms .clp-inline-rail{scroll-snap-type:x proximity;padding-block:2px}
-.clp-source .clp-search-inner{display:flex;align-items:flex-start;gap:var(--spacing-12);padding-inline:var(--spacing-16)}
+.clp-source .clp-search-inner{display:flex;align-items:flex-start;gap:var(--spacing-8);padding-inline:var(--spacing-16)}
 .clp-source .clp-search-inner .clp-search{flex:1 1 auto;width:auto;min-width:0;margin:0}
 .clp-source .clp-search-wishlist{position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:var(--clp-source-translucent);color:var(--clp-source-white);-webkit-tap-highlight-color:transparent}
 .clp-source .clp-search-wishlist i{font-size:20px}
@@ -549,7 +548,8 @@ body:has(.screen.is-clp) .clp-source-note{display:block;}
 /* Header tone follows the visible slide; once collapsed the white backdrop keeps everything dark. */
 .clp-source.has-parallax-banner[data-app-bar-tone=dark]:not(.is-clp-collapsed) .clp-header{color:var(--clp-source-ink)}
 .clp-source.has-parallax-banner[data-app-bar-tone=dark]:not(.is-clp-collapsed) .clp-header-row img{filter:brightness(0)}
-.clp-source.has-parallax-banner[data-app-bar-tone=dark]:not(.is-clp-collapsed) .clp-search-wishlist{background:rgb(255 255 255/.42);color:var(--clp-source-ink)}
+.clp-source.has-parallax-banner[data-app-bar-tone=dark]:not(.is-clp-collapsed) .clp-search-wishlist{background:rgb(255 255 255/.42)}
+.clp-source:not(.is-clp-collapsed) .clp-search-wishlist{--listing-saved-ink:var(--clp-source-white)}
 .clp-source.has-parallax-banner .clp-header,.clp-source.has-parallax-banner .clp-header-row img,.clp-source.has-parallax-banner .clp-search-wishlist,.clp-source.has-parallax-banner .clp-search{transition:color var(--clp-chrome-duration) var(--clp-chrome-ease),filter var(--clp-chrome-duration) var(--clp-chrome-ease),background-color var(--clp-chrome-duration) var(--clp-chrome-ease),box-shadow var(--clp-chrome-duration) var(--clp-chrome-ease),text-shadow var(--clp-chrome-duration) var(--clp-chrome-ease)}
 
 /* Car pull-to-refresh: the stage sits in a zero-height slot between chips and list; the opaque list covers it at rest. */
@@ -558,13 +558,7 @@ body:has(.screen.is-clp) .clp-source-note{display:block;}
 .clp-source.has-car-refresh .clp-results{position:relative;z-index:3;background:var(--clp-source-page);will-change:transform}
 .clp-source.has-car-refresh:not(.is-clp-toolbar-pinned) .clp-toolbar{background:var(--clp-source-page)}
 
-/* Banner page control = the V2 car card dots (car-card-anatomy.css .cca-pagination/.cca-dot, on-photo variant).
-   That stylesheet only ships inside the card's shadow root, so the same rules are mirrored here. */
-.clp-banner-art .cca-pagination{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:4px;pointer-events:none}
-.clp-banner-art .cca-dot{width:4px;height:4px;padding:0;border:0;border-radius:999px;transition:width .15s ease}
-.clp-banner-art .cca-pagination--on-photo .cca-dot{background:#fff}
-.clp-banner-art .cca-dot.is-active{width:12px}
-@media (prefers-reduced-motion:reduce){.clp-banner-art .cca-dot{transition:none}}
+.clp-banner-art{--campaign-pagination-bottom:10px}
 
 /* Header controls over the banner blend with the slide behind them. --clp-banner-tint is the slide
    mostly under the header (clp-banner.tsx); collapsed chrome keeps its solid white treatment. */

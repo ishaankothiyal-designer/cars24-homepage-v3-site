@@ -183,11 +183,6 @@
 .home-hero.has-parallax-banner .home-warranty-action{visibility:hidden}
 .home-hero.has-parallax-banner .home-hero-curve{z-index:2}
 /* Same V2 car card dots as the CLP banner (clp.css); this sheet loads on home only. */
-.home-banner-art .cca-pagination{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:4px;pointer-events:none}
-.home-banner-art .cca-dot{width:4px;height:4px;padding:0;border:0;border-radius:999px;transition:width .15s ease}
-.home-banner-art .cca-pagination--on-photo .cca-dot{background:#fff}
-.home-banner-art .cca-dot.is-active{width:12px}
-@media (prefers-reduced-motion:reduce){.home-banner-art .cca-dot{transition:none}}
 
 /* The header above the home banner (status bar, masthead, search, tabs) follows the swipe while the hero is
    in view: --home-banner-canvas is each slide's colour, split at the moving slide edge (clp-banner.tsx).

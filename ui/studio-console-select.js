@@ -140,6 +140,7 @@ export function mountConsoleSelects(root, useCustom, useV2Labels) {
    row.setAttribute('role', 'option');
    row.setAttribute('aria-selected', String(option.selected));
    if (option.disabled) row.setAttribute('aria-disabled', 'true');
+   if (option.hidden) row.style.display = 'none';
    row.textContent = (useV2Labels() && option.dataset.menuLabelV2) || option.text;
    return row;
   }));
@@ -159,7 +160,7 @@ export function mountConsoleSelects(root, useCustom, useV2Labels) {
  function choose(index) {
   const {select, trigger} = open;
   close();
-  if (index >= 0 && !select.options[index].disabled && select.selectedIndex !== index) {
+  if (index >= 0 && !select.options[index].disabled && !select.options[index].hidden && select.selectedIndex !== index) {
    select.selectedIndex = index;
    select.dispatchEvent(new Event('input', {bubbles: true}));
    select.dispatchEvent(new Event('change', {bubbles: true}));
@@ -190,7 +191,7 @@ export function mountConsoleSelects(root, useCustom, useV2Labels) {
    if (wasOpen) choose(active);
    return;
   }
-  const enabled = Array.from(control.select.options, (option, index) => option.disabled ? -1 : index).filter(index => index >= 0);
+  const enabled = Array.from(control.select.options, (option, index) => option.disabled || option.hidden ? -1 : index).filter(index => index >= 0);
   if (edge) focusOption(key === 'Home' ? enabled[0] : enabled.at(-1));
   else if (arrow && wasOpen) {
    const next = enabled.indexOf(active) + (key === 'ArrowDown' ? 1 : -1);

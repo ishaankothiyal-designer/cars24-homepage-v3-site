@@ -1428,6 +1428,18 @@
     border-radius: var(--spacing-12);
   }
 
+  /* Keep the floating prototype control clear of login fields and Buy budget cards. */
+  .studio[data-console-version]:has(.ob-login) .console-assistive:not([data-console-docked]),
+  .studio[data-console-version]:has(.onboard-preferences) .console-assistive:not([data-console-docked]) {
+    --console-assistive-size: var(--size-44);
+    --console-assistive-left: calc(100vw - var(--size-44) - var(--spacing-8));
+    --console-assistive-top: var(--spacing-56);
+  }
+
+  .studio[data-console-version]:has(.ob-login) .console-assistive:not([data-console-docked]) {
+    --console-assistive-top: var(--spacing-8);
+  }
+
   .studio[data-console-version] .console-assistive[data-console-docked] {
     position: relative;
     inset: auto;
