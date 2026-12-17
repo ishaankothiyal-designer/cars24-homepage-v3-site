@@ -326,7 +326,7 @@ export function mountStudioConsole(root,{read,changeLogin,changePermission,enhan
   if(open||drag)return;
   let header=mobile()?phone.querySelector('.home-header-actions'):null;
   if(header?.closest('[inert]')&&phone.querySelector('.location-picker-host'))header=null;
-  mountAssistive(header&&!position?header:root);
+  mountAssistive(header?header:root);
   const rect=header?.getBoundingClientRect();
   const screen=phone.querySelector('.screen').getBoundingClientRect();
   const concealed=Boolean(header&&(!rect.width||!rect.height||rect.bottom<=Math.max(0,screen.top)||rect.top>=Math.min(innerHeight,screen.bottom)

@@ -215,6 +215,8 @@
 .ob-first-header{
  display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-8);min-height:31px;
 }
+.ob-first-header-actions{display:flex;align-items:center;gap:var(--spacing-8);flex:none}
+.ob-first-header-actions .console-assistive[data-console-docked]{position:relative;inset:auto;z-index:auto;width:31px;height:31px;min-height:31px;padding:0;border:0;border-radius:50%;background:var(--bg-secondary);color:var(--text-primary);box-shadow:none}
 .ob-first-header .ob-logo{display:block;flex:none}
 .onboarding-host .ob-first-header .bh-city{height:31px;background:var(--bg-secondary);color:var(--text-primary)}
 .ob-first-header .bh-city img{filter:brightness(0);opacity:.85}
@@ -296,10 +298,15 @@
 .ob-question .ob-heading{margin-bottom:var(--ob-card-gap)!important}
 .ob-grid{display:grid;grid-template-columns:repeat(var(--ob-columns),minmax(0,1fr));gap:var(--ob-card-gap)}
 .ob-option{border-radius:16px!important;box-shadow:var(--ob-shadow)}
+.onboard-preferences .ob-option:disabled{opacity:.48}
+.onboard-preferences .ob-brand:disabled{filter:grayscale(1)}
+.onboard-preferences .ob-option:disabled:not(.ob-brand){background:transparent;box-shadow:none}
 .ob-option-face{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background:var(--bg-primary)}
 .ob-option-face>img{position:absolute}
+.onboard-preferences .ob-option:disabled .ob-option-face{background:transparent}
 .ob-option::after{content:"";position:absolute;inset:0;border:1px solid var(--bg-primary);border-radius:inherit;pointer-events:none;transition:border-color .12s ease-out}
 .ob-option[aria-pressed=true]::after{border:1.5px solid var(--brand)}
+.onboard-preferences .ob-option:disabled:not(.ob-brand)::after{content:none}
 /* A little past the corner of the card, with white around it. It springs out and is gone at once. */
 .ob-option>.ob-pick{position:absolute;z-index:2;top:-5.25px;right:-5.25px;width:20px;height:20px;padding:2px;box-sizing:border-box;border-radius:50%;background:var(--bg-primary);pointer-events:none}
 .ob-option>.ob-pick:not([data-shown]){transition:opacity .1s ease-out,transform 0s .1s}
@@ -349,6 +356,7 @@
 .ob-distance>:is(span,b){display:block}
 .ob-distance>b{margin-top:8px;font-size:21px;line-height:24px;font-weight:var(--font-weight-semibold);color:var(--text-primary)}
 .ob-brand{height:84px;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg-primary)!important}
+.ob-brands .ob-reveal[data-brand-exiting]{opacity:0;transition:opacity var(--ob-brand-fade) ease-out}
 .ob-brand>img{width:40px;height:40px}
 .ob-brand>span{font-size:12px;line-height:18px;white-space:nowrap}
 .ob-view-more{display:flex;justify-content:center;margin-top:var(--spacing-16)}
@@ -568,6 +576,7 @@
  .ob-card[data-pressed],.ob-press:active:not(:disabled),.ob-see-cars{transform:none}
  .ob-reveal,.ob-reveal--title{translate:none;filter:none}
  .ob-reveal[data-shown]{transition:opacity .4s ease-in-out}
+ .ob-brands .ob-reveal[data-brand-exiting]{transition:none}
  .ob-enter,.ob-first[data-phase=arriving] :is(.ob-first-title,.ob-intent-place){animation:none}
  .ob-plate-new,.ob-city,.ob-alert,.ob-alert-place::before{animation:none}
 }
@@ -582,35 +591,26 @@
  overflow:hidden;container-type:size;background:var(--brand);
 }
 .ob-login-artwork{
+ --ob-login-art-gradient:linear-gradient(#5b65fe,#4736fe);
  --art-unit:calc(100cqw / 360);
  --art-block-unit:min(var(--art-unit),calc(100cqh / 810));
- --art-review-unit:min(1px,var(--art-unit),calc(100cqh / 790));
+ --art-gap-unit:min(1px,var(--art-unit),calc(100cqh / 790));
  position:relative;flex:1 1 0;min-height:0;
  opacity:0;transition:opacity 360ms ease-out;
 }
 .ob-login-artwork::before,.ob-login-art-slide{
  position:absolute;inset:0 0 auto;height:100cqh;pointer-events:none;
 }
-.ob-login-artwork::before{content:"";background:linear-gradient(#5b65fe,#4736fe)}
+.ob-login-artwork::before{content:"";background:var(--ob-login-art-gradient)}
 .ob-login-artwork[data-ready]{opacity:1}
 .ob-login-art-slide{overflow:hidden;opacity:0;visibility:hidden}
-.ob-login-art-slide[data-current]{opacity:1;visibility:visible}
-/* Keep the artwork aligned as the OTP sheet gives way to Full Name. */
-.ob-login-art-contents{position:absolute;inset:var(--art-sheet-offset,var(--art-phone-offset,0px)) 0 auto;height:100%}
-.ob-login-art-slide[data-slide=returns]{--art-anchor-y:83;--art-phone-offset:calc(8 * var(--art-block-unit));--art-otp-top:92;--art-name-top:108}
-.ob-login-art-slide[data-slide=warranty]{--art-anchor-y:100;--art-phone-offset:calc(16 * var(--art-block-unit));--art-otp-top:100;--art-name-top:116}
-.ob-login-art-slide[data-slide=one-app]{--art-anchor-y:72;--art-phone-offset:calc(8 * var(--art-block-unit));--art-otp-top:96;--art-name-top:108}
-.ob-login-art-slide[data-slide=inspection]{--art-anchor-y:82;--art-otp-top:86;--art-name-top:100}
+.ob-login-art-contents{
+ --art-step-offset:calc(var(--art-step-top) * var(--art-gap-unit) - (var(--art-first-y) + var(--art-drop,0)) * var(--art-block-unit));
+ position:absolute;inset:var(--art-step-offset,var(--art-sheet-offset,0px)) 0 auto;height:100%;
+}
 .ob-login[data-login-step=code] .ob-login-art-contents{--art-step-top:var(--art-otp-top)}
 .ob-login[data-login-step=name] .ob-login-art-contents{--art-step-top:var(--art-name-top)}
-.ob-login:is([data-login-step=code],[data-login-step=name]) .ob-login-art-slide:is(
- [data-slide=returns],[data-slide=warranty],[data-slide=one-app],[data-slide=inspection]
-) .ob-login-art-contents{top:calc(var(--art-step-top) * var(--art-review-unit) - var(--art-anchor-y) * var(--art-block-unit))}
-@media(prefers-reduced-motion:no-preference){
- .ob-login:is([data-login-step=code],[data-login-step=name]) .ob-login-art-slide:is(
-  [data-slide=returns],[data-slide=warranty],[data-slide=one-app],[data-slide=inspection]
- ) .ob-login-art-contents{transition:top var(--ob-login-step-duration) var(--ob-login-step-easing)}
-}
+.ob-login-art-slide[data-current]{opacity:1;visibility:visible}
 .ob-login-artwork[data-motion=fade] .ob-login-art-slide{
  transition:opacity 420ms ease-in-out,visibility 0s 420ms;
 }
@@ -630,18 +630,16 @@
 .ob-login-art-pagination{
  --art-indicator-step:18px;
  position:absolute;left:50%;bottom:var(--spacing-8);translate:-50% 0;
- width:calc(var(--art-indicator-step) * var(--art-indicator-count));overflow:clip;
+ width:calc(var(--art-indicator-step) * 3);height:28px;overflow:clip;
 }
-.ob-login-art-indicator-track{
- display:flex;width:max-content;
- translate:calc(-1 * var(--art-indicator-offset) * var(--art-indicator-step)) 0;
- transition:translate var(--art-settle-duration) cubic-bezier(.2,.75,.25,1);
-}
-.ob-login-artwork[data-motion=drag] .ob-login-art-indicator-track{transition:none}
 .ob-login .ob-login-art-pagination button{
+ position:absolute;inset:0 auto auto 0;
  display:grid;place-items:center;width:var(--art-indicator-step);height:28px;
+ translate:calc(var(--art-indicator-slot) * var(--art-indicator-step)) 0;
+ transition:translate var(--art-settle-duration) cubic-bezier(.2,.75,.25,1);
  border-radius:var(--radius-full);cursor:pointer;
 }
+.ob-login-artwork[data-motion=drag] .ob-login-art-pagination button{transition:none}
 .ob-login-art-pagination button[aria-hidden=true]{pointer-events:none}
 .ob-login-art-pagination button>span{
  width:6px;height:6px;border-radius:var(--radius-full);background:#fff;
@@ -650,13 +648,24 @@
 .ob-login-art-pagination button[aria-current=true]>span{width:18px}
 .ob-login-art-pagination button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
 /* Figma Revamp 592:18680 artwork, scaled from the 360px design frame. */
+.ob-login-art-slide[data-slide=returns]{--art-first-y:73;--art-drop:8;--art-otp-top:100;--art-name-top:112}
+.ob-login-art-slide[data-slide=warranty]{--art-first-y:76;--art-drop:16;--art-otp-top:108;--art-name-top:116}
+.ob-login-art-slide[data-slide=one-app]{--art-first-y:76;--art-drop:8;--art-otp-top:104;--art-name-top:111}
+.ob-login-art-slide[data-slide=inspection]{--art-first-y:75;--art-otp-top:92;--art-name-top:102}
 .ob-login-art-image,.ob-login-art-caption,.ob-login-art-chips,.ob-login-return-badge{
  position:absolute;left:calc(var(--art-x) * var(--art-unit));
- top:calc(var(--art-y) * var(--art-block-unit));
+ top:calc((var(--art-y) + var(--art-drop,0)) * var(--art-block-unit));
 }
 .ob-login-art-image{
  display:block;width:calc(var(--art-width) * var(--art-unit));max-width:none;
  height:auto;height:calc(var(--art-height) * var(--art-unit));object-fit:cover;
+}
+/* Invert the shadow asset's luminance so its white matte stays transparent during the fade. */
+.ob-login-finance-shadow{
+ background:#000;
+ mask-image:linear-gradient(#000,#000),var(--art-mask);
+ mask-mode:alpha,luminance;mask-composite:subtract;
+ mask-size:100% 100%;mask-repeat:no-repeat;
 }
 .ob-login-art-slide .ob-login-art-caption{
  width:100%;margin:0;text-align:center;color:#fff;
@@ -697,7 +706,8 @@
 }
 /* Continue the reflection gently beyond the source design's sheet at y252. */
 .ob-login-inventory-scene{
- position:absolute;inset:0;background:linear-gradient(#5b65fe,#4736fe);
+ position:absolute;inset:0;background:var(--ob-login-art-gradient);
+ background-position:0 calc(-1 * var(--art-sheet-offset,0px));background-repeat:no-repeat;
  mask-image:linear-gradient(#000 calc(252 * var(--art-block-unit)),transparent calc(326.47 * var(--art-block-unit)));
 }
 .ob-login-inventory-stage{
@@ -843,6 +853,11 @@
   height:calc(57.011 * var(--art-unit));
   object-fit:cover;
 }
+@media(prefers-reduced-motion:no-preference){
+ .ob-login-art-slide:is([data-slide=returns],[data-slide=warranty],[data-slide=one-app],[data-slide=inspection]) .ob-login-art-contents{
+  transition:top var(--ob-login-step-duration) var(--ob-login-step-easing);
+ }
+}
 .ob-login-panel{
  position:relative;
  --ob-login-keyboard-height:min(270px,34cqh);
@@ -986,5 +1001,5 @@
 
 @media(prefers-reduced-motion:reduce){
  .ob-login[data-backdrop] .ob-login-panel{animation:none}
- .ob-login-artwork,.ob-login-artwork[data-motion] .ob-login-art-slide,.ob-login-art-indicator-track,.ob-login-art-pagination button>span,.ob-login:not([data-backdrop]) .ob-login-steps,.ob-login-keyboard-layer{transition:none}
+ .ob-login-artwork,.ob-login-artwork[data-motion] .ob-login-art-slide,.ob-login .ob-login-art-pagination button,.ob-login-art-pagination button>span,.ob-login:not([data-backdrop]) .ob-login-steps,.ob-login-keyboard-layer{transition:none}
 }

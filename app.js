@@ -6,7 +6,7 @@ import {renderSearchBarEntry,SERVICE_SEARCH_PLACEHOLDER} from './ui/search-bar.j
 import {fetchCarDetail,loadDemoInventory} from './demo-inventory.bundle.js';
 import {createBuyDiscovery} from './buy-discovery.bundle.js';
 import {createBuyDiscovery as createMainBuyDiscovery} from './buy-discovery-main.bundle.js';
-import {captureJourneyActivity,contextualCases,renderContextualCards,mountContextualCards,demoContextRecord} from './ui/contextual-cards.js';
+import {captureJourneyActivity,contextualCases,renderContextualCards,mountContextualCards,demoContextRecord,contextualReviewCases,rememberBuyContext} from './ui/contextual-cards.js';
 import {MOCK_TOUR_PROFILE,createTourFeedCars} from './video-tour-mock.bundle.js';
 import {createTourSession,mountVideoTourFeed,mountTourCarousel} from './video-tour.bundle.js';
 import {getCardFamily,setCardFamily,cardReviewScope} from './car-card-settings.js';
@@ -110,17 +110,18 @@ import {aiSearchEnabled,loadSearchEngine,runSearchEngine,legacySearchFilters,log
 import {renderCoreMarkup,createServiceTop,makeLogoMarkup,MAKE_NAMES,iconMarkup,iconForContext,mountSearch,unmountSearch,resetSearch,searchSnapshot,activeSearchServiceRequest,clearSearchRankingHistory,recentSearchRankingQueries,mountConsoleSwitch,mountConsolePersonas} from './search.bundle.js';
 import {homePriceBand,ALL_DEMO_CARS,makeSelection,makeLabel,OWNERSHIP_GROUPS,ownershipLandingTab,landingBucket,bodyLabel,toggleBody,bodyChoices,DEFAULT_PROFILE,BUDGETS,CITIES,SERVICES,CARS,budgetLabel,matches,homeOrder,profileLine,validRegistration,normalizeRegistration,preferenceKmLabel} from './model.js';
 const defaultInventoryCar=()=>currentInventory()[0]||ALL_DEMO_CARS[0];
-const inventoryRoutes=new Set(['listings','car-detail','cdp-panel','cdp-gallery','saved','recently-viewed','comparison','retail-section']);
+const inventoryRoutes=new Set(['listings','car-detail','cdp-panel','cdp-gallery','saved','recently-viewed','contextual-similar','comparison','retail-section']);
 let inventoryStatus='idle';
 
 const $=s=>document.querySelector(s), e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const app=$('#app');
 const buyLoan=createBuyLoanFlow({
- app,renderMarkup:renderCoreMarkup,viewCars:openBuyLoanCars,
- mountLogin:mountOnboardingLogin,onVerified:()=>setBuyerAuthenticated(true),
- isBudgetApplied:()=>{
+ app,renderMarkup:renderCoreMarkup,viewCars:openBuyLoanCars,icon,
+ mountLogin:mountOnboardingLogin,onVerified:name=>{setBuyerAuthenticated(true);if(typeof name==='string'&&name.trim())state.profile.name=state.draft.name=name.trim();},getProfileName:()=>state.profile.name||'',
+ onOnboardingOffer:()=>{onboarding.selectLoanBudget();$('#announcement').textContent='Your pre-approved loan offer is selected as your budget.';},
+ isBudgetApplied:offer=>{
   const profile=state.context.searchProfile||state.profile;
-  return state.route==='listings'&&Boolean(profile.buyLoanBudget)&&profile.budget===profile.buyLoanBudget;
+  return state.route==='listings'&&(Boolean(profile.buyLoanBudget)&&profile.budget===profile.buyLoanBudget||Boolean(offer?.preApproved)&&profile.budget===buyLoanBudget(offer.amount));
  },
 });
 const buyLoanURL=new URL(location.href);
@@ -270,7 +271,7 @@ function accountPage(){
  const [title,copy]=page;
  return focusView(title,`<section class="activity-empty"><span class="activity-empty-icon">${icon(state.route==='garage'?'garage':'orders')}</span><h2>Login to continue</h2><p>${copy}.</p>${action('Login','profile-login')}</section>`,'',{header:state.route==='saved'?'back-only':undefined});
 }
-function storedSurfaceContext(context={},scrollTop=context.scrollTop||0){const keys=['sellStep','sellQuery','family','page','appointmentHome','contextualReturn','contextualIndex','activityId','activityOrigin','loginOrigin','loginActivityId','loginActivityOrigin','returnActivityFocus','contextualFocus','surfaceReturnFocus','id','serviceRegistration','authIntent','loginBackdrop','searchProfile','searchCity','legacyComposition','activityQuery','bookingKind','bookingPreview','homeBrowseEntry','entryLocationPending'];return {...Object.fromEntries(keys.filter(key=>context[key]!==undefined).map(key=>[key,context[key]])),scrollTop};}
+function storedSurfaceContext(context={},scrollTop=context.scrollTop||0){const keys=['sellStep','sellQuery','family','page','appointmentHome','contextualReturn','contextualIndex','activityId','activityOrigin','loginOrigin','loginActivityId','loginActivityOrigin','returnActivityFocus','contextualFocus','surfaceReturnFocus','id','serviceRegistration','authIntent','loginBackdrop','searchProfile','searchCity','legacyComposition','activityQuery','bookingKind','bookingPreview','homeBrowseEntry','entryLocationPending','searchMeta','searchEntry','contextualSearchDraft','contextualSearchCity','contextualResume','snapshot','searches','city','listing'];return {...Object.fromEntries(keys.filter(key=>context[key]!==undefined).map(key=>[key,context[key]])),scrollTop};}
 function syncActivityURL(){
  const url=new URL(location.href),route=state.route;
  // Only the CLP/CDP starting points own ?view=clp|cdp; journey pages keep a plain URL so reload restores the saved session.
@@ -314,6 +315,7 @@ function restoreActivityEntry(view){
  go(target,{...(target==='activity-detail'?{activityId,activityOrigin:from}:{}),...(target==='profile-login'?{loginOrigin:from,...(activityId?{loginActivityId:activityId,loginActivityOrigin:source}:{})}:{})},true);
 }
 function saveSession(){
+ saveBookingProgress();
  try{const {previous,...retailState}=state.retail;const scrollTop=app.querySelector('#page-scroll,#l1-scroll')?.scrollTop||0;localStorage.setItem(SESSION_KEY,JSON.stringify({version:2,homepageIntent:state.homepageIntent,activityHistory:state.activityHistory,activityViews:state.activityViews,activityDemo:state.activityDemo,loginSkipped:state.loginSkipped,buyDiscovery:state.buyDiscovery,persona:state.persona,journeyActivity:state.journeyActivity,route:state.route,context:storedSurfaceContext(state.context,scrollTop),history:state.history.map(({route,homeTab,context})=>({route,homeTab,context:storedSurfaceContext(context)})),scenario:state.scenario,consent:state.consent,authReturn:state.authReturn,editing:state.editing,profile:state.profile,draft:state.draft,vehicle:state.vehicle,homeTab:state.homeTab,lastServiceTab:state.lastServiceTab,onboarding:state.onboarding,onboardingComplete:state.onboardingComplete,buyerAuthenticated:state.buyerAuthenticated,locationGranted:state.locationGranted,locationStepComplete:state.locationStepComplete,locationChoice:state.locationChoice,onboardingTask:state.onboardingTask,service:state.service,serviceFamily:state.serviceFamily,loanApproval:state.loanApproval,l1Drafts:state.l1Drafts,accountVehicleDraft:state.accountVehicleDraft,guestVehicleDraft:state.buyerAuthenticated?state.guestVehicleDraft:{vehicle:state.vehicle,l1Drafts:state.l1Drafts},saved:[...state.saved],retail:retailState,onboardingState:onboarding.snapshot()}));}catch{}
 }
 function rememberGlobalLocation(city,current){
@@ -579,7 +581,7 @@ function refreshSignedInAccountButtons(){
 function changeStudioLogin(authenticated){
  if(awaitingEntryLogin()){
   studioLogin.remember(authenticated);
-  if(!authenticated)return openEntryLocation();
+  if(!authenticated&&state.route==='onboarding-login')return openEntryLocation();
   studioConsole?.refresh();
   return;
  }
@@ -623,6 +625,7 @@ function resumeAuth(intent){
 }
 let garageTransition;
 function go(route,context={},replace=false){
+ saveContextualPosition();
  if(garageTransition?.navigate(route,()=>go(route,context,replace)))return;
  locationPicker.clear();
  if(route==='search'&&!['search','ai-search'].includes(state.route)&&searchTransition.open(()=>go(route,context,replace)))return;
@@ -701,7 +704,7 @@ function openFlowEntry(flow,locationOrder){
    locationPreference.forget();
    state.locationStepComplete=false;state.locationGranted=false;state.locationChoice='';state.guestLocation=false;
   }else locationPreference.resetPermission();
-  state.editing=false;state.onboardingTask='';return go('intent');
+  state.editing=false;state.onboardingTask='';return go('splash',{onboardingPreview:true},true);
  }
  if(flow==='home')return go('home',{reviewEntry:true});
  state.homeTab='buy';
@@ -716,13 +719,26 @@ function openAllHome(replace=false){
  return go('home',{tab:'all',reviewEntry:true},replace);
 }
 function leaveSellLanding(){state.history=[];return openAllHome(true);}
-function back(options={}){if(buyLoan.close())return;garageTransition?.cancel();if(locationPicker.handleBack({exitOnboarding:true}))return;if(searchTransition.back(()=>back(options),state.route==='search'))return;if(loginOverlay&&!options.authSuccess)return dismissLogin();if(photoPreview){photoPreview.close();return;}if(isSellLanding())return leaveSellLanding();if(state.route==='sell-valuation'&&state.vehicle.manualDetails){state.profile.intent='sell';state.onboardingComplete=true;state.history=[];return openL1Page('sell',true);}if(state.route==='listings'&&state.profile.preferenceListing&&!state.context.searchProfile&&!state.context.searchFilters&&!state.context.searchMeta&&!state.context.homePriceEntry)preferenceHomeHistory();const galleryFocus=state.route==='cdp-gallery'?(state.context.galleryOpener||state.context.galleryCategory):null;if(state.buyerAuthenticated)captureJourneyActivity(state);if(!options.browser&&history.state?.tourEntry&&(state.route==='video-tour'||(state.route==='car-detail'&&state.context.videoTourReturn))){disposeVideoTour?.();disposeVideoTour=null;captureTourHistory(true);history.back();return;}const tourFocus=state.route==='video-tour'?state.context.videoTourTrigger:null,tourFocusCarId=state.context.videoTourTriggerCarId;const sellerFocus=state.route==='car-detail'?state.context.sellerSlider?.openerId:null;clearTimeout(busyTimer);const prev=state.history.pop();if(state.route==='preferences'&&state.editingPersonalizedBuy)state.editingPersonalizedBuy=false;if(prev){similar.returned(prev,options.browser);const fromSearch=['search','ai-search'].includes(state.route);state.route=prev.route;state.homeTab=prev.homeTab||state.homeTab;state.context=prev.context;state.error='';render();if(prev.context?.surfaceReturnFocus)app.querySelector(prev.context.surfaceReturnFocus)?.focus({preventScroll:true});if(prev.context?.returnActivityFocus)app.querySelector(`[data-action="activity-open"][data-value="${CSS.escape(prev.context.returnActivityFocus)}"]`)?.focus({preventScroll:true});if(prev.context?.contextualFocus)app.querySelector(`[data-action="contextual-resume"][data-value="${CSS.escape(prev.context.contextualFocus)}"]`)?.focus({preventScroll:true});if(tourFocus)focusTourTrigger(tourFocus,tourFocusCarId);if(fromSearch)app.querySelector('.home-search,.header-search,.clp-search')?.focus({preventScroll:true});if(galleryFocus)app.querySelector(`[data-action="cdp-gallery-open"][data-value="${CSS.escape(galleryFocus)}"]`)?.focus({preventScroll:true});if(sellerFocus)app.querySelector(`car-card[data-inventory-id="${CSS.escape(sellerFocus)}"]`)?.shadowRoot?.querySelector('[data-action="seller-details"]')?.focus({preventScroll:true});}else if(state.route==='account-activity')go('account',{},true);else if(state.onboarding){if(state.route!=='intent')go('intent',{},true);}else go('home',{},true);}
+function back(options={}){saveContextualPosition();if(buyLoan.close())return;garageTransition?.cancel();if(locationPicker.handleBack({exitOnboarding:true}))return;if(searchTransition.back(()=>back(options),state.route==='search'))return;if(loginOverlay&&!options.authSuccess)return dismissLogin();if(photoPreview){photoPreview.close();return;}if(isSellLanding())return leaveSellLanding();if(state.route==='sell-valuation'&&state.vehicle.manualDetails){state.profile.intent='sell';state.onboardingComplete=true;state.history=[];return openL1Page('sell',true);}if(state.route==='listings'&&state.profile.preferenceListing&&!state.context.searchProfile&&!state.context.searchFilters&&!state.context.searchMeta&&!state.context.homePriceEntry)preferenceHomeHistory();const galleryFocus=state.route==='cdp-gallery'?(state.context.galleryOpener||state.context.galleryCategory):null;if(state.buyerAuthenticated)captureJourneyActivity(state);if(!options.browser&&history.state?.tourEntry&&(state.route==='video-tour'||(state.route==='car-detail'&&state.context.videoTourReturn))){disposeVideoTour?.();disposeVideoTour=null;captureTourHistory(true);history.back();return;}const tourFocus=state.route==='video-tour'?state.context.videoTourTrigger:null,tourFocusCarId=state.context.videoTourTriggerCarId;const sellerFocus=state.route==='car-detail'?state.context.sellerSlider?.openerId:null;clearTimeout(busyTimer);const prev=state.history.pop();if(state.route==='preferences'&&state.editingPersonalizedBuy)state.editingPersonalizedBuy=false;if(prev){similar.returned(prev,options.browser);const fromSearch=['search','ai-search'].includes(state.route);state.route=prev.route;state.homeTab=prev.homeTab||state.homeTab;state.context=prev.context;state.error='';render();if(prev.context?.surfaceReturnFocus)app.querySelector(prev.context.surfaceReturnFocus)?.focus({preventScroll:true});if(prev.context?.returnActivityFocus)app.querySelector(`[data-action="activity-open"][data-value="${CSS.escape(prev.context.returnActivityFocus)}"]`)?.focus({preventScroll:true});if(prev.context?.contextualFocus)app.querySelector(`[data-action="contextual-resume"][data-value="${CSS.escape(prev.context.contextualFocus)}"]`)?.focus({preventScroll:true});if(tourFocus)focusTourTrigger(tourFocus,tourFocusCarId);if(fromSearch)app.querySelector('.home-search,.header-search,.clp-search')?.focus({preventScroll:true});if(galleryFocus)app.querySelector(`[data-action="cdp-gallery-open"][data-value="${CSS.escape(galleryFocus)}"]`)?.focus({preventScroll:true});if(sellerFocus)app.querySelector(`car-card[data-inventory-id="${CSS.escape(sellerFocus)}"]`)?.shadowRoot?.querySelector('[data-action="seller-details"]')?.focus({preventScroll:true});}else if(state.route==='account-activity')go('account',{},true);else if(state.onboarding){if(state.route!=='intent')go('intent',{},true);}else go('home',{},true);}
 function toast(text){$('.toast')?.remove();const n=document.createElement('div');n.className='toast';n.role='status';n.textContent=text;app.append(n);clearTimeout(toastTimer);toastTimer=setTimeout(()=>n.remove(),2800);}
 function fail(message){state.error=message;const n=app.querySelector('.onboard-login-sheet [role=alert]')||$('#form-error');if(n)n.textContent=message;$('#announcement').textContent=message;}
 function loading(title,next){go('loading',{title},false);busyTimer=setTimeout(()=>go(next,{},true),650);}
 function updateInspector(){studioConsole?.refresh();const p=state.profile;$('#profile-summary').innerHTML=`<h2 class="profile-summary-title">${e(({buy:'A home for your next drive',sell:'Your car’s next chapter',challan:'Your vehicle task comes first',ownership:'A little care goes a long way',loans:'Your loan task comes first',checks:'Your car check comes first',insurance:'Your cover, your way',all:'Explore your car life'})[p.intent]||'Your personal homepage')}</h2>${[['Intent',({buy:'Buy a car',sell:'Sell my car',challan:'Check challans',ownership:'Vehicle ownership',loans:'Get loans',checks:'Car checks',insurance:'Insurance',all:'Explore'})[p.intent]],[isIntentHomepage()?'Priority tray':'Homepage tab',isIntentHomepage()?({buy:'Buy Used Car',sell:'Sell',loans:'Loans',checks:'Car Check',other:'Other Services'})[homepageProductOrder(state.homepageIntent?.intent??p.intent,state.homepageIntent?.task??state.onboardingTask)[0]]:navItems.find(([id])=>id===state.homeTab)?.[1]||'All'],['Setup',state.onboarding?'In progress':'Complete'],['Budget',budgetLabel(p.budget)],['Body',p.body==='Any'?'Open to all':bodyLabel(p.body)],['Make',p.make==='Any'?'Open to every make':makeLabel(p.make)],['Preferences',[p.transmission,p.fuel].map(x=>Array.isArray(x)?x.join(' or '):x).filter(x=>x&&x!=='Any').join(' · ')||'Open'],['Kilometres',preferenceKmLabel(p.km)||'Any distance'],['City',p.city||'Not set']].map(([k,v])=>`<div class="profile-item"${k==='Kilometres'?' data-profile-field="km"':''}><span>${e(k)}</span><strong>${e(v)}</strong></div>`).join('')}`;}
 const similar=createSimilarCars({state,getContext:()=>retail.similarContext(),openCar:(id,sourceId)=>{retail.visit(id);go('car-detail',{id,similarSourceId:sourceId});},save:requestCarSave,announce:text=>{$('#announcement').textContent=text;},onBrowserReturn:entryId=>{const index=state.history.findLastIndex(item=>item.context?.similarEntryId===entryId);if(index<0)return;state.history.splice(index+1);back({browser:true});}});
-const retail=createRoadmap({renderCoreMarkup,state,go,render,action,choice,field,select,footer,focusView,e,carCard,completeOnboarding,fail,toast,conversation:continueSearchConversation,similar,financeWidget:buyLoan.slot,searchPreferences:searchRankingPreferences,keepCompletedPreferences:()=>personalizedBuy(),updateBuyListingStyle:family=>buyHome.setCardFamily(family)});
+const retail=createRoadmap({renderCoreMarkup,state,go,render,action,choice,field,select,footer,focusView,e,carCard,completeOnboarding,fail,toast,conversation:continueSearchConversation,similar,financeWidget:buyLoan.slot,searchPreferences:searchRankingPreferences,keepCompletedPreferences:()=>personalizedBuy(),updateBuyListingStyle:family=>buyHome.setCardFamily(family),
+ onVisit:id=>{const item=contextualListing(id);if(item)rememberBuyContext(state,'viewedCar',item);},
+ onFilters:answers=>{
+  rememberBuyContext(state,'filterDraft',null);
+  if(!answers){rememberBuyContext(state,'filters',null);return;}
+  const snapshot={...answers,label:contextualFilterLabel(answers.profile,answers.extra),clp:{...state.retail.clp},emiActive:state.retail.emiActive};
+  rememberBuyContext(state,'filters',snapshot);
+  if(answers.meta?.query)rememberBuyContext(state,'updateSearch',{...snapshot,query:answers.meta.query,profile:{...answers.profile,clpFilters:answers.extra}});
+ },
+ onFilterDraft:value=>{
+  rememberBuyContext(state,'filterDraft',value?{...value,label:contextualFilterLabel(value.profile,value.extra)}:null);
+  saveSession();
+ }
+});
 retail.restore();
 const booking=createBooking({state,go,render,action,focusView,footer,select,field,icon,CARS:ALL_DEMO_CARS,CITIES,persist:()=>retail.persist(),priceFor:c=>c.price*100000-(offerFor(c,state.retail.offer)?.discount||0),notice:toast,requireAuth:requireLogin,imageFor:carImage});
 const sellDetails=createSellDetails({state,go,render,renderCoreMarkup,bookInspection:continueSell,cars:ALL_DEMO_CARS,imageFor:carImage});
@@ -748,6 +764,7 @@ function showHomepageVersionPicker({initial=false}={}){
  document.documentElement.dataset.homepageVersionGate='open';
  homepagePickerOpen=true;
  document.querySelector('.studio').inert=true;
+ if(state.route==='splash'){disposeSplash?.();disposeSplash=null;}
 }
 function hideHomepageVersionPicker(){
  homepagePicker.hidden=true;
@@ -763,6 +780,7 @@ function continueHomepageVersionPicker(){
  const url=new URL(location.href);url.searchParams.delete('chooseHomepageVersion');url.searchParams.set('homeVersion',homepageVersion);
  history.pushState({...history.state,homepageVersionChosen:true},'',url);
  hideHomepageVersionPicker();
+ if(state.onboarding&&state.route!=='splash')return startExperience();
  if(state.route==='l1'){state.onboarding=false;go('home',{reviewEntry:true});}else render();
  saveSession();
 }
@@ -811,6 +829,17 @@ const sourceFlow=createSourceFlow({homepageVersion:()=>homepageVersion,state,CAR
 let sourceFlowRendered=false;
 let disposeContextualCards;
 
+function searchSnapshotProfile(filters){
+ return {...initialProfile(),intent:'buy',city:filters.city||state.profile.city,budget:filters.min===0&&filters.max===50?'any':`search:${filters.min}:${filters.max}`,
+  body:filters.body,make:filters.make,model:filters.model,fuel:filters.fuel,transmission:filters.transmission,seats:'Any',
+  clpFilters:filters.year?{year:{min:filters.year,max:filters.year}}:{}};
+}
+function rememberSearchResults(result,profile,meta){
+ if(!Number.isInteger(result.exactCount))return;
+ const {engineRequest,pendingChips,...savedMeta}=meta;
+ rememberBuyContext(state,'search',{query:result.query,exactCount:result.exactCount,profile,meta:savedMeta,
+  clp:{seller:'all',sort:'recommended',layout:'list'},scrollTop:0});
+}
 function showSearchResults(result){
  if(result.engine){
   if(state.loanApproval)state.loanApproval.active=false;
@@ -818,13 +847,17 @@ function showSearchResults(result){
   state.onboarding=false;
   state.retail.clp={seller:'all',sort:'recommended',layout:'list'};
   state.retail.filtersOpen=false;state.retail.emiActive=false;
-  go('listings',{searchProfile,searchMeta:{query:result.query,engineQuery:result.engineQuery||result.query,selectedModel:result.selectedModel,engineRequest:result.engineRequest,ai:true,engine:result.engine,removedChips:[],city:state.profile.city||'Gurugram'},legacyComposition:true},result.replace);
+  const searchMeta={query:result.query,engineQuery:result.engineQuery||result.query,selectedModel:result.selectedModel,engineRequest:result.engineRequest,ai:true,engine:result.engine,removedChips:[],city:searchProfile.city};
+  rememberSearchResults(result,searchProfile,searchMeta);
+  go('listings',{searchProfile,searchMeta,legacyComposition:true},result.replace);
   if(result.inputMode==='voice')void searchAcknowledgement.announce({kind:'cars',filters:result.filters});
   return;
  }
  if(state.loanApproval)state.loanApproval.active=false;const filters=result.filters,searchProfile={...state.profile,intent:'buy',budget:filters.min===0&&filters.max===50?'any':`search:${filters.min}:${filters.max}`,body:filters.body,make:filters.make,model:filters.model,fuel:filters.fuel,transmission:filters.transmission,city:filters.city,seats:'Any',clpFilters:filters.year?{year:{min:filters.year,max:filters.year}}:{}};
  state.homeTab='buy';state.onboarding=false;state.retail.clp={seller:'all',sort:'recommended',layout:'list'};state.retail.filtersOpen=false;state.retail.emiActive=false;
- go('listings',{searchProfile,searchMeta:{query:result.query,ai:result.ai,need:result.need,answer:`Sample listings in ${filters.city} matching “${result.query}”. Use filters to refine the results.`,filters:{...filters}},legacyComposition:true});
+ const searchMeta={query:result.query,ai:result.ai,need:result.need,answer:`Sample listings in ${filters.city} matching “${result.query}”. Use filters to refine the results.`,filters:{...filters}};
+ rememberSearchResults(result,searchProfile,searchMeta);
+ go('listings',{searchProfile,searchMeta,legacyComposition:true});
  if(result.inputMode==='voice')void searchAcknowledgement.announce({kind:'cars',filters});
 }
 function currentSearchRequest(){
@@ -847,7 +880,8 @@ function applySearchRefinement(engine,request){
  return false;
 }
 function continueSearchConversation(result){
-logSearchAction(result.engineRequest,'car-gpt');
+ if(result.exactCount===0&&result.filters)rememberSearchResults(result,searchSnapshotProfile(result.filters),{query:result.query,...(result.engine?{engine:result.engine,city:result.filters.city,removedChips:[]}:{filters:result.filters})});
+ logSearchAction(result.engineRequest,'car-gpt');
  rememberCarGPTConversation();clearCarGPTSession();carGPTSession=createCarGPTSession({city:result.filters.city||state.profile.city});
  carGPTSession.continueSearch(result);state.onboarding=false;go('cargpt',{searchFallback:true,returnToSearch:true,...(result.engineRequest?{engineRequest:result.engineRequest,engineQuery:result.engineQuery,searchQuery:result.query}:{})});
  if(result.inputMode==='voice')void searchAcknowledgement.announce({kind:result.complex?'conversation':'empty'});
@@ -857,12 +891,12 @@ logSearchAction(result.engineRequest,'car-gpt');
  * Completed exercises return to Buy home; sparse listings offer labelled similar cars. */
 function preferenceHomeHistory(){const home=state.history.findLast(entry=>entry.route==='home'&&entry.homeTab==='buy');const {searchProfile,searchMeta,homePriceEntry,...context}=home?.context||{};state.history=[{route:'home',homeTab:'buy',context}];}
 function openPreferenceListing({skipEmpty=false,editing=false}={}){const returnToBuy=editing&&state.editingPersonalizedBuy;state.editingPersonalizedBuy=false;state.retail.clp={...(state.retail.clp||{seller:'all',sort:'recommended',layout:'list'}),extra:{},seller:'all'};state.retail.filtersOpen=false;state.retail.emiActive=false;if(state.loanApproval)state.loanApproval.active=false;preferenceHomeHistory();state.homeTab='buy';discovery.reset();if(returnToBuy)return go('home',{tab:'buy',reviewEntry:true},true);if(skipEmpty)return go('home',{tab:'buy'},true);go('listings',{preferenceEntry:true},true);}
-function openBuyLoanCars(amount){
+function openBuyLoanCars(amount,{preApproved=false}={}){
  const budget=buyLoanBudget(amount);
  state.homeTab='buy';
  state.profile={...state.profile,intent:'buy',budget,buyLoanBudget:budget};
  if(state.retail.clp?.extra)delete state.retail.clp.extra.budget;
- go('listings',{buyLoanEntry:true},state.route==='listings');
+ go('listings',{buyLoanEntry:true,buyLoanPreApproved:preApproved},state.route==='listings');
 }
 document.addEventListener('change',event=>{
  if(event.target.name!=='buy-loan-demo')return;
@@ -978,6 +1012,8 @@ function updateListingWishlistCount(){
 function requestCarSave(id,wished){
  if(requireLogin({kind:'save-car',id,wished}))return false;
  wished?state.saved.add(id):state.saved.delete(id);
+ const savedListing=contextualListing(id);
+ if(!wished||savedListing)rememberBuyContext(state,'savedCar',wished?savedListing:{id,remove:true});
  updateListingWishlistCount();
  // Wishlisting the car being viewed is high intent: arm the similar-cars return section.
  if(wished&&state.route==='car-detail'&&state.context.similarTrip?.sourceId===id)state.context.similarTrip.seen=true;
@@ -1076,7 +1112,14 @@ function homePanel(id,index,standalone=false){const p=state.profile,cars=matches
  if(standalone)return `<section class="l1-context" data-contextual-source="onboarding" data-contextual-page="${id}" aria-label="${panelLabels[id]} — your saved context"><article class="deck-card deck-${id}"><div class="deck-card-heading"><span>${panelLabels[id]}</span></div>${content}</article></section>`;
  return deckCard({id,index,total:homeOrder(state.homeTab).length,label:panelLabels[id],content});
 }
-function journeyContext(page,{allServices=false}={}){if(!state.buyerAuthenticated)return '';const returning=state.persona==='returning',booking=state.retail.booking,active=!!booking?.id&&['inspection','test-drive'].includes(booking.kind)&&['booked','callback'].includes(booking.status);return renderContextualCards(contextualCases(state,{cars:ALL_DEMO_CARS,summary:profileLine}),{page,demo:returning||active,fillEmpty:returning,allServices});}
+function currentContextualCases(options={}){
+ return contextualCases(state,{cars:ALL_DEMO_CARS,summary:profileLine,inventoryReady:inventoryStatus==='ready',countFilters:retail.contextualFilterCount,...options});
+}
+function journeyContext(page,{allServices=false}={}){
+ if(!state.buyerAuthenticated)return '';
+ const overview=state.persona==='returning'&&state.activityDemo==='overview';
+ return renderContextualCards(currentContextualCases(),{page,demo:overview,fillEmpty:overview,allServices});
+}
 function currentHomeContext(page){
  if(!state.buyerAuthenticated)return '';
  const cards=journeyContext(page);if(cards)return cards;
@@ -1169,9 +1212,17 @@ function handoff(){return focusView(e(state.context.title||state.service||'Your 
 function newCarsView(){return focusView('Explore new cars.',`<p class="subcopy">Your new-car journey starts here.</p><div class="notice"><strong>New-car landing preview</strong>The dedicated design will be added when supplied.</div>`,footer(action('Back to Buy home','home')),{art:0});}
 function loanProfile(){return focusView('Find your car-loan budget.',`<p class="subcopy">Check a sample profile to explore cars within your pre-approved budget.</p><div class="notice"><strong>Demo CIBIL and profile check</strong>No credit bureau is contacted and no application is submitted. This prototype uses a sample approval of ₹20 lakh.</div><label class="consent"><input id="loan-consent" type="checkbox" ${state.consent?'checked':''}><span>Continue with the sample credit profile</span></label>${errors()}`,footer(action('Check my eligibility','loan-check')),{art:4});}
 function loanOffer(){return focusView('Your car budget is ready.',`<div class="notice"><strong>Pre-approved up to ₹20 lakh</strong>Sample approval for this prototype, subject to lender eligibility in a live service.</div><p class="subcopy">Explore cars priced up to ₹20 lakh. EMI is shown first, using the dated listing’s available EMI value; financing terms can vary.</p>`,footer(action('View cars in my budget','loan-cars'),action('Go to Loans home','home','','text-btn')),{art:4});}
-function startExperience(){buyLoan.setMode(buyLoan.mode());authRevision++;clearSearchRankingHistory();similar.clear();const url=new URL(location.href);url.searchParams.delete('view');url.searchParams.delete('car');history.replaceState(null,'',url);clearTimeout(busyTimer);localStorage.removeItem(SESSION_KEY);locationPreference.resetPermission();retail.reset();booking.reset();resetSearch();clearCarGPTConversations();const previous=state.retail.previous;state.retail={...freshRetail(),previous};Object.assign(state,{activityHistory:[],activityDemo:'',activityViews:{global:{service:'all',status:'progress'},profile:{service:'all',status:'progress'}},loginSkipped:false,buyDiscovery:null,journeyActivity:{buy:null,sell:null},persona:'first-time',personaSource:'fresh',buyerAuthenticated:false,onboardingComplete:false,loanApproval:null,l1Drafts:{},accountVehicleDraft:null,guestVehicleDraft:null,onboarding:true,onboardingTask:'',profile:initialProfile(),draft:initialProfile(),history:[],homeTab:'all',lastServiceTab:null,saved:new Set(),vehicle:{registration:'',make:'',model:'',year:'',variant:'',km:'',city:initialCity()},query:'',consent:false,locationGranted:false,locationStepComplete:false,locationChoice:'',guestLocation:false});homeDeckIndex=0;homeDeckTab=null;onboarding.reset();
- if(studioLogin.resolve())return go('splash',{},true);
- return openEntryLocation();
+function startExperience(){buyLoan.setMode(buyLoan.mode());authRevision++;clearSearchRankingHistory();similar.clear();const url=new URL(location.href);url.searchParams.delete('view');url.searchParams.delete('car');history.replaceState(null,'',url);clearTimeout(busyTimer);localStorage.removeItem(SESSION_KEY);retail.reset();booking.reset();resetSearch();clearCarGPTConversations();const previous=state.retail.previous;state.retail={...freshRetail(),previous};Object.assign(state,{activityHistory:[],activityDemo:'',activityViews:{global:{service:'all',status:'progress'},profile:{service:'all',status:'progress'}},loginSkipped:false,buyDiscovery:null,journeyActivity:{buy:null,sell:null},persona:'first-time',personaSource:'fresh',buyerAuthenticated:false,onboardingComplete:false,loanApproval:null,l1Drafts:{},accountVehicleDraft:null,guestVehicleDraft:null,onboarding:true,onboardingTask:'',profile:initialProfile(),draft:initialProfile(),history:[],homeTab:'all',lastServiceTab:null,saved:new Set(),vehicle:{registration:'',make:'',model:'',year:'',variant:'',km:'',city:initialCity()},query:'',consent:false,locationGranted:false,locationStepComplete:false,locationChoice:'',guestLocation:false});homeDeckIndex=0;homeDeckTab=null;onboarding.reset();
+ return showStartupSplash();
+}
+function showStartupSplash(){
+ state.buyerAuthenticated=false;
+ locationPreference.resetPermission();
+ return go('splash',{},true);
+}
+function finishStartupSplash(){
+ if(state.context.onboardingPreview)return go('intent',{},true);
+ return studioLogin.resolve()?go('onboarding-login',{},true):openEntryLocation();
 }
 function choosePersona(persona){if(persona==='first-time')return startExperience();if(persona!=='returning')return;let saved;try{saved=JSON.parse(localStorage.getItem(SESSION_KEY));}catch{}if((saved?.onboardingComplete||saved?.journeyActivity?.buy||saved?.journeyActivity?.sell)&&restoreSession({returning:true}))return;retail.restore();onboarding.reset();state.persona='returning';state.activityDemo='overview';state.buyerAuthenticated=studioLogin.resolve(true);state.locationStepComplete=true;state.onboarding=false;state.history=[];if(state.buyerAuthenticated&&state.retail.previous){state.personaSource='saved';retail.restoreVisit();state.homeTab='all';return go('home',{},true);}state.personaSource='sample';state.profile={...initialProfile(),intent:'buy',budget:'8-12',body:['SUV'],make:['Tata','Hyundai'],fuel:['Petrol'],transmission:'Any'};state.draft={...state.profile};setReturningSampleCar();state.homeTab='all';go('home',{},true);}
 function setReturningSampleCar(){
@@ -1205,7 +1256,7 @@ function refreshInventoryPage(){
   if(focused)loginOverlay?.querySelector('[name=profile-phone]')?.focus({preventScroll:true});
   return;
  }
- if(!inventoryRoutes.has(state.route)&&!isBuyListingPage())return;
+ if(!inventoryRoutes.has(state.route)&&!isBuyListingPage()&&!(inventoryStatus==='ready'&&state.persona==='returning'&&['home','l1'].includes(state.route)))return;
  if(inventoryViewBlocked()){
   inventoryVisibility.observe(app,{attributes:true,attributeFilter:['inert','data-service-tab-transition','data-onboarding-location']});
   return;
@@ -1265,11 +1316,11 @@ function renderLoginOverlay(){
 }
 function render(){
  buyLoan.close({focus:false});
- if(state.route!=='onboarding-login')app.parentElement.querySelector('.splash-handoff')?.remove();if(state.route==='l1'&&state.context.page==='all')return openAllHome(true);locationPicker.clear();if(isLoginRoute(state.route)){renderLoginOverlay();return;}clearLoginOverlay();disposeActivity();disposeContextualCards?.();disposeContextualCards=null;photoPreview?.destroy();photoPreview=null;galleryController?.destroy();galleryController=null;disposeBottomNav?.();disposeBottomNav=null;if(state.buyerAuthenticated)captureJourneyActivity(state);disposeVideoTour?.();disposeVideoTour=null;disposeTourCarousel?.();disposeTourCarousel=null;disposeSellerSlider?.();disposeSellerSlider=null;similar?.dispose();disposeServiceTabs();retail.disposeChrome();disposeCarGPTDiscovery?.();disposeCarGPTDiscovery=null;sourceFlow.dispose();disposeCarGPT?.();disposeCarGPT=null;homeDeck?.dispose();homeDeck=null;retail.disposeVoice();disposeSplash?.();disposeSplash=null;unmountSearch();updateInspector();let html='';const r=state.route;
+ if(!['onboarding-login','intent'].includes(state.route))app.parentElement.querySelector('.splash-handoff')?.remove();if(state.route==='l1'&&state.context.page==='all')return openAllHome(true);locationPicker.clear();if(isLoginRoute(state.route)){renderLoginOverlay();return;}clearLoginOverlay();disposeActivity();disposeContextualCards?.();disposeContextualCards=null;photoPreview?.destroy();photoPreview=null;galleryController?.destroy();galleryController=null;disposeBottomNav?.();disposeBottomNav=null;if(state.buyerAuthenticated)captureJourneyActivity(state);disposeVideoTour?.();disposeVideoTour=null;disposeTourCarousel?.();disposeTourCarousel=null;disposeSellerSlider?.();disposeSellerSlider=null;similar?.dispose();disposeServiceTabs();retail.disposeChrome();disposeCarGPTDiscovery?.();disposeCarGPTDiscovery=null;sourceFlow.dispose();disposeCarGPT?.();disposeCarGPT=null;homeDeck?.dispose();homeDeck=null;retail.disposeVoice();disposeSplash?.();disposeSplash=null;unmountSearch();updateInspector();let html='';const r=state.route;
  syncActivityURL();
  const visitedService=r==='home'?state.homeTab:r==='l1'?state.context.page:['listings','car-detail'].includes(r)?'buy':null;
  if(visitedService&&visitedService!=='all')state.lastServiceTab=visitedService;
- const sourceMarkup=r==='home'&&(state.homeTab==='all'||isIntentHomepage())?sourceFlow.view(r):'';sourceFlowRendered=!!sourceMarkup;const updated=accountPage()||(inventoryRoutes.has(r)&&inventoryStatus!=='ready'?focusView('Cars',inventoryStatusMarkup()):null)||sourceMarkup||(r==='video-tour'?'<div id="video-tour-root"></div>':r==='car-detail'?detailView():r==='cdp-panel'?renderCDPPanel(cdpOptions()):r==='cdp-gallery'?renderCDPGallery({selected:state.context.galleryCategory,car:currentCDPCar()}):onboarding.view(r)||sellDetails.view(r)||booking.view(r)||retail.view(r));if(updated)html=updated;else if(r==='splash')html=`<div class="splash-view" role="img" aria-label="Cars24"><img src="./assets/splash/wordmark.png" alt="" fetchpriority="high"><canvas aria-hidden="true"></canvas></div>`;else if(r==='new-cars')html=newCarsView();else if(r==='loan-profile')html=loanProfile();else if(r==='loan-offer')html=loanOffer();else if(r==='l1')html=serviceHomeView(state.context.page);else if(r==='home')html=homeView();else if(r==='activity'||r==='account-activity')html=renderActivity({records:currentActivities(),authenticated:state.buyerAuthenticated,nested:r==='account-activity',profile:state.profile,...activityViewState(),demo:state.activityDemo});else if(r==='showrooms')html=focusView('Showrooms',renderShowrooms({showrooms:CLP_FILTER_OPTIONS.filters.showrooms.options}),'',{cls:'showroom-view'});else if(r==='orders')html=booking.view('orders');else if(r==='garage')html=bottomDestination();else if(r==='directory')html=directory();else if(r==='category')html=categoryView();else if(r.startsWith('sell-'))html=sellView();else if(r.startsWith('challan-'))html=challanView();else if(r==='filters')html=filtersView();else if(r==='cargpt')html='<div id="cargpt-root" style="height:100%"></div>';else if(r==='search'||r==='ai-search')html='<div id="unified-search-root" style="height:100%"></div>';else if(r.startsWith('auth-'))html=authView();else if(r==='service-entry')html=serviceView();else if(r==='service-review')html=serviceReview();else if(r==='handoff')html=handoff();else if(r==='welcome')html=focusView('A home for<br>your car life.',`<p class="subcopy">Start with what you need today.</p><div class="hero-art" style="flex:1;max-height:var(--prototype-service-art-height)">${glass(0)}</div>`,footer(action('Get started','intent-page'),action('Explore without setup','guest','','text-btn')));else if(r==='account')html=renderProfile({authenticated:state.buyerAuthenticated,profile:state.profile});else if(r==='profile-login')html=renderLoginSheet({background:renderProfile({authenticated:false,profile:state.profile}),profile:true,phone:state.context.loginPhone||'',consents:state.context.loginConsents||{},error:state.error});else if(r==='activity-detail')html=activityDetail();else if(r==='recently-viewed')html=focusView('Recently viewed',renderRecentCars(),'',{cls:'saved-view'});else if(r==='saved')html=focusView('Your saved cars.',state.saved.size?`<div class="car-list" style="display:grid;gap:var(--spacing-12);margin-top:var(--spacing-20)">${currentInventory().filter(c=>visibleSaved().has(c.id)).map(c=>carCard(c)).join('')}</div>`:'<div class="empty"><h3>A little room for your favourites.</h3><p>Save a sample car from your search to find it here.</p></div>',footer(action('Explore cars','listings')),{cls:'saved-view',header:'back-only'});else if(r==='loading')html=focusView('',`<div class="empty"><div class="spinner" role="status" aria-label="Loading"></div><h3>${e(state.context.title)}</h3><p>Preparing an illustrative demo result.</p></div>`);else html=handoff();
+ const sourceMarkup=r==='home'&&(state.homeTab==='all'||isIntentHomepage())?sourceFlow.view(r):'';sourceFlowRendered=!!sourceMarkup;const updated=accountPage()||contextualDestinationView(r)||(inventoryRoutes.has(r)&&inventoryStatus!=='ready'?focusView('Cars',inventoryStatusMarkup()):null)||sourceMarkup||(r==='video-tour'?'<div id="video-tour-root"></div>':r==='car-detail'?detailView():r==='cdp-panel'?renderCDPPanel(cdpOptions()):r==='cdp-gallery'?renderCDPGallery({selected:state.context.galleryCategory,car:currentCDPCar()}):onboarding.view(r)||sellDetails.view(r)||booking.view(r)||retail.view(r));if(updated)html=updated;else if(r==='splash')html=`<div class="splash-view" role="img" aria-label="Cars24"><img src="./assets/splash/wordmark.png" alt="" fetchpriority="high"><canvas aria-hidden="true"></canvas></div>`;else if(r==='new-cars')html=newCarsView();else if(r==='loan-profile')html=loanProfile();else if(r==='loan-offer')html=loanOffer();else if(r==='l1')html=serviceHomeView(state.context.page);else if(r==='home')html=homeView();else if(r==='activity'||r==='account-activity')html=renderActivity({records:currentActivities(),authenticated:state.buyerAuthenticated,nested:r==='account-activity',profile:state.profile,...activityViewState(),demo:state.activityDemo});else if(r==='showrooms')html=focusView('Showrooms',renderShowrooms({showrooms:CLP_FILTER_OPTIONS.filters.showrooms.options}),'',{cls:'showroom-view'});else if(r==='orders')html=booking.view('orders');else if(r==='garage')html=bottomDestination();else if(r==='directory')html=directory();else if(r==='category')html=categoryView();else if(r.startsWith('sell-'))html=sellView();else if(r.startsWith('challan-'))html=challanView();else if(r==='filters')html=filtersView();else if(r==='cargpt')html='<div id="cargpt-root" style="height:100%"></div>';else if(r==='search'||r==='ai-search')html='<div id="unified-search-root" style="height:100%"></div>';else if(r.startsWith('auth-'))html=authView();else if(r==='service-entry')html=serviceView();else if(r==='service-review')html=serviceReview();else if(r==='handoff')html=handoff();else if(r==='welcome')html=focusView('A home for<br>your car life.',`<p class="subcopy">Start with what you need today.</p><div class="hero-art" style="flex:1;max-height:var(--prototype-service-art-height)">${glass(0)}</div>`,footer(action('Get started','intent-page'),action('Explore without setup','guest','','text-btn')));else if(r==='account')html=renderProfile({authenticated:state.buyerAuthenticated,profile:state.profile});else if(r==='profile-login')html=renderLoginSheet({background:renderProfile({authenticated:false,profile:state.profile}),profile:true,phone:state.context.loginPhone||'',consents:state.context.loginConsents||{},error:state.error});else if(r==='activity-detail')html=activityDetail();else if(r==='recently-viewed')html=focusView('Recently viewed',renderRecentCars(),'',{cls:'saved-view'});else if(r==='saved')html=focusView('Your saved cars.',state.saved.size?`<div class="car-list" style="display:grid;gap:var(--spacing-12);margin-top:var(--spacing-20)">${currentInventory().filter(c=>visibleSaved().has(c.id)).map(c=>carCard(c)).join('')}</div>`:'<div class="empty"><h3>A little room for your favourites.</h3><p>Save a sample car from your search to find it here.</p></div>',footer(action('Explore cars','listings')),{cls:'saved-view',header:'back-only'});else if(r==='loading')html=focusView('',`<div class="empty"><div class="spinner" role="status" aria-label="Loading"></div><h3>${e(state.context.title)}</h3><p>Preparing an illustrative demo result.</p></div>`);else html=handoff();
  if(r==='profile-login'||r.startsWith('auth-'))queueMicrotask(()=>{disposeLogin=mountLoginSheet(app);});
  updatePersonaPanel();updateL1Links();const loanModeSelect=$('[name="buy-loan-demo"]');if(loanModeSelect)loanModeSelect.value=buyLoan.mode();updateHomepageVersionLabel(homepageVersion);studioConsole?.refresh();const buyVersionSelect=$('[name="buy-home-version"]');if(buyVersionSelect)buyVersionSelect.value=buyHomeVersion;const buyListingRoute=isBuyListingPage();
  const cardScope=buyListingRoute?'listing':cardReviewScope(r);
@@ -1289,10 +1340,10 @@ function render(){
  // The onboarding stays mounted from one of its pages to the next, so they can move over each other.
  onboarding.leave(r);
  if(!onboarding.keeps(app,r))renderCoreMarkup(app,hasBottomNav?`<div class="bottom-nav-content">${html}</div>`:html,hasBottomNav?bottomNav():undefined);
- buyLoan.refresh();hydrateCarCards();serviceTop.mount(app);updateListingWishlistCount();const l1Input=app.querySelector('.l1-registration');if(l1Input)l1Input.value=state.l1Drafts?.[state.context.page||state.homeTab]||'';if(r==='l1'||(r==='home'&&state.homeTab!=='all')){buyHome.mount(app,getCardFamily('listing'));const homeFinance=app.querySelector('.bh-list > [data-buy-loan-slot]');if(homeFinance)buyLoan.mount(homeFinance);const scroll=$('#l1-scroll');if(scroll)scroll.scrollTop=state.context.scrollTop||0;if(r==='l1'){const url=new URL(location.href);url.searchParams.set('view',state.context.page==='all'?'l1-all':state.context.page);history.replaceState(null,'',url);}}onboarding.afterRender?.(app);sellDetails.afterRender(app);retail.afterRender?.(app);document.querySelector('.screen').classList.toggle('is-splash',r==='splash');for(const [cls,active] of [['is-onboarding',onboarding.owns(r)],['is-flow-home',r==='home'&&(state.homeTab==='all'||isIntentHomepage())],['is-flow-listing',r==='listings'&&sourceFlowRendered],['is-flow-search',false],['is-flow-detail',r==='car-detail'&&sourceFlowRendered],['is-flow-assistant',sourceFlow.snapshot().assistant]])document.querySelector('.screen').classList.toggle(cls,active);syncDeviceScale();if(r==='splash'){
+ buyLoan.refresh();hydrateCarCards();serviceTop.mount(app);updateListingWishlistCount();const l1Input=app.querySelector('.l1-registration');if(l1Input)l1Input.value=state.l1Drafts?.[state.context.page||state.homeTab]||'';if(r==='l1'||(r==='home'&&state.homeTab!=='all')){buyHome.mount(app,getCardFamily('listing'));const homeFinance=app.querySelector('.bh-list > [data-buy-loan-slot]');if(homeFinance)buyLoan.mount(homeFinance);const scroll=$('#l1-scroll');if(scroll)scroll.scrollTop=state.context.scrollTop||0;if(r==='l1'){const url=new URL(location.href);url.searchParams.set('view',state.context.page==='all'?'l1-all':state.context.page);history.replaceState(null,'',url);}}onboarding.afterRender?.(app);sellDetails.afterRender(app);retail.afterRender?.(app);document.querySelector('.screen').classList.toggle('is-splash',r==='splash');for(const [cls,active] of [['is-onboarding',onboarding.owns(r)],['is-flow-home',r==='home'&&(state.homeTab==='all'||isIntentHomepage())],['is-flow-listing',r==='listings'&&sourceFlowRendered],['is-flow-search',false],['is-flow-detail',r==='car-detail'&&sourceFlowRendered],['is-flow-assistant',sourceFlow.snapshot().assistant]])document.querySelector('.screen').classList.toggle(cls,active);syncDeviceScale();if(r==='splash'&&document.documentElement.dataset.homepageVersionGate!=='open'){
   const splash=app.firstElementChild;
   disposeSplash=mountSplash(splash,()=>{
-   if(state.route==='splash')transitionFromSplash(splash,()=>go('onboarding-login',{},true));
+   if(state.route==='splash')transitionFromSplash(splash,finishStartupSplash);
   });
  }
  app.focus({preventScroll:true});disposeBottomNav=mountBottomNav(app,{presence:serviceTop.bar()});if(r==='car-detail'&&state.context.sellerSlider)mountSellerSlider();$('#announcement').textContent=r==='home'?'Your personalised homepage is ready':onboarding.title()||app.querySelector('h2')?.textContent||r;setupHome();if(sourceFlowRendered)sourceFlow.mount(r);if(state.context.scrollTop&&$('#page-scroll'))$('#page-scroll').scrollTop=state.context.scrollTop;disposeActivity=mountActivity(app);if(r==='cargpt'){if(!carGPTSession)carGPTSession=createCarGPTSession({city:state.profile.city||'Gurugram'});disposeCarGPT=mountCarGPT($('#cargpt-root'),{session:carGPTSession,bridge:{renderMarkup:renderCoreMarkup,continueJourney:continueCarGPTJourney,voiceToTextIcon:isIntentHomepage()?iconMarkup('keyboard'):'',entryMode:state.context.cargptEntryMode,textEntry:Boolean(state.context.searchFallback||state.context.queryEntry),initialQuery:state.context.initialQuery||'',saved:visibleSaved(),matches:showSearchResults,close:()=>{const {returnToBottomNav,cdpReturn,clpReturn,returnToSearch,returnFocus}=state.context;rememberCarGPTConversation();clearCarGPTSession();returnToBottomNav||cdpReturn||clpReturn||returnToSearch?back():go('listings');if(returnFocus)app.querySelector(returnFocus)?.focus({preventScroll:true});},save:requestCarSave,service:openSuggestedService,details:id=>go('car-detail',{id}),notice:toast,about:()=>toast('CarGPT C3 web adaptation. Dated Gurugram inventory; demo bookings only. Browser speech may process audio online.'),restart:restartCarGPT}});}if(r==='cargpt'){delete state.context.initialQuery;delete state.context.cargptEntryMode;}similar.mount(app);discovery.afterRender(app);watchCDPStorySection();
@@ -1300,9 +1351,15 @@ function render(){
  if(r==='car-detail'&&currentCDPCar())disposeTourCarousel=mountTourCarousel(app,{index:state.context.galleryIndex||0,onIndex:index=>{state.context.galleryIndex=index;rerenderCDP();}});
  if(hasBottomNav&&!disposeBottomNavCarGPT)disposeBottomNavCarGPT=mountCarGPTDiscovery(app.querySelector('.bottom-nav-9177'));
  disposeCarGPTDiscovery=mountCarGPTDiscovery(app,{excludeBottomNav:true});
- if(r==='search'||r==='ai-search')mountSearch($('#unified-search-root'),{mountOrb:mountCarGPTDiscovery,...(aiSearchEnabled()?{loadEngine:loadSearchEngine,runEngine:runSearchEngine,refineEngine:applySearchRefinement,legacyFilters:legacySearchFilters,hydrateCards:hydrateCarCards}:{}),inventoryReady:async()=>{await loadDemoInventory();await loadInventory();},spoken:searchAcknowledgement,profile:visibleProfile(state.profile),saved:visibleSaved(),scenario:()=>state.scenario,voice:()=>go('voice'),close:back,service:openSuggestedService,car:(id,city)=>{retail.visit(id);go('car-detail',{id,searchCity:city});},save:id=>requestCarSave(id,!visibleSaved().has(id)),book:id=>booking.start('test-drive',id),initialQuery:state.context.searchQuery||state.context.voiceQuery,entryKey:state.context.searchEntry,results:showSearchResults,conversation:continueSearchConversation,discover:route=>go(route),offer:car=>offerFor(car,state.retail.offer),applyHome:filters=>{const budget=filters.min===0&&filters.max===50?'any':`search:${filters.min}:${filters.max}`;state.profile={...state.profile,intent:'buy',model:'Any',seats:'Any',budget,body:filters.body,make:filters.model!=='Any'?filters.model:filters.make,fuel:filters.fuel,transmission:filters.transmission,city:filters.city};state.homeTab='buy';updateInspector();}});
+ if(r==='search'||r==='ai-search')mountSearch($('#unified-search-root'),{mountOrb:mountCarGPTDiscovery,...(aiSearchEnabled()?{loadEngine:loadSearchEngine,runEngine:runSearchEngine,refineEngine:applySearchRefinement,legacyFilters:legacySearchFilters,hydrateCards:hydrateCarCards}:{}),inventoryReady:async()=>{await loadDemoInventory();await loadInventory();},spoken:searchAcknowledgement,profile:visibleProfile(state.profile),saved:visibleSaved(),scenario:()=>state.scenario,voice:()=>go('voice'),close:back,service:openSuggestedService,car:(id,city)=>{retail.visit(id);go('car-detail',{id,searchCity:city});},save:id=>requestCarSave(id,!visibleSaved().has(id)),book:id=>booking.start('test-drive',id),initialQuery:state.context.searchQuery||state.context.voiceQuery,draftQuery:state.context.contextualSearchDraft,draftCity:state.context.contextualSearchCity,onDraft:value=>{rememberBuyContext(state,'draft',value.trim()?{query:value,city:state.context.contextualSearchCity||state.profile.city}:null);saveSession();},entryKey:state.context.searchEntry,results:showSearchResults,conversation:continueSearchConversation,discover:route=>go(route),offer:car=>offerFor(car,state.retail.offer),applyHome:filters=>{const budget=filters.min===0&&filters.max===50?'any':`search:${filters.min}:${filters.max}`;state.profile={...state.profile,intent:'buy',model:'Any',seats:'Any',budget,body:filters.body,make:filters.model!=='Any'?filters.model:filters.make,fuel:filters.fuel,transmission:filters.transmission,city:filters.city};state.homeTab='buy';updateInspector();}});
  if(r==='cdp-gallery')galleryController=mountCDPGallery(app,{selected:state.context.galleryCategory||'gallery',scrollTop:state.context.scrollTop,onCategory:value=>{state.context.galleryCategory=value;}});
  disposeContextualCards=mountContextualCards(app,{index:state.context.contextualIndex||0,onChange:index=>{state.context.contextualIndex=index;saveSession();}});
+ if(state.context.contextualFocus){
+  const target=app.querySelector(`[data-contextual-case="${CSS.escape(state.context.contextualFocus)}"]`);
+  if(target){target.focus({preventScroll:true});delete state.context.contextualFocus;}
+ }
+ const contextualControl=document.querySelector('[name="activity-demo"]');
+ if(contextualControl)contextualControl.value=state.activityDemo||'';
  retail.mountChrome(app);if(r==='listings'&&state.context.videoRailScrollLeft)app.querySelector('.clp-video-rail')?.scrollTo({left:state.context.videoRailScrollLeft,behavior:'instant'});
  if(!app.querySelector('#service-top'))disposeServiceTabs=mountServiceTabs(app);
  buyHome.startOver();
@@ -1312,10 +1369,103 @@ function render(){
  }
 }
 function activityViewState(){const key=state.route==='account-activity'?'profile':'global';state.activityViews||={};return state.activityViews[key]||=( {service:'all',status:'progress'});}
-function currentActivities(){if(!state.buyerAuthenticated)return [];const live=activityRecords({...state,activityCars:ALL_DEMO_CARS,activityDemo:''},contextualCases({...state,persona:'returning',buyerAuthenticated:true,activityDemo:''},{cars:ALL_DEMO_CARS,summary:profileLine}));const records=new Map((state.activityHistory||[]).map(r=>[r.id,r]));for(const record of live){if(record.caseId?.startsWith('sell-'))for(const [id,old] of records)if(old.caseId?.startsWith('sell-')&&old.subtitle===record.subtitle&&id!==record.id)records.delete(id);records.set(record.id,record);}state.activityHistory=[...records.values()];return [...state.activityHistory.map(r=>({...r,archived:!live.some(x=>x.id===r.id)})),...demoActivityRecords(state.activityDemo)].sort((a,b)=>b.updatedAt-a.updatedAt);}
+function currentActivities(){if(!state.buyerAuthenticated)return [];const live=activityRecords({...state,activityCars:ALL_DEMO_CARS,activityDemo:''},contextualCases({...state,persona:'returning',buyerAuthenticated:true,activityDemo:''},{cars:ALL_DEMO_CARS,summary:profileLine,includeHistory:false}));const records=new Map((state.activityHistory||[]).map(r=>[r.id,r]));for(const record of live){if(record.caseId?.startsWith('sell-'))for(const [id,old] of records)if(old.caseId?.startsWith('sell-')&&old.subtitle===record.subtitle&&id!==record.id)records.delete(id);records.set(record.id,record);}state.activityHistory=[...records.values()];return [...state.activityHistory.map(r=>({...r,archived:!live.some(x=>x.id===r.id)})),...demoActivityRecords(state.activityDemo)].sort((a,b)=>b.updatedAt-a.updatedAt);}
 function renderRecentCars(){const inv=currentInventory();const seen=[...new Set(state.retail.visited||[])].map(id=>inv.find(c=>c.id===id)||ALL_DEMO_CARS.find(c=>c.id===id)).filter(Boolean);return seen.length?`<div class="car-list">${seen.map(c=>carCard(c)).join('')}</div>`:'<div class="empty"><h3>No recently viewed cars</h3><p>Cars you view will appear here.</p><button type="button" class="primary" data-action="listings">Browse cars</button></div>';}
 function activityDetail(){const record=currentActivities().find(r=>r.id===state.context.activityId)||ACTIVITY_CASES.flatMap((_,index)=>demoActivityRecords(String(index))).find(r=>r.id===state.context.activityId)||demoContextRecord(state.context.activityId);return focusView(record?.serviceLabel||'Activity',record?`<p class="subcopy">${e(record.detail)}</p><dl class="result-summary"><div><dt>Reference</dt><dd>${e(record.reference)}</dd></div><div><dt>Status</dt><dd>${e(record.statusLabel)}</dd></div>${record.amountDisplay?`<div><dt>${e(record.amountLabel)}</dt><dd>${e(record.amountDisplay)}</dd></div>`:''}</dl><p class="field-hint">${record.demo?'Synthetic example. ':''}This prototype does not connect to live orders, reports, payments or refunds. No document or transaction is generated.</p>`:'<p class="subcopy">This activity is no longer available in this session.</p>',footer(action('Back to activity','back')));}
-function resumeJourney(v){if(!state.buyerAuthenticated)return;const selected=contextualCases({...state,persona:'returning',buyerAuthenticated:true},{cars:ALL_DEMO_CARS}).find(c=>c.id===v)||(demoContextRecord(v)?{id:v,action:'example',record:demoContextRecord(v)}:null);if(!selected)return;if(selected.action==='example')return go('activity-detail',{activityId:selected.record.id});state.context.contextualFocus=v;if(selected.action==='booking')return go('appointment-thank-you',selected.funnel==='sell'?{contextualReturn:'sell'}:{});if(selected.action==='sell'){const saved=state.journeyActivity.sell;state.vehicle={...saved.vehicle};return go(saved.stage==='valuation'?'sell-valuation':!state.vehicle.model?'sell-manual':!state.vehicle.year||!state.vehicle.variant?'sell-year':!state.vehicle.km?'sell-km':'sell-manual');}const saved=state.journeyActivity.buy;if(saved){state.retail.accountSearch||={clp:state.retail.clp,emiActive:state.retail.emiActive};state.retail.clp=structuredClone(saved.clp||{});state.retail.emiActive=saved.emiActive;return go('listings',{searchProfile:structuredClone(saved.profile),activityQuery:saved.query||'',legacyComposition:true});}return go('listings',{legacyComposition:true});}
+function contextualListing(id){
+ const car=ALL_DEMO_CARS.find(car=>car.id===id);
+ if(car)return {id:car.id,name:[car.make,car.model,car.variant].filter(Boolean).join(' '),price:car.price,body:car.body,
+  transmission:car.transmission,fuel:car.fuel,city:car.city};
+}
+function contextualFilterLabel(profile={},extra={}){
+ return [...new Set([profileLine(profile),extra.models?.join(', '),profile.city].filter(Boolean))].join(' · ')||'Your last applied filters';
+}
+function saveBookingProgress(){
+ const draft=booking.snapshotDraft(state.route);
+ if(!draft)return;
+ const confirmed=state.retail.booking;
+ rememberBuyContext(state,'bookingDraft',confirmed?.car===draft.car&&['booked','callback'].includes(confirmed.status)?null:draft);
+}
+function saveContextualPosition(){
+ saveBookingProgress();
+ if(!state.buyerAuthenticated)return;
+ const d=state.journeyActivity?.discovery, latest=d?.searches?.[0];
+ const scrollTop=app.querySelector('#page-scroll')?.scrollTop||0;
+ if(state.route==='listings'&&latest&&state.context.searchMeta?.query===latest.query)latest.scrollTop=scrollTop;
+ if(state.route==='car-detail'){
+  const item=contextualListing(state.context.id);
+  if(item)rememberBuyContext(state,'viewedCar',{...item,scrollTop});
+ }
+}
+function contextualSearchEditor(query,city){
+ return go('search',{contextualSearchDraft:query,contextualSearchCity:city,searchEntry:crypto.randomUUID()});
+}
+function contextualResults(snapshot,{city,edit=false,draft}={}){
+ const source=snapshot||draft?.baseline;
+ if(!source?.profile)return;
+ const profile=structuredClone(source.profile);
+ if(city)profile.city=city;
+ if(source.extra)profile.clpFilters=structuredClone(source.extra);
+ const searchMeta=source.meta?structuredClone(source.meta):undefined;
+ if(city&&searchMeta){
+  delete searchMeta.engine;
+  searchMeta.city=city;
+  if(searchMeta.filters)searchMeta.filters.city=city;
+ }
+ state.retail.clp={...(source.clp||{}),...(source.seller?{seller:source.seller}:{}),...(source.sort?{sort:source.sort}:{}),layout:source.clp?.layout||'list'};
+ state.retail.emiActive=!!source.emiActive;
+ go('listings',{searchProfile:profile,searchMeta,legacyComposition:true,contextualResume:true,scrollTop:source.scrollTop||0});
+ if(edit)retail.openClpModal(draft?.selected||'makeModel',draft);
+}
+function contextualDestinationView(route){
+ if(!state.buyerAuthenticated)return '';
+ if(route==='contextual-search-history'){
+  const searches=state.context.searches||[];
+  return focusView('Recent car searches',`<div class="options">${searches.map(({query,profile},i)=>choice(query,'contextual-search-choice',String(i),profile?.city)).join('')}</div>`);
+ }
+ if(route==='contextual-review-city'){
+  const {snapshot,city}=state.context;
+  const cities=[...new Set([snapshot?.profile?.city,city].filter(Boolean))];
+  return focusView('Where would you like to look?',`<div class="options">${cities.map(name=>choice(name,'contextual-city-choice',name)).join('')}</div>`);
+ }
+ if(route==='contextual-similar'){
+  if(inventoryStatus!=='ready')return focusView('Similar cars',inventoryStatusMarkup());
+  const listing=state.context.listing;
+  const candidates=ALL_DEMO_CARS.filter(car=>car.id!==listing?.id&&car.city===listing?.city);
+  const ranked=candidates.map(car=>({car,score:Number(car.body===listing.body)*3+Number(car.fuel===listing.fuel)+Number(car.transmission===listing.transmission)}))
+   .sort((a,b)=>b.score-a.score||Math.abs(a.car.price-listing.price)-Math.abs(b.car.price-listing.price)).slice(0,6);
+  return focusView('Similar cars',`<p class="subcopy">${e(listing?.city)} · Alternatives to ${e(listing?.name)}</p>${ranked.length?`<div class="car-list">${ranked.map(({car})=>carCard(car)).join('')}</div>`:'<p class="subcopy">There are no similar cars in this city right now.</p>'}`);
+ }
+ return '';
+}
+function resumeDiscovery(resume){
+ switch(resume.type){
+  case 'results':return contextualResults(resume);
+  case 'search-draft':case 'edit-search':return contextualSearchEditor(resume.query,resume.city||resume.profile?.city);
+  case 'search-history':return go('contextual-search-history',{searches:resume.searches});
+  case 'filter-draft':return contextualResults(resume.snapshot,{edit:true,draft:resume.draft});
+  case 'edit-filters':return contextualResults(resume.snapshot,{edit:true});
+  case 'review-city':return go('contextual-review-city',resume);
+  case 'listing':
+   if(!contextualListing(resume.id))return;
+   retail.visit(resume.id);
+   return go('car-detail',{id:resume.id,scrollTop:resume.scrollTop});
+  case 'wishlist':return go('saved');
+  case 'recent':return go('recently-viewed');
+  case 'similar':return go('contextual-similar',{listing:resume.listing});
+  case 'booking-draft':return booking.resumeDraft(resume.draft);
+ }
+}
+function resumeJourney(id){
+ if(!state.buyerAuthenticated)return;
+ const selected=currentContextualCases().find(item=>item.id===id);
+ const demo=!selected&&state.persona==='returning'&&state.activityDemo==='overview'&&demoContextRecord(id);
+ if(!selected&&!demo)return;
+ state.context.contextualFocus=id;
+ if(demo||['example','activity'].includes(selected.action))return go('activity-detail',{activityId:selected?.record.id||demo.id});
+ if(selected.action==='discovery')return resumeDiscovery(selected.resume);
+ if(selected.action==='booking')return go('appointment-thank-you',selected.funnel==='sell'?{contextualReturn:'sell'}:{});
+}
 function setupHome(){if(sourceFlowRendered)return;const root=$('#home-view');if(!root||root.classList.contains('l1-home'))return;homeDeck=mountHomeDeck(root,{initial:homeDeckTab===state.homeTab?homeDeckIndex:0,onChange:index=>{homeDeckTab=state.homeTab;homeDeckIndex=index;}});}
 const NO_LOCATION_TRIGGER_PAGES=['loans','checks','challan','insurance'];
 function openService(service,context={}){
@@ -1341,7 +1491,10 @@ document.addEventListener('click',ev=>{const n=ev.target.closest('[data-action]'
  case 'cdp-detail-retry':{const car=currentCDPCar();if(state.route!=='car-detail'||!car||car.detailLoading)return;car.detailError=false;return rerenderCDP();}
  case 'l1-page':if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;ev.preventDefault();if(v==='ownership'){state.homeTab=v;return go('home');}return n.closest('#service-top')?serviceTop.openTab(scrollTop=>openL1Page(v,false,{scrollTop})):openL1Page(v);
  case 'l1-task':return l1Task(v);
- case 'flow-entry':if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;ev.preventDefault();return openFlowEntry(v,n.dataset.locationOrder);case 'persona':return choosePersona(v);case 'contextual-resume':if(state.persona!=='returning'&&!contextualCases(state,{cars:ALL_DEMO_CARS}).some(c=>c.id===v&&c.action==='booking')&&!(demoContextRecord(v)&&n.closest('.journey-context')&&contextualCases(state,{cars:ALL_DEMO_CARS}).some(c=>c.action==='booking')))return;return resumeJourney(v);case 'back':return back();case 'home':if(state.onboarding)return completeOnboarding();return go('home');case 'start':return startExperience();case 'intent-page':state.onboarding=true;return go('intent');case 'guest':case 'request-location':if(state.route==='intent')state.profile={...initialProfile(),city:state.profile.city};return completeOnboarding();case 'complete-onboarding':return completeOnboarding();case 'intent-skip':return skipIntentOnboarding();case 'intent':return startIntent(v);
+ case 'flow-entry':if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;ev.preventDefault();return openFlowEntry(v,n.dataset.locationOrder);case 'persona':return choosePersona(v);case 'contextual-resume':return resumeJourney(v);
+ case 'contextual-search-choice':return contextualResults(state.context.searches?.[Number(v)]);
+ case 'contextual-city-choice':if(![state.context.snapshot?.profile?.city,state.context.city].includes(v))return;return contextualResults(state.context.snapshot,{city:v});
+ case 'back':return back();case 'home':if(state.onboarding)return completeOnboarding();return go('home');case 'start':return startExperience();case 'intent-page':state.onboarding=true;return go('intent');case 'guest':case 'request-location':if(state.route==='intent')state.profile={...initialProfile(),city:state.profile.city};return completeOnboarding();case 'complete-onboarding':return completeOnboarding();case 'intent-skip':return skipIntentOnboarding();case 'intent':return startIntent(v);
  case 'preset':state.onboarding=false;state.homeTab=landingBucket(v);state.profile.intent=landingBucket(v);if(v==='sell')state.vehicle={...state.vehicle,registration:'DL01AB1234',make:'Honda',model:'City',year:'2020',variant:'Mid',km:'35000',city:state.profile.city};return go('home');
  case 'ownership-family':return openOwnershipFamily(v);
  case 'directory':return go('directory');case 'directory-layout':state.directoryLayout=state.directoryLayout==='list'?'tiles':'list';return render();
@@ -1391,7 +1544,7 @@ document.addEventListener('click',ev=>{const n=ev.target.closest('[data-action]'
  case 'profile-resource':return go('handoff',{title:v,copy:'This destination is outside the current prototype. No request has been sent.',icon:0});
  case 'account':return go('account');case 'saved':return go('saved');case 'auth-bypass':return dismissLogin();case 'send-code':case 'verify-code':return completeLegacyLogin();case 'resend-code':return toast('Demo login is optional. No SMS sent.');case 'change-phone':return go('auth-phone');
  case 'loan-resume':return go('loan-offer');case 'loan-check':if(!state.consent)return fail('Select the sample-profile notice to continue.');if(requireServiceLogin('loan-check'))return;state.loanApproval={cap:20,demo:true};state.homeTab='loans';return onboarding.enter({destination:'loan-offer',profile:{...state.profile,intent:'loans'}});case 'loan-cars':state.loanApproval={cap:20,demo:true,active:true};state.profile={...initialProfile(),city:state.profile.city,intent:'loans'};state.homeTab='buy';state.onboarding=false;state.onboardingComplete=true;return go('listings');case 'credit-continue':if(!state.consent)return fail('Confirm the demo notice to continue.');if(requireServiceLogin('credit-continue'))return;state.authReturn='credit';state.service='Credit score';return go('handoff',{title:'Continue to your credit service.',copy:'Your credit task has been retained. No credit score or lending decision is simulated.',icon:4});case 'service-review':{const reg=app.querySelector('[name="registration"]');if(reg&&!validRegistration(state.context.serviceRegistration??state.vehicle.registration))return fail('Enter a valid sample vehicle number.');if(!state.profile.city)return fail('Choose a city to continue.');if(requireServiceLogin('service-review'))return;if(/PDI|inspection/.test(state.service)&&state.scenario!=='error')return booking.start('inspection');if(state.scenario==='error'){return go('handoff',{title:'This service is unavailable.',copy:'This is the selected demo error state. Your details stay in the current task. Go back to edit them or retry.',icon:5});}return go('service-review',Object.hasOwn(state.context,'serviceRegistration')?{serviceRegistration:state.context.serviceRegistration}:{});}case 'service-edit':return go('service-entry',Object.hasOwn(state.context,'serviceRegistration')?{serviceRegistration:state.context.serviceRegistration}:{});case 'service-handoff':if(requireServiceLogin('service-handoff'))return;return go('handoff',{title:state.service,icon:state.serviceFamily==='loans'?4:5});case 'car-handoff':return go('handoff',{title:'Take a closer look.',copy:'The car-detail and purchase service would continue here with verified stock, availability and next steps. No reservation or test drive has been submitted.',icon:0});
- case 'reset':homeDeckIndex=0;homeDeckTab=null;retail.reset();booking.reset();state.locationGranted=false;state.locationStepComplete=false;state.locationChoice='';state.guestLocation=false;resetSearch();Object.assign(state,{activityHistory:[],activityDemo:'',activityViews:{global:{service:'all',status:'progress'},profile:{service:'all',status:'progress'}},loginSkipped:false,buyerAuthenticated:studioLogin.resolve(),route:'splash',onboarding:true,homeTab:'all',lastServiceTab:null,onboardingTask:'',profile:initialProfile(),draft:initialProfile(),history:[],context:{},vehicle:{registration:'',make:'',model:'',year:'',variant:'',km:'',city:initialCity()},error:'',query:'',saved:new Set(),scenario:'success',consent:false});$('#scenario').value='success';return startExperience();
+ case 'reset':homeDeckIndex=0;homeDeckTab=null;retail.reset();booking.reset();state.locationGranted=false;state.locationStepComplete=false;state.locationChoice='';state.guestLocation=false;resetSearch();Object.assign(state,{activityHistory:[],activityDemo:'',journeyActivity:{buy:null,sell:null},activityViews:{global:{service:'all',status:'progress'},profile:{service:'all',status:'progress'}},loginSkipped:false,buyerAuthenticated:studioLogin.resolve(),route:'splash',onboarding:true,homeTab:'all',lastServiceTab:null,onboardingTask:'',profile:initialProfile(),draft:initialProfile(),history:[],context:{},vehicle:{registration:'',make:'',model:'',year:'',variant:'',km:'',city:initialCity()},error:'',query:'',saved:new Set(),scenario:'success',consent:false});$('#scenario').value='success';return startExperience();
  }
 });
 document.addEventListener('input',ev=>{const n=ev.target;if(sellDetails.input(n)||discovery.input(n))return;if(n.name==='cdp-media-index'){state.context.galleryIndex=Number(n.value);rerenderCDP();app.querySelector('[name="cdp-media-index"]')?.focus({preventScroll:true});return;}if(sourceFlow.input(n))return;if(n.name==='cdp-downpayment'||n.name==='cdp-tenure'){state.context.financeTouched=true;state.context[n.name==='cdp-downpayment'?'downPayment':'tenure']=Number(n.value);updateCDPFinance();}retail.input(n);onboarding.input(n);booking.input(n);if(n.id==='make-search')renderCoreMarkup($('#make-options'),makeOptions(n.value));if(n.id==='directory-search')renderCoreMarkup($('#directory-results'),serviceRows(SERVICES.filter(s=>(s.label+' '+s.sub).toLowerCase().includes(n.value.toLowerCase()))));if(n.matches('.l1-registration')){state.l1Drafts??={};state.l1Drafts[state.context.page||state.homeTab]=normalizeRegistration(n.value);n.value=state.l1Drafts[state.context.page||state.homeTab];return;}if(n.name==='registration'){const value=normalizeRegistration(n.value);if(Object.hasOwn(state.context,'serviceRegistration'))state.context.serviceRegistration=value;else state.vehicle.registration=value;n.value=value;syncSellRegistrationAction();}if(n.name?.startsWith('vehicle-'))state.vehicle[n.name.slice(8)]=n.value;});
@@ -1480,7 +1633,9 @@ function restorePreviewAccount(){
  }catch{}
 }
 if(['home','clp','cdp','cargpt','search','roadmap','onboarding','sell-entry','sell-details','sell-quote','booking','thank-you'].includes(l1Entry))restorePreviewAccount();
-if(l1Entry==='sell-entry'){state.profile.intent='sell';go('sell-entry',{},true);}else if(l1Entry==='sell-details'){state.profile.intent='sell';go('sell-manual',{sellStep:'make'},true);}else if(l1Entry==='l1-all'||isL1Page(l1Entry)){restoreSession();openL1Page(l1Entry==='l1-all'?'all':l1Entry,true);}else if(new URLSearchParams(location.search).get('view')==='onboarding'){openFlowEntry('onboarding',({first:'before',last:'after'})[new URLSearchParams(location.search).get('location')]);}else if(new URLSearchParams(location.search).get('view')==='clp'){state.onboarding=false;const reviewCity=new URLSearchParams(location.search).get('city');if(reviewCity==='Any'||CITIES.includes(reviewCity)||normalizeLocationCity(reviewCity))state.profile.city=reviewCity;go('listings',{legacyComposition:true},true);}else if(new URLSearchParams(location.search).get('view')==='cdp'){state.onboarding=false;const id=new URLSearchParams(location.search).get('car');go('car-detail',{id:id||undefined,legacyComposition:true},true);}else if(l1Entry==='garage'){restoreSession();state.onboarding=false;go('garage',{reviewEntry:true},true);}else if(new URLSearchParams(location.search).get('view')==='cargpt'){state.onboarding=false;openCarGPT();}else if(l1Entry==='thank-you'){const params=new URLSearchParams(location.search),bookingKind=params.get('kind')==='inspection'?'inspection':'test-drive',car=params.get('car')||state.retail.bookingCar;state.onboarding=false;if(state.retail.booking)go('appointment-thank-you',{},true);else if(state.buyerAuthenticated)booking.preview(bookingKind,car);else go('appointment-thank-you',{bookingPreview:{bookingKind,car}},true);}else if(l1Entry==='sell-quote'){state.onboarding=false;go('sell-valuation',{previewVehicle:{year:'2018',make:'Maruti Suzuki',model:'Swift',variant:'VXI',city:'Gurugram'}},true);}else if(new URLSearchParams(location.search).get('view')==='booking'){state.onboarding=false;booking.start(new URLSearchParams(location.search).get('kind')==='inspection'?'inspection':'test-drive');}else if(new URLSearchParams(location.search).get('view')==='home'){if(isIntentHomepage())restoreSession();try{const saved=JSON.parse(localStorage.getItem(SESSION_KEY));state.buyDiscovery=saved?.buyDiscovery||null;if(saved?.version===2){state.locationChoice=saved.locationChoice||'';if(saved.locationChoice==='demo-current'&&!locationPreference.read().currentLocationUsed){const {city}=locationPreference.remember({city:saved.profile?.city,currentLocationUsed:true});if(city)state.profile.city=state.vehicle.city=city;}state.buyerAuthenticated=studioLogin.resolve(saved.buyerAuthenticated===true);if(typeof saved.profile?.name==='string')state.profile.name=saved.profile.name;if(typeof saved.profile?.phone==='string')state.profile.phone=saved.profile.phone;}}catch{}state.onboarding=false;go('home',{reviewEntry:true},true);}else if(['activity','profile','account-activity','profile-login','activity-detail','recently-viewed','saved','orders','retail-orders'].includes(l1Entry)){restoreActivityEntry(l1Entry);}else if(new URLSearchParams(location.search).get('view')==='search'){state.onboarding=false;go('search',{},true);}else if(new URLSearchParams(location.search).get('view')==='roadmap'){state.onboarding=false;go('roadmap',{},true);}else if(!restoreSession())startExperience();
+
+if(l1Entry==='sell-entry'){state.profile.intent='sell';go('sell-entry',{},true);}else if(l1Entry==='sell-details'){state.profile.intent='sell';go('sell-manual',{sellStep:'make'},true);}else if(l1Entry==='l1-all'||isL1Page(l1Entry)){restoreSession();openL1Page(l1Entry==='l1-all'?'all':l1Entry,true);}else if(new URLSearchParams(location.search).get('view')==='onboarding'){openFlowEntry('onboarding',({first:'before',last:'after'})[new URLSearchParams(location.search).get('location')]);}else if(new URLSearchParams(location.search).get('view')==='clp'){state.onboarding=false;const reviewCity=new URLSearchParams(location.search).get('city');if(reviewCity==='Any'||CITIES.includes(reviewCity)||normalizeLocationCity(reviewCity))state.profile.city=reviewCity;go('listings',{legacyComposition:true},true);}else if(new URLSearchParams(location.search).get('view')==='cdp'){state.onboarding=false;const id=new URLSearchParams(location.search).get('car');go('car-detail',{id:id||undefined,legacyComposition:true},true);}else if(l1Entry==='garage'){restoreSession();state.onboarding=false;go('garage',{reviewEntry:true},true);}else if(new URLSearchParams(location.search).get('view')==='cargpt'){state.onboarding=false;openCarGPT();}else if(l1Entry==='thank-you'){const params=new URLSearchParams(location.search),bookingKind=params.get('kind')==='inspection'?'inspection':'test-drive',car=params.get('car')||state.retail.bookingCar;state.onboarding=false;if(state.retail.booking)go('appointment-thank-you',{},true);else if(state.buyerAuthenticated)booking.preview(bookingKind,car);else go('appointment-thank-you',{bookingPreview:{bookingKind,car}},true);}else if(l1Entry==='sell-quote'){state.onboarding=false;go('sell-valuation',{previewVehicle:{year:'2018',make:'Maruti Suzuki',model:'Swift',variant:'VXI',city:'Gurugram'}},true);}else if(new URLSearchParams(location.search).get('view')==='booking'){state.onboarding=false;booking.start(new URLSearchParams(location.search).get('kind')==='inspection'?'inspection':'test-drive');}else if(new URLSearchParams(location.search).get('view')==='home'){if(isIntentHomepage())restoreSession();try{const saved=JSON.parse(localStorage.getItem(SESSION_KEY));state.buyDiscovery=saved?.buyDiscovery||null;if(saved?.version===2){state.locationChoice=saved.locationChoice||'';if(saved.locationChoice==='demo-current'&&!locationPreference.read().currentLocationUsed){const {city}=locationPreference.remember({city:saved.profile?.city,currentLocationUsed:true});if(city)state.profile.city=state.vehicle.city=city;}state.buyerAuthenticated=studioLogin.resolve(saved.buyerAuthenticated===true);if(typeof saved.profile?.name==='string')state.profile.name=saved.profile.name;if(typeof saved.profile?.phone==='string')state.profile.phone=saved.profile.phone;}}catch{}state.onboarding=false;go('home',{reviewEntry:true},true);}else if(['activity','profile','account-activity','profile-login','activity-detail','recently-viewed','saved','orders','retail-orders'].includes(l1Entry)){restoreActivityEntry(l1Entry);}else if(new URLSearchParams(location.search).get('view')==='search'){state.onboarding=false;go('search',{},true);}else if(new URLSearchParams(location.search).get('view')==='roadmap'){state.onboarding=false;go('roadmap',{},true);}else showStartupSplash();
+
 if(document.documentElement.dataset.homepageVersionGate==='open')showHomepageVersionPicker({initial:true});
 
 void loadInventory();
@@ -1494,8 +1649,28 @@ window.addEventListener('pagehide',saveSession);
 
 document.addEventListener('change',event=>{const key=event.target.name?.replace('vehicle-','');if(state.route!=='sell-manual'||!['make','model','year','variant'].includes(key))return;const order=['make','model','year','variant'];state.vehicle[key]=event.target.value;for(const next of order.slice(order.indexOf(key)+1))state.vehicle[next]='';render();requestAnimationFrame(()=>app.querySelector(`[name="vehicle-${order[order.indexOf(key)+1]}"]`)?.focus());});
 
-// Explicit review examples persist without being mistaken for real session orders.
-document.addEventListener('change',event=>{if(event.target.name!=='activity-demo')return;const value=event.target.value;if(value!==''&&value!=='overview'&&!ACTIVITY_CASES[Number(value)])return;state.activityDemo=value;if(value==='overview')Object.assign(activityViewState(),{service:'all',status:'progress',scrollTop:0});if(value!==''&&value!=='overview'){const record=demoActivityRecords(value)[0];Object.assign(activityViewState(),{service:record.service,status:record.bucket,scrollTop:0});}state.context.scrollTop=0;render();});
+// The review console opts in to synthetic cards. Account data stays independent.
+const contextualReviewControl=document.querySelector('[name="activity-demo"]');
+if(contextualReviewControl){
+ const group=(label,options)=>{
+  const node=document.createElement('optgroup');node.label=label;
+  for(const [value,text] of options)node.append(new Option(text,value));
+  contextualReviewControl.append(node);
+ };
+ group('Appointments, alerts and Buy discovery',contextualReviewCases.map(({id,label})=>[`context:${id}`,`${id} · ${label}`]));
+ group('Operational service cases',ACTIVITY_CASES.map(({bu,label},index)=>[String(index),`O${String(index+1).padStart(2,'0')} · ${bu} · ${label}`]));
+ contextualReviewControl.value=state.activityDemo||'';
+ contextualReviewControl.addEventListener('change',()=>{
+  const value=contextualReviewControl.value;
+  const preview=contextualReviewCases.find(({id})=>value===`context:${id}`);
+  const record=/^\d+$/.test(value)?demoActivityRecords(value)[0]:null;
+  if(value!==''&&value!=='overview'&&!preview&&!record)return;
+  if(!state.buyerAuthenticated||state.persona!=='returning'){contextualReviewControl.value=state.activityDemo||'';toast('Choose the Returning user persona to review these cases.');return;}
+  state.activityDemo=value;
+  const page=preview?.id==='P08'?'all':preview?.page||record?.service||'all';
+  go('home',{tab:page,contextualIndex:0,reviewEntry:true});
+ });
+}
 
 app.addEventListener('submit',event=>{if(event.target.id==='legacy-login-form'){event.preventDefault();app.querySelector('[data-action=send-code]')?.click();}if(event.target.id==='profile-login-form'){event.preventDefault();app.querySelector('[data-action=profile-login-done]')?.click();}});
 app.addEventListener('keydown',event=>{if(state.route.startsWith('auth-')&&event.key==='Enter'&&event.target.name==='phone'){event.preventDefault();app.querySelector('[data-action=send-code]')?.click();}if(state.route.startsWith('auth-')&&event.key==='Escape'){event.preventDefault();app.querySelector('[data-action=auth-bypass]')?.click();}if(state.route==='profile-login'&&event.key==='Enter'&&event.target.name==='profile-phone'){event.preventDefault();app.querySelector('[data-action=profile-login-done]')?.click();}if(state.route==='profile-login'&&event.key==='Escape'){event.preventDefault();app.querySelector('[data-action=profile-login-close]')?.click();}});

@@ -490,6 +490,7 @@ body:has(.screen.is-clp) .clp-source-note{display:block;}
 
 .clp-curated-heading,.clp-curated-other{padding:var(--spacing-16);color:var(--text-primary)}
 .clp-curated-heading h2,.clp-curated-other{font-size:var(--font-size-base);font-weight:var(--font-weight-semibold);margin:0}
+.clp-curated-other[data-clp-other-cities]{padding:0;margin-block-end:calc(-1 * var(--spacing-8))}
 .clp-curated-heading p{color:var(--text-secondary);margin:var(--spacing-4) 0 0}
 
 /* Personalised Buy results and the source-designed value proposition */
@@ -528,10 +529,13 @@ body:has(.screen.is-clp) .clp-source-note{display:block;}
 .clp-inline-showrooms .clp-inline-rail{scroll-snap-type:x proximity;padding-block:2px}
 .clp-source .clp-search-inner{display:flex;align-items:flex-start;gap:var(--spacing-8);padding-inline:var(--spacing-16)}
 .clp-source .clp-search-inner .clp-search{flex:1 1 auto;width:auto;min-width:0;margin:0}
+.clp-source .clp-search-actions{display:flex;align-items:center;gap:var(--spacing-8);flex:none}
 .clp-source .clp-search-wishlist{position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:var(--clp-source-translucent);color:var(--clp-source-white);-webkit-tap-highlight-color:transparent}
+.clp-source .clp-search-actions .console-assistive[data-console-docked]{position:relative;inset:auto;z-index:auto;width:40px;height:40px;min-height:40px;padding:0;border:0;border-radius:50%;background:var(--clp-source-translucent);color:var(--clp-source-white);box-shadow:none}
 .clp-source .clp-search-wishlist i{font-size:20px}
 .clp-source .clp-search-wishlist::after{content:'';position:absolute;inset:-2px}
 .clp-source.is-clp-collapsed .clp-search-wishlist{background:var(--clp-source-white);box-shadow:inset 0 0 0 1px var(--clp-source-search-outline),var(--clp-source-search-shadow);color:var(--ink)}
+.clp-source.is-clp-collapsed .clp-search-actions .console-assistive[data-console-docked]{background:var(--clp-source-white);box-shadow:inset 0 0 0 1px var(--clp-source-search-outline),var(--clp-source-search-shadow);color:var(--ink)}
 
 .clp-source .clp-ai-followup{display:grid;gap:var(--spacing-16);padding:var(--spacing-16)}
 .clp-source .clp-ai-followup h2{margin:0 0 var(--spacing-8);font-size:var(--font-size-16,16px)}
@@ -595,3 +599,104 @@ body:has(.screen.is-clp) .clp-source-note{display:block;}
 .clp-source .clp-ai-services{display:grid;gap:var(--spacing-4)}
 .clp-source .clp-ai-services .suggestion-row{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:var(--spacing-12);border-radius:var(--radius-8);background:var(--bg-primary);color:var(--text-primary)}
 .clp-source .clp-ai-services small{display:block;color:var(--text-secondary);margin-top:var(--spacing-4)}
+
+/* Experiments inline widget set, shared by Buy L1 and the listing page. */
+.listing-widget{position:relative;min-width:0;color:var(--text-primary,#020618);font-family:Geist,system-ui,sans-serif}
+.lw-wave{display:block;width:100%;height:8px;transform:rotate(180deg)}
+.lw-content{position:relative;padding:12px 12px 16px;background:var(--bg-secondary,#f1f5f9);display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.listing-widget .lw-content h2,.listing-relax h2{margin:0;font-size:17px;font-weight:600;line-height:20px}
+.listing-widget .lw-content h2{letter-spacing:-.02px;color:inherit}
+.lw-options,.lw-combos{display:flex;gap:12px;overflow:auto;scrollbar-width:none}
+.lw-options{padding-inline:4px;min-width:0}
+.listing-widget .lw-tile{border:0;border-radius:16px;background:var(--bg-primary,#fff);color:inherit;font:500 12px/16px Geist,system-ui,sans-serif;flex:1 0 0;min-width:0;padding:0;text-align:center;position:relative;overflow:hidden}
+button.lw-tile{cursor:pointer}
+.listing-widget :is(.lw-tile,.lw-chip):focus-visible{outline:2px dashed var(--text-secondary,#64748b);outline-offset:-2px}
+.lw-tile img{display:block;max-width:none}
+.lw-tile-label{position:absolute;right:0;left:0;white-space:nowrap}
+
+.listing-widget--budget .lw-options{gap:8px}
+.listing-widget--budget .lw-tile,.listing-widget--body .lw-tile{height:101px;border-radius:12px}
+.listing-widget--budget .lw-tile-label,.listing-widget--body .lw-tile-label{top:72px}
+.lw-budget-picture{position:absolute;inset:0 0 auto;height:66px}
+.lw-budget-image{position:absolute;left:0;top:-1px;width:100%;height:64px;object-fit:contain}
+[data-widget-option="under-5"] .lw-budget-image{left:calc(50% - 38.56px);top:0;width:117.96px;height:64.29px;object-fit:cover}
+[data-widget-option="8-12"] .lw-budget-image{top:-2px;width:77px;height:62px;object-fit:cover}
+[data-widget-option="over-12"] .lw-budget-image{left:-1px;top:-2px;width:81px;height:68px}
+.lw-budget-shadow{position:absolute;top:52.1px;left:15.35px;width:65.64px;height:7.17px}
+.listing-widget--body .lw-tile-picture{position:absolute;left:calc(50% + .5px);transform:translateX(-50%);top:15px;width:116px;height:49px;overflow:hidden}
+.listing-widget--body [data-widget-option="Sedan"] .lw-tile-picture{left:calc(50% - .5px);top:21px;width:100px;height:45px}
+.listing-widget--body [data-widget-option="SUV"] .lw-tile-picture{left:calc(50% - .5px);top:14px;width:102px;height:52px}
+.listing-widget--body .lw-tile-image{position:absolute;left:0;width:99.93%;height:314.44%;top:-116%}
+.listing-widget--body [data-widget-option="Sedan"] .lw-tile-image{left:.7%;width:98.71%;top:-103.72%;height:289.54%}
+.listing-widget--body [data-widget-option="SUV"] .lw-tile-image{width:99.88%;top:-89.66%;height:261.76%}
+
+.listing-widget--make .lw-options{height:84px;align-items:center;margin-right:-12px;padding:0;overflow:hidden}
+.listing-widget--make .lw-options::after{content:"";align-self:center;flex:0 0 9px;height:82px;border-radius:16px 0 0 16px;background:var(--bg-primary,#fff)}
+.listing-widget--make .lw-tile{height:82px;display:grid;place-content:center;justify-items:center;gap:6px}
+.lw-brand-art{position:relative;width:40px;height:40px;overflow:hidden}
+.lw-brand-picture{position:absolute;inset:0;overflow:hidden}
+.lw-brand-picture img{position:absolute;width:100%;height:100%;object-fit:cover}
+[data-widget-option="Maruti Suzuki"] .lw-brand-picture{inset:7.02px auto auto 6.62px;width:26px;height:26px}
+[data-widget-option="Hyundai"] .lw-brand-picture{inset:11.02px auto auto -6.13px;width:52px;height:20px}
+[data-widget-option="Hyundai"] .lw-brand-picture img{width:101.03%;height:148.24%;object-fit:fill}
+[data-widget-option="Honda"] .lw-brand-picture{inset:8.02px auto auto 5.12px;width:29.84px;height:25px}
+[data-widget-option="Honda"] .lw-brand-picture img{left:-.24%;width:100.48%;height:116.13%;object-fit:fill}
+[data-widget-option="Mahindra"] .lw-brand-picture{inset:8.04px auto auto .25px;width:40px;height:23px}
+
+.listing-widget:is(.listing-widget--fuel,.listing-widget--km,.listing-widget--seller,.listing-widget--transmission) .lw-content{padding-inline:16px}
+.listing-widget:is(.listing-widget--fuel,.listing-widget--km,.listing-widget--transmission) .lw-options{padding-inline:0}
+.listing-widget--fuel .lw-tile{height:93px}
+.listing-widget--fuel .lw-tile-label{top:67px;z-index:1;transform:translateX(1.5px)}
+.listing-widget--fuel :is([data-widget-option="Diesel"],[data-widget-option="Electric"]) .lw-tile-label{transform:translateX(2.5px)}
+.listing-widget--fuel .lw-tile-picture{position:absolute;top:0;left:-7px;width:74px;height:74px}
+.listing-widget--fuel .lw-tile::before{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:
+  linear-gradient(to right,#fff,#fff0) var(--fuel-side,-14px) 0/43px 87px no-repeat,
+  linear-gradient(#fff,#fff0) var(--fuel-top-x,-3px) var(--fuel-top-y,-12px)/87px var(--fuel-top-height,44px) no-repeat;
+}
+.listing-widget--fuel [data-widget-option="Petrol"]{--fuel-top-y:-11px}
+.listing-widget--fuel [data-widget-option="Petrol"] .lw-tile-picture{top:1px}
+.listing-widget--fuel [data-widget-option="Diesel"]{--fuel-side:-13.5px;--fuel-top-x:-2.5px}
+.listing-widget--fuel [data-widget-option="Diesel"] .lw-tile-picture{left:-7.5px}
+.listing-widget--fuel [data-widget-option="CNG"]{--fuel-top-x:-2px;--fuel-top-height:49px}
+.listing-widget--fuel [data-widget-option="CNG"] .lw-tile-picture{left:-5px}
+.listing-widget--fuel [data-widget-option="Electric"]{--fuel-side:-13.5px;--fuel-top-x:-1.5px}
+.listing-widget--fuel [data-widget-option="Electric"] .lw-tile-picture{left:-6.5px}
+.listing-widget--fuel .lw-tile-image{width:100%;height:100%;object-fit:cover}
+
+.listing-widget--transmission .lw-options{overflow:visible}
+.listing-widget--transmission .lw-tile{height:120px;text-align:left;padding:16px;display:flex;align-items:flex-start;font-size:15px;line-height:18px;box-shadow:0 0 25.5px #0000000d}
+.lw-gear-label{position:relative}
+.lw-gear{position:absolute;right:0;bottom:0;width:93px;height:95px;object-fit:cover;filter:blur(.5px)}
+[data-widget-option="Automatic"] .lw-gear{width:87px;height:94px;filter:none}
+.lw-gear-underlay{position:absolute;right:-11px;top:113px;width:131px;height:19px;object-fit:cover;transform:rotate(180deg)}
+.listing-widget--km .lw-tile{height:93px;display:grid;justify-content:center;align-content:center;font-size:13px;line-height:17px;color:var(--text-secondary,#64748b)}
+.lw-km-number{font-size:21px;font-weight:600;line-height:24px;letter-spacing:-.03px;margin-top:8px;color:var(--text-primary,#020618)}
+
+.listing-widget--seller{color:#0f172b}
+.listing-widget--seller .lw-options{margin-right:-16px;padding-inline:0 16px}
+.listing-widget--seller .lw-tile{flex:0 0 140px;height:170px;text-align:left;padding:16px 12px;display:grid;gap:12px;align-content:start;font-size:14px;line-height:18px}
+.lw-seller-heading{display:block}
+.listing-widget--seller small{font-size:13px;line-height:18px;font-weight:400;color:var(--text-secondary,#64748b)}
+.listing-widget--seller [data-widget-option="Partner dealer"] small{width:120px}
+.lw-seller-arrow{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#0a0a0a0a}
+.lw-seller-arrow img{width:12px;height:12px}
+
+.lw-value-background{position:absolute;top:9px;left:0;width:100%;height:216px}
+.listing-widget--valueProps .lw-content{background:transparent;padding:28px 15px 29px;gap:15px}
+.listing-widget.listing-widget--valueProps .lw-content h2{line-height:22px;letter-spacing:0;color:#0f172b}
+.listing-widget--valueProps .lw-options{gap:16px;padding-inline:0}
+.listing-widget--valueProps .lw-tile{display:grid;place-items:center;align-content:start;gap:10px;height:136px;padding-top:14px;font-size:14px;line-height:18px;color:#171717}
+.listing-widget--valueProps .lw-tile img{width:76px;height:60px;object-fit:contain;max-width:100%}
+
+.listing-widget--combination{color:#0f172b;filter:drop-shadow(0 0 10px #4736fe0a)}
+.listing-widget--combination .lw-content{padding-block:16px;gap:12px}
+.listing-widget.listing-widget--combination .lw-content h2{letter-spacing:0}
+.lw-combos{flex-direction:column;align-items:flex-start;gap:12px;margin-right:-12px;padding-right:12px}
+.lw-combos>div{display:flex;gap:8px}
+.listing-widget .lw-chip{display:flex;height:28px;flex:none;align-items:center;justify-content:center;text-align:center;font:500 13px/18px Geist,system-ui,sans-serif;padding:0 7px;border:1px solid var(--border-secondary,#cad5e2);border-radius:999px;background:var(--bg-primary,#fff);color:inherit;white-space:nowrap;cursor:pointer}
+.clp-inventory .listing-widget{margin-inline:-12px}
+
+.listing-load-more{display:flex;justify-content:center;padding:12px}
+:is(.bh-root,.clp-source) .listing-load-more button{min-height:44px;padding:0 16px;border:1px solid var(--border-secondary,#cad5e2);border-radius:999px;background:var(--bg-primary,#fff);color:var(--text-brand-base,#4736fe);font-size:13px;font-weight:600}
