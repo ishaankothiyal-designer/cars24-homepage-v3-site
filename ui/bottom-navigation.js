@@ -14,11 +14,11 @@ export function mountBottomNav(root,{presence=null}={}){
   ||root.querySelector('garage-3d')?.shadowRoot?.querySelector('.g-scroll');
  if(!nav||!scroll)return disposeIndicator;
 
- const footer=scroll?.querySelector('.home-brand-footer, .bh-footer, .l1-footer:has([data-footer-slogan])');
+ const footer=scroll.querySelector('.brand-footer,.hn-brand-footer');
  const opacityProperty='--bottom-nav-footer-opacity';
  const position=()=>Math.max(0,Math.min(scroll.scrollTop,scroll.scrollHeight-scroll.clientHeight));
  const pastThreshold=top=>top>scroll.clientHeight*.5;
- let frame=0,previousOpacity=1,previousTop,downStart,hidden=false;
+ let frame=0,previousOpacity=1,previousTop,directionStart,scrollDirection=0,hidden=false;
  const showBar=visible=>{
   hidden=!visible;
   nav.toggleAttribute('data-bottom-nav-scroll-hidden',hidden);
@@ -32,7 +32,7 @@ export function mountBottomNav(root,{presence=null}={}){
  const update=()=>{
   frame=0;
   const top=position();
-  if(previousTop===undefined)previousTop=downStart=top;
+  if(previousTop===undefined)previousTop=directionStart=top;
   if(!presence&&!pastThreshold(top)&&hidden)showBar(true);
   if(!footer)return;
   const navHeight=nav.getBoundingClientRect().height;
@@ -48,11 +48,21 @@ export function mountBottomNav(root,{presence=null}={}){
  const onScroll=()=>{
   if(presence){presence.follow(scroll.scrollTop,scroll.scrollHeight-scroll.clientHeight);schedule();return;}
   const top=position();
-  if(previousTop===undefined||top<previousTop||!pastThreshold(top)){
-   downStart=top;
+  if(previousTop===undefined){previousTop=directionStart=top;}
+  const delta=top-previousTop;
+  if(!pastThreshold(top)){
+   directionStart=top;
+   scrollDirection=0;
    if(hidden)showBar(true);
-  }else if(!hidden&&top>previousTop&&top-downStart>=2){
-   showBar(false);
+  }else if(delta!==0){
+   const nextDirection=Math.sign(delta);
+   if(nextDirection!==scrollDirection){
+    directionStart=previousTop;
+    scrollDirection=nextDirection;
+   }
+   const travel=Math.abs(top-directionStart);
+   if(scrollDirection<0&&hidden&&travel>=8)showBar(true);
+   else if(scrollDirection>0&&!hidden&&travel>=12)showBar(false);
   }
   previousTop=top;
   schedule();

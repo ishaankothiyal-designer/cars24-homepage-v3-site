@@ -57,3 +57,175 @@
 
 .bh-photo-strip::-webkit-scrollbar{display:none}
 @keyframes bh-appear{from{opacity:0}}
+
+:host([data-family='buy-preferences']) .bh-root {background:transparent}
+.bh-car[data-family='buy-preferences'] {
+ display:flex;
+ flex-direction:column;
+ height:auto;
+ margin:0;
+ padding:.5px;
+ border-radius:12px;
+ box-shadow:none;
+}
+/* The tag folds around the edge of the card, so the photos and the place round their own corners. */
+.bh-car[data-family='buy-preferences'] .bh-photo-strip {border-radius:11.5px 11.5px 0 0}
+.bh-car[data-family='buy-preferences'] .vc-v3-ribbon {z-index:1}
+.bh-car[data-family='buy-preferences']::after {border-width:.5px}
+.bh-car[data-family='buy-preferences'] .bh-photos {height:140px;padding:0}
+.bh-car[data-family='buy-preferences'] .bh-floor {
+ top:85px;
+ height:55px;
+ background:radial-gradient(132.5px 16px at 50% 23px,rgb(203 213 225 / 24%),rgb(255 255 255 / 0)),
+            linear-gradient(var(--bg-brand-subtler,#f6f6ff),transparent);
+}
+.bh-car[data-family='buy-preferences'] .bh-dots {
+ bottom:0;
+ box-sizing:border-box;
+ width:auto;
+ height:12px;
+ padding:4px 8px;
+ gap:2px;
+ border-radius:8px 8px 0 0;
+ background:none;
+}
+/* A photo needs the white notch behind the dots. The car on its own floor does not. */
+.bh-car[data-family='buy-preferences'] .bh-dots[data-on-photo] {background:var(--bg-primary)}
+.bh-car[data-family='buy-preferences'] .bh-dots>i {width:4px;height:4px;transform:none}
+.bh-car[data-family='buy-preferences'] .bh-dots>i[data-current] {width:12px}
+.bh-car[data-family='buy-preferences'] .bh-photo>.bh-car-picture {
+ left:50%;
+ top:auto;
+ bottom:19px;
+ translate:-50% 0;
+}
+.bh-car[data-family='buy-preferences'] .bh-seller-row {
+ position:static;
+ margin:8px 12px 0;
+ gap:12px;
+}
+.bh-car[data-family='buy-preferences'] .bh-car-words {
+ position:static;
+ display:grid;
+ gap:4px;
+ margin:10px 10px 0;
+}
+.bh-car[data-family='buy-preferences'] .bh-car-words>p {
+ position:static;
+ min-width:0;
+ transform:none;
+ margin:0;
+}
+.bh-car[data-family='buy-preferences'] :is(.bh-car-name,.bh-car-variant) {
+ display:grid;
+ grid-template-columns:minmax(0,1fr) max-content;
+ align-items:start;
+ gap:12px;
+}
+.bh-car[data-family='buy-preferences'] .bh-car-name>span:first-child {
+ display:-webkit-box;
+ -webkit-box-orient:vertical;
+ -webkit-line-clamp:2;
+ white-space:normal;
+ overflow-wrap:anywhere;
+}
+.bh-car[data-family='buy-preferences'] :is(.bh-car-name>strong,.bh-payment) {
+ text-align:end;
+ white-space:nowrap;
+}
+.bh-car[data-family='buy-preferences'] .bh-car-name {color:var(--text-primary);line-height:18px}
+.bh-car[data-family='buy-preferences'] :is(.bh-car-variant,.bh-facts,.bh-place) {color:var(--text-tertiary,#94a3b8)}
+.bh-car[data-family='buy-preferences'] .bh-payment {display:inline-flex;gap:4px;font-weight:var(--font-weight-medium)}
+.bh-car[data-family='buy-preferences'] .bh-payment>b {
+ color:var(--text-secondary);
+ text-decoration:underline;
+ text-decoration-thickness:from-font;
+ text-underline-position:from-font;
+}
+.bh-root .bh-car[data-family='buy-preferences'] .bh-facts {
+ column-gap:0;
+ row-gap:4px;
+ flex-wrap:wrap;
+ margin-top:4px;
+}
+.bh-car[data-family='buy-preferences'] .bh-facts>span+span {margin-inline-start:8px;padding-inline-start:8px}
+.bh-car[data-family='buy-preferences'] .bh-facts>span+span::before {left:0}
+.bh-root .bh-car[data-family='buy-preferences'] .bh-preference-benefits {
+ display:flex;
+ flex-wrap:wrap;
+ gap:6px 8px;
+ padding:0;
+ margin:12px 10px 0;
+ list-style:none;
+}
+.bh-preference-benefits li {
+ position:relative;
+ display:flex;
+ align-items:center;
+ box-sizing:border-box;
+ height:22px;
+ padding-inline:26px var(--benefit-end);
+ border:1px solid var(--accent-green-subtle,#e4f9e0);
+ border-radius:999px;
+ color:#0f172b;
+ font-size:10px;
+ font-weight:500;
+ line-height:14px;
+ white-space:nowrap;
+ pointer-events:none;
+}
+.bh-preference-benefits [data-benefit='return'] {--benefit-end:4px;--benefit-shift:-.17px .08px}
+.bh-preference-benefits [data-benefit='warranty'] {--benefit-end:6px}
+.bh-preference-benefits [data-benefit='buyback'] {--benefit-end:8px;flex:1}
+/* The round seal stands 1px outside the pill on three sides. */
+.bh-preference-benefits li>span {
+ position:absolute;
+ inset:-2px auto auto -2px;
+ display:grid;
+ place-items:center;
+ box-sizing:border-box;
+ width:24px;
+ height:24px;
+ border:.6px solid transparent;
+ border-radius:50%;
+ background:linear-gradient(90deg,var(--accent-green-subtle,#e4f9e0),var(--bg-primary) 52.5%) padding-box,
+            linear-gradient(90deg,#66fea0,#edff83) border-box;
+ box-shadow:1.2px 0 4.8px rgb(0 0 0 / 10%);
+}
+.bh-preference-benefits img {translate:var(--benefit-shift,none)}
+.bh-preference-benefits [data-benefit='zeroDown'] {--benefit-end:6px;--benefit-shift:0 -1px}
+.bh-preference-benefits [data-benefit='zeroDown'] img {width:19px;height:19px}
+/* A car within the approved loan. The fourth pill does not fit, so the pills scroll sideways up to the edge of the card. */
+.bh-root .bh-car[data-family='buy-preferences'] .bh-place {
+ position:static;
+ margin:12px 0 0;
+ padding-inline:8px;
+ border-radius:0 0 11.5px 11.5px;
+ font-size:11px;
+ line-height:14px;
+}
+.bh-car[data-family='buy-preferences'] .bh-place>img {flex:none;margin-right:4px}
+.bh-root .bh-car[data-family='buy-preferences'] .bh-heart {top:2.5px;right:2.5px}
+/* The heart is white inside its outline, which shows on any photo without a circle behind it. */
+.bh-car[data-family='buy-preferences'] .bh-heart::before {content:none}
+/* Lifts the heart a little off the card, as on the V3 card. */
+.bh-car[data-family='buy-preferences'] .bh-heart>svg {overflow:visible;filter:drop-shadow(0 2px 2.5px rgb(15 23 43/.2))}
+
+.bh-car[data-family="v2.5"] .bh-heart-fill { fill: none; }
+
+.bh-car[data-family='buy-preferences'][data-loan-approved] .bh-payment>b {color:var(--text-success-base)}
+/* Above the button that covers the card. */
+.bh-car[data-family='buy-preferences'] .bh-emi {position:relative;z-index:1;pointer-events:auto}
+.bh-emi::after {content:"";position:absolute;inset:-14px -10px}
+.bh-root .bh-car[data-family='buy-preferences'][data-loan-approved] .bh-preference-benefits {
+ position:relative;
+ flex-wrap:nowrap;
+ margin:8px 0 -6px;
+ padding:4px 10px 6px;
+ overflow:auto hidden;
+ overscroll-behavior-x:contain;
+ touch-action:pan-x pan-y;
+ scrollbar-width:none;
+}
+.bh-car[data-loan-approved] .bh-preference-benefits>li {flex:none}
+.bh-car[data-loan-approved] .bh-preference-benefits:focus-visible {outline:2px solid var(--brand);outline-offset:-2px;border-radius:12px}

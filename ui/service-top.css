@@ -195,10 +195,6 @@ button[data-listing-wishlist]>.listing-wishlist-count{
 /* What is behind the clock goes along with the bar, unless something else covers the page. */
 .device .screen:has(#service-top):not(.is-clp-modal-restoring,:has(>.location-picker-host[data-location-phase="open"],.clp-filter-modal)){--page-canvas-surface:color-mix(in srgb,var(--bh-light-blue) calc(var(--bh-light,0)*100%),color-mix(in srgb,var(--bh-blue) calc(var(--bh-solid,0)*100%),var(--bh-base-top)));--native-status-ink:#fff;--native-status-art-filter:brightness(0) invert(1)}
 .device .screen:has(#service-top)[data-bh-light]:not(.is-clp-modal-restoring,:has(>.location-picker-host[data-location-phase="open"],.clp-filter-modal)){--native-status-ink:var(--android-chrome-ink,var(--text-primary));--native-status-art-filter:brightness(0)}
-.device .screen:has(#service-top):not(.is-clp-modal-restoring,:has(>.location-picker-host[data-location-phase="open"],.clp-filter-modal)) .status-bar{--bh-covers:color-mix(in srgb,var(--bh-light-blue) calc(var(--bh-light,0)*100%),var(--bh-blue));--bh-cover:color-mix(in srgb,var(--bh-covers) calc(var(--bh-solid,0)*100%),transparent);background:linear-gradient(var(--bh-cover),var(--bh-cover)),linear-gradient(var(--bh-base-top),var(--bh-base-bottom)) 0 calc(-1*var(--bh-scrolled,0px))/100% var(--bh-blue-height,380px) no-repeat}
-/* The bar at the bottom goes out of sight, and springs back. There is nothing behind it but the page. */
-.device .screen:has(#service-top) .bottom-nav.bottom-nav-9177{transition:transform var(--bh-time-pop);transition-timing-function:var(--bh-ease-pop)}
-.device .screen:has(#service-top) .bottom-nav.bottom-nav-9177[data-bottom-nav-scroll-hidden]{transition:transform var(--bh-time-step-aside);transition-timing-function:var(--bh-ease-step-aside)}
 #app.has-bottom-nav:has(#service-top)::after,.screen.is-flow-home #app:has(#service-top)::after{content:none}
 @media(prefers-reduced-motion:reduce){
  [data-bh-comes-in]>:not(#service-top){animation:none}

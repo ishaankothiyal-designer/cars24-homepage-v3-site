@@ -1,5 +1,15 @@
 const railPositions=new WeakMap();
 const tabEasing='cubic-bezier(.22,1,.36,1)';
+const indicatorMotion={duration:240,easing:tabEasing};
+
+export function animateTabIndicator(indicator,from,to){
+ return indicator.animate([{transform:`translateX(${from}px)`},{transform:`translateX(${to}px)`}],indicatorMotion);
+}
+
+export function readTabIndicator(indicator){
+ const transform=getComputedStyle(indicator).transform;
+ return transform==='none'?0:new DOMMatrixReadOnly(transform).m41;
+}
 
 /** With a mouse a row of tabs is dragged, as with a finger. */
 export function mountRailDrag(rail){

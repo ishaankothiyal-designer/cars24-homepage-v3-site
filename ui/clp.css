@@ -1,3 +1,5 @@
+@import './top-header.css';
+
 @font-face{font-family:CLPInter;src:url('../assets/clp/fonts/Inter-Regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap;}
 @font-face{font-family:CLPInter;src:url('../assets/clp/fonts/Inter-SemiBold.ttf') format('truetype');font-style:normal;font-weight:600;font-display:swap;}
 @font-face{font-family:CLPInter;src:url('../assets/clp/fonts/Inter-Bold.ttf') format('truetype');font-style:normal;font-weight:700;font-display:swap;}
@@ -217,18 +219,17 @@ body:has(.screen.is-clp) .clp-source-note{display:block;}
 }
 .clp-source{position:relative;font-family:GeistCDP,Geist,system-ui,sans-serif;background:var(--clp-source-page);color:var(--clp-source-ink)}
 .clp-source .clp-scroll{background:var(--clp-source-page);padding-bottom:80px}
-.clp-source .clp-header{height:56px;background:none;color:var(--clp-source-white)}
-.clp-source .clp-header-row{height:56px;display:flex;align-items:center;gap:12px;padding:10px 16px}
-.clp-source .clp-round{position:relative;display:grid;place-items:center;width:20px;height:20px;min-height:20px;padding:0;color:inherit}
-.clp-source .clp-round::after{content:'';position:absolute;inset:-12px;}
-.clp-source .clp-city{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;flex:1;min-width:0;min-height:36px;margin:0;padding:0;color:inherit;text-align:left}
-.clp-source .clp-city::after{content:'';position:absolute;inset:-4px 0}
-.clp-source .clp-city-title{display:flex;align-items:center;gap:4px;max-width:100%}
-.clp-source .clp-city strong{font-size:16px;font-weight:600;line-height:20px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
-.clp-source .clp-city small{font-size:11px;font-weight:400;line-height:14px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:100%}
-.clp-source .clp-wishlist{position:relative;flex:none;display:grid;place-items:center;width:98px;height:32px;min-height:32px;padding:0 12px;background:var(--clp-source-translucent);border-radius:999px;color:inherit;font-size:14px;line-height:18px;font-weight:500;white-space:nowrap}
-.clp-source .clp-wishlist::after{content:'';position:absolute;inset:-6px 0}
-.clp-source .clp-search{display:flex;align-items:center;gap:8px;width:328px;height:40px;margin:0 16px;padding:10px 12px;border:0;border-radius:999px;background:var(--clp-source-white);box-shadow:var(--clp-source-search-shadow);color:var(--clp-source-placeholder);font-size:14px;line-height:18px;font-weight:400}
+.clp-source .clp-header{height:var(--top-header-masthead-height);background:none;color:var(--clp-source-white)}
+/* The campaign extends below the masthead. Let the sticky search and filters paint above it. */
+.clp-source .clp-header.masthead-l2{gap:0;z-index:auto}
+.clp-source .clp-header-row{min-height:36px}
+.clp-source .clp-header .masthead-l2-back,.clp-source .clp-header .clp-location{background:var(--bg-secondary-inverse-alpha,rgb(255 255 255 / 15%))}
+.clp-source .clp-header .masthead-l2-back img{width:16px;height:16px}
+.clp-source .clp-header .masthead-l2-actions{max-width:56%;padding-inline-start:12px}
+.clp-source .clp-header .clp-location{display:inline-flex;justify-content:center;width:auto;min-width:0;max-width:100%;gap:4px;padding-inline:12px;font-size:14px;font-weight:var(--font-weight-medium);line-height:18px}
+.clp-source .clp-location .ui-icon{flex:none;width:16px;height:16px;font-size:16px;background-color:currentColor}
+.clp-source .clp-location .masthead-l2-action-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clp-source .clp-search{--search-bar-border-width:0;--search-bar-surface:var(--clp-source-white);--search-bar-ink:var(--clp-source-placeholder);margin:0;box-shadow:var(--clp-source-search-shadow)}
 .clp-source .clp-search i{font-size:20px;color:inherit}
 .clp-source .clp-banner-dots{display:block;position:absolute;bottom:10px;left:50%;transform:translateX(-50%)}
 .clp-source .clp-banner-action{position:absolute;left:12px;bottom:12px;width:120px;height:44px;min-height:44px;padding:0}
@@ -297,20 +298,19 @@ body:has(.screen.is-clp) .clp-source-note{display:block;}
 .clp-source .clp-filter-source{font-size:11px;line-height:16px;color:var(--clp-source-muted)}
 
 /* Search and filters share the scroll container, so both remain sticky beyond the campaign. */
-.clp-source{--clp-chrome-duration:220ms;--clp-chrome-ease:cubic-bezier(.2,0,0,1);--clp-source-search-outline:#c6d2e1}
+.clp-source{--clp-chrome-duration:220ms;--clp-chrome-ease:cubic-bezier(.2,0,0,1);--clp-source-search-outline:#c6d2e1;--clp-campaign-height:226px}
 .clp-source .clp-scroll{position:relative}
-.clp-source .clp-header::before{content:'';position:absolute;inset:0 0 auto;height:226px;background:var(--clp-source-brand) url('../assets/clp/source-8727/campaign.png') center bottom/360px 270px no-repeat;pointer-events:none}
-.clp-source .clp-header-row{position:relative;z-index:1}
-.clp-source .clp-search-rail{position:sticky;top:0;z-index:6;height:52px}
-.clp-source .clp-search-inner{height:52px;padding:0 0 12px;background:var(--clp-source-brand)}
-.clp-source .clp-banner-space{position:relative;height:118px}
-.clp-source .clp-toolbar{top:52px;z-index:5}
-.clp-source.is-clp-toolbar-pinned .clp-toolbar{background:var(--clp-source-white);padding-top:4px;padding-bottom:8px;min-height:0}
-.clp-source.is-clp-collapsed .clp-search-inner{height:62px;padding:14px var(--spacing-16) 8px;background:var(--clp-source-white)}
-.clp-source.is-clp-collapsed .clp-toolbar{top:62px}
+.clp-source .clp-header::before{content:'';position:absolute;inset:0 0 auto;height:var(--clp-campaign-height);background:var(--clp-source-brand) url('../assets/clp/source-8727/campaign.png') center bottom/360px 270px no-repeat;pointer-events:none}
+.clp-source :is(.clp-header-row,.masthead-l2-actions){position:relative;z-index:1}
+.clp-source .clp-search-rail{position:sticky;top:0;z-index:6;height:var(--top-header-search-height)}
+.clp-source .clp-search-inner{height:var(--top-header-search-height);padding:var(--top-header-search-top) var(--search-bar-row-inset,16px) 0;background:var(--clp-source-brand)}
+.clp-source .clp-banner-space{position:relative;height:calc(var(--clp-campaign-height) - var(--top-header-masthead-height) - var(--top-header-search-height))}
+.clp-source:not(.clp-embedded) .clp-toolbar{top:var(--top-header-search-height);z-index:5}
+.clp-source.is-clp-toolbar-pinned .clp-toolbar{padding-top:4px;padding-bottom:8px}
+.clp-source.is-clp-collapsed .clp-search-inner{background:transparent}
+.clp-source.is-clp-collapsed .clp-toolbar{top:calc(var(--top-header-search-height) + var(--spacing-8))}
 .clp-source.is-clp-collapsed .clp-search{box-shadow:inset 0 0 0 1px var(--clp-source-search-outline),var(--clp-source-search-shadow)}
-.clp-source.is-clp-chrome-ready .clp-search-inner{transition:height var(--clp-chrome-duration) var(--clp-chrome-ease),padding var(--clp-chrome-duration) var(--clp-chrome-ease),background-color var(--clp-chrome-duration) var(--clp-chrome-ease)}
-.clp-source.is-clp-chrome-ready .clp-toolbar{transition:top var(--clp-chrome-duration) var(--clp-chrome-ease)}
+.clp-source.is-clp-chrome-ready .clp-search-inner{transition:background-color var(--clp-chrome-duration) var(--clp-chrome-ease)}
 .clp-source.is-clp-chrome-ready .clp-search{transition:box-shadow var(--clp-chrome-duration) var(--clp-chrome-ease)}
 .clp-source .home-search-prompt{display:inline-flex;align-items:center;white-space:nowrap;text-align:left}
 .clp-source .home-search-prefix{white-space:pre;flex:none}
@@ -484,7 +484,6 @@ body:has(.screen.is-clp) .clp-source-note{display:block;}
 
 /* Reuse the L1 footer after the last real listing; embedded Buy already has one. */
 .clp-brand-footer{margin-top:var(--spacing-24);width:100%;overflow:hidden}
-.clp-brand-footer .l1-source{width:100%}
 .clp-source>.clp-scroll:has(>.clp-brand-footer){padding-bottom:0;scroll-padding-bottom:0}
 .clp-source>.clp-scroll:has(>.clp-brand-footer)::after{display:none}
 
@@ -527,14 +526,16 @@ body:has(.screen.is-clp) .clp-source-note{display:block;}
 .clp-inline-showroom-copy span{margin-top:4px;color:var(--text-brand-base);font-size:13px;line-height:18px;font-weight:600}
 .clp-inline-showroom:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .clp-inline-showrooms .clp-inline-rail{scroll-snap-type:x proximity;padding-block:2px}
-.clp-source .clp-search-inner{display:flex;align-items:flex-start;gap:var(--spacing-8);padding-inline:var(--spacing-16)}
+.clp-source .clp-search-inner{align-items:flex-start}
 .clp-source .clp-search-inner .clp-search{flex:1 1 auto;width:auto;min-width:0;margin:0}
-.clp-source .clp-search-actions{display:flex;align-items:center;gap:var(--spacing-8);flex:none}
+.clp-source .clp-search-actions{display:flex;align-items:center;gap:var(--search-bar-row-gap,8px);flex:none}
 .clp-source .clp-search-wishlist{position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:var(--clp-source-translucent);color:var(--clp-source-white);-webkit-tap-highlight-color:transparent}
 .clp-source .clp-search-actions .console-assistive[data-console-docked]{position:relative;inset:auto;z-index:auto;width:40px;height:40px;min-height:40px;padding:0;border:0;border-radius:50%;background:var(--clp-source-translucent);color:var(--clp-source-white);box-shadow:none}
 .clp-source .clp-search-wishlist i{font-size:20px}
+.clp-source .clp-search-wishlist[data-listing-wishlist]>:is(.search-bar-wishlist-outline,.ui-icon:not(.listing-wishlist-filled)){display:none}
+.clp-source .clp-search-wishlist[data-listing-wishlist]>.listing-wishlist-filled{display:block;color:inherit}
 .clp-source .clp-search-wishlist::after{content:'';position:absolute;inset:-2px}
-.clp-source.is-clp-collapsed .clp-search-wishlist{background:var(--clp-source-white);box-shadow:inset 0 0 0 1px var(--clp-source-search-outline),var(--clp-source-search-shadow);color:var(--ink)}
+.clp-source.is-clp-collapsed .clp-search-wishlist{background:var(--clp-source-white);box-shadow:inset 0 0 0 1px var(--clp-source-search-outline),var(--clp-source-search-shadow);color:var(--clp-source-ink)}
 .clp-source.is-clp-collapsed .clp-search-actions .console-assistive[data-console-docked]{background:var(--clp-source-white);box-shadow:inset 0 0 0 1px var(--clp-source-search-outline),var(--clp-source-search-shadow);color:var(--ink)}
 
 .clp-source .clp-ai-followup{display:grid;gap:var(--spacing-16);padding:var(--spacing-16)}
@@ -543,17 +544,16 @@ body:has(.screen.is-clp) .clp-source-note{display:block;}
 .clp-source .clp-ai-services .suggestion-row{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:var(--spacing-12);border-radius:var(--radius-8);background:var(--bg-primary);color:var(--text-primary)}
 .clp-source .clp-ai-services small{display:block;color:var(--text-secondary);margin-top:var(--spacing-4)}
 /* CMS parallax banner (clp-banner.tsx): replaces the static campaign art and fake dots once mounted. */
-.clp-source .clp-banner-art{position:absolute;inset:0 0 auto;height:226px;overflow:hidden;z-index:0}
+.clp-source .clp-banner-art{position:absolute;inset:0 0 auto;height:var(--clp-campaign-height);overflow:hidden;z-index:0}
 .clp-source.has-parallax-banner .clp-header::before,.clp-source.has-parallax-banner .clp-banner-dots{display:none}
-.clp-source.has-parallax-banner .clp-header-row,.clp-source.has-parallax-banner .clp-search-rail,.clp-source.has-parallax-banner .clp-banner-space{pointer-events:none}
-.clp-source.has-parallax-banner :is(.clp-header-row,.clp-search-rail) :is(button,a){pointer-events:auto}
+.clp-source.has-parallax-banner :is(.clp-header,.clp-search-rail,.clp-banner-space){pointer-events:none}
+.clp-source.has-parallax-banner :is(.clp-header,.clp-search-rail) :is(button,a){pointer-events:auto}
 .clp-source.has-parallax-banner .clp-banner-action{display:none}
 .clp-source.has-parallax-banner:not(.is-clp-collapsed) .clp-search-inner{background:transparent}
 /* Header tone follows the visible slide; once collapsed the white backdrop keeps everything dark. */
-.clp-source.has-parallax-banner[data-app-bar-tone=dark]:not(.is-clp-collapsed) .clp-header{color:var(--clp-source-ink)}
+.clp-source.has-parallax-banner[data-app-bar-tone=dark]:not(.is-clp-collapsed) :is(.clp-header,.clp-search-wishlist){color:var(--clp-source-ink)}
 .clp-source.has-parallax-banner[data-app-bar-tone=dark]:not(.is-clp-collapsed) .clp-header-row img{filter:brightness(0)}
 .clp-source.has-parallax-banner[data-app-bar-tone=dark]:not(.is-clp-collapsed) .clp-search-wishlist{background:rgb(255 255 255/.42)}
-.clp-source:not(.is-clp-collapsed) .clp-search-wishlist{--listing-saved-ink:var(--clp-source-white)}
 .clp-source.has-parallax-banner .clp-header,.clp-source.has-parallax-banner .clp-header-row img,.clp-source.has-parallax-banner .clp-search-wishlist,.clp-source.has-parallax-banner .clp-search{transition:color var(--clp-chrome-duration) var(--clp-chrome-ease),filter var(--clp-chrome-duration) var(--clp-chrome-ease),background-color var(--clp-chrome-duration) var(--clp-chrome-ease),box-shadow var(--clp-chrome-duration) var(--clp-chrome-ease),text-shadow var(--clp-chrome-duration) var(--clp-chrome-ease)}
 
 /* Car pull-to-refresh: the stage sits in a zero-height slot between chips and list; the opaque list covers it at rest. */
@@ -700,3 +700,19 @@ button.lw-tile{cursor:pointer}
 
 .listing-load-more{display:flex;justify-content:center;padding:12px}
 :is(.bh-root,.clp-source) .listing-load-more button{min-height:44px;padding:0 16px;border:1px solid var(--border-secondary,#cad5e2);border-radius:999px;background:var(--bg-primary,#fff);color:var(--text-brand-base,#4736fe);font-size:13px;font-weight:600}
+
+/* Search and pinned filters share one backdrop beneath the transparent status bar. */
+.clp-source.is-clp-collapsed:has(>.clp-scroll>.top-header-l2)::before{
+ content:'';
+ position:absolute;
+ inset:calc(-1 * var(--home-native-top-space,0px)) 0 auto;
+ height:calc(var(--home-native-top-space,0px) + var(--clp-scrolled-header-height,var(--top-header-search-height)));
+ z-index:4;
+ pointer-events:none;
+ background-color:rgb(255 255 255 / 75%);
+ -webkit-backdrop-filter:blur(24px);
+ backdrop-filter:blur(24px);
+}
+
+/* Fullscreen filters own the white canvas, including the native status area. */
+.device .screen:has(.clp-filter-modal) .clp-source.is-clp-collapsed:has(>.clp-scroll>.top-header-l2)::before{content:none}

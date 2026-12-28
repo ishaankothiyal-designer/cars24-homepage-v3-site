@@ -30,22 +30,6 @@
   --page-canvas-surface: var(--bh-clean-surface, #50a2ea);
   transition: none;
 }
-.device .screen:has(#service-top[data-home-header-variant="clean"]):not(.is-clp-modal-restoring, :has(>.location-picker-host[data-location-phase="open"], .clp-filter-modal)) > .status-bar[aria-label] {
-  background: transparent;
-  --native-status-ink: #fff;
-  --native-status-art-filter: brightness(0) invert(1);
-  color: var(--native-status-ink);
-  text-shadow: none;
-  transition: none;
-}
-.device .screen:has(#service-top[data-home-header-variant="clean"][data-dark-status-ink]):not(.is-clp-modal-restoring, :has(>.location-picker-host[data-location-phase="open"], .clp-filter-modal)) > .status-bar[aria-label] {
-  --native-status-ink: var(--text-primary, #0f172b);
-  --native-status-art-filter: brightness(0);
-}
-.device .screen:has(#service-top[data-home-header-variant="clean"]):not(.is-clp-modal-restoring, :has(>.location-picker-host[data-location-phase="open"], .clp-filter-modal)) > .status-bar .status-icons {
-  filter: var(--native-status-art-filter);
-  transition: none;
-}
 #service-top[data-home-header-variant="clean"] .bh-blue {
   height: var(--bh-clean-backdrop-height);
   margin-bottom: calc(-1 * var(--bh-clean-backdrop-height));

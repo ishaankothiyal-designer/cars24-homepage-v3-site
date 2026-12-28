@@ -36,9 +36,7 @@
 .l1-home{height:100%;min-height:0;min-width:0;grid-template-columns:minmax(0,1fr);background:var(--bg-primary)}
 .l1-home .l1-scroll{height:100%;min-width:0;width:100%;scroll-snap-type:none;scroll-behavior:auto;padding-bottom:0}
 .l1-home .l1-source{width:100%}
-.l1-footer{max-height:calc(var(--l1-footer-source-height) - var(--spacing-48));overflow:clip}
-.l1-footer [data-footer-slogan],.l1-footer [data-footer-slogan]>p{font-family:var(--font-family-primary);font-size:var(--l1-footer-slogan-size);line-height:var(--l1-footer-slogan-leading);font-weight:var(--font-weight-semibold);letter-spacing:var(--l1-footer-slogan-tracking);word-spacing:normal;white-space:nowrap}
-.l1-footer .l1-footer-heart{color:var(--color-race-flame-600);width:var(--spacing-16);height:var(--spacing-16);flex:none}
+.l1-source[data-l1-page="sell"]>.l1-footer{margin-top:var(--spacing-12)}
 .l1-home .l1-context{padding:var(--spacing-12);background:var(--bg-primary)}
 .l1-home .l1-context .deck-card{height:auto;min-height:0;overflow:visible;gap:var(--spacing-12)}
 .l1-home .l1-context .deck-actions{margin-top:var(--spacing-8)}
@@ -57,5 +55,5 @@
 .l1-home .l1-context .deck-buy .deck-actions{margin-top:0}
 
 /* Keep the service home sections comfortably spaced without changing their content. */
-.l1-home[data-service-page]:not([data-service-page="buy"]) .l1-source>.l1-widget+.l1-widget:not(.l1-footer),
-.l1-view[data-service-page]:not([data-service-page="buy"]) .l1-source>.l1-widget+.l1-widget:not(.l1-footer){margin-top:2px}
+.l1-home[data-service-page]:not([data-service-page="buy"]) .l1-source>.l1-widget+.l1-widget,
+.l1-view[data-service-page]:not([data-service-page="buy"]) .l1-source>.l1-widget+.l1-widget{margin-top:2px}

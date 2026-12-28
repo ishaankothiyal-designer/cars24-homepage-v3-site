@@ -1,0 +1,31 @@
+<svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g transform="translate(1 1)">
+<g id="shape">
+<use xlink:href="#stroke0_0_10" fill="#020617"/>
+<use xlink:href="#stroke0_0_10" fill="url(#paint0_linear_0_10)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_10" x1="2.50047" y1="9.32924" x2="7.49953" y2="0.670757" gradientUnits="userSpaceOnUse">
+<stop stop-color="#63FFB1"/>
+<stop offset="0.19" stop-color="#66FFAF"/>
+<stop offset="0.35" stop-color="#70FFAC"/>
+<stop offset="0.51" stop-color="#82FFA6"/>
+<stop offset="0.65" stop-color="#9AFF9E"/>
+<stop offset="0.79" stop-color="#BAFF93"/>
+<stop offset="0.93" stop-color="#E1FF87"/>
+<stop offset="1" stop-color="#FAFF7F"/>
+</linearGradient>
+<path id="stroke0_0_10" d="M5 0C7.76142 0 10 2.23858 10 5C10 7.76142 7.76142 10 5 10C2.23858 10 0 7.76142 0 5C0 2.23858 2.23858 0 5 0ZM7.26514 2.73486C7.11869 2.58842 6.88131 2.58842 6.73486 2.73486L2.73486 6.73486C2.58842 6.88131 2.58842 7.11869 2.73486 7.26514C2.88131 7.41158 3.11869 7.41158 3.26514 7.26514L7.26514 3.26514C7.41158 3.11869 7.41158 2.88131 7.26514 2.73486ZM6.5 6C6.22386 6 6 6.22386 6 6.5C6 6.77614 6.22386 7 6.5 7C6.77614 7 7 6.77614 7 6.5C7 6.22386 6.77614 6 6.5 6ZM3.5 3C3.22386 3 3 3.22386 3 3.5C3 3.77614 3.22386 4 3.5 4C3.77614 4 4 3.77614 4 3.5C4 3.22386 3.77614 3 3.5 3Z" fill-rule="evenodd" clip-rule="evenodd"/>
+</defs>
+</g>
+<g id="percent-sales-filled" clip-path="url(#clip0_0_338)">
+<path id="line" d="M8 4L4 8M6 1C8.76142 1 11 3.23858 11 6C11 8.76142 8.76142 11 6 11C3.23858 11 1 8.76142 1 6C1 3.23858 3.23858 1 6 1Z" stroke-width="0.76" stroke-linecap="round" stroke="black"/>
+<circle id="Ellipse 11515" cx="4.5" cy="4.5" r="0.5" fill="black"/>
+<circle id="Ellipse 11516" cx="7.5" cy="7.5" r="0.5" fill="black"/>
+</g>
+<defs>
+<clipPath id="clip0_0_338">
+<rect width="12" height="12" fill="white"/>
+</clipPath>
+</defs>
+</svg>

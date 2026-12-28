@@ -4,9 +4,17 @@ export function carImage(car) {
 }
 const lakh=rupees=>`${(rupees/100000).toFixed(2)} lakh`;
 export const searchCardFamily=count=>count>1?'india-mobile-v2':'india-mobile';
-export function listingCardContext(car,family,city){
- if(family!=='v2.5'&&family!=='v3')return {};
- return {listingCar:car,listingCity:city};
+/** The smallest recorded cut, as a share of the earlier price, that is worth a tag. */
+const NOTABLE_DROP=.05;
+const EDITORIAL_TAGS={Recommended:'Recommended',Popular:'Popular','Top picks':'Popular',Featured:'Popular'};
+/** The one tag a car has in a listing, if any. A sample shares the pick of its source car, but has no earlier price. */
+export function listingTag(car){
+ if((car.originalPriceRupees-car.priceRupees)/car.originalPriceRupees>=NOTABLE_DROP)return 'Price drop';
+ return EDITORIAL_TAGS[getMockVehicleProfile(car.sourceInventoryId||car.id)?.editorialTag]||'';
+}
+export function listingCardContext(car,family,city,{buy=false}={}){
+ if(family!=='v2.5'&&family!=='v3'&&family!=='buy-preferences')return {};
+ return {listingCar:car,listingCity:city,...(buy?{buyShelfTag:listingTag(car)}:{})};
 }
 export function cardData(car, saved=false, recommended=false, {allowPriceDrop=false,showDemoComparisonPrice=false}={}) {
  const photos=car.photos?.length?car.photos:[carImage(car)];

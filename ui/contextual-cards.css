@@ -150,9 +150,6 @@
 .device .screen:has(.journey-context:not([data-contextual-page="all"])):not(:has(.service-header--brand)){
  --page-canvas-surface:var(--bg-primary);
 }
-.device .screen:has(.journey-context:not([data-contextual-page="all"])) .status-bar{
- background:var(--bg-brand-base);
-}
 .journey-context:not([data-contextual-page="all"]) .journey-context-dot>span{
  width:6px;
  height:6px;

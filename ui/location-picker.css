@@ -33,7 +33,7 @@
  flex-direction:column;
  isolation:isolate;
  overflow:hidden;
- padding-top:calc(44 * var(--location-point));
+ padding-top:var(--home-native-top-space,calc(44 * var(--location-point)));
  background:var(--bg-primary);
 }
 .location-picker-permission-overlay {

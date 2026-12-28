@@ -3,7 +3,6 @@ const headerParts='.clp-header,.clp-search-rail,.clp-banner-space';
 const entryBar='.home-search,.header-search,.clp-search,[data-action="search"]';
 const duration=150,easing='cubic-bezier(.42,0,.58,1)';
 const sourceOut='cubic-bezier(.18,.8,.32,1)',sourceIn='cubic-bezier(.68,0,.82,.2)';
-const statusSwap={enter:.1,leave:.9};
 const cssText=(node,pseudo)=>{const css=getComputedStyle(node,pseudo);return [...css].map(name=>`${name}:${css.getPropertyValue(name)};`).join('');};
 // Without the design variables, thousands per part: for parts whose parent is copied with them.
 let ownNames;
@@ -18,7 +17,7 @@ function paintedClone(node){
 export function createSearchTransition(app){
  let active=null,committing=false,hasOrigin=false;
  const screen=app.closest('.screen'),page=document.documentElement;
- const status=screen?.querySelector('.status-bar'),statusIcons=status?.querySelector('.status-icons');
+ const status=screen?.querySelector('.status-bar');
  const findHeaders=source=>{
   const home=source?.closest('.home-header360'),header=source?.closest('.app-header'),service=source?.closest('#service-top'),clp=source?.closest('.clp-source');
   const nodes=home?[...home.querySelectorAll('.home-masthead-group,.home-search-sticky,.home-hero')]:
@@ -63,7 +62,7 @@ export function createSearchTransition(app){
   const frozen=[...new Set([...visible,...(banner?[banner,...banner.querySelectorAll('*')]:[])])].map(node=>[node,node.parentElement?.closest('#service-top')?ownCssText(node):cssText(node)]);
   const scrolls=[...app.querySelectorAll('*')].filter(node=>node.scrollTop||node.scrollLeft).map(node=>[node,node.scrollTop,node.scrollLeft]);
   const offscreen=[...app.querySelectorAll('car-card')].filter(node=>!painted(node,frame)).map(node=>({node,height:node.getBoundingClientRect().height/(scale*zoom),width:node.getBoundingClientRect().width/(scale*zoom)}));
-  return {headers:movingHeaders,source,nodes,searchRoot,searchView,frozen,scrolls,offscreen,frame,box,scale,zoom,style:cssText(app),canvas:retainCanvas(),statusInk:status&&getComputedStyle(status).color,statusArt:statusIcons&&getComputedStyle(statusIcons).filter,bar:paintedClone(source),barBox:source.getBoundingClientRect(),barWidth:source.offsetWidth,barHeight:source.offsetHeight};
+  return {headers:movingHeaders,source,nodes,searchRoot,searchView,frozen,scrolls,offscreen,frame,box,scale,zoom,style:cssText(app),canvas:retainCanvas(),bar:paintedClone(source),barBox:source.getBoundingClientRect(),barWidth:source.offsetWidth,barHeight:source.offsetHeight};
  }
  function attachViewport(record,capture){
   const layer=document.createElement('div');layer.className='search-motion-layer';layer.dataset.searchMotionLayer='';layer.setAttribute('aria-hidden','true');layer.inert=true;
@@ -83,9 +82,6 @@ export function createSearchTransition(app){
   const targetBox=target?.getBoundingClientRect(),scene=record.scene,entering=record.direction==='enter';
   const animate=(node,frames,options={})=>{const animation=node.animate(frames,{duration,easing,fill:'both',...options});animation.pause();record.animations.push(animation);return animation;};
   animate(record.canvas,[{opacity:1},{opacity:0}],{easing:entering?sourceOut:sourceIn});
-  const swap={duration:duration*statusSwap[record.direction],easing:'steps(1,end)'};
-  if(status)animate(status,[{color:capture.statusInk},{color:getComputedStyle(status).color}],swap);
-  if(statusIcons)animate(statusIcons,[{filter:capture.statusArt},{filter:getComputedStyle(statusIcons).filter}],swap);
   const outgoing={easing:entering?sourceOut:easing},incoming={easing:entering?easing:sourceIn};
   animate(scene,[{opacity:1,transform:'translateY(0)',filter:'blur(0px)'},{opacity:0,transform:'translateY(24px)',filter:'blur(4px)'}],outgoing);
   const transform=getComputedStyle(app).transform;

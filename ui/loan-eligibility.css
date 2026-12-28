@@ -1,0 +1,198 @@
+/* The experimental loan flow on the Buy questions, Figma Playground 18:11187. Its parts are in src/onboarding/eligibility.tsx,
+   which also has the timing of the wait. Sizes are the design's, from its 360 wide frames. */
+
+/* ── The card under the budgets, and its heading ── */
+.el-invite{display:flow-root}
+.ob-or.el-or{gap:var(--spacing-12);height:17px;line-height:17px;perspective:320px}
+.el-turn{display:block}
+.el-turn-card{display:grid;transform-style:preserve-3d}
+.el-side{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.el-side[data-back]{transform:rotateX(180deg)}
+.el-heading{flex:none;transform-style:preserve-3d}
+.el-heading .el-turn-card{justify-items:center;justify-content:center}
+.el-heading .el-side{white-space:nowrap}
+
+.el-card{height:102px;border-radius:var(--radius-lg,16px);perspective:760px}
+.el-card .el-side{
+ position:relative;box-sizing:border-box;height:102px;overflow:hidden;border-radius:inherit;
+ border:.5px solid var(--border-primary);
+ background:linear-gradient(90deg,var(--bg-primary),var(--bg-success-subtler));
+ box-shadow:var(--drop-shadow-sm);
+}
+.el-card-turn,.el-card .el-turn-card{border-radius:inherit}
+.el-title{
+ position:absolute;top:var(--spacing-16);left:var(--spacing-12);white-space:pre;color:var(--text-primary);
+ font-size:15px;line-height:18px;font-weight:var(--font-weight-medium);
+}
+.el-financing-art+.el-title{
+ top:15px;left:15px;font-size:17px;line-height:var(--line-height-heading-h4);
+ letter-spacing:var(--letter-spacing-heading-h4);
+}
+.el-car{position:absolute;top:-18px;right:-12px}
+.el-financing-art{position:absolute;top:1px;right:0;width:129px;height:93px;overflow:hidden;pointer-events:none}
+.el-financing-art img{position:absolute;left:.15%;top:-1.39%;width:111.14%;height:auto;max-width:none}
+.el-financing-art::after{
+ content:"";position:absolute;top:11px;right:0;width:16px;height:73px;border-radius:4px;
+ background:linear-gradient(90deg,transparent,rgb(255 255 255/.48));
+}
+.el-shade{position:absolute;inset:0;background:linear-gradient(#0f172b14,#0f172b05);opacity:0;pointer-events:none}
+.el-pill{
+ position:absolute;left:0;top:62px;box-sizing:border-box;height:var(--spacing-20);overflow:hidden;
+ display:flex;align-items:center;gap:var(--spacing-4);padding:0 var(--spacing-8) 0 var(--spacing-10);
+ border-radius:0 var(--radius-full) var(--radius-full) 0;
+ background:linear-gradient(90deg,var(--bg-primary),var(--bg-success-subtle));
+ color:var(--text-success-base);font-size:11px;line-height:14px;white-space:nowrap;
+}
+/* The rim shows only at the round end, like the colour it is on. */
+.el-pill::after{
+ content:"";position:absolute;inset:0;padding:.5px;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(90deg,transparent 20%,#368c6166);
+ mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+}
+.el-pill>*{position:relative}
+.el-pill i{display:block;flex:none;width:10px;height:10px;font-size:10px;line-height:10px}
+.el-pill[data-rotating]{
+ top:63px;left:-.5px;width:149px;height:23px;padding-inline-start:var(--spacing-12);
+ border:.5px solid var(--bg-primary);
+}
+.el-pill-copy{display:grid;perspective:120px}
+.el-pill-message{
+ grid-area:1/1;display:flex;align-items:center;gap:var(--spacing-4);
+ backface-visibility:hidden;
+}
+.el-pill-message:not(:first-child){opacity:0}
+/* Two slanted streaks of light, one broad and one thin, that cross the pill and then leave it alone for a while. */
+.el-pill::before{
+ content:"";position:absolute;z-index:1;top:-8px;left:0;width:34px;height:36px;pointer-events:none;
+ background:linear-gradient(90deg,transparent,#ffffffe0 34% 54%,transparent 72% 80%,#ffffffe6 86% 92%,transparent);
+ transform:translateX(-48px) rotate(23.14deg);
+}
+.el-pill[data-rotating]::before{width:27px;opacity:.45;transform:translateX(137px) rotate(23.14deg)}
+@media(prefers-reduced-motion:no-preference){
+ .el-pill::before{animation:el-shine 2.6s .9s cubic-bezier(.4,.15,.5,.9) infinite}
+ .el-pill[data-rotating]::before{animation:el-pill-glint 2060ms 350ms ease-out infinite backwards}
+ /* The faces overlap during the 260ms flip. The pill surface stays still. */
+ .el-pill-message{animation:el-pill-flip 6180ms ease-in-out infinite}
+ .el-pill-message:nth-child(2){animation-delay:-4120ms}
+ .el-pill-message:nth-child(3){animation-delay:-2060ms}
+}
+@keyframes el-pill-flip{
+ 0%,29.13%,100%{opacity:1;transform:translateY(0) rotateX(0deg)}
+ 33.33%{opacity:0;transform:translateY(-7px) rotateX(48deg)}
+ 33.34%,95.79%{opacity:0;transform:translateY(7px) rotateX(-48deg)}
+}
+@keyframes el-pill-glint{
+ 0%{opacity:0;transform:translateX(106px) rotate(23.14deg)}
+ 24%{opacity:.55}
+ 56%,100%{opacity:0;transform:translateX(154px) rotate(23.14deg)}
+}
+@keyframes el-shine{
+ from{transform:translateX(-48px) rotate(23.14deg)}
+ 52%,to{transform:translateX(172px) rotate(23.14deg)}
+}
+
+/* ── The login sheet over the page ── */
+.device .screen:has(.ob-login[data-over-page]){--native-status-ink:initial;--native-status-art-filter:none}
+.ob-login[data-over-page]{z-index:6;background:none}
+.ob-login[data-over-page] .ob-login-scrim{background:var(--bg-overlay);visibility:visible;transition:opacity 280ms ease-in}
+.ob-login[data-over-page] .ob-login-sheet{border-radius:var(--radius-24,24px) var(--radius-24,24px) 0 0}
+@media(prefers-reduced-motion:no-preference){
+ .ob-login[data-over-page][data-sheet=open] .ob-login-scrim{animation:ob-fade-in 320ms ease-out}
+}
+
+/* ── The wait ── */
+.el-wait{position:absolute;inset:0;z-index:3;overflow:hidden}
+.ob-buy[data-waiting]>.ob-header{z-index:4}
+.el-wait-paper{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,var(--bg-success-subtler),var(--bg-primary) 62%),var(--bg-primary)}
+.el-wait-middle{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:var(--spacing-24);padding-bottom:var(--spacing-24)}
+.el-wait-stage{position:relative;display:grid;place-items:center;width:232px;height:232px}
+.el-ring{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--bg-success-subtle);stroke-width:3}
+.el-ring-done{stroke:var(--text-success-base);stroke-linecap:round;stroke-dasharray:1;transform:rotate(-90deg);transform-origin:center}
+.el-wait-car{position:relative;display:block;transform-origin:0 0;will-change:transform}
+.el-wait-car>img{display:block;width:100%;height:100%}
+/* A light over the car alone: the picture itself is the mask. */
+.el-wait-light{
+ position:absolute;inset:0;overflow:hidden;
+ mask:url('../assets/onboarding-ios/buy/pre-approved-financing.webp') center/100% 100% no-repeat;
+}
+.el-wait-light::before{
+ content:"";position:absolute;inset:-20% auto -20% 0;width:46%;
+ background:linear-gradient(90deg,transparent,#ffffffd9,transparent);transform:translateX(-140%) skewX(-20deg);
+}
+@media(prefers-reduced-motion:no-preference){
+ .el-wait-light::before{animation:el-car-light 1.5s .7s cubic-bezier(.45,.05,.4,1) infinite}
+}
+@keyframes el-car-light{
+ 72%,to{transform:translateX(300%) skewX(-20deg)}
+}
+.el-wait-copy{display:grid;justify-items:center;gap:var(--spacing-6);text-align:center}
+.onboarding-host .el-wait-title{color:var(--text-primary);font-size:17px;line-height:20px;font-weight:var(--font-weight-semibold);letter-spacing:-.02px}
+.onboarding-host .el-wait-step{display:grid;justify-items:center;color:var(--text-secondary);font-size:14px;line-height:20px}
+.el-wait-step>span{grid-area:1/1;transition:opacity .3s ease-out,transform .46s var(--ob-slide)}
+.el-wait-step>[data-at=past]{opacity:0;transform:translateY(-10px)}
+.el-wait-step>[data-at=next]{opacity:0;transform:translateY(10px)}
+.el-wait-step>[data-at=now]{transition-delay:.12s}
+
+/* ── The page with an amount ── */
+.el-offer{--el-wait:0ms;position:relative;height:113px;margin-inline:calc(-1*var(--ob-margin));overflow:hidden}
+.el-offer:not([data-lands]){--el-wait:240ms}
+.el-offer-paper{position:absolute;inset:-5px 0 0;transform-origin:top}
+.el-offer-paper>img{display:block;width:100%;height:100%}
+.onboarding-host .el-offer>p{position:absolute;top:19px;left:var(--ob-margin);max-width:calc(100% - 124px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-primary);font-size:15px;line-height:18px;font-weight:var(--font-weight-medium)}
+.onboarding-host .el-offer>h3{position:absolute;top:43px;left:var(--ob-margin);color:var(--text-primary);font-size:17px;line-height:20px;font-weight:var(--font-weight-medium);letter-spacing:-.02px;white-space:nowrap}
+.el-offer>h3>span{display:block}
+.el-offer b{position:relative;display:inline-block;color:#589358;font-weight:var(--font-weight-semibold)}
+.el-offer svg{position:absolute;left:-1%;top:calc(100% + 1px);width:102%;height:4px;overflow:visible;fill:none;transform:rotate(-1.13deg)}
+.el-offer path{stroke:#599559;stroke-linecap:round;stroke-dasharray:1;vector-effect:none}
+.el-offer-car{position:absolute;top:-7.5px;right:-12.5px}
+.el-wheels{display:inline-block;white-space:pre}
+/* One digit high and as wide as the last digit, which keeps its place in the line. */
+.el-wheel{position:relative;display:inline-block}
+.el-wheel>:first-child{visibility:hidden}
+.el-wheel-digits{position:absolute;inset:0 0 auto;transform:translateY(calc(-20px*var(--el-digit)))}
+.el-wheel-digits>span{display:block;height:20px;text-align:center}
+.el-wheel{clip-path:inset(0 -2px)}
+
+.ob-buy[data-loan-flow=approved] .ob-heading{font-size:17px;line-height:20px;letter-spacing:-.02px}
+.ob-buy[data-loan-flow=approved] .ob-question:has(>.ob-reveal #onboard-title-budget){padding-top:var(--spacing-20)}
+
+/* The amount for a budget, once there is a loan: green over the grey pill. */
+.el-emi{position:relative;isolation:isolate}
+.el-emi::before{
+ content:"";position:absolute;inset:-1px;inset-inline-start:0;z-index:-1;border:1px solid transparent;border-inline-start:none;
+ border-radius:0 var(--radius-lg,16px) var(--radius-lg,16px) 0;opacity:0;transition:opacity .5s ease-out;
+ background:
+  linear-gradient(90deg,var(--bg-primary),var(--bg-success-subtler)) padding-box,
+  linear-gradient(90deg,transparent,var(--bg-success-subtle)) border-box;
+}
+.el-emi[data-approved]::before{opacity:1}
+.el-emi>:is(span,strong){transition:color .5s ease-out}
+.el-emi[data-approved]>span{color:var(--text-secondary)}
+.el-emi[data-approved]>strong{color:var(--text-success-base)}
+.el-emi strong{font-variant-numeric:tabular-nums}
+.el-emi-month{display:inline-grid;grid-template-columns:0fr;vertical-align:top;opacity:0;transition:grid-template-columns .5s var(--ob-slide,ease-out),opacity .4s ease-out .1s}
+.el-emi-month>span{min-width:0;overflow:hidden}
+.el-emi[data-approved] .el-emi-month{grid-template-columns:1fr;opacity:1}
+.ob-grid>:nth-child(2) .el-emi *,.ob-grid>:nth-child(2) .el-emi::before{transition-delay:.08s}
+.ob-grid>:nth-child(3) .el-emi *,.ob-grid>:nth-child(3) .el-emi::before{transition-delay:.16s}
+.ob-grid>:nth-child(4) .el-emi *,.ob-grid>:nth-child(4) .el-emi::before{transition-delay:.24s}
+
+/* The order it appears in: the paper unfolds, the greeting, the line, the amount runs up, and a line is drawn under it. */
+@media(prefers-reduced-motion:no-preference){
+ .el-offer-paper{animation:el-unfold .8s calc(var(--el-wait) + 60ms) cubic-bezier(.2,.7,.2,1) both}
+ .onboarding-host .el-offer>p{animation:el-rise .56s calc(var(--el-wait) + 200ms) cubic-bezier(.2,.7,.2,1) both}
+ .el-offer>h3>span{animation:el-rise .56s calc(var(--el-wait) + 290ms) cubic-bezier(.2,.7,.2,1) both}
+ .el-offer>h3>span+span{animation-delay:calc(var(--el-wait) + 370ms)}
+ .el-wheel-digits{animation:el-count 1.15s calc(var(--el-wait) + 480ms) cubic-bezier(.3,.1,.1,1) both}
+ .el-offer path{animation:el-draw .72s calc(var(--el-wait) + 1240ms) cubic-bezier(.6,0,.25,1) both}
+ .el-offer:not([data-lands]) .el-offer-car{animation:el-drive-in .9s calc(var(--el-wait) + 160ms) cubic-bezier(.16,.8,.2,1) both}
+ .el-offer[data-hold] *{animation-play-state:paused!important}
+}
+@keyframes el-unfold{from{opacity:0;transform:scaleY(.4)}}
+@keyframes el-rise{from{opacity:0;transform:translateY(12px);filter:blur(6px)}}
+@keyframes el-count{from{transform:none}}
+@keyframes el-draw{from{stroke-dashoffset:1;opacity:0}4%{opacity:1}to{stroke-dashoffset:0}}
+@keyframes el-drive-in{from{opacity:0;transform:translateX(72px)}}
+@media(prefers-reduced-motion:reduce){
+ .el-wait-step>span,.el-emi *,.el-emi::before{transition:none!important}
+}

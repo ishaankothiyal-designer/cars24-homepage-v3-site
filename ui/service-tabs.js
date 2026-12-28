@@ -1,5 +1,10 @@
 import {HOME_SERVICE_TABS} from './navigation-artwork.js';
 
+export function allServiceTabArtwork(selected,brandArtwork=false){
+ if(!selected)return 'all-inactive';
+ return brandArtwork?'all-brand-active':'all-active';
+}
+
 /** Shared seven-service navigation; the host keeps routing and scroll state. */
 export function renderServiceTabs({selected='all',variant='standard',action='nav',brandArtwork=variant==='home'}={}){
  const command=String(action).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -7,7 +12,7 @@ export function renderServiceTabs({selected='all',variant='standard',action='nav
  const layout=variant==='home'?'home':'standard';
  const image=(file,extra='')=>`<img class="home-tab-image${extra?' '+extra:''}" src="./assets/header-9156/${file}.png" alt="" loading="eager" decoding="sync" >`;
  const artwork=(id,state)=>{
-  const file=id==='all'&&state==='active'&&brandArtwork?'all-brand-active':id==='insurance'?'insurance-shield':`${id}-${state}`;
+  const file=id==='all'?allServiceTabArtwork(state==='active',brandArtwork):id==='insurance'?'insurance-shield':`${id}-${state}`;
   const overlay=id==='insurance'&&state==='inactive'?image('insurance-overlay','home-insurance-layer'):'';
   return `<span class="service-tab-art" data-tab-art="${state}">${image(file)}${overlay}</span>`;
  };

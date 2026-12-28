@@ -27,3 +27,20 @@ export function setCardFamily(scope,family){
  return true;
 }
 export const cardReviewScope=route=>route==='listings'?'listing':['car-detail','cdp-panel','home','l1','cargpt'].includes(route)?'contextual':'inventory';
+
+export const BUY_PREFERENCE_CARD_FAMILY='buy-preferences';
+const buyCardKey='cars24-buy-card-style';
+export function getBuyCardFamily(){
+ try{
+  if(localStorage.getItem(buyCardKey)===BUY_PREFERENCE_CARD_FAMILY)return BUY_PREFERENCE_CARD_FAMILY;
+ }catch{}
+ return getCardFamily('listing');
+}
+export function setBuyCardFamily(family){
+ if(family!==BUY_PREFERENCE_CARD_FAMILY&&!setCardFamily('listing',family))return false;
+ try{
+  if(family===BUY_PREFERENCE_CARD_FAMILY)localStorage.setItem(buyCardKey,family);
+  else localStorage.removeItem(buyCardKey);
+ }catch{}
+ return true;
+}

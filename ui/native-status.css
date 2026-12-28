@@ -19,10 +19,15 @@
  --native-status-art-filter:brightness(0);
 }
 .device .screen.is-splash{--page-canvas-surface:var(--splash-background,#5b4dfa)}
+/* Fullscreen sheets take over the surface while the header remains mounted underneath. */
+.device .screen:has(>#app [data-status-bar-surface]):not(.is-clp-modal-restoring,:has(>.location-picker-host[data-location-phase="open"],.clp-filter-modal)){
+ --page-canvas-surface:var(--status-bar-header-surface,var(--bg-primary));
+ transition:none;
+}
 .device .screen[class] > .status-bar[aria-label]{
  position:fixed;
  inset:0 0 auto;
- z-index:1000;
+ z-index:999;
  pointer-events:none;
  display:flex;
  box-sizing:border-box;
@@ -31,9 +36,13 @@
  padding:calc(var(--iphone-point) * 4) calc(var(--iphone-point) * 26) 0;
  align-items:center;
  justify-content:space-between;
- color:var(--native-status-ink);
+ color:var(--status-bar-color,var(--native-status-ink));
  background:transparent;
  filter:none;
+ transition:none;
+}
+.device .screen[class] > .status-bar[data-status-outline]{
+ filter:drop-shadow(0 0 1px var(--status-bar-outline)) drop-shadow(0 0 1px var(--status-bar-outline));
 }
 .device .screen .status-bar>span:first-child{
  position:static;
@@ -48,23 +57,12 @@
  position:static;
  width:66.333px;
  height:11px;
- background:url('../assets/flow-home/2916-102613-Right1.svg') center/66.333px 11px no-repeat;
- filter:var(--native-status-art-filter);
+ background:currentColor;
+ mask:url('../assets/flow-home/2916-102613-Right1.svg') center/66.333px 11px no-repeat;
+ filter:none;
 }
 .device .screen .status-bar .status-icons>*{visibility:hidden}
 .device .screen > .dynamic-island{visibility:visible;z-index:1001}
-/* Only mounted CLP chrome animates its theme; route entry paints its initial theme immediately. */
-.device .screen:has(.clp-source.is-clp-chrome-ready) > .status-bar{
- transition:color 220ms cubic-bezier(.2,0,0,1);
-}
-.device .screen:has(.clp-source.is-clp-chrome-ready) .status-icons{
- transition:filter 220ms cubic-bezier(.2,0,0,1);
-}
-@media(prefers-reduced-motion:reduce){
- .device .screen:has(.clp-source.is-clp-chrome-ready) > .status-bar,
- .device .screen:has(.clp-source.is-clp-chrome-ready) .status-icons{transition-duration:0ms}
-}
-
 /* Search shares the screen mesh; OS geometry and other route themes stay unchanged. */
 .device .screen:has(.search-source)>.status-bar[aria-label]{--native-status-ink:#020617;--native-status-art-filter:brightness(0);background:transparent}
 
@@ -116,6 +114,28 @@
 /* Keep native spacing and fixed chrome geometry while omitting the visual handle. */
 .device .screen[class]>.home-indicator::after,
 .device .screen[class]>.home-indicator>span{visibility:hidden}
+
+/* Loan forms use the white Core surface and restore the native iOS home handle. */
+.device .screen:has(#app .buy-loan-flow-overlay){--page-canvas-surface:var(--bg-primary,#fff);--native-status-ink:var(--text-primary);--native-status-art-filter:brightness(0)}
+/* Paint the status strip above the listing chrome while the loan form is open. */
+.device .screen:has(>#app .buy-loan-flow-overlay:not([data-application-stage="offer"]))>.status-bar[aria-label]{
+ --native-status-ink:var(--text-primary);
+ background:var(--bg-primary,#fff);
+ color:var(--native-status-ink);
+}
+.device:not(.is-android) .screen:has(>#app .buy-loan-flow-overlay)>.status-bar .status-icons{
+ background:currentColor;
+ mask:url('../assets/buy-loan/ios-status-icons.svg') center/contain no-repeat;
+ filter:none;
+}
+.device:not(.is-android) .screen:has(#app .buy-loan-flow-overlay)>.home-indicator::after{visibility:visible}
+/* Let the single PA Offer surface continue underneath the native status chrome. */
+.device .screen:has(>#app .buy-loan-flow-overlay)>#app{clip-path:none}
+.device .screen:has(>#app .buy-loan-flow-overlay[data-application-stage="offer"])>.status-bar[aria-label]{
+ --native-status-ink:var(--text-primary-inverse);
+ background:transparent;
+ color:var(--native-status-ink);
+}
 
 /* CLP banner tone (clp-banner.tsx): dark status bar over light slides until the page collapses. */
 /* Banner tone yields to the fullscreen filter/sort canvas. */

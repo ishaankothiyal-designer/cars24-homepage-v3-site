@@ -1,8 +1,10 @@
 import {runSearchEngine,logSearchAction} from './ai-search-runtime.js';
-import {CAR_CARD_FAMILIES,getCardFamily,setCardFamily} from './car-card-settings.js';
+import {BUY_PREFERENCE_CARD_FAMILY,CAR_CARD_FAMILIES,getBuyCardFamily,getCardFamily,setBuyCardFamily,setCardFamily} from './car-card-settings.js';
 import {CLP_FILTER_OPTIONS} from './clp-filter-options.js';
 import {clpFilterChips,filterClpCars,listingSorts} from './clp-filters.js';
 import {discoverDemoCars} from './demo-discovery.js';
+import {tagsFirst} from './listing-order.js';
+import {buyPreferenceAnswers,buyPreferenceMatches} from './buy-preferences.js';
 import {withPreferenceAlternatives} from './preference-listings.js';
 import {clpMarkup,setupClpAssurance,setupClpChrome,openClpFilterModal,listingWidgetOrder,INLINE_CHOICES,LISTING_PAGE_SIZE,observeListingEnd} from './ui/clp.js';
 import {clpMarkup as mainClpMarkup} from './ui/clp-main.js';
@@ -10,7 +12,7 @@ import {carImage} from './car-card-adapter.js';
 import {vehicleModelKey,makeKey} from './vehicle-models.js';
 import {preferenceKmRange,preferenceKmLabel,homePriceBand,sameCity,ownershipLandingTab,landingBucket,ALL_DEMO_CARS,fuelSelection,fuelChoices,toggleFuel,makePicker,makeChoices,toggleMake,makeSelection,makeLabel,bodyChoices,toggleBody,bodyLabel,matches as exactMatches,searchMatches,CARS,BUDGETS,budgetLabel,profileLine} from './model.js';
 import {TIMING,PRESETS,OPEN_FILTERS,applyPreset,filteredCars,monthlyPayment,affordableCars,similarCars,rankCars,SLOT_OPTIONS,offerFor,ROADMAP} from './roadmap-model.js';
-export function createRoadmap({renderCoreMarkup,state:rootState,go:navigate,render,action,choice,field,select,footer,focusView,e,carCard,completeOnboarding,fail,toast,conversation,similar,searchPreferences,financeWidget='',keepCompletedPreferences=()=>false,updateBuyListingStyle=()=>false,onFilters,onFilterDraft,onVisit}){
+export function createRoadmap({renderCoreMarkup,state:rootState,go:navigate,render,action,choice,field,select,footer,focusView,e,carCard,completeOnboarding,fail,toast,conversation,similar,searchPreferences,financeWidget='',showLoanBanner=()=>false,keepCompletedPreferences=()=>false,useBuyPreferenceQuestions=()=>false,updateBuyListingStyle=()=>false,onFilters,onFilterDraft,onVisit}){
  const state=new Proxy(rootState,{get(target,key){return key==='profile'&&target.context.searchProfile?target.context.searchProfile:target[key];},set(target,key,value){if(key==='profile'&&target.context.searchProfile)target.context.searchProfile=value;else target[key]=value;return true;}});
  const go=(route,context={},replace=false)=>navigate(route,{...(['listings','clp-category'].includes(route)&&state.context.searchProfile?{searchProfile:state.context.searchProfile,searchMeta:state.context.searchMeta,homePriceEntry:state.context.homePriceEntry,homeBrowseEntry:state.context.homeBrowseEntry,contextualResume:state.context.contextualResume}:{}),...context},replace);
  let disposeListingChrome,disposeClpModal,disposeClpPagination;
@@ -43,7 +45,7 @@ export function createRoadmap({renderCoreMarkup,state:rootState,go:navigate,rend
  function chips(){return `<div class="chips" aria-label="Selected filters">${Object.keys(OPEN_FILTERS).filter(k=>state.profile[k]&&state.profile[k]!=='Any'&&state.profile[k]!=='any').map(k=>button(`${k==='km'?preferenceKmLabel(state.profile.km):k==='budget'?budgetLabel(state.profile[k]):k==='body'?bodyLabel(state.profile.body):k==='make'?makeLabel(state.profile.make):k==='fuel'?fuelSelection(state.profile.fuel).join(' or '):Array.isArray(state.profile[k])?state.profile[k].join(' or '):state.profile[k]} ×`,'remove',k,'chip active',`aria-label="Remove ${e(k)} filter"`)).join('')||'<span class="inline-note">All cars · no filters selected</span>'}</div>`;}
  function price(c){const offer=offerFor(c,r().offer);return `<span class="car-price">${money(c.price*100000-(offer?.discount||0))} <small>demo price</small></span>${offer?`<span class="retail-offer">Sample offer · ${money(offer.discount)} off until ${new Date(offer.expires).toLocaleString('en-IN',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'})}</span>`:''}`;}
  function card(c,recommended=false){return `<div class="retail-car">${carCard(c,recommended)}${offerFor(c,r().offer)?`<div class="retail-offer-card">${price(c)}${button('Offer conditions','section','promises','text-btn')}</div>`:''}<div class="retail-card-actions">${button(r().compare.includes(c.id)?'Remove comparison':'Compare','compare',c.id,'text-btn',`aria-pressed="${r().compare.includes(c.id)}"`)}${button('Video preview','video',c.id,'text-btn')}</div></div>`;}
- const clp=()=>r().clp||=({seller:'all',sort:'recommended',layout:'list'});
+ const clp=()=>state.context.buyListingFilterState||(r().clp||={seller:'all',sort:'recommended',layout:'list'});
  function sameClpOption(key,a,b){const norm=v=>String(v).toLowerCase().replace(/[^a-z0-9]/g,'');const canonical=v=>{if(key==='makes'){const brand=CLP_FILTER_OPTIONS.filters.makeModel.brands.find(item=>[item.value,...item.prototypeAliases||[]].some(alias=>norm(alias)===norm(v)));return norm(brand?.value||v);}if(key==='seats')return String(v).match(/\d+/)?.[0]||norm(v);return norm(v);};return canonical(a)===canonical(b);}
  const isBuyListing=()=>['home','l1'].includes(state.route)&&(state.context.page||state.homeTab)==='buy';
  const listingPage=()=>document.querySelector('#page-scroll,#l1-scroll');
@@ -73,6 +75,11 @@ export function createRoadmap({renderCoreMarkup,state:rootState,go:navigate,rend
    if(listingSorts[sort])cars.sort(listingSorts[sort]);
    return {cars,mode:'original',notice:engine.notice};
   }
+  if(state.context.buyPreferencesListing||state.context.buyLoanResults||profile.preferenceMatch==='any'){
+   let cars=buyPreferenceMatches(ALL_DEMO_CARS,{profile,extra,seller}).filter(withinMeans);
+   if(listingSorts[sort])cars=cars.sort(listingSorts[sort]);
+   return {cars,mode:'original',notice:''};
+  }
   const result=strict||state.context.searchMeta||state.context.homePriceEntry||state.context.homeBrowseEntry?{cars:(state.context.searchMeta?searchMatches(profile):exactMatches(profile,strict||state.context.homeBrowseEntry?ALL_DEMO_CARS:CARS)).filter(c=>seller==='all'||c.seller===seller).filter(c=>!r().emiActive||monthlyPayment(c.price*100000,r().emi.down,r().emi.rate,r().emi.months)<=r().emi.monthly),mode:'original',notice:''}:discoverDemoCars(profile,{seller:state.context.inlineSellerApplied?'all':seller,limit,accept:c=>(!r().emiActive||monthlyPayment(c.price*100000,r().emi.down,r().emi.rate,r().emi.months)<=r().emi.monthly)&&(!loanApproval()||c.price<=state.loanApproval.cap)&&filterClpCars([c],{extra,catalog:CLP_FILTER_OPTIONS}).length>0});if(state.context.inlineFiltersApplied&&seller!=='all')result.cars=result.cars.filter(c=>c.seller===seller);result.cars=filterClpCars(result.cars.filter(car=>!car.demoDifferences?.length),{extra:extra,catalog:CLP_FILTER_OPTIONS});const cap=buyLoanCap();if(cap!==null)result.cars=result.cars.filter(car=>car.price<=cap);if(loanApproval()){result.cars=result.cars.filter(c=>c.price<=state.loanApproval.cap);result.total=result.cars.length;}result.cars=listingSorts[sort]?result.cars.sort(listingSorts[sort]):rankCars(result.cars,r().sort,r().ranking,state.buyerAuthenticated?ALL_DEMO_CARS.find(c=>c.id===r().visited[0]):null);if(result.mode==='mixed')result.cars=[...result.cars.filter(c=>!c.demoDifferences?.length),...result.cars.filter(c=>c.demoDifferences?.length)];return result;}
  function similarSignature(layout=clp().layout){
   // Signing in can update account fields without changing the listing filters.
@@ -84,7 +91,13 @@ export function createRoadmap({renderCoreMarkup,state:rootState,go:navigate,rend
  // Keep modal counts and search discovery exact; recommendations are a display fallback for saved buyer preferences.
  function preferenceDiscovery(options){
   const result=clpDiscovery({limit:Infinity});
-  if(buyLoanCap()!==null||result.cars.length||!ALL_DEMO_CARS.length||state.context.contextualResume||state.context.searchMeta||state.context.homePriceEntry||state.context.homeBrowseEntry||(options.firstTime&&state.context.inlineFiltersApplied))return result;
+  if(state.context.buyLoanResults&&!result.cars.length){
+   const cap=buyLoanCap();
+   const exact=buyPreferenceMatches(ALL_DEMO_CARS,{profile:{...state.profile,city:'Any'},extra:clpExtra(),seller:clp().seller}).filter(withinMeans);
+   const alternatives=exact.length?exact:ALL_DEMO_CARS.filter(car=>car.price<=cap&&withinMeans(car));
+   return {...result,cars:alternatives,mode:'alternatives',notice:exact.length?'Matching cars in other cities':'No exact matches · Showing other cars in this loan budget'};
+  }
+  if(buyLoanCap()!==null||state.context.buyPreferencesListing||result.cars.length||!ALL_DEMO_CARS.length||state.context.contextualResume||state.context.searchMeta||state.context.homePriceEntry||state.context.homeBrowseEntry||(options.firstTime&&state.context.inlineFiltersApplied))return result;
   return withPreferenceAlternatives(result,state.profile,{extra:clpExtra(),seller:clp().seller,additionalDifferences:car=>[
    ...(r().emiActive&&monthlyPayment(car.price*100000,r().emi.down,r().emi.rate,r().emi.months)>r().emi.monthly?['Above selected monthly EMI']:[]),
    ...(loanApproval()&&car.price>state.loanApproval.cap?['Above pre-approved budget']:[])
@@ -103,7 +116,22 @@ export function createRoadmap({renderCoreMarkup,state:rootState,go:navigate,rend
   return {layout,sort,sortOptions:CLP_FILTER_OPTIONS.sort.options,filterChips:clpFilterChips({profile:state.profile,extra:clpExtra(),seller,catalog:CLP_FILTER_OPTIONS})};
  }
 
- const currentWidgetOrder=ad=>listingWidgetOrder({profile:state.profile,extra:clpExtra(),seller:clp().seller,engine:state.context.searchMeta?.engine,ad});
+ const buyCardSurface=()=>isBuyListing()||Boolean(state.context.preferenceEntry||state.context.buyLoanEntry);
+ const buyQuestionSurface=()=>(isBuyListing()&&useBuyPreferenceQuestions())||state.context.buyPreferencesListing;
+ function buyWidgetChoices(){
+  const answers={profile:state.profile,extra:clpExtra(),seller:clp().seller,sort:clp().sort};
+  const stock=ALL_DEMO_CARS.filter(withinMeans);
+  return Object.fromEntries(Object.entries(INLINE_CHOICES).map(([key,choices])=>[key,choices.filter(([value])=>{
+   const next=key==='seller'?{...answers,seller:value}:buyPreferenceAnswers(answers,key,value,answers.profile.preferenceMatch==='any');
+   return buyPreferenceMatches(stock,next).length>0;
+  })]));
+ }
+ function currentWidgetOrder(ad,choices){
+  const order=listingWidgetOrder({profile:state.profile,extra:clpExtra(),seller:clp().seller,engine:state.context.searchMeta?.engine,ad:ad&&!choices})
+   .filter(key=>!choices?.[key]||choices[key].length>1);
+  if(ad&&choices)order.splice(order[0]==='budget'?1:0,0,'ad');
+  return order;
+ }
 
  function otherCityCars(cars){
   const profile=state.profile,{seller,sort}=clp();
@@ -114,11 +142,16 @@ export function createRoadmap({renderCoreMarkup,state:rootState,go:navigate,rend
   return listingSorts[sort]?outside.sort(listingSorts[sort]):rankCars(outside,r().sort,r().ranking,null);
  }
 
- function listings(options={}){const engine=state.context.searchMeta?.engine;const curated=state.context.curatedCollection,exact=!options.embedded&&(!!state.profile.preferenceListing||buyLoanCap()!==null),discovery=curated==='new'?(state.context.clpFiltersEdited?clpDiscovery({limit:Infinity}):{cars:[...ALL_DEMO_CARS],mode:'original'}):preferenceDiscovery(options);let cars=similar&&!engine?similar.prepare(discovery.cars,rootState.context,similarSignature()):discovery.cars;let moreSplit=null;
+ function listings(options={}){const engine=state.context.searchMeta?.engine;const curated=state.context.curatedCollection,exact=!options.embedded&&(!!state.profile.preferenceListing||state.context.buyPreferencesListing||buyLoanCap()!==null),discovery=curated==='new'?(state.context.clpFiltersEdited?clpDiscovery({limit:Infinity}):{cars:[...ALL_DEMO_CARS],mode:'original'}):preferenceDiscovery(options);let cars=similar&&!engine?similar.prepare(discovery.cars,rootState.context,similarSignature()):discovery.cars;let moreSplit=null;
   // Padding short lists with other cars is confined to saved buyer-preference listings (USER-PREFERENCES-CLP-FALLBACK-BACK-2026-12-02); Search and home price entry stay exact.
   if(!state.context.contextualResume&&buyLoanCap()===null&&!curated&&(exact||options.embedded)&&!state.context.searchMeta&&!state.context.homePriceEntry&&!state.context.homeBrowseEntry&&!(options.firstTime&&state.context.inlineFiltersApplied)&&cars.length<6){const exactCars=cars.filter(car=>!car.demoDifferences?.length);const existing=new Set(exactCars.map(car=>car.id));moreSplit=exactCars.length;cars=[...exactCars,...ALL_DEMO_CARS.filter(car=>!existing.has(car.id)).slice(0,12)];}let curatedSplit=0,curatedGroups={};if(curated==='new'){const key=c=>`${makeKey(c.make)}|${vehicleModelKey(c.model)}`,featured=new Set((state.context.curatedOrder||[]).map(key));if(featured.size)cars=cars.filter(car=>featured.has(key(car)));}discovery.cars=cars;if(state.context.searchMeta&&!engine&&!state.context.contextualResume&&!state.context.clpFiltersEdited&&!cars.length)return '<div class="search-loading" role="status">Continuing with CarGPT…</div>';const active=activeClpFilters(!curated||state.context.clpFiltersEdited);// Recommended alternatives remain separate from exact-match counts.
   // Saved preferences list every exact match, or a labelled recommendation set when there are none.
   if(engine)active.unshift(...engine.chips.map(({key,label})=>['ai:'+key,label]));
+  if(buyCardSurface()&&clp().sort==='recommended'&&!curated&&!engine){
+   const isLocal=state.profile.preferenceMatch==='any'?undefined:car=>sameCity(car.city,state.profile.city);
+   const split=moreSplit??cars.length;
+   cars=[...tagsFirst(cars.slice(0,split),isLocal),...tagsFirst(cars.slice(split),isLocal)];
+  }
   const resultCount=moreSplit??cars.length;
   const city=state.profile.city;
   const canBrowseOtherCities=state.route==='listings'&&city&&city!=='Any'&&!options.embedded&&!curated
@@ -132,10 +165,12 @@ export function createRoadmap({renderCoreMarkup,state:rootState,go:navigate,rend
   const visibleCount=engine?(state.context.aiVisibleCount||LISTING_PAGE_SIZE):state.context.clpPage.limit;
   const remainingCars=Math.max(0,cars.length-visibleCount);
   cars=cars.slice(0,visibleCount);
-  const ad=options.embedded||state.context.preferenceEntry||state.context.buyLoanEntry?financeWidget:'';
-  const financeWidgetFirst=!!state.context.buyLoanPreApproved;
+  const buyFinance=state.route==='listings'&&!curated&&!state.context.searchMeta&&!state.context.homePriceEntry&&!state.context.homeBrowseEntry&&!state.context.contextualResume;
+  const ad=(options.embedded||buyFinance||state.context.preferenceEntry||state.context.buyLoanEntry)?financeWidget:'';
+  const widgetChoices=buyQuestionSurface()?buyWidgetChoices():undefined;
+  const financeWidgetFirst=!!state.context.buyLoanPreApproved||(!state.context.buyLoanResults&&showLoanBanner());
   const financeAtFirst=Boolean(ad&&(financeWidgetFirst||state.context.buyLoanEntry||loanApproval()));
-  return (options.mainVersion?mainClpMarkup:clpMarkup)({...options,cars,discovery,resultCount,remainingCars,otherCitiesAt,moreSplit,curated,curatedSplit,curatedGroups,inlineOrder:curated||engine?[]:currentWidgetOrder(Boolean(ad)&&!financeAtFirst),extra:clpExtra(),loanApproval:loanApproval(),profile:state.profile,saved:state.buyerAuthenticated?state.saved:new Set(),seller:clp().seller,cardFamily:getCardFamily('listing'),chips:active,searchMeta:state.context.searchMeta,...clpToolbarControls(),financeAtFirst,financeWidgetFirst,financeWidget:ad,filterEditor:''});}
+  return (options.mainVersion?mainClpMarkup:clpMarkup)({...options,cars,discovery,resultCount,remainingCars,otherCitiesAt,moreSplit,curated,curatedSplit,curatedGroups,inlineOrder:curated||engine?[]:currentWidgetOrder(Boolean(ad)&&!financeAtFirst,widgetChoices),widgetChoices,extra:clpExtra(),loanApproval:loanApproval(),profile:state.profile,saved:state.buyerAuthenticated?state.saved:new Set(),seller:clp().seller,cardFamily:buyCardSurface()?getBuyCardFamily():getCardFamily('listing'),chips:active,searchMeta:state.context.searchMeta,...clpToolbarControls(),financeAtFirst,financeWidgetFirst,financeWidget:ad,filterEditor:''});}
  function loadMoreClp(button){
   const results=button?.closest('.clp-results');
   if(!results?.isConnected)return;
@@ -155,7 +190,7 @@ export function createRoadmap({renderCoreMarkup,state:rootState,go:navigate,rend
  }
  /** Takes over the answers of the filter sheet or of the Buy home page. */
  function applyClp({profile,extra,seller,sort}){state.profile=state.context.searchProfile?{...profile,clpFilters:extra}:profile;if(!state.context.searchProfile)clp().extra=extra;clp().seller=seller;clp().sort=sort;}
- function clearClp(){for(const key of Object.keys(clpExtra()))delete clpExtra()[key];clp().seller='all';state.profile={...state.profile,...OPEN_FILTERS,preferenceAnswers:keepCompletedPreferences()?state.profile.preferenceAnswers:[]};r().emiActive=false;onFilters?.(null);persist();}
+ function clearClp(){for(const key of Object.keys(clpExtra()))delete clpExtra()[key];clp().seller='all';state.profile={...state.profile,...OPEN_FILTERS,preferenceAnswers:keepCompletedPreferences()?state.profile.preferenceAnswers:[]};r().emiActive=false;if(isBuyListing()){state.context.buyInlineSteps=null;state.context.buyInlinePending=null;state.context.buyInlineDone=false;}onFilters?.(null);persist();}
  function removeClpFilter(key){
   if(key.startsWith('extra:'))delete clpExtra()[key.slice(6)];
   else if(key==='seller')clp().seller='all';
@@ -177,7 +212,8 @@ export function createRoadmap({renderCoreMarkup,state:rootState,go:navigate,rend
   clear:clearClp,
   removeFilter:removeClpFilter,
   toolbar:()=>({...clpToolbarControls(),chips:activeClpFilters()}),
-  inlineOrder:()=>currentWidgetOrder(Boolean(financeWidget)),
+  inlineOrder:choices=>currentWidgetOrder(Boolean(financeWidget),choices),
+  widgetChoices:()=>buyQuestionSurface()?buyWidgetChoices():undefined,
   matching:(cars,{profile={},extra={},seller})=>seller?cars.filter(car=>car.seller===seller):filterClpCars(cars,{profile,extra,catalog:CLP_FILTER_OPTIONS})
  };
  function saveContextualFilters(answers){
@@ -249,6 +285,7 @@ export function createRoadmap({renderCoreMarkup,state:rootState,go:navigate,rend
   else if(op==='inline-widget-choice'){
    const separator=v.indexOf(':'),key=v.slice(0,separator),value=v.slice(separator+1);
    if(!Object.hasOwn(INLINE_CHOICES,key)||!INLINE_CHOICES[key].some(([id])=>id===value))return true;
+   if(buyQuestionSurface()&&!buyWidgetChoices()[key].some(([id])=>id===value))return true;
    const {profile,extra,seller,sort}=buyHome.read();
    const next={...profile},filters={...extra};
    let category=seller;
@@ -331,14 +368,14 @@ export function createRoadmap({renderCoreMarkup,state:rootState,go:navigate,rend
  function microphone(){if(r().listening){recognition?.stop();return;}const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Speech){r().voiceStatus='Speech recognition is unavailable in this browser. Type your requirements instead.';return render();}recognition=new Speech();recognition.lang='en-IN';recognition.interimResults=false;r().listening=true;r().voiceStatus='Listening…';recognition.onresult=ev=>{r().transcript=ev.results[0][0].transcript;r().voiceStatus='Review or edit your words, then search.';};recognition.onerror=()=>{r().voiceStatus='Microphone unavailable or permission denied. You can type instead.';};recognition.onend=()=>{r().listening=false;if(state.route==='voice')render();};render();try{recognition.start();}catch{r().listening=false;r().voiceStatus='Could not start speech input. Type instead.';render();}}
  function disposeVoice(force=false){if((force||state.route!=='voice')&&recognition){recognition.onend=recognition.onresult=recognition.onerror=null;recognition.stop();recognition=null;r().listening=false;}}
  function change(n){const name=n.name;if(name==='clp-card-family'){
-  if((state.route!=='listings'&&!isBuyListing())||!CAR_CARD_FAMILIES.includes(n.value))return false;
+  if((state.route!=='listings'&&!isBuyListing())||(!CAR_CARD_FAMILIES.includes(n.value)&&!(buyCardSurface()&&n.value===BUY_PREFERENCE_CARD_FAMILY)))return false;
   const page=listingPage(),box=page?.getBoundingClientRect();
   const scale=box?(box.width/page.offsetWidth||1):1;
   const top=Math.max(box?.top||0,document.querySelector('.clp-toolbar,.bh-bar')?.getBoundingClientRect().bottom||0);
   const cards='.clp-card,.bh-listing-card';
   const anchor=page&&[...page.querySelectorAll(cards)].find(card=>card.getBoundingClientRect().bottom>top);
   const offset=anchor?(anchor.getBoundingClientRect().top-box.top)/scale:null;
-  setCardFamily('listing',n.value);
+  if(buyCardSurface())setBuyCardFamily(n.value);else setCardFamily('listing',n.value);
   state.context.scrollTop=page?.scrollTop||0;
   if(!isBuyListing()||!updateBuyListingStyle(n.value))render();
   const next=listingPage();

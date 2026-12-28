@@ -1068,9 +1068,7 @@
 .cdp-view .cdp-range-widget{position:relative}
 .cdp-view .cdp-source-range{position:absolute;inset:-10px 0 auto;width:100%;height:44px;opacity:0;cursor:pointer}
 .cdp-view .cdp-sticky-actions{position:sticky;bottom:0;z-index:4;background:var(--surface)}
-.cdp-panel-header{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
-.cdp-panel-header button{width:40px;height:40px;border:0;border-radius:50%;background:var(--subtle)}
-.cdp-panel-header h1{font-size:16px;line-height:22px;text-transform:capitalize}
+.cdp-panel-header{flex:none}
 .cdp-panel>.cdp-page-scroll{padding:16px}
 .cdp-view h1,.cdp-view h2{font:inherit}
 .cdp-view .cdp-hero-track>button{flex-shrink:0}

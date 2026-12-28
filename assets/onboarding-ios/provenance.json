@@ -133,6 +133,33 @@
       "sha256": "d64720c1346042796a5735927bb4c7d194290aec60e473c4224b0f6020d616ff"
     },
     {
+      "file": "buy/body-type-hatchback.webp",
+      "pixels": [
+        352,
+        148
+      ],
+      "source": "Himanshu's playground Figma file, Select body type section 1950:23760",
+      "sha256": "7fd9e58561ac97aa8247eef24e53d086197d5b4a13f1086eeb08ee085f1d0e11"
+    },
+    {
+      "file": "buy/body-type-suv.webp",
+      "pixels": [
+        336,
+        172
+      ],
+      "source": "Himanshu's playground Figma file, Select body type section 1950:23760",
+      "sha256": "e8b16dde41ce8a0d72553b25c1958a90b74b423658c5859b2b0735dc27d7f6af"
+    },
+    {
+      "file": "buy/body-type-sedan.webp",
+      "pixels": [
+        332,
+        152
+      ],
+      "source": "Himanshu's playground Figma file, Select body type section 1950:23760",
+      "sha256": "efcf6a7eb3a2155b03ae8c66377ca44a1b1175800080b4965e0f030f282337c5"
+    },
+    {
       "file": "buy/petrol.webp",
       "pixels": [
         491,
@@ -617,6 +644,56 @@
       "source": "OnboardingTrial/Assets.xcassets/Manage/services.imageset/services@3x.png",
       "sourceSha256": "af2ebd274b584d5fa4ba5a6d20a4d560673da730042a711044ab928aa7dc4437",
       "sha256": "b3448654f24dfc3ab09176311892bd11e6f04cdd5bf59a9959e1a73df9ca6147"
+    },
+    {
+      "file": "brands/byd.webp",
+      "pixels": [
+        120,
+        120
+      ],
+      "source": "Asset Library Figma file (PU6FSOC7YuOY2R96bhVAzC), Car brand logo/1:1/PNG 378:53, centred at the size it has there",
+      "sourceSha256": "aec3b0babb427578263cfd22c545c33728cd08da60ac2bd25e3bb0c121fc2156",
+      "sha256": "b1c19d005151cf71ea7c9a17885ca286fdd898c58a7c203f5a9660a72bf84875"
+    },
+    {
+      "file": "brands/fiat.webp",
+      "pixels": [
+        120,
+        120
+      ],
+      "source": "Asset Library Figma file (PU6FSOC7YuOY2R96bhVAzC), Car brand logo/1:1/PNG 378:97, centred at the size it has there",
+      "sourceSha256": "25babd043f8e2de4ad5c9db4eac222069d52ec82edbad4c2ccad026171e056ee",
+      "sha256": "9f927f8e933a7d5aeaaf9075e41d3e7aa39a1bcd4237d3d8887fd8233ac5f400"
+    },
+    {
+      "file": "brands/jaguar.webp",
+      "pixels": [
+        120,
+        120
+      ],
+      "source": "Asset Library Figma file (PU6FSOC7YuOY2R96bhVAzC), Car brand logo/1:1/PNG 378:149, centred at the size it has there",
+      "sourceSha256": "af3f1d23612a6ef8f338e48074fa0dd9063f3332af8d4c6f4d7b83e00a9454f9",
+      "sha256": "ff2f2fc9ca0a6045e6554d357bc96633b115777a0d01383ebd590e17b51b807f"
+    },
+    {
+      "file": "brands/mitsubishi.webp",
+      "pixels": [
+        120,
+        120
+      ],
+      "source": "Asset Library Figma file (PU6FSOC7YuOY2R96bhVAzC), Car brand logo/1:1/PNG 378:221, centred at the size it has there",
+      "sourceSha256": "96183fcd0468258595c9ae76ea122f3472b71bbdfef83695b741a3e25a6c04af",
+      "sha256": "3e345d7de33bdf73db33df6690e1978b925769939cec98b5c6983fe87942f4cb"
+    },
+    {
+      "file": "brands/vinfast.webp",
+      "pixels": [
+        120,
+        120
+      ],
+      "source": "Asset Library Figma file (PU6FSOC7YuOY2R96bhVAzC), Car brand logo/1:1/PNG 378:353, centred at the size it has there",
+      "sourceSha256": "fb384bd87081a0571e6b4b206e4e9f2bec647cfa1b20b42ab1d3e5f8bff2c933",
+      "sha256": "5e56dd0b91382bfc42bd4bb9b2c31ede8f08ab0bda81919167d79c5561b0e611"
     }
   ]
 }

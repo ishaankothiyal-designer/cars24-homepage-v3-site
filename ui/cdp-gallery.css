@@ -1,8 +1,4 @@
 .cdp-gallery-view .cdp-gallery-chrome{flex:0 0 auto;position:relative;z-index:3;box-shadow:0 4px 8px #00000014;background:white}
-.cdp-gallery-view .cdp-gallery-header{display:flex;align-items:center;gap:8px;height:56px;padding:0 12px;background:white}
-.cdp-gallery-header>button{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;padding:8px;border:0;border-radius:999px;background:#f1f5f9;color:#0f172b}
-.cdp-gallery-header h1{font-size:15px;font-weight:600;line-height:18px;margin:0}
-.cdp-gallery-header>span{margin-left:auto;font-size:9px;line-height:14px;color:#62748e}
 .cdp-gallery-view .cdp-quick-navigation{height:auto;flex:0 0 auto;min-height:97px}
 .cdp-gallery-view .cdp-gallery-scroll{position:relative;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain;padding-top:13px}
 .cdp-gallery-group{padding-top:16px}

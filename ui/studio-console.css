@@ -1228,13 +1228,9 @@
   .studio[data-console-version] .device::after,
   .studio[data-console-version] .side-key,
   .studio[data-console-version] .device-caption,
-  .studio[data-console-version] .device .screen > :is(.status-bar[aria-label], .dynamic-island, .home-indicator),
+  .studio[data-console-version] .device .screen > :is(.dynamic-island, .home-indicator),
   .console-versions {
     display: none;
-  }
-
-  .studio[data-console-version] .location-picker-frame {
-    padding-block-start: 0;
   }
 
   .studio[data-console-version] #console-journeys,
@@ -1422,7 +1418,7 @@
   /* Keep the Console utility clear of map credits and city choices. */
   .studio[data-console-version]:has(.location-picker-host) .console-assistive:not([data-console-docked]) {
     left: calc(100vw - var(--spacing-80) - var(--size-44));
-    top: var(--spacing-4);
+    top: var(--spacing-56);
     width: var(--size-44);
     height: var(--size-44);
     border-radius: var(--spacing-12);
@@ -1437,7 +1433,7 @@
   }
 
   .studio[data-console-version]:has(.ob-login) .console-assistive:not([data-console-docked]) {
-    --console-assistive-top: var(--spacing-8);
+    --console-assistive-top: var(--spacing-56);
   }
 
   .studio[data-console-version] .console-assistive[data-console-docked] {

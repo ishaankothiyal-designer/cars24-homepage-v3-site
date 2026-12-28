@@ -1,0 +1,734 @@
+.home-view[data-service-page="buy"] { --tabs-paper: var(--bg-primary, #fff); }
+
+.home-tabs__preferences-start-surface {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 256px;
+  padding: var(--spacing-24) var(--spacing-16) 10px;
+  background: var(--tabs-paper);
+  overflow: clip;
+}
+
+.home-tabs__preferences-start-copy { text-align: center; }
+
+.home-tabs__preferences-start-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-8);
+}
+
+.home-tabs__preferences-start-heading > span {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-8);
+  min-width: 10px;
+}
+
+.home-tabs__preferences-start-heading img { flex: none; max-width: none; }
+
+/* The 8.33px glyph sits in a 10px icon box. */
+.home-tabs__preferences-start-sparkle { margin: .833px; }
+
+.home-tabs__preferences-start-heading .home-tabs__preferences-start-strip {
+  display: block;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  /* A half-pixel line can vanish when the prototype viewport is scaled. Half the opacity keeps its weight. */
+  block-size: 1px;
+  opacity: .5;
+}
+
+.home-tabs__preferences-start-heading h2 {
+  margin: 0;
+  color: #000;
+  font: italic 600 21px/20px BuyPreferenceSerif, 'IBM Plex Serif', Georgia, serif;
+  text-shadow: 0 0 12px #ffffff8a;
+  white-space: nowrap;
+}
+
+.home-tabs__preferences-start-copy p {
+  margin: var(--spacing-8) 0 0;
+  color: var(--text-secondary, #62748e);
+  font: var(--font-weight-medium) 13px/16px var(--font-family-primary);
+  text-shadow: 0 0 12px #ffffff8a;
+}
+
+.home-tabs__preferences-start-art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.home-tabs__preferences-start-pedestal {
+  position: absolute;
+  inset-block-start: 154px;
+  inset-inline-start: -1px;
+  width: 100%;
+  height: 103px;
+}
+
+.home-tabs__preferences-start-car {
+  position: absolute;
+  inset-block-start: 82px;
+  inset-inline-start: calc(50% - 112px);
+  width: 219px;
+  height: 130px;
+  overflow: hidden;
+}
+
+.home-tabs__preferences-start-car img {
+  position: absolute;
+  inset: -51px 0 auto;
+  width: 219px;
+  height: 219px;
+  max-width: none;
+}
+
+/* The artwork's paper is slightly off-white. Lift it to white so its edges stay out of sight. */
+.home-tabs__preferences-start-car-shadow {
+  mix-blend-mode: multiply;
+  filter: brightness(1.03);
+}
+
+.home-tabs__preferences-start .turbo-action,
+.home-tabs__preferences-start [data-ui-component='ButtonV2'] {
+  width: 100%;
+}
+
+.home-tabs__preferences-start [data-ui-component='ButtonV2'] {
+  min-height: var(--size-32, 32px);
+  border-radius: var(--radius-alt-sm, 8px);
+  column-gap: var(--spacing-4);
+  font-weight: var(--font-weight-medium);
+}
+
+/* The other version of "Enter your preferences": one question at a time, answered right here. */
+.home-tabs__preferences-inline { --preferences-wave-fill: var(--bg-brand-subtler, #f6f6ff); }
+
+.home-tabs__preferences-surface {
+  position: relative;
+  display: grid;
+  gap: 24px;
+  padding: 20px 16px var(--spacing-16, 16px);
+  background: linear-gradient(var(--tabs-paper), var(--preferences-wave-fill));
+}
+
+.home-tabs__preferences-surface::after {
+  /* Let the card shadows fade into the wave across the bottom padding. */
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--spacing-16, 16px);
+  background: linear-gradient(transparent, var(--preferences-wave-fill));
+  pointer-events: none;
+}
+
+.home-tabs__preferences-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.home-tabs__preferences-heading > span {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 6px;
+}
+
+.home-tabs__preferences-heading > span::before,
+.home-tabs__preferences-heading > span::after {
+  flex: 1;
+  height: 1px;
+  border-radius: 1px;
+}
+
+.home-tabs__preferences-heading > span:first-child::before {
+  content: '';
+  background: linear-gradient(to right, #ffffff99, #4736fe99);
+}
+
+.home-tabs__preferences-heading > span:last-child::after {
+  content: '';
+  background: linear-gradient(to left, #ffffff99, #4736fe99);
+}
+
+.home-tabs__preferences-heading h2 {
+  margin: 0;
+  color: var(--text-primary, #020618);
+  font: italic 600 21px/24px BuyPreferenceSerif, 'IBM Plex Serif', Georgia, serif;
+  letter-spacing: -.03px;
+  white-space: nowrap;
+}
+
+.home-tabs__preference-panel {
+  position: relative;
+  min-width: 0;
+}
+
+.home-tabs__preference-panel:has(> [data-leaving]) {
+  overflow: clip;
+  overflow-clip-margin: 6px;
+}
+
+.home-tabs__preference-step {
+  --preference-columns: 2;
+  --preference-gap: 12px;
+  --preference-card-height: var(--size-100, 100px);
+  --preference-card-radius: var(--radius-md, 12px);
+  --preference-card-shadow: var(--ob-shadow), 0 4px 14px -4px rgb(15 23 43 / .08);
+  display: grid;
+  gap: var(--spacing-16, 16px);
+}
+
+.home-tabs__preference-fields {
+  display: grid;
+  gap: var(--spacing-12, 12px);
+  min-width: 0;
+}
+
+.home-tabs__preference-step[data-leaving] {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+
+.home-tabs__preference-step[data-step='budget'] {
+  --preference-card-height: 144px;
+  --preference-gap: 16px;
+  --preference-card-shadow: 0 8px 28px -2px #1f29370a, 0 18px 72px -2px #1f29370f;
+}
+
+.home-tabs__preference-step:is([data-step='budget'], [data-step='body'], [data-step='transmission']) {
+  --preference-card-radius: var(--radius-lg, 16px);
+}
+
+.home-tabs__preference-step:is([data-step='body'], [data-step='km']) {
+  --preference-columns: 3;
+}
+
+.home-tabs__preference-step[data-step='fuel'] {
+  --preference-columns: 4;
+}
+
+.home-tabs__preference-step[data-step='make'] {
+  --preference-card-height: 84px;
+}
+
+.home-tabs__preference-step:is([data-step='body'], [data-step='transmission']) {
+  --preference-gap: 14px;
+}
+
+.home-tabs__preference-step h3 {
+  margin: 0;
+  color: var(--text-primary, #020618);
+  font-size: var(--prototype-measure-15px, 15px);
+  font-weight: var(--font-weight-medium, 500);
+  line-height: var(--line-height-heading-h5, 18px);
+}
+
+.home-tabs__preference-step h3:focus { outline: none; }
+
+.home-tabs__preference-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--preference-columns), minmax(0, 1fr));
+  gap: var(--preference-gap);
+  min-width: 0;
+}
+
+.home-tabs__preference-grid[data-overflow] {
+  --brand-column-gap: 15px;
+  --brand-rail-gutter: var(--spacing-16, 16px);
+  --brand-rail-bleed: var(--spacing-12, 12px);
+  grid-template-columns: none;
+  grid-template-rows: repeat(2, var(--preference-card-height));
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 3 * var(--brand-column-gap)) / 4);
+  gap: var(--spacing-16, 16px) var(--brand-column-gap);
+  margin: calc(-1 * var(--brand-rail-bleed)) calc(-1 * var(--brand-rail-gutter));
+  padding: var(--brand-rail-bleed) var(--brand-rail-gutter);
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  scroll-padding-inline: var(--brand-rail-gutter);
+}
+
+.home-view[data-service-page="buy"] .home-tabs__preference-card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 4px;
+  min-width: 0;
+  width: auto;
+  height: var(--preference-card-height);
+  padding: 10px;
+  border: 0;
+  border-radius: var(--preference-card-radius) !important;
+  background: var(--tabs-paper);
+  box-shadow: var(--preference-card-shadow);
+  color: var(--prototype-color-0f172b, #0f172b);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.home-view[data-service-page="buy"] .home-tabs__preference-card:not([aria-pressed='true'])::after {
+  border: 0;
+}
+
+.home-view[data-service-page="buy"] .home-tabs__preference-card:focus-visible,
+.home-tabs__preference-actions > button:focus-visible {
+  outline: 2px solid var(--border-brand-base);
+  outline-offset: 2px;
+}
+
+.home-tabs__preference-label {
+  font-size: 13px;
+  font-weight: var(--font-weight-medium);
+  line-height: 17px;
+}
+
+.home-view[data-service-page="buy"] [data-step='budget'] .home-tabs__preference-card {
+  gap: var(--spacing-6, 6px);
+  padding-inline: 0;
+}
+
+[data-step='budget'] .home-tabs__preference-label {
+  padding-inline: 12px;
+  font-weight: var(--font-weight-semibold);
+}
+
+.home-tabs__preference-art {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: clip;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.home-tabs__preference-art img {
+  position: absolute;
+  max-width: none;
+  object-fit: contain;
+}
+
+[data-step='budget'] .home-tabs__preference-art img {
+  inset-block-start: var(--budget-art-top, 58.5px);
+  inset-inline-start: var(--budget-art-left, 29.65%);
+  width: var(--budget-art-width, 152.3px);
+  height: var(--budget-art-height, 83px);
+  object-fit: cover;
+  object-position: left bottom;
+}
+
+[data-step='budget'] [data-value='5-8'] {
+  --budget-art-top: 57px;
+  --budget-art-left: 30.24%;
+  --budget-art-width: 144.95px;
+  --budget-art-height: 79px;
+}
+
+[data-step='budget'] [data-value='8-12'] {
+  --budget-art-top: 64px;
+  --budget-art-left: 32.99%;
+  --budget-art-width: 151.2px;
+  --budget-art-height: 70.84px;
+}
+
+[data-step='budget'] [data-value='over-12'] {
+  --budget-art-top: 55px;
+  --budget-art-left: 30.12%;
+  --budget-art-width: 148.86px;
+  --budget-art-height: 81px;
+}
+
+.home-tabs__preference-step:is([data-step='body'], [data-step='fuel']) .home-tabs__preference-card {
+  align-content: end;
+  justify-items: center;
+  padding-inline: 4px;
+  text-align: center;
+}
+
+[data-step='body'] .home-tabs__preference-card {
+  --art-width: 88px;
+  --art-ratio: 88 / 37;
+  --art-top: 19px;
+  --art-center: -1px;
+  --image-top: -116%;
+  --image-height: 314.44%;
+}
+
+[data-step='body'] [data-value='SUV'] {
+  --art-width: 84px;
+  --art-ratio: 84 / 43;
+  --art-top: 16px;
+  --art-center: .33px;
+  --image-top: -89.66%;
+  --image-height: 261.76%;
+}
+
+[data-step='body'] [data-value='Sedan'] {
+  --art-width: 83px;
+  --art-ratio: 83 / 38;
+  --art-top: 21px;
+  --art-center: .17px;
+  --image-top: -103.72%;
+  --image-height: 289.54%;
+  --image-left: .7%;
+  --image-width: 98.71%;
+}
+
+[data-step='body'] .home-tabs__preference-art {
+  inset: var(--art-top) auto auto calc(50% + var(--art-center));
+  width: min(var(--art-width), calc(100% - 6px));
+  aspect-ratio: var(--art-ratio);
+  border-radius: 0;
+  transform: translateX(-50%);
+}
+
+[data-step='body'] .home-tabs__preference-art img {
+  top: var(--image-top);
+  left: var(--image-left, 0%);
+  width: var(--image-width, 100%);
+  height: var(--image-height);
+  object-fit: fill;
+}
+
+[data-step='fuel'] .home-tabs__preference-card {
+  --nozzle-size: 77px;
+  --nozzle-left: -7px;
+  --nozzle-top: 2px;
+}
+
+[data-step='fuel'] [data-value='Diesel'] {
+  --nozzle-size: 79px;
+  --nozzle-left: -7.5px;
+  --nozzle-top: 0;
+}
+
+[data-step='fuel'] [data-value='CNG'] {
+  --nozzle-size: 79px;
+  --nozzle-left: -5px;
+  --nozzle-top: -2px;
+}
+
+[data-step='fuel'] [data-value='Electric'] {
+  --nozzle-left: -6.5px;
+  --nozzle-top: 0;
+}
+
+[data-step='fuel'] .home-tabs__preference-art img {
+  inset: var(--nozzle-top) auto auto var(--nozzle-left);
+  width: var(--nozzle-size);
+  height: var(--nozzle-size);
+}
+
+[data-step='fuel'] .home-tabs__preference-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--tabs-paper), transparent 29px),
+    linear-gradient(var(--tabs-paper), transparent 32px);
+}
+
+[data-step='km'] .home-tabs__preference-card {
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.home-tabs__preference-secondary {
+  color: var(--text-secondary, #64748b);
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: var(--font-weight-medium);
+}
+
+.home-tabs__preference-distance-value {
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-2, 2px);
+}
+
+.home-tabs__preference-distance {
+  font-size: 21px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 24px;
+  letter-spacing: -.03px;
+}
+
+[data-step='transmission'] .home-tabs__preference-card {
+  --gear-image-width: 79px;
+  --gear-image-height: 81px;
+  --gear-image-offset: 1px;
+}
+
+[data-step='transmission'] [data-value='Automatic'] {
+  --gear-image-width: 87px;
+  --gear-image-height: 94px;
+  --gear-image-offset: -4px;
+}
+
+[data-step='transmission'] .home-tabs__preference-label {
+  font-size: 15px;
+  line-height: 18px;
+}
+
+[data-step='transmission'] .home-tabs__preference-art img {
+  inset: auto var(--gear-image-offset) 0 auto;
+  width: var(--gear-image-width);
+  height: var(--gear-image-height);
+  max-width: 66%;
+  object-position: bottom right;
+}
+
+.home-view[data-service-page="buy"] [data-step='make'] .home-tabs__preference-card {
+  align-content: center;
+  justify-items: center;
+  gap: 6px;
+  padding: 10px 4px;
+  text-align: center;
+}
+
+[data-step='make'] .home-tabs__preference-label {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body-3, 18px);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-step='make'] .home-tabs__preference-art {
+  position: relative;
+  z-index: auto;
+  inset: auto;
+  grid-row: 1;
+  width: 40px;
+  height: 40px;
+  border-radius: 0;
+}
+
+[data-step='make'] .home-tabs__preference-mark {
+  position: absolute;
+  inset: calc(50% + var(--mark-offset-y, 0px)) auto auto calc(50% + var(--mark-offset-x, 0px));
+  width: var(--mark-width, 32px);
+  height: var(--mark-height, 32px);
+  overflow: clip;
+  translate: -50% -50%;
+}
+
+[data-step='make'] .home-tabs__preference-mark img {
+  inset: var(--mark-image-top, 0) auto auto var(--mark-image-left, 0);
+  width: var(--mark-image-width, 100%);
+  height: var(--mark-image-height, 100%);
+  object-fit: var(--mark-image-fit, contain);
+}
+
+[data-step='make'] [data-value='Maruti Suzuki'] {
+  --mark-width: 26px;
+  --mark-height: 26px;
+  --mark-offset-x: -.38px;
+}
+
+[data-step='make'] [data-value='Hyundai'] {
+  --mark-width: 52px;
+  --mark-height: 20px;
+  --mark-offset-x: -.13px;
+  --mark-offset-y: 1px;
+  --mark-image-width: 101.03%;
+  --mark-image-height: 148.24%;
+  --mark-image-fit: fill;
+}
+
+[data-step='make'] [data-value='Honda'] {
+  --mark-width: 29.84px;
+  --mark-height: 25px;
+  --mark-offset-x: -.38px;
+  --mark-offset-y: .5px;
+  --mark-image-left: -.24%;
+  --mark-image-width: 100.48%;
+  --mark-image-height: 116.13%;
+  --mark-image-fit: fill;
+}
+
+[data-step='make'] [data-value='Mahindra'] {
+  --mark-width: 40px;
+  --mark-height: 23px;
+  --mark-offset-x: .38px;
+  --mark-offset-y: -.5px;
+  --mark-image-fit: cover;
+}
+
+[data-step='make'] [data-value='Renault'] {
+  --mark-width: 40px;
+  --mark-height: 31px;
+  --mark-offset-x: .25px;
+  --mark-offset-y: .5px;
+  --mark-image-height: 129.41%;
+  --mark-image-fit: fill;
+}
+
+[data-step='make'] [data-value='Tata'] {
+  --mark-width: 48px;
+  --mark-height: 31px;
+  --mark-offset-x: -.25px;
+  --mark-offset-y: .5px;
+  --mark-image-left: -43.12%;
+  --mark-image-top: -3.7%;
+  --mark-image-width: 186.24%;
+  --mark-image-height: 162.96%;
+  --mark-image-fit: fill;
+}
+
+[data-step='make'] [data-value='Kia'] {
+  --mark-width: 40px;
+  --mark-height: 40px;
+}
+
+[data-step='make'] [data-value='Ford'] {
+  --mark-width: 38px;
+  --mark-height: 21px;
+  --mark-offset-x: -.25px;
+  --mark-offset-y: .5px;
+  --mark-image-fit: cover;
+}
+
+.home-tabs__preference-actions {
+  display: grid;
+  grid-template-columns: var(--size-32, 32px) minmax(0, 1fr);
+  gap: 12px;
+}
+
+.home-tabs__preference-actions[data-single] { grid-template-columns: minmax(0, 1fr); }
+
+.home-tabs__preference-actions > button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: var(--size-32, 32px);
+  min-height: 0;
+  padding: 0;
+  border: var(--border-width-thin) solid var(--border-brand-base);
+  border-radius: var(--radius-alt-sm, 8px);
+  cursor: pointer;
+}
+
+.home-tabs__preference-actions [data-ui-component='ButtonV2'] {
+  background: var(--bg-brand-base);
+  color: var(--text-primary-inverse);
+  font: inherit;
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  line-height: 18px;
+}
+
+.home-tabs__preference-actions [data-ui-component='IconButtonV2'] {
+  background: transparent;
+  color: var(--text-brand-base);
+  font-size: 16px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-tabs__preference-actions [data-ui-component='ButtonV2']:hover { background: var(--bg-brand-base-hover); }
+  .home-tabs__preference-actions [data-ui-component='IconButtonV2']:hover { background: var(--bg-brand-subtler-hover); }
+}
+
+.home-tabs__preferences-wave {
+  height: 8px;
+  background: url('../assets/home-tabs-experiment/preferences/budget-wave.svg') center top repeat-x;
+  transform: rotate(180deg);
+}
+
+.home-tabs__preferences-slot[data-leaving] {
+  overflow: clip;
+}
+
+/* An answer that no car has with the others: its face shrinks and pales, and the strip over it says why, as in the onboarding.
+   --ob-strip, --ob-frame and --ob-shrink are those of onboarding.css. The picture is scaled from the point that puts it on the face. */
+.home-tabs__preference-card.ob-option:not(:has(.home-tabs__preference-mark)) {
+  --ob-out: .42s cubic-bezier(.32, .72, 0, 1);
+  transition: transform var(--ob-time-spring-out, 420ms) var(--ob-ease-spring-out, ease), padding var(--ob-out), background-color var(--ob-out);
+}
+
+[data-step='fuel'] .home-tabs__preference-card .ob-reason { padding-inline: 0; font-size: 10px; }
+
+.home-tabs__preference-card.ob-option:not(:has(.home-tabs__preference-mark))::before {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--tabs-paper);
+  transition: inset var(--ob-out), border-radius var(--ob-out);
+}
+
+.home-view[data-service-page="buy"] .home-tabs__preference-card:disabled {
+  background: var(--bg-secondary);
+  box-shadow: none;
+  opacity: 1;
+  cursor: default;
+}
+
+.home-tabs__preference-card.ob-option:disabled::before { inset: var(--ob-strip) var(--ob-frame) var(--ob-frame); border-radius: calc(var(--preference-card-radius) - var(--ob-frame)); }
+.home-view[data-service-page="buy"] .home-tabs__preference-card:disabled { padding-block-start: calc(var(--ob-strip) + 10px - var(--ob-frame)); }
+
+.home-tabs__preference-card :is(.home-tabs__preference-art, .home-tabs__preference-label, .home-tabs__preference-secondary, .home-tabs__preference-distance) {
+  transition: opacity .3s ease-out, filter .3s ease-out, color .3s ease-out, scale var(--ob-out);
+}
+
+.home-tabs__preference-card .home-tabs__preference-art {
+  --face-top: calc(var(--ob-strip) / (1 - var(--ob-shrink)));
+  transform-origin: calc(100% - var(--ob-frame) / (1 - var(--ob-shrink))) var(--face-top);
+}
+.home-tabs__preference-card:disabled .home-tabs__preference-art { scale: var(--ob-shrink); opacity: .5; filter: grayscale(1); }
+[data-step='body'] .home-tabs__preference-card .home-tabs__preference-art { transform-origin: left calc(var(--face-top) - var(--art-top)); }
+
+.home-tabs__preference-card:disabled :is(.home-tabs__preference-label, .home-tabs__preference-secondary, .home-tabs__preference-distance) {
+  color: var(--text-tertiary);
+}
+
+.home-tabs__preference-card.ob-option:disabled .ob-budget-pill { opacity: .55; }
+[data-step='km'] .home-tabs__preference-card:disabled { gap: 2px; }
+
+/* "Enter your preferences" is the onboarding's Buy page. It comes in from the side over Buy home, as pages do there. */
+.home-tabs-preferences-page.onboarding-host {
+  z-index: 75;
+  outline: none;
+  transition: transform 500ms var(--ob-slide);
+}
+
+.home-tabs-preferences-page:is([data-starting-style], [data-ending-style]) { transform: translateX(100%); }
+.home-view[data-service-page="buy"]:has(~ * > .home-tabs-preferences-page) { transition: transform 500ms cubic-bezier(.32, .72, 0, 1); }
+.home-view[data-service-page="buy"]:has(~ * > .home-tabs-preferences-page[data-open]:not([data-starting-style])) { transform: translateX(-30%); }
+.studio:has(.home-tabs-preferences-page) .console-assistive { visibility: hidden; }
+
+.device .screen:has(.home-tabs-preferences-page[data-open]) {
+  --native-status-ink: #0f172a;
+  --native-status-art-filter: brightness(0);
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+ .home-tabs-preferences-page.onboarding-host, .home-view[data-service-page="buy"] { transition: none; }
+}
+
+/* Fewer answers share the same row on Buy home and its preference listing. */
+.listing-widget .lw-options[data-available-count] > button {
+ flex: 1 1 0;
+ min-width: 0;
+}

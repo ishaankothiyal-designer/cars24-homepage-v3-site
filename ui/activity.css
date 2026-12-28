@@ -33,9 +33,6 @@
 .activity-view.is-compact .service-tabs{--service-tabs-height:var(--size-44)}
 .activity-view.is-compact .service-tabs .nav-img{display:none}
 .activity-view.is-compact .service-tabs .nav-tab{justify-content:center;padding-top:0}
-.activity-nested-header{display:flex;align-items:center;gap:var(--spacing-8);min-height:var(--spacing-48);padding:0 var(--spacing-12);background:var(--surface)}
-.activity-nested-header h1{flex:1;font-size:var(--font-size-base);font-weight:var(--font-weight-semibold);margin:0}
-.activity-support{display:flex;align-items:center;gap:var(--spacing-4);min-height:var(--size-44);padding:var(--spacing-8);border:0;border-radius:var(--radius-full);background:var(--subtle);font:inherit;font-size:var(--font-size-2xs);color:var(--ink)}
 .activity-segments{
  --activity-segment-inset:var(--spacing-4);
  position:relative;
@@ -150,14 +147,7 @@
 
 /* UAT: small text must remain readable on the tinted Home rail. */
 .journey-context .activity-example-note{color:var(--ink)}
-/* Supplied profile footer8260:48463; reuse approved Home image layers. */
 .profile-footer-art{padding-block:var(--spacing-12);overflow:hidden;flex:none}
-.profile-footer-art .home-brand-footer{height:var(--profile-source-footer-height);overflow:hidden;background:var(--surface)}
-.profile-footer-art .home-footer-sky,.profile-footer-art .home-footer-copy{width:100%}
-.profile-footer-art .home-footer-sky{height:100%;object-fit:cover}
-.profile-footer-art .home-footer-copy{top:var(--spacing-32)}
-.profile-footer-art .home-footer-car{width:100%;height:auto;bottom:0;object-fit:contain}
-.profile-footer-art .home-footer-butterfly{left:80%}
 /* Keep review controls out of the mobile reading area and keep every route's phone scale stable. */
 @media(max-width:760px){
  .studio.has-card-settings{--phone-width:min(var(--prototype-measure-390px),calc((100dvh - var(--prototype-measure-76px))*.4493),calc(100vw - var(--prototype-measure-22px)))}

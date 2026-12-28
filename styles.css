@@ -20,12 +20,12 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 */
 :root{--splash-background:var(--prototype-color-4933ff)}
 .screen.is-splash{background:var(--splash-background)}
-.screen.is-splash .status-bar,.screen.is-splash .home-indicator{display:none}
+.screen.is-splash .home-indicator{display:none}
 .splash-view{height:100%;width:100%;position:relative;overflow:hidden;background:var(--splash-background)}
 .splash-view>img,.splash-view>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .splash-view>canvas{opacity:0}
 .splash-view[data-playback="playing"]>canvas{opacity:1}
-.screen>.splash-handoff{position:absolute;inset:0;z-index:1001;pointer-events:none}
+.screen>.splash-handoff{position:absolute;inset:0;z-index:998;pointer-events:none}
 
 car-card{display:block;min-width:0;width:100%}.source-listing-link{display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px}.cars-panel .car-list{overflow:visible}.home-panel.cars-panel{height:auto;min-height:calc(var(--app-height,744px) - 108px);padding-bottom:20px}
 

@@ -121,16 +121,7 @@
 .bh-question[data-open]>.bh-answer{grid-template-rows:1fr;opacity:1}
 .bh-answer>div{min-height:0;overflow:hidden}
 .bh-answer p{margin:0 16px 13px;font-size:12px;line-height:16px;color:var(--text-secondary)}
-.bh-footer{position:relative;height:414px;margin-top:12px;overflow:clip;text-align:center}
-.bh-footer>*{position:absolute}
-.bh-footer::after{content:"";position:absolute;inset:0 0 54px;background:linear-gradient(in oklab,#fff,rgb(255 255 255/.3) 84.615%)}
-.bh-footer>:is(p,.bh-footer-butterfly,.bh-footer-car){z-index:1}
-.bh-footer-field{top:-80px;left:0;width:100%;height:640px;object-fit:cover}
-.bh-footer-car{top:213.5px;left:50%;width:387px;height:268px;translate:-50%}
-.bh-root .bh-footer-made{top:30px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:4px;height:29px;font-size:15px;line-height:20px;color:rgb(10 10 10/.71)}
-.bh-footer-made>i{width:16px;height:16px;color:var(--color-race-flame-600)}
-.bh-root .bh-footer-slogan{top:59px;left:0;right:0;font-size:52px;line-height:.9;font-weight:var(--font-weight-semibold);letter-spacing:-3.12px;white-space:nowrap;color:transparent;background:linear-gradient(69.76deg,var(--bright-blue\/500,rgb(60 139 251)) 20.13%,var(--bright-blue\/300,rgb(124 177 252)) 100%) center/328px 100% no-repeat text}
-.bh-footer-butterfly{top:98px;left:289.6px;width:23.7px;height:31px}
+.bh-footer{margin-top:12px}
 
 @media(prefers-reduced-motion:reduce){
  .bh-row{translate:none}

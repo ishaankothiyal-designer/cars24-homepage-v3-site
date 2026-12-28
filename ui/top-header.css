@@ -1,0 +1,18 @@
+@import './home-masthead.css';
+
+:root{
+ --top-header-masthead-height:56px;
+ --top-header-search-top:4px;
+ --top-header-search-height:calc(var(--search-bar-compact-height,40px) + var(--top-header-search-top));
+}
+
+/* Keep the layer structure while letting Search stick inside the route's scroll box. */
+.top-header-l2,.top-header-l2>[data-top-header-part]{display:contents}
+
+.top-header-l2 .search-bar-container .search-bar--compact{
+ --shared-header-search-height:var(--search-bar-compact-height);
+ border-width:var(--search-bar-border-width,1px);
+ border-color:var(--search-bar-border,var(--border-secondary));
+ background:var(--search-bar-surface,var(--bg-primary));
+ color:var(--search-bar-ink,var(--text-secondary));
+}

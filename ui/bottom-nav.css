@@ -5,6 +5,7 @@
    Live refraction uses the Glassy UI slab optics in src/glass-lens.js.
    Adapted from Glassy UI's CSS material approach; no React/Tailwind migration. */
 :root{
+ --bottom-nav-motion:220ms cubic-bezier(.2,.7,.25,1);
  --bottom-nav-glass:color-mix(in srgb,var(--bg-primary) 24%,transparent);
  --bottom-nav-selected:color-mix(in srgb,var(--bg-primary) 60%,transparent);
  --bottom-nav-glass-edge:color-mix(in srgb,var(--bg-primary) 86%,transparent);
@@ -12,6 +13,10 @@
  --bottom-nav-glass-filter:blur(5.4px);
  --bottom-nav-glass-shadow:inset 0 1px 1px var(--bottom-nav-glass-edge),inset 0 -1px 1px rgb(20 24 40 / 10%),inset 1px 0 1px rgb(255 255 255 / 56%),inset -1px 0 1px rgb(255 255 255 / 36%),0 4px 16px rgb(20 24 40 / 12%),0 1px 3px rgb(20 24 40 / 6%);
 }
+@media(prefers-reduced-motion:reduce){
+ :root{--bottom-nav-motion:0ms linear}
+}
+
 .bottom-nav-pill,.bottom-nav-search{
  background:var(--bottom-nav-glass);
  border-color:var(--bottom-nav-glass-edge);
